@@ -5,6 +5,7 @@
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{booktabs}
 \usepackage{graphicx}
+\usepackage{float}
 \usepackage{xurl}
 \newcommand{\COtwo}{CO\textsubscript{2}}
 \newtheorem{proposition}{Proposition}
@@ -22,7 +23,7 @@
 \section{Additional tables and figures}
 This section holds the tables and figures that the article cites as Table~S1, Table~S2 and Figs.~S1--S6. The terms and the symbols are those of the article.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \centering
 \caption{Fault episodes, commands issued inside them, and the command bound of Proposition~1 of the article for the three arms of the first stage. T1--T4 are the trials of the chamber. The chamber pH rows replay the published rule, which does not reproduce the logged requests. Water temperature has no row because none of its flagged readings caused a demand.}
 \label{tab:bound}
@@ -31,35 +32,35 @@ This section holds the tables and figures that the article cites as Table~S1, Ta
 \resizebox{0.86\linewidth}{!}{\input{tables_theory/command_bound}}
 \end{table}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.62\linewidth]{figure/theory/mc_liveness_map}
 \caption{The fraction of healthy readings refused by a run cap of 32 samples in the simulation.}
 \label{fig:map}
 \end{figure}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.95\linewidth]{figure/theory/context_gates}
 \caption{Stuck readings accepted by window-range gates and change-count gates against the frontier at the same healthy loss. No setting lies more than 0.15 reading below the diagonal.}
 \label{fig:context}
 \end{figure}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figure/theory/frontier_d30}
 \caption{Fault acceptance against healthy loss for stuck faults of 30 samples. The line is the frontier of Proposition~4 of the article, which mixes two gates between its corners.}
 \label{fig:fixed}
 \end{figure}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.5\linewidth]{figure/theory/loss_prediction}
 \caption{The loss of unflagged readings predicted from the first 40\% of each record against the loss in the remaining 60\%. The band is the tolerance of 0.05.}
 \label{fig:prediction}
 \end{figure}
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \centering
 \caption{The error of the loss predicted for six run caps. Left: from the first 40\% of a record to the remaining 60\%, as fixed in advance. Right: from each of five blocks to the next block (exploratory).}
 \label{tab:transfer}
@@ -68,14 +69,14 @@ This section holds the tables and figures that the article cites as Table~S1, Ta
 \resizebox{0.9\linewidth}{!}{\input{tables_theory/transfer}}
 \end{table}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.55\linewidth]{figure/theory/dose_budget}
 \caption{Flagged requests passed against unflagged requests retained under dose budgets of 1 to 200 requests per hour in the chamber.}
 \label{fig:budget}
 \end{figure}
 
-\begin{figure}[!htbp]
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.95\linewidth]{figure/theory/run_cap_frontier}
 \caption{The run caps of every measured channel for stuck faults of unknown duration. Each point is a run cap, and a loss of zero is drawn at $10^{-5}$.}
@@ -85,7 +86,7 @@ This section holds the tables and figures that the article cites as Table~S1, Ta
 \clearpage
 \section{Exploratory analysis of excitation}
 \label{app:excitation}
-A stuck sensor can also be exposed by dosing on purpose and checking that the reading moves, which is the idea of an auxiliary signal \cite{campbell2004auxiliary,mo2009replay}. This appendix states what such a test needs under a simple observation model. It is exploratory. Its model was not validated on any site, and the main results of the article do not depend on it.
+A stuck sensor can also be exposed by dosing on purpose and checking that the reading moves, which is the idea of an auxiliary signal \cite{campbell2004auxiliary,mo2009replay}. This section states what such a test needs under a simple observation model. It is exploratory. Its model was not validated on any site, and the main results of the article do not depend on it.
 
 Let $X$ be the change of the reading over one observation window. We assume that $X$ is normal with standard deviation $\varsigma$, with mean $q\gamma$ if the sensor responds to $q$ doses in the window and with mean 0 if it does not, where $\gamma > 0$ is the known shift per dose. The model assumes that doses add linearly, that the reading does not saturate, that the mixing delay is shorter than the window, and that the windows are independent. It describes a sensor that does not respond but still shows noise, e.g., a probe out of the solution. A reading that is frozen digitally has $X = 0$ exactly and is exposed by any dose that moves a healthy reading by more than its resolution.
 
@@ -109,7 +110,7 @@ The assumption of Corollary~\ref{cor:identifiability} fails under feedback. If a
 
 Table~\ref{tab:excitation} applies both statements to the chamber, in which a model of the EC response to nutrient requests did not reach the required improvement over holding the last reading on any of the eight held-out units. In six units, $\nu/\eta$ was between 0.004 and 0.19. In one unit, $\nu/\eta$ was 7.2, i.e., the fitted gain predicted changes seven times larger than those observed. In the remaining unit, $\nu/\eta$ was 0.64 and the model was still 19\% worse than holding the last reading. We had hypothesized that the ratio of signal to noise alone explains these failures. This hypothesis was rejected, since it explains six of the eight units. The fitted model also has a term for water top-ups and a drift term, so its error relative to holding is not limited by $\nu/\eta$ alone (e.g., 8.77 at $\nu/\eta = 7.25$). In the simulation, a burst of $K$ doses gave a power of 95.0\% at a false-alarm rate of 5.0\% for all five ratios $\gamma/\varsigma$. The burst volumes in Table~\ref{tab:excitation} are hypothetical. They are computed from gains that failed validation, with one request taken as 1.5~mL, and they cannot support a dosing recommendation for the site.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \centering
 \caption{The EC response in the chamber at a horizon of 30~min: fitted gain per request (\textmu S\,cm$^{-1}$), error of holding the last reading, $\nu/\eta$, model error relative to holding, and the hypothetical burst of Proposition~\ref{prop:excitation} in mL of concentrate. A dash marks a gain whose interval includes zero.}
 \label{tab:excitation}
