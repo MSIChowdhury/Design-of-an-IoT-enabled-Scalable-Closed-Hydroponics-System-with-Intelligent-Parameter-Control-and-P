@@ -125,6 +125,7 @@ audit-results:
 gate-theory:
 	$(PYTHON) scripts/78_gate_theory_mc.py
 	$(PYTHON) scripts/77_gate_theory.py
+	$(PYTHON) scripts/80_gate_replay.py
 	$(PYTHON) scripts/79_gate_theory_report.py
 
 livegate-followup:

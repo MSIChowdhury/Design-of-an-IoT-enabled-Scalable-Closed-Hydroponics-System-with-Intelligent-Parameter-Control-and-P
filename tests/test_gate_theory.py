@@ -99,3 +99,65 @@ def test_measured_log_pipeline_runs_on_a_synthetic_series():
     assert len(script.context_rows(s, parts["eval_values"], rng)) == 36
     rows = script.budget_rows(s)
     assert rows[0]["flagged_kept"] <= rows[0]["flagged_requests"]
+
+
+def test_randomized_and_deterministic_frontier_on_reviewer_example():
+    """Runs 3, 2, 1 with a one-sample fault and a loss budget of 2/6: sorting by ratio is exact only with mixing."""
+    lengths = np.array([3, 2, 1])
+    assert np.isclose(gt.frontier_at(2 / 6, lengths, 1), 1 / 4)
+    assert np.isclose(gt.knapsack_frontier(lengths, 1, [2 / 6])[0], 2 / 6)
+    assert np.isclose(gt.knapsack_frontier(lengths, 1, [1 / 6])[0], 3 / 6)
+    loss = np.linspace(0, 1, 13)
+    assert (gt.knapsack_frontier(lengths, 1, loss) >= gt.frontier_at(loss, lengths, 1) - 1e-12).all()
+
+
+def test_supervise_matches_hold_and_authorize():
+    from aasvr.reanalysis import hold_estimate
+    rng = np.random.default_rng(3)
+    t = np.cumsum(rng.choice([16.0, 16.0, 17.0, 200.0], 3000, p=[.6, .3, .09, .01]))
+    x = np.round(6 + np.cumsum(rng.normal(0, .05, 3000)), 1)
+    x[rng.random(3000) < .02] = 20.0
+    tm = Timing(persistence=32.0, cooldown=600.0, max_gap=120.0, max_age=64.0)
+    accepted = (x >= 0) & (x <= 14)
+    estimate, age = hold_estimate(t, x, accepted, max_gap=tm.max_gap)
+    want = authorize(t, estimate, age <= tm.max_age, 5.8, 6.5, tm, allowed_directions=(1,))
+    got = gt.supervise(t, x, low=5.8, high=6.5, directions=(1,), physical=(0, 14), persistence=32.0,
+                       cooldown=600.0, age=64.0, max_gap=120.0)
+    assert (got["actions"][0] == want).all() and want.any()
+
+
+def test_held_source_doses_after_refusal_and_deadline_holds():
+    """Reviewer trace: a valid low reading freezes; cap 1 refuses every repeat, the held value still doses."""
+    t = np.arange(0, 160, 16.0)
+    x = np.full(len(t), 1050.0)
+    kw = dict(low=1100, high=1500, directions=(1, -1), physical=(0, 5000), persistence=32.0, cooldown=600.0, cap=1)
+    held = gt.supervise(t, x, age=64.0, **kw)
+    assert held["accepted"][0].tolist() == [True] + [False] * 9
+    assert np.flatnonzero(held["actions"][0]).tolist() == [2]
+    assert t[2] <= gt.hold_deadline(0.0, 1, 1, 16.0, 64.0)
+    safe = gt.supervise(t, x, age=16.0, **kw)  # (c - 1) * step + age < persistence
+    assert not safe["actions"].any()
+
+
+def test_latch_lockout_budget_interlock_and_matching():
+    t = np.arange(0, 1600, 16.0)
+    x = np.full(len(t), 900.0)
+    kw = dict(low=1100, high=1500, directions=(1,), physical=(0, 5000), persistence=0.0, cooldown=0.0, age=0.0)
+    assert gt.supervise(t, x, **kw)["actions"].sum() == len(t)
+    assert gt.supervise(t, x, lockout=1000, **kw)["actions"].sum() == 0
+    assert gt.supervise(t, x, interlock=3, **kw)["actions"].sum() == 3
+    assert gt.supervise(t, x, budget=5, budget_window=1e9, **kw)["actions"].sum() == 5
+    y = x.copy()
+    y[50:] = 901 + np.arange(50)  # the reading moves again after a long run
+    plain = gt.supervise(t, y, cap=4, **kw)["actions"][0]
+    latched = gt.supervise(t, y, cap=4, latch_reset=3, **kw)["actions"][0]
+    assert plain[:4].all() and not plain[4:50].any() and plain[50] and not latched[50:52].any() and latched[52]
+    assert gt.match_commands([0, 100, 200], [10, 190, 400], 20) == (2, [10, -10])
+
+
+def test_value_caps_use_the_value():
+    """A, B, B repeated: a cap of one for A and two for B refuses no healthy reading."""
+    v = np.tile([1.0, 2.0, 2.0], 50)
+    levels, caps, fallback = gt.value_caps(v, np.arange(len(v)), 10, 1.0)
+    assert levels.tolist() == [1.0, 2.0] and caps.tolist() == [1.0, 2.0] and fallback == 2.0
+    assert gt.lookup_caps([1.0, 2.0, 3.0], levels, caps, fallback).tolist() == [1.0, 2.0, 2.0]

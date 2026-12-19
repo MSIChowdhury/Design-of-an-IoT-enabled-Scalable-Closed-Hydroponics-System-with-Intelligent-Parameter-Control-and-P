@@ -49,7 +49,8 @@ def series():
             low, high = cfg["setpoints"][s.name]
             yield dict(site="S0", unit="S0", cell=f"S0 {s.name}", channel=s.name, times=times, x=x,
                        flags=ms.flags(x, s.physical_min, s.physical_max), timing=timing,
-                       rule=dict(low=low, high=high, direction=audit.ACTIONABLE[s.name]))
+                       rule=dict(low=low, high=high, direction=audit.ACTIONABLE[s.name],
+                                 range=(s.physical_min, s.physical_max)))
     raw = {}
     for folder in sorted((ms.RAW / "pompeo/repo/Low-Cost Sensor Data").iterdir()):
         trial = folder.name.split()[0]
