@@ -1,0 +1,5 @@
+- A closed-form bound gives the commands any fault episode can trigger
+- Persistence removes only fault-initiated episodes shorter than itself
+- A stuck reading cannot be told from a flat healthy record on one channel
+- Sensor resolution relative to signal movement sets the price of liveness
+- Two of five pre-declared predictions failed and are reported

@@ -104,6 +104,10 @@ paper:
 	chmod ug+rw,o+r "Paper Files/main_audit.pdf" "Paper Files/main_audit_blinded.pdf"
 
 # Host launcher: preserve workspace ownership when LaTeX creates files.
+paper-theory:
+	cd "Paper Files" && latexmk -pdf -interaction=nonstopmode -halt-on-error main_theory.tex
+	cd "Paper Files" && latexmk -pdf -interaction=nonstopmode -halt-on-error main_theory_blinded.tex
+
 paper-docker:
 	docker run --rm --user $(shell id -u):$(shell id -g) -v "$(CURDIR):/workspace" -w /workspace $(TEX_IMAGE) make paper
 

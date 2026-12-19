@@ -168,7 +168,8 @@ def prediction_figure(e3):
 
 
 def tables(e1, e2, e3, price, e5, bound):
-    name = lambda c: c.replace("S0 ", "Ours ").replace("S1 ", "Chamber ").replace("S2 ", "Greenhouse ")  # noqa: E731
+    name = lambda c: (c.replace("S0 ", "Ours ").replace("S1 ", "Chamber ").replace("S2 ", "Greenhouse ")  # noqa: E731
+                      .replace("Air_Temp", "air temp.").replace("Water_Temp", "water temp."))
     t = e1.assign(cell=e1.cell.map(name))
     latex(t[t.arm != "range+persistence+bound"], "command_bound",
           {"cell": ("Unit", "{}"), "arm": ("Arm", "{}"), "episodes": ("Episodes", "{:d}"),

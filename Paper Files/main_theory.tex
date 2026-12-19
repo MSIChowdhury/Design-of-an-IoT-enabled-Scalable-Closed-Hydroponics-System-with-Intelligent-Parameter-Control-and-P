@@ -1,0 +1,360 @@
+\ifdefined\THEORYBLINDED
+\documentclass[preprint,12pt,doubleblind]{elsarticle}
+\else
+\documentclass[preprint,12pt]{elsarticle}
+\fi
+
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{tikz}
+\usepackage{algorithm}
+\usepackage[noend]{algpseudocode}
+\usepackage{xurl}
+\usepackage[protrusion=true,expansion=false]{microtype}
+\usetikzlibrary{arrows.meta,positioning}
+\setlength{\emergencystretch}{2em}
+\newcommand{\COtwo}{CO\textsubscript{2}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newdefinition{definition}{Definition}
+\newproof{proof}{Proof}
+
+\journal{ISA Transactions}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Run-Length Gating Limits for Sensor-Driven Dosing in Low-Cost Hydroponic Controllers}
+
+\ifdefined\THEORYBLINDED
+\else
+\author[du]{MD. Sameer Iqbal Chowdhury}
+\author[du]{Mikdam-Al-Maad Ronoue}
+\author[kuas]{Md Asaduzzaman}
+\author[du]{Lafifa Jamal\corref{cor1}}
+\cortext[cor1]{Corresponding author.}
+\affiliation[du]{organization={Department of Robotics and Mechatronics Engineering, University of Dhaka}, postcode={Dhaka-1000}, country={Bangladesh}}
+\affiliation[kuas]{organization={Department of Agriculture and Food Technology, Kyoto University of Advanced Sciences}, country={Japan}}
+\fi
+
+\begin{abstract}
+One of the most common designs for low-cost hydroponic controllers is threshold control, in which a dosing pump or a gas valve is switched whenever a sensor reading leaves its setpoint band. In this paper, we consider the gates that stand between a single sensor and its actuator and study how many commands a faulty reading can trigger regardless of how the gate is tuned. We define the stuck-reading gating problem, which aims to find a gate that refuses the readings of a frozen sensor while accepting the readings of a healthy sensor whose signal happens to be flat. We prove a bound on the number of commands in a fault episode, show that a stuck reading cannot be distinguished from a flat healthy record by any gate that sees one channel, and derive the frontier that the best such gate can reach. A gated supervisor combines the resulting rules, and its limits are checked by Monte Carlo simulation and on the logs of three sites under a protocol fixed before the logs were opened. Our experiments show that the length of fault episodes relative to the persistence and the resolution of a sensor relative to the movement of its signal can greatly affect the number of fault-driven commands and the price of refusing them.
+\end{abstract}
+
+\begin{keyword}
+sensor validation \sep stuck-at fault \sep dosing control \sep safety and availability \sep hydroponics
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}
+\label{sec:intro}
+Closed hydroponic systems have emerged as a practical way to grow leafy crops with a recirculating nutrient solution \cite{niu2022hydroponics,asaduzzaman2022nutrients}. Given the low price of sensors and microcontrollers, many of these systems are now regulated by threshold controllers that dose acid, base, nutrient concentrate or \COtwo{} whenever a reading leaves its setpoint band \cite{domingues2012automated,tatas2022reliable}. In such a controller, a sensor reading is not only a data point but also a trigger for a physical action. Existing deployments already suggest what can go wrong. In our own system, 2.3\% of the \COtwo{} samples sat exactly at the top of the range of the sensor, and in a public chamber dataset, a conductivity probe read exactly zero for more than three hours while the firmware kept requesting nutrient \cite{pompeo2025stability}. While both cases suggest the need for a gate between the sensor and the actuator, they also highlight a technical challenge in such gates. The most notable challenge is that a frozen sensor produces readings that are in range and persistent, which are the two properties that common gates check. Moreover, a healthy sensor with a coarse resolution also produces long runs of identical readings, so a gate cannot refuse one without refusing the other.
+
+This paper attempts to address these challenges by considering the gating problem for threshold-controlled dosing. We describe a framework in which a gate decides whether a reading is accepted and a supervisor decides whether an accepted demand becomes a command. Here, the term ``gate'' refers to a causal rule that sees the readings of one channel only (i.e., no redundant sensor, no model of the plant and no knowledge of the actuator). To deal with faults that the gate cannot refuse, we bound the number of commands that any fault episode can produce. Ultimately, we define the stuck-reading gating problem that captures the essence of these challenges and derive the limits of every gate that solves it.
+
+In summary, the contributions of this paper are:
+\begin{itemize}
+\item We define the command bounding problem and the stuck-reading gating problem for sensor-driven dosing with a persistence and a cooldown.
+\item We prove a command bound for fault episodes, an indistinguishability result for stuck readings, and the frontier of run-length gates, which shows that a learned liveness test, a fixed repeat cap and a rejection of readings at a sensor bound are the same rule at different settings.
+\item We describe the gated supervisor, which is a pipeline connecting sensor readings to actuator commands through bound rejection, a run cap, a persistence, a cooldown and a dose budget.
+\item Our experiments show that the length of fault episodes relative to the persistence and the resolution of the sensor relative to the movement of the signal can greatly affect the behavior of the gated supervisor. They also show two predictions of ours that did not hold.
+\end{itemize}
+
+This paper is organized as follows. After presenting the related work in Sec.~\ref{sec:related} and the key features of sensor-driven dosing controllers in Sec.~\ref{sec:domain}, we define the gating problems in Sec.~\ref{sec:problem}, describe the gated supervisor in Sec.~\ref{sec:supervisor}, and present the gate limits in Sec.~\ref{sec:limits}. Finally, we present the experimental results in Sec.~\ref{sec:experiments} and conclude in Sec.~\ref{sec:summary}.
+
+\section{Related Work}
+\label{sec:related}
+Some research endeavors have already automated the regulation of hydroponic nutrient solutions. Domingues et al. presented an automated system that corrects pH and conductivity by dosing with a mixing delay between doses \cite{domingues2012automated}. Tatas et al. described a low-cost IoT hydroponic system with networked logging \cite{tatas2022reliable}. Niu and Masabni discussed the hydroponic systems to which these controllers are applied \cite{niu2022hydroponics}. In recent years, research on faults in such systems has gained traction. Ferentinos et al. introduced neural-network detectors for mechanical, sensor and biological faults in deep-trough hydroponics \cite{ferentinos2003hydroponicfaults}, and Ferentinos and Albright proposed a real-time supervisor for the same setting \cite{ferentinos2003supervision}. Lin et al. introduced SensorTalk, which tests sensors and actuators against each other \cite{lin2019sensortalk}. Karimzadeh et al. addressed the diagnosis of conductivity and pH faults \cite{karimzadeh2025hydroponicfaults}. Munser et al. isolated faults with parity residuals and observers in controlled-environment agriculture \cite{munser2026residual}. Bontsema et al. simulated the effect of measured sensor errors on greenhouse production \cite{bontsema2011sensorerrors}.
+
+Sensor-driven dosing is a sensor validation problem with a special focus on actuation. Ni et al. and Sharma et al. described the fault types of field sensors, which include outliers, spikes, stuck-at values and drift \cite{ni2009faulttypes,sharma2010sensorfaults}. Teh et al. wrote a survey on sensor data quality \cite{teh2020sensorquality}, and Zou et al. reviewed faults in agricultural IoT \cite{zou2023agriiotfaults}. A popular approach is to filter or test the reading sequence, e.g., with robust outlier filters \cite{hampel1974influence}, the cumulative sum test \cite{page1954continuous,basseville1993detection}, the exponentially weighted moving average \cite{roberts1959control}, the Kalman filter \cite{kalman1960new} or the local outlier factor \cite{breunig2000lof}. Isermann surveyed model-based fault diagnosis, which uses a model of the process \cite{isermann2005fault}. Our stuck-reading gating problem is similar to the stuck-at detection problem in these works. By contrast, our work focuses on the commands that a gate lets through instead of the faults that a detector reports. Pompeo et al. applied outlier detection to assess the stability of an indoor farming chamber and published its sensor and dosing logs \cite{pompeo2025stability}. However, these works did not state how many commands a fault can trigger under a given gate, nor the least number of healthy readings that a gate must refuse to stop a stuck sensor.
+
+\section{Sensor-Driven Dosing Controllers}
+\label{sec:domain}
+Our analysis adopts the hardware of ordinary low-cost hydroponic controllers. Each controlled quantity is measured by one sensor that is sampled at a fixed interval. When a reading leaves the setpoint band, the controller has a \emph{demand} to raise or to lower the quantity. A \emph{command} is one switching action of an actuator in response to a demand, e.g., one pulse of a dosing pump or one opening of a gas valve. Some actuators can execute one direction only, e.g., a \COtwo{} valve can raise the concentration but cannot lower it. Fig.~\ref{fig:pipeline} shows the path from a reading to a command.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[node distance=7mm,
+  box/.style={rectangle, rounded corners=2pt, draw=black!70, minimum height=9mm, text width=17mm, align=center, font=\small},
+  flow/.style={-{Stealth[length=2mm,width=1.5mm]}, line width=0.6pt}]
+\node[box] (sensor) {Sensor};
+\node[box, right=of sensor] (gate) {Gate};
+\node[box, right=of gate] (rule) {Threshold rule};
+\node[box, right=of rule] (sup) {Supervisor};
+\node[box, right=of sup] (act) {Actuator};
+\draw[flow] (sensor) -- node[above, font=\scriptsize] {reading} (gate);
+\draw[flow] (gate) -- node[above, font=\scriptsize] {accepted} (rule);
+\draw[flow] (rule) -- node[above, font=\scriptsize] {demand} (sup);
+\draw[flow] (sup) -- node[above, font=\scriptsize] {command} (act);
+\end{tikzpicture}
+\caption{The path from a sensor reading to an actuator command in a gated supervisor.}
+\label{fig:pipeline}
+\end{figure}
+
+There are two ways to keep a faulty reading from becoming a command: gating and supervision. In gating, a reading is refused before the threshold rule sees it, and the controller keeps acting on the last accepted reading. In supervision, a demand is delayed until it has persisted for some time, and commands are spaced by a cooldown that gives a dose time to mix. Gating can stop a fault completely, while supervision can only limit the number of commands that a fault produces. However, gating also refuses some healthy readings, which makes the controller unavailable when a real demand occurs.
+
+Faults appear in sensor logs in a small number of forms. An \emph{out-of-range} reading lies outside the physical range of the sensor. A \emph{bound} reading sits exactly at the lowest or the highest value that the sensor can report. A \emph{spike} is an isolated jump away from the neighboring readings. A \emph{stuck} sensor repeats one value. Out-of-range readings can be refused by a range check at no cost. Bound and stuck readings are in range and persistent, so they pass a range check and a persistence.
+
+\section{Gating Problems}
+\label{sec:problem}
+Let $t_1 < t_2 < \dots$ be the sampling times of a sensor and $y_k$ be the reading at time $t_k$. A setpoint band is a pair $(\ell, h)$ with $\ell < h$. The demand of a reading $y$ is $\delta(y) = +1$ if $y < \ell$, $\delta(y) = -1$ if $y > h$, and $\delta(y) = 0$ otherwise. Let $A \subseteq \{-1, +1\}$ be the set of directions that the actuator can execute. A gate $g$ is a function that maps the readings $(y_1, \dots, y_k)$ to a decision in $\{\text{accept}, \text{refuse}\}$ for $y_k$. We denote the index of the last accepted reading at time $t_k$ by $\sigma[k]$, which we call the source of $k$. The executable demand at time $t_k$ is $d_k = \delta(y_{\sigma[k]})$ if $\delta(y_{\sigma[k]}) \in A$ and $d_k = 0$ otherwise. A demand run is a maximal sequence of consecutive samples that have the same nonzero executable demand. We denote the start time of the demand run that contains $k$ by $s[k]$.
+
+A supervisor is a pair $(P, L)$, where $P \geq 0$ is the persistence and $L \geq 0$ is the cooldown. The supervisor issues a command at time $t_k$ if and only if 1) $d_k \neq 0$, 2) $t_k - s[k] \geq P$, and 3) $t_k - t_{k'} \geq L$, where $t_{k'}$ is the time of the previous command. A reading is faulty if it does not reflect the measured quantity. We denote the set of indices of faulty readings by $\Phi$.
+
+\begin{definition}
+A fault episode is a maximal sequence of consecutive samples $a, a+1, \dots, b$ inside one demand run such that $\sigma[k] \in \Phi$ for all $a \leq k \leq b$. The episode is fault-initiated if $s[a] = t_a$ (i.e., the fault started the demand run).
+\end{definition}
+
+If an episode is not fault-initiated, the fault arrived while a genuine demand was already running. We denote the number of commands issued in an episode $e$ by $N[e]$.
+
+\subsection{The Command Bounding Problem}
+\label{sec:bounding}
+We consider a supervisor $(P, L)$ and a fault episode $e$ from $t_a$ to $t_b$ in a demand run that started at $s$. Suppose the gate has accepted the faulty readings of $e$, so the supervisor is the only protection left. The readings in $e$ can take any value that keeps the demand, and the designer does not know them in advance.
+
+\begin{definition}
+A command bounding problem is a tuple $(P, L, t_a, t_b, s)$, where 1) $(P, L)$ is a supervisor, 2) $t_a \leq t_b$ are the first and the last sampling times of a fault episode, and 3) $s \leq t_a$ is the start time of its demand run. The solution of a command bounding problem is a number $\bar N$ such that $N[e] \leq \bar N$ for every sequence of readings that yields this episode.
+\end{definition}
+
+Definition 2 does not involve the values of the readings. Since the bound depends on times only, a designer can evaluate it from the durations of the fault episodes that a sensor is known to produce.
+
+\subsection{The Stuck-Reading Gating Problem}
+\label{sec:stuck}
+There is one more twist to the above setting regarding stuck readings. Suppose a sensor freezes after sample $\tau$ and repeats its last reading, so $y_k = y_\tau$ for all $k > \tau$. Suppose the gate does not know $\tau$. In the worst case, the frozen value lies outside the setpoint band, and the supervisor issues one command per cooldown for as long as the fault lasts. Before the gate can refuse the frozen readings, it needs to consider two scenarios: ``stuck'' and ``flat''. In the two scenarios, the reading sequences are the same, but in the second scenario the sensor is healthy and the measured quantity has not moved by more than the resolution of the sensor. The gate cannot wait until it knows which scenario holds. In other words, a gate needs a rule that covers both scenarios, and every reading that it refuses in the first scenario is also refused in the second.
+
+Let us consider the general case in which stuck faults can start at any time. The run length $r_k$ of sample $k$ is the number of consecutive identical readings that end at $k$. A healthy record is a sequence of readings without faults. Let $\pi(r)$ be the fraction of the samples of a healthy record whose run length is $r$. We call $\pi$ the run-length profile of the sensor. If the healthy record consists of runs of lengths $\lambda_1, \lambda_2, \dots$, then $\pi(r) = |\{i : \lambda_i \geq r\}| / \sum_i \lambda_i$. A stuck fault of duration $D$ starts after a healthy sample that is drawn uniformly at random and lasts $D$ samples, where $D$ can be infinite.
+
+\begin{definition}
+A run-length gate with accept set $R \subseteq \{1, 2, \dots\}$ accepts $y_k$ if and only if $r_k \in R$. Its healthy loss is $\Lambda[R] = \sum_{r \notin R} \pi(r)$, which is the fraction of healthy readings that it refuses. Its fault acceptance $\Psi[R]$ is the expected number of readings of a stuck fault that it accepts. A run cap is a run-length gate with $R = \{1, \dots, c\}$ for some $c \geq 0$.
+\end{definition}
+
+\begin{definition}
+A stuck-reading gating problem is a triple $(\pi, D, \alpha)$, where 1) $\pi$ is a run-length profile, 2) $D$ is the duration of the stuck faults, and 3) $\alpha \in [0, 1]$ is the largest healthy loss that the designer tolerates. The solution of a stuck-reading gating problem is a gate $g$ whose healthy loss is at most $\alpha$ and whose fault acceptance is the least among all gates with healthy loss at most $\alpha$.
+\end{definition}
+
+The set of pairs $(\Lambda, \Psi)$ of the solutions for all $\alpha$ is the frontier of $(\pi, D)$. No gate can lie below the frontier.
+
+\section{Gated Supervisor}
+\label{sec:supervisor}
+Fig.~\ref{fig:pipeline} shows the architecture of the gated supervisor. Unlike a detector, which reports a fault after it has seen enough evidence, the gated supervisor has to decide at every sample whether a command is issued. Therefore, it applies the rules that cost nothing first and the rules that cost availability last. In this paper, we assume the gated supervisor knows the physical range of the sensor, the setpoint band and the directions that the actuator can execute.
+
+Algorithm~\ref{alg:supervisor} is the pseudocode of the gated supervisor. Initially, the gated supervisor is given a run cap $c$, a persistence $P$, a cooldown $L$ and a dose budget of $B$ commands in every window of length $W$. The execution loop does not terminate while the controller runs. First, at each sampling time $t_k$, the gated supervisor updates the run length of the reading (Line 5). Second, the gate refuses the reading if it lies outside the physical range, sits at a bound of the range, or has a run length greater than $c$ (Lines 6--7). A refused reading does not change the source, so the controller keeps the last accepted reading. A source that is older than a maximum age is discarded, which removes the demand.
+
+\begin{algorithm}[!htbp]
+\caption{The execution loop of the gated supervisor.}
+\label{alg:supervisor}
+\small
+\begin{algorithmic}[1]
+\Procedure{GatedSupervisor}{$c, P, L, B, W$}
+\State $r := 0$; $\textit{source} := \textit{nil}$; $s := \textit{nil}$; $t^{\text{cmd}} := -\infty$.
+\While{the controller runs}
+\State Let $y$ be the reading at the current time $t$.
+\State \textbf{if} $y$ equals the previous reading, \textbf{then} $r := r + 1$, \textbf{else} $r := 1$.
+\If{$y$ is in the physical range, $y$ is not at a bound, and $r \leq c$}
+\State $\textit{source} := (y, t)$.
+\EndIf
+\State Let $d$ be the executable demand of \textit{source}, or 0 if \textit{source} is \textit{nil} or too old.
+\State \textbf{if} $d = 0$, \textbf{then} $s := \textit{nil}$ and continue with the next sample.
+\State \textbf{if} $s = \textit{nil}$ or $d$ differs from the demand at the previous sample, \textbf{then} $s := t$.
+\If{$t - s \geq P$ and $t - t^{\text{cmd}} \geq L$}
+\If{fewer than $B$ commands were issued in the current window of length $W$}
+\State Issue a command in direction $d$; $t^{\text{cmd}} := t$.
+\EndIf
+\EndIf
+\EndWhile
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}
+
+Third, the gated supervisor computes the executable demand of the source and tracks the start time $s$ of the demand run (Lines 8--10). A demand in a direction that the actuator cannot execute is removed before the persistence is counted. Finally, the gated supervisor issues a command if the demand has persisted for $P$, the cooldown $L$ has elapsed and the dose budget is not exhausted (Lines 11--13). Although the budget is the last rule, it is the only one that holds regardless of the readings. However, if the cap $c$ is too small, the gate refuses many healthy readings and the controller loses the commands that it needs. Sec.~\ref{sec:limits} states how far each rule can go.
+
+\section{Gate Limits}
+\label{sec:limits}
+This section presents the limits of the gated supervisor. The supervisor bounds the commands of a fault that the gate accepts, and the gate trades stuck readings against healthy readings along a frontier that depends on the run-length profile only.
+
+\subsection{The Command Bound}
+\begin{proposition}
+\label{prop:bound}
+Let $(P, L, t_a, t_b, s)$ be a command bounding problem. Let $w = \max(t_a, s + P)$ and $n_w$ be the number of samples in $[w, t_b]$. Then
+\begin{equation}
+N[e] \leq \begin{cases} 0, & t_b < w,\\ \min\{n_w, \lfloor (t_b - w)/L \rfloor + 1\}, & t_b \geq w \text{ and } L > 0,\\ n_w, & t_b \geq w \text{ and } L = 0. \end{cases}
+\label{eq:bound}
+\end{equation}
+If $L = 0$, equality holds. If a budget admits at most $B$ commands in every window of length $W$, then $N[e] \leq B(\lfloor (t_b - t_a)/W \rfloor + 1)$.
+\end{proposition}
+\begin{proof}
+A command at $t_k$ requires $t_k \geq s + P$, and it lies in the episode only if $t_a \leq t_k \leq t_b$. Hence, every command time lies in $[w, t_b]$, which is empty if $t_b < w$. Commands occur at sampling times, so $N[e] \leq n_w$. Two commands are at least $L$ apart, so an interval of length $t_b - w$ contains at most $\lfloor (t_b - w)/L \rfloor + 1$ commands. If $L = 0$, every sample in $[w, t_b]$ satisfies all conditions and is a command. An interval of length $T$ is covered by $\lfloor T/W \rfloor + 1$ windows of length $W$, and each window contains at most $B$ commands.
+\end{proof}
+
+\begin{corollary}
+\label{cor:persistence}
+A persistence $P$ removes all commands of a fault-initiated episode that is shorter than $P$. It removes no command of an episode that starts after its demand run has lasted $P$.
+\end{corollary}
+
+Corollary~\ref{cor:persistence} states what a persistence can do. Note that a fault that lasts longer than $P$ keeps all but the first $P$ of its duration. Therefore, a range check and a persistence cannot limit the commands of a reading that is in range and persistent.
+
+\subsection{The Frontier of Run-Length Gates}
+\begin{proposition}
+\label{prop:indistinguishable}
+Let a stuck fault start after sample $\tau$. For any gate $g$, the decision of $g$ on the faulty reading $y_{\tau + j}$ equals its decision on a healthy record that has the same readings up to $\tau$ and then a run that reaches the length $r_\tau + j$.
+\end{proposition}
+\begin{proof}
+A gate is a function of $(y_1, \dots, y_k)$. Under the fault, this sequence is $(y_1, \dots, y_\tau, y_\tau, \dots, y_\tau)$, which is the healthy record in the statement.
+\end{proof}
+
+Proposition~\ref{prop:indistinguishable} leaves a gate one choice, namely which run lengths to refuse.
+
+\begin{proposition}
+\label{prop:frontier}
+Let $(\pi, D, \alpha)$ be a stuck-reading gating problem, and let $m(r) = \sum_{u = \max(r - D, 1)}^{r - 1} \pi(u)$. Among run-length gates, 1) the fault acceptance of an accept set $R$ is $\Psi[R] = \sum_{r \in R} m(r)$; 2) the solution refuses run lengths in descending order of $m(r)/\pi(r)$ until the healthy loss reaches $\alpha$; and 3) if $D$ is infinite, the solution is a run cap for every run-length profile, and the frontier consists of the pairs
+\begin{equation}
+\Lambda[c] = \frac{\sum_i \max(\lambda_i - c, 0)}{\sum_i \lambda_i}, \qquad \Psi[c] = \frac{\sum_i \left(\mu_i c - \mu_i(\mu_i + 1)/2\right)}{\sum_i \lambda_i},
+\label{eq:frontier}
+\end{equation}
+where $\mu_i = \min(\lambda_i, c)$,
+together with the mixtures of adjacent caps.
+\end{proposition}
+\begin{proof}
+A fault that starts at run length $r_0$ visits the run lengths $r_0 + 1, \dots, r_0 + D$ once each, and $r_0$ is distributed as $\pi$. Hence, the expected number of fault readings at run length $r$ is $m(r)$, which gives 1). Minimizing $\sum_{r \in R} m(r)$ subject to $\sum_{r \notin R} \pi(r) \leq \alpha$ is a fractional knapsack problem, whose solution takes the items in descending order of $m(r)/\pi(r)$, which gives 2). If $D$ is infinite, $m(r) = \sum_{u < r} \pi(u)$ is non-decreasing in $r$ and $\pi(r)$ is non-increasing in $r$, so the ratio is non-decreasing and the refused set is $\{r > c\}$. A run of length $\lambda$ has $\max(\lambda - c, 0)$ samples beyond the cap, and a fault that starts at $r_0 \leq c$ leaves $c - r_0$ accepted readings, which gives 3).
+\end{proof}
+
+If $D$ is finite, the ratio in 2) is non-decreasing whenever the probability that a healthy run ends at length $r$, given that it has reached $r$, does not decrease with $r$. Otherwise the solution is not a run cap, and we compute the frontier by sorting. Note that Proposition~\ref{prop:frontier} covers three rules that are usually presented as different. A liveness test that learns a threshold from healthy runs, a fixed limit on repeated readings, and a test for zero variance in a window are run caps with different $c$. A rejection of readings at a sensor bound is the same rule conditioned on the value: a value that a healthy sensor never reports has $\pi = 0$ and is refused at no healthy loss. A gate can also condition on the readings before the run, in which case Proposition~\ref{prop:indistinguishable} still applies. Whether such a gate can go below the frontier of run-length gates is examined in Sec.~\ref{sec:experiments}.
+
+\subsection{The Value of Excitation}
+A stuck sensor can also be exposed by dosing on purpose and checking that the reading moves. Suppose one dose shifts the reading of a responsive sensor by $\gamma > 0$, and the change of the reading over an observation window has standard deviation $\varsigma$ without dosing.
+
+\begin{proposition}
+\label{prop:excitation}
+To distinguish a responsive sensor from an unresponsive one with false-alarm probability $\epsilon_1$ and miss probability $\epsilon_2$, a burst of $q$ doses in one window requires $q \geq (z_{1-\epsilon_1} + z_{1-\epsilon_2})\,\varsigma/\gamma$, where $z_p$ is the $p$-quantile of the standard normal distribution. If the doses are given one per window, $q^2$ windows are required.
+\end{proposition}
+\begin{proof}
+The change is normal with mean $q\gamma$ for a responsive sensor and mean 0 for an unresponsive one, both with standard deviation $\varsigma$. The one-sided test with threshold $z_{1-\epsilon_1}\varsigma$ has power $1 - \epsilon_2$ if and only if $q\gamma \geq (z_{1-\epsilon_1} + z_{1-\epsilon_2})\varsigma$. Averaging $n$ independent windows divides the variance by $n$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:identifiability}
+Let $\eta$ be the root mean square change of the reading over a horizon and $\nu = \gamma\,\mathrm{rms}(q_H)$, where $q_H$ is the number of doses in the horizon. A model of the dose response can beat holding the last reading by a factor of 0.8 only if $\nu/\eta \geq 0.6$. If $\nu/\eta > 1$, the gain $\gamma$ is inconsistent with the record.
+\end{corollary}
+
+\section{Experimental Evaluation}
+\label{sec:experiments}
+We conducted an experiment to check the command bound of Proposition~\ref{prop:bound} on simulated and measured fault episodes. Moreover, we conducted four additional experiments to examine 1) the effect of the episode length relative to the persistence, 2) the frontier of run-length gates and the effect of the sensor resolution, 3) the effect of a dose budget, and 4) the value of excitation. This section presents and discusses the results of the experiments.
+
+\medskip\noindent\textbf{Experimental Setup:} We implemented the gated supervisor and the propositions in Python. In the simulation, the healthy signal was a first-order autoregressive process with unit variance and lag-one correlation 0.9, 0.99 or 0.999, which was rounded to a resolution of 0.01, 0.05, 0.1, 0.25, 0.5 or 1 standard deviations. Each record had 200,000 samples. We injected 2,000 stuck faults of 30 samples at random onsets into each record. For the command bound, we injected bursts of readings at the low bound with a mean length of 2, 20 or 200 samples and ran the supervisor with $P \in \{0, 32, 96, 320\}$~s and $L \in \{0, 60, 600\}$~s at a sampling interval of 16~s.
+
+The measured logs came from three sites. The first site is our closed nutrient film technique system for lettuce, whose 30-day log has 121,244 samples at intervals of about 16~s for conductivity (EC), pH, \COtwo{}, air temperature and water temperature. Its supervisor uses $P = 32$~s and $L = 600$~s. The second site is the indoor chamber of Pompeo et al. \cite{pompeo2025stability}, which has four trials (T1--T4) with four nutrient lines each, sampled at about 10~s. Its firmware requests nutrient when EC is below 1100~\textmu S\,cm$^{-1}$ and acid when pH is above 5.85 with no cooldown, and it logged every request. Its persistence in our replay is two samples. The third site is the second Autonomous Greenhouse Challenge \cite{hemming2020agc}, whose six compartments log the \COtwo{} concentration at 5~min. Its dosing rule is not documented, so it was used for the frontier only. A fourth public log was excluded because its timestamps have a resolution of one minute \cite{siswanto2023aquaponic}.
+
+A reading was flagged if it was out of range, at a bound of the range, or a spike of more than eight robust scales from a running median. Flagged readings were treated as faulty, and the unflagged readings in range formed the healthy record. We compared three arms: a naive arm that accepts every reading with no persistence, a range check with the persistence, and the same with bound rejection. The parameters being used in the experiments are: 2,000 stuck faults of 30 samples per measured series, run caps of $1, 2, 4, \dots, 4096$ samples, and budgets of 1 to 200 requests per hour. All measured logs had been analyzed in our earlier work. Therefore, we wrote the predictions and the code and fixed them in a public commit before running the code on the logs, and we ran it once.
+
+\medskip\noindent\textbf{Results:} Table~\ref{tab:bound} shows that the command bound was not exceeded in any of the 2,874 measured fault episodes. The same holds for all 36 supervisor settings in the simulation. In the chamber, which has no cooldown, the bound equals the number of commands in every unit, as Proposition~\ref{prop:bound} states. In our system, the bound is loose (e.g., 422 against 125 commands for pH under the naive arm). With a cooldown of 600~s, most episodes started while the cooldown of an earlier command was still running. Since the bound uses the times of an episode only, it does not know about earlier commands. Therefore, the bound is exact without a cooldown and conservative with one.
+
+\begin{table}[!htbp]
+\centering
+\caption{Fault episodes, commands issued inside them, and the command bound of Proposition~\ref{prop:bound} for the naive arm and the range check with persistence. ``Ours'' is our system, and T1--T4 are the trials of the chamber.}
+\label{tab:bound}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\linewidth}{!}{\input{tables_theory/command_bound}}
+\end{table}
+
+Fig.~\ref{fig:episodes} shows that the fault episodes of the two sites have very different lengths. In our system, 96\% of the pH episodes were shorter than the persistence, and only 19\% of the flagged demand samples were in longer episodes. As a result, the range check with the persistence left no pH command from a flagged reading. In trial T3 of the chamber, 99\% of the flagged EC demand samples were in episodes longer than the persistence, and the longest episode lasted 12,156~s. The persistence removed the first two samples of each episode and nothing else, so 4,953 of 5,003 commands remained. Moreover, only 39\% to 65\% of the EC episodes in the chamber were fault-initiated. The others started during a genuine demand, in which case the persistence removes no command according to Corollary~\ref{cor:persistence}. With bound rejection, 70 commands remained in T3, since the long episodes consisted of readings at exactly zero. Therefore, the episode length relative to the persistence decides whether a persistence is sufficient.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.62\linewidth]{figure/theory/episode_lengths}
+\caption{The share of flagged demand samples in fault episodes up to a given length under the naive arm.}
+\label{fig:episodes}
+\end{figure}
+
+Fig.~\ref{fig:frontier} shows the frontier of run-length gates for every measured channel, and Table~\ref{tab:price} lists the healthy loss at three run caps. When the cap was one minute, the gate refused none of the healthy \COtwo{} readings and 0.3\% of the healthy EC readings of our system, but 56\% and 71\% of its air and water temperature readings. In the chamber, a cap of one minute refused 25\% to 45\% of the healthy readings. The temperature sensors report in coarse steps and their signals move slowly, so their healthy records contain long runs. Fig.~\ref{fig:map} shows the same effect in the simulation: the healthy loss at a cap of 32 samples increased from zero to 0.63 as the resolution became coarser and the correlation became higher. When the resolution was fine relative to the movement of the signal, a stuck sensor can be refused quickly at no cost. When the resolution was coarse, any cap that stops a stuck sensor within minutes also refuses a large share of healthy readings.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figure/theory/run_cap_frontier}
+\caption{The frontier of run-length gates for stuck faults of unknown duration. Each point is a run cap.}
+\label{fig:frontier}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{The run lengths of healthy readings (in samples) and the fraction of healthy readings refused by a run cap of 1, 5 and 30 minutes.}
+\label{tab:price}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\input{tables_theory/price_of_liveness}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.62\linewidth]{figure/theory/mc_liveness_map}
+\caption{The fraction of healthy readings refused by a run cap of 32 samples in the simulation.}
+\label{fig:map}
+\end{figure}
+
+We also conducted an experiment to show whether a gate that looks at the readings before the run can go below the frontier. We evaluated gates that refuse a reading when the last readings span at most a tolerance and gates that refuse a reading when too few changes occurred in a window, with 36 settings in total. Fig.~\ref{fig:context} shows that none of the 648 simulated settings and none of the 1,332 measured settings accepted fewer stuck readings than the frontier at the same healthy loss, up to a sampling error of 0.15 reading. Most settings were far above the frontier. Thus, the recent variability of a channel added nothing to the run length in these records.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figure/theory/context_gates}
+\caption{Stuck readings accepted by window-range gates and change-count gates against the frontier at the same healthy loss. No setting lies below the diagonal.}
+\label{fig:context}
+\end{figure}
+
+Two of our predictions did not hold. First, we predicted that the run-length profile of the first 40\% of a record gives the healthy loss in the remaining 60\% within 0.05 in at least 80\% of 84 channel--cap pairs. Fig.~\ref{fig:prediction} shows that this held in 67 pairs (79.8\%), with a median error of 0.018 and a largest error of 0.225. All 17 misses came from five channels, namely the pH and the water temperature of our system and three channels of the chamber, whose run-length profiles changed during the deployment. Hence, a cap that is tuned at the start of a deployment does not keep its healthy loss on such channels. Second, when the faults had a known duration of 30 samples, the run cap was not the solution of the stuck-reading gating problem: the frontier was up to 8.9 accepted readings (of 30) below the run cap with the same healthy loss in the chamber. Since healthy runs were sometimes much longer than 30 samples, a very long run was evidence of a healthy flat signal. However, this advantage requires knowing the duration of a fault in advance. We found the second result after the run, and it is not part of the fixed predictions.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.5\linewidth]{figure/theory/loss_prediction}
+\caption{The healthy loss predicted from the first 40\% of each record against the healthy loss in the remaining 60\%. The band is the tolerance of 0.05.}
+\label{fig:prediction}
+\end{figure}
+
+Fig.~\ref{fig:budget} shows that a dose budget removed flagged and unflagged requests in nearly the same proportion. In T3, a budget of 200 requests per hour retained 57\% of the unflagged requests and still passed 3,075 of the 5,003 flagged requests. A budget of 10 requests per hour passed 228 flagged requests but retained only 5\% of the unflagged ones. The firmware of the chamber requests a dose at every sample below the threshold, i.e., up to 360 requests per hour. When the budget was small, it limited the long episodes but also removed most ordinary requests. When the budget was large, the flagged requests passed. Thus, a budget bounds the commands of a fault as Proposition~\ref{prop:bound} states, but it does not separate faulty readings from healthy ones.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.55\linewidth]{figure/theory/dose_budget}
+\caption{Flagged requests passed against unflagged requests retained under dose budgets of 1 to 200 requests per hour in the chamber.}
+\label{fig:budget}
+\end{figure}
+
+Finally, Table~\ref{tab:excitation} applies Proposition~\ref{prop:excitation} and Corollary~\ref{cor:identifiability} to the chamber, in which an earlier attempt of ours to fit a model of the EC response to nutrient requests had failed on all eight held-out units. In six units, $\nu/\eta$ was between 0.004 and 0.19, so no model could have passed. In one unit, $\nu/\eta$ was 7.2, i.e., the fitted gain predicted changes seven times larger than any observed. In the remaining unit, $\nu/\eta$ was 0.64 and the model was still 19\% worse than holding the last reading. We had predicted that no unit would fall in the identifiable range, so this prediction did not hold either: the ratio of signal to noise explains six of the eight failures, and the other two are errors of the model. In the simulation, the burst size of Proposition~\ref{prop:excitation} gave a power of 95.0\% at a false-alarm rate of 5.0\% for all five ratios $\gamma/\varsigma$. With the fitted gains, a burst needs about 26 requests on one line and about 900 on another. Since these gains failed validation, the volumes in Table~\ref{tab:excitation} illustrate the proposition and are not estimates for the site.
+
+\begin{table}[!htbp]
+\centering
+\caption{The EC response in the chamber at a horizon of 30~min: fitted gain per request (\textmu S\,cm$^{-1}$), error of holding the last reading, $\nu/\eta$, model error relative to holding, and the burst of Proposition~\ref{prop:excitation} in mL of concentrate. ``inf'' marks a gain whose interval includes zero.}
+\label{tab:excitation}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\input{tables_theory/excitation}}
+\end{table}
+
+\section{Summary and Future Work}
+\label{sec:summary}
+This paper describes the limits of gates for sensor-driven dosing in low-cost hydroponic controllers. Our analysis relies on a gated supervisor, which combines bound rejection, a run cap, a persistence, a cooldown and a dose budget. According to the command bound, the number of commands in a fault episode can be computed from its duration, and a persistence removes only the fault-initiated episodes that are shorter than itself. According to the frontier of run-length gates, a stuck sensor can be refused only at the price of refusing the healthy readings of equal run length, and this price is set by the resolution of the sensor relative to the movement of its signal. However, a run cap that is tuned at the start of a deployment did not keep its healthy loss on five of the fourteen channels. Moreover, the analysis concerns commands and cannot state the delivered volume or the effect on the crop, since none of the sites measured them, and it does not cover faults that drift or add a bias inside the normal range. The measured logs had been analyzed before, the units of a site share one apparatus, and the gates were not compared with multivariate detectors. In the future, we intend to identify the conditions under which a gate with a second source of information, e.g., a redundant sensor or a deliberate dose, can go below the frontier of run-length gates.
+
+\section*{Data and Code Availability}
+\ifdefined\THEORYBLINDED
+The code, the fixed protocol, our measured 30-day sensor log and the supporting results are publicly available in the repository disclosed in the submission metadata. The public datasets are available from their cited sources.
+\else
+The code, the fixed protocol, our measured 30-day sensor log and the supporting results are publicly available at \url{https://github.com/MSIChowdhury/Design-of-an-IoT-enabled-Scalable-Closed-Hydroponics-System-with-Intelligent-Parameter-Control-and-P}. The public datasets are available from their cited sources.
+\fi
+
+\section*{Declaration of Competing Interest}
+The authors declare no competing interests.
+
+\section*{Declaration of Generative AI and AI-assisted Technologies}
+AI-assisted tools were used to help derive and check the analysis, write analysis code, draft text and check consistency. The authors reviewed the content and are responsible for it.
+
+\bibliographystyle{elsarticle-num}
+{\small\bibliography{audit_references}}
+
+\end{document}
