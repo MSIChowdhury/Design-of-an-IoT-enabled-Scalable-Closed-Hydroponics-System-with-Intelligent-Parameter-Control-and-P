@@ -1,0 +1,14 @@
+{
+  "protocol": "docs/theory/PROTOCOL_V2.md",
+  "h1_after_deadline_commands": 0,
+  "h1_met": true,
+  "h2_rule_cases": 16359,
+  "h2_rule_violations": 0,
+  "h2_met": true,
+  "h2_complement_cases": 116901,
+  "h2_complement_with_commands": 114250,
+  "h3_cells": 13,
+  "h3_cells_improved": 7,
+  "h3_met": true,
+  "f6_trace_seconds": 12156.0
+}
