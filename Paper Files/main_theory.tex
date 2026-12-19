@@ -79,24 +79,12 @@ Sensor-driven dosing is a sensor validation problem with a special focus on actu
 
 \section{Sensor-Driven Dosing Controllers}
 \label{sec:domain}
-Our analysis adopts the hardware of ordinary low-cost hydroponic controllers. Each controlled quantity is measured by one sensor that is sampled at a fixed interval. When a reading leaves the setpoint band, the controller has a \emph{demand} to raise or to lower the quantity. A \emph{command} is one switching action of an actuator in response to a demand, e.g., one pulse of a dosing pump or one opening of a gas valve. Some actuators can execute one direction only, e.g., a \COtwo{} valve can raise the concentration but cannot lower it. Fig.~\ref{fig:pipeline} shows the path from a reading to a command.
+Our analysis adopts the hardware of ordinary low-cost hydroponic controllers. Each controlled quantity is measured by one sensor that is sampled at a fixed interval. When a reading leaves the setpoint band, the controller has a \emph{demand} to raise or to lower the quantity. A \emph{command} is one switching action of an actuator in response to a demand, e.g., one pulse of a dosing pump or one opening of a gas valve. Some actuators can execute one direction only, e.g., a \COtwo{} valve can raise the concentration but cannot lower it. Fig.~\ref{fig:pipeline} shows the path from a reading to a command in our system. The sensors are read by an Arduino Nano with median filtering. A Raspberry Pi~4 Model~B runs the controller and uploads the readings to ThingSpeak at intervals of approximately 16~s. The actuators are driven by an Arduino Mega. The gate stages and the dose budget in Fig.~\ref{fig:pipeline} are the rules that we analyze, and our deployed controller did not run all of them.
 
 \begin{figure}[!htbp]
 \centering
-\begin{tikzpicture}[node distance=7mm,
-  box/.style={rectangle, rounded corners=2pt, draw=black!70, minimum height=9mm, text width=17mm, align=center, font=\small},
-  flow/.style={-{Stealth[length=2mm,width=1.5mm]}, line width=0.6pt}]
-\node[box] (sensor) {Sensor};
-\node[box, right=of sensor] (gate) {Gate};
-\node[box, right=of gate] (rule) {Threshold rule};
-\node[box, right=of rule] (sup) {Supervisor};
-\node[box, right=of sup] (act) {Actuator};
-\draw[flow] (sensor) -- node[above, font=\scriptsize] {reading} (gate);
-\draw[flow] (gate) -- node[above, font=\scriptsize] {accepted} (rule);
-\draw[flow] (rule) -- node[above, font=\scriptsize] {demand} (sup);
-\draw[flow] (sup) -- node[above, font=\scriptsize] {command} (act);
-\end{tikzpicture}
-\caption{The path from a sensor reading to an actuator command in a gated supervisor.}
+\includegraphics[width=\linewidth]{figure/theory/diagrams/system_overview}
+\caption{Our closed NFT system with the gated supervisor that we analyze. The sensors are read by an Arduino Nano, the controller runs on a Raspberry Pi, and the actuators are driven by an Arduino Mega. The note at each stage states what the stage stops and what it costs.}
 \label{fig:pipeline}
 \end{figure}
 
@@ -124,11 +112,27 @@ We consider a supervisor $(P, L)$ and a fault episode $e$ from $t_a$ to $t_b$ in
 A command bounding problem is a tuple $(P, L, t_a, t_b, s)$, where 1) $(P, L)$ is a supervisor, 2) $t_a \leq t_b$ are the first and the last sampling times of a fault episode, and 3) $s \leq t_a$ is the start time of its demand run. The solution of a command bounding problem is a number $\bar N$ such that $N[e] \leq \bar N$ for every sequence of readings that yields this episode.
 \end{definition}
 
-Definition 2 does not involve the values of the readings. Since the bound depends on times only, a designer can evaluate it from the durations of the fault episodes that a sensor is known to produce.
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figure/theory/diagrams/fault_episodes}
+\caption{Three fault episodes under a supervisor $(P, L)$. The top trace is the reading, the bars mark the demand run and the fault episode, and the ticks mark the commands.}
+\label{fig:cases}
+\end{figure}
+
+Fig.~\ref{fig:cases} shows the three cases of a command bounding problem. In case (a), the fault starts the demand and ends before the persistence has elapsed, so no command is issued. In case (b), the fault lasts longer than the persistence, and the commands start at $s + P$. In case (c), the fault arrives during a genuine demand whose persistence has already elapsed, so the commands continue without delay. Definition 2 does not involve the values of the readings. Since the bound depends on times only, a designer can evaluate it from the durations of the fault episodes that a sensor is known to produce.
 
 \subsection{The Stuck-Reading Gating Problem}
 \label{sec:stuck}
 There is one more twist to the above setting regarding stuck readings. Suppose a sensor freezes after sample $\tau$ and repeats its last reading, so $y_k = y_\tau$ for all $k > \tau$. Suppose the gate does not know $\tau$. In the worst case, the frozen value lies outside the setpoint band, and the supervisor issues one command per cooldown for as long as the fault lasts. Before the gate can refuse the frozen readings, it needs to consider two scenarios: ``stuck'' and ``flat''. In the two scenarios, the reading sequences are the same, but in the second scenario the sensor is healthy and the measured quantity has not moved by more than the resolution of the sensor. The gate cannot wait until it knows which scenario holds. In other words, a gate needs a rule that covers both scenarios, and every reading that it refuses in the first scenario is also refused in the second.
+
+Fig.~\ref{fig:scenarios} shows the two scenarios under a run cap.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.8\linewidth]{figure/theory/diagrams/stuck_or_flat}
+\caption{The readings of a stuck sensor and of a healthy sensor on a flat signal are identical. A run cap $c$ accepts the first $c$ readings of the run and refuses the rest in both scenarios.}
+\label{fig:scenarios}
+\end{figure}
 
 Let us consider the general case in which stuck faults can start at any time. The run length $r_k$ of sample $k$ is the number of consecutive identical readings that end at $k$. A healthy record is a sequence of readings without faults. Let $\pi(r)$ be the fraction of the samples of a healthy record whose run length is $r$. We call $\pi$ the run-length profile of the sensor. If the healthy record consists of runs of lengths $\lambda_1, \lambda_2, \dots$, then $\pi(r) = |\{i : \lambda_i \geq r\}| / \sum_i \lambda_i$. A stuck fault of duration $D$ starts after a healthy sample that is drawn uniformly at random and lasts $D$ samples, where $D$ can be infinite.
 

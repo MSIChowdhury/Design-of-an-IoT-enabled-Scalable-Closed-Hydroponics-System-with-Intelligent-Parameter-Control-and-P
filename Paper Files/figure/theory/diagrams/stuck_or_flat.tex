@@ -1,0 +1,24 @@
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}[font=\small, x=0.62cm, y=1cm, lab/.style={font=\scriptsize, text=gmuted}]
+\draw[gblue, line width=0.9pt, dashed] (10.5,-0.3) -- (10.5,4.3);
+\foreach \row/\name/\sub in {2.6/Scenario 1: stuck sensor/the sensor froze after $\tau$: faulty readings, 0/Scenario 2: healthy sensor{,} flat signal/the quantity did not move: correct readings} {
+  \node[anchor=west, font=\small\bfseries] at (-0.6,\row+1.2) {\name};
+  \node[anchor=west, lab, fill=white, inner sep=1pt] at (-0.6,\row+0.82) {\sub};
+  \foreach \x/\y in {0/0.35,1/0.15,2/0.42,3/0.25} \fill[gink] (\x,\row+\y) circle (2pt);
+  \foreach \x in {4,...,10} \fill[gink] (\x,\row+0.25) circle (2pt);
+  \foreach \x in {11,...,17} \draw[gink, line width=0.6pt, fill=white] (\x,\row+0.25) circle (2pt);
+  \draw[lab, ->] (-0.4,\row-0.15) -- (18,\row-0.15);
+}
+\node[lab] at (18.35,-0.15) {$t$};
+\draw[gmuted, densely dotted] (3.5,-0.3) -- (3.5,3.2);
+\node[lab] at (3.5,-0.5) {$\tau$};
+\node[font=\scriptsize, text=gblue, anchor=west] at (10.6,4.2) {run cap $c$: refuse when run length $r > c$};
+\draw[decorate, decoration={brace, amplitude=4pt, mirror}, gorange, line width=0.6pt] (3.8,2.35) -- node[below=4pt, font=\scriptsize, text=gorange] {accepted faulty readings $\Psi[c]$} (10.2,2.35);
+\draw[decorate, decoration={brace, amplitude=4pt, mirror}, gorange, line width=0.6pt] (10.8,-0.25) -- (17.2,-0.25);
+\node[font=\scriptsize, text=gorange, anchor=north east] at (17.4,-0.42) {refused healthy readings $\Lambda[c]$};
+\fill[gink] (0,-1.15) circle (2pt); \node[lab, anchor=west, text=gink] at (0.2,-1.15) {accepted};
+\draw[gink, line width=0.6pt, fill=white] (3.2,-1.15) circle (2pt); \node[lab, anchor=west, text=gink] at (3.4,-1.15) {refused};
+\node[lab, anchor=west] at (6.2,-1.15) {The readings are identical in both scenarios.};
+\end{tikzpicture}
+\end{document}
