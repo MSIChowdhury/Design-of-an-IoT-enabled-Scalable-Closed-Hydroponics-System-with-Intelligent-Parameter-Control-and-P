@@ -50,13 +50,13 @@ def save(fig, name):
 def latex(table, name, formats):
     """Plain tabular fragment; `formats` maps column -> (header, format)."""
     TAB.mkdir(parents=True, exist_ok=True)
-    lines = ["\\begin{tabular}{" + "l" + "r" * (len(formats) - 1) + "}", "\\hline",
-             " & ".join(h for h, _ in formats.values()) + " \\\\", "\\hline"]
+    lines = ["\\begin{tabular}{" + "".join("l" if f == "{}" else "r" for _, f in formats.values()) + "}", "\\toprule",
+             " & ".join(h for h, _ in formats.values()) + " \\\\", "\\midrule"]
     for row in table.itertuples(index=False):
         cells = [fmt.format(getattr(row, col)) if not isinstance(getattr(row, col), str) else getattr(row, col)
                  for col, (_, fmt) in formats.items()]
         lines.append(" & ".join(cells).replace("_", "\\_").replace("%", "\\%") + " \\\\")
-    lines += ["\\hline", "\\end{tabular}"]
+    lines += ["\\bottomrule", "\\end{tabular}"]
     (TAB / f"{name}.tex").write_text("\n".join(lines) + "\n")
 
 
@@ -168,27 +168,32 @@ def prediction_figure(e3):
 
 
 def tables(e1, e2, e3, price, e5, bound):
-    name = lambda c: (c.replace("S0 ", "Ours ").replace("S1 ", "Chamber ").replace("S2 ", "Greenhouse ")  # noqa: E731
+    name = lambda c: (c.replace("S0 ", "Our system ").replace("CO2", "CO\\textsubscript{2}").replace("S1 ", "Chamber ").replace("S2 ", "Greenhouse ")  # noqa: E731
                       .replace("Air_Temp", "air temp.").replace("Water_Temp", "water temp."))
-    t = e1.assign(cell=e1.cell.map(name))
+    t = e1.assign(cell=e1.cell.map(name), arm=e1.arm.map(
+        {"naive": "Naive", "range+persistence": "Range check + persistence"}).fillna(e1.arm))
     latex(t[t.arm != "range+persistence+bound"], "command_bound",
-          {"cell": ("Unit", "{}"), "arm": ("Arm", "{}"), "episodes": ("Episodes", "{:d}"),
-           "commands": ("Commands", "{:d}"), "bound": ("Bound", "{:d}"), "violations": ("Violations", "{:d}"),
+          {"cell": ("Channel", "{}"), "arm": ("Arm", "{}"), "episodes": ("Episodes", "{:d}"),
+           "commands": ("Commands", "{:d}"), "bound": ("Bound", "{:d}"),
            "duration_max_s": ("Longest (s)", "{:.0f}")})
     runs = e3.groupby("cell", sort=False).agg(median_run=("median_run", "first"), p99_run=("p99_run", "first"),
                                               max_run=("max_run", "first")).reset_index()
     p = price.merge(runs, on="cell").merge(e2[["cell", "share_of_samples_in_long_episodes"]], on="cell", how="left")
     p["cell"] = p.cell.map(name)
     latex(p, "price_of_liveness",
-          {"cell": ("Unit", "{}"), "step_s": ("Step (s)", "{:.0f}"), "p99_run": ("99th pct. run", "{:.0f}"),
+          {"cell": ("Channel", "{}"), "step_s": ("Step (s)", "{:.0f}"), "p99_run": ("99th pct. run", "{:.0f}"),
            "max_run": ("Longest run", "{:d}"), "loss_cap_1min": ("1 min", "{:.3f}"),
            "loss_cap_5min": ("5 min", "{:.3f}"), "loss_cap_30min": ("30 min", "{:.3f}")})
     h = e5[e5.horizon_min == 30].copy()
     h["cell"] = "Line " + h.line.astype(str) + " " + h.trial
-    latex(h.fillna(np.inf), "excitation",
-          {"cell": ("Cell", "{}"), "gain": ("Gain", "{:.3f}"), "hold_rmse": ("Hold RMSE", "{:.1f}"),
-           "u_over_h": ("$u/h$", "{:.2f}"), "sim_over_hold": ("Model/Hold", "{:.2f}"), "regime": ("Regime", "{}"),
-           "burst_ml": ("Burst (mL)", "{:.0f}")})
+    h["regime"] = h.regime.map({"below identifiability ratio": "Below 0.6", "identifiable in principle": "0.6 to 1",
+                                "gain inconsistent with data": "Above 1"})
+    assert h.regime.notna().all()
+    h["burst_ml"] = h.burst_ml.map(lambda v: f"{v:.0f}" if np.isfinite(v) else "--")
+    latex(h, "excitation",
+          {"cell": ("Unit", "{}"), "gain": ("Gain", "{:.3f}"), "hold_rmse": ("Hold error", "{:.1f}"),
+           "u_over_h": ("$\\nu/\\eta$", "{:.2f}"), "sim_over_hold": ("Model / hold", "{:.2f}"),
+           "regime": ("Range of $\\nu/\\eta$", "{}"), "burst_ml": ("Burst (mL)", "{:>}")})
     latex(bound, "mc_command_bound",
           {"mean_burst_samples": ("Mean burst", "{:d}"), "persistence_s": ("$P$ (s)", "{:.0f}"),
            "cooldown_s": ("$L$ (s)", "{:.0f}"), "episodes": ("Episodes", "{:d}"), "commands": ("Commands", "{:d}"),
