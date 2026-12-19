@@ -246,15 +246,6 @@
       "service_lost_without_fault": 0.1683
     },
     {
-      "group": "S0 pH",
-      "policy": "interlock15",
-      "segments": 150,
-      "reference_per_freeze": 3.68,
-      "extra_per_freeze": 0.62,
-      "missed_per_freeze": 0.4,
-      "service_lost_without_fault": 0.0
-    },
-    {
       "group": "S0 EC",
       "policy": "timers",
       "segments": 150,
@@ -288,15 +279,6 @@
       "reference_per_freeze": 4.0067,
       "extra_per_freeze": 1.0067,
       "missed_per_freeze": 4.0067,
-      "service_lost_without_fault": 0.0
-    },
-    {
-      "group": "S0 EC",
-      "policy": "interlock15",
-      "segments": 150,
-      "reference_per_freeze": 4.0067,
-      "extra_per_freeze": 0.0,
-      "missed_per_freeze": 0.0,
       "service_lost_without_fault": 0.0
     },
     {
@@ -336,15 +318,6 @@
       "service_lost_without_fault": 0.1985
     },
     {
-      "group": "S0 CO2",
-      "policy": "interlock15",
-      "segments": 150,
-      "reference_per_freeze": 1.0533,
-      "extra_per_freeze": 2.78,
-      "missed_per_freeze": 0.5733,
-      "service_lost_without_fault": 0.0
-    },
-    {
       "group": "S0 Water_Temp",
       "policy": "timers",
       "segments": 150,
@@ -381,15 +354,6 @@
       "service_lost_without_fault": 0.3854
     },
     {
-      "group": "S0 Water_Temp",
-      "policy": "interlock15",
-      "segments": 150,
-      "reference_per_freeze": 4.0,
-      "extra_per_freeze": 0.0,
-      "missed_per_freeze": 0.0,
-      "service_lost_without_fault": 0.0
-    },
-    {
       "group": "S1 EC",
       "policy": "timers",
       "segments": 2276,
@@ -424,15 +388,6 @@
       "extra_per_freeze": 10.525,
       "missed_per_freeze": 40.1147,
       "service_lost_without_fault": 0.0745
-    },
-    {
-      "group": "S1 EC",
-      "policy": "interlock15",
-      "segments": 2276,
-      "reference_per_freeze": 49.1705,
-      "extra_per_freeze": 10.8954,
-      "missed_per_freeze": 44.6384,
-      "service_lost_without_fault": 0.2202
     }
   ]
 }

@@ -22,7 +22,7 @@ BLUE, ORANGE, AQUA, INK, MUTED, PURPLE = rep.BLUE, rep.ORANGE, rep.AQUA, rep.INK
 GROUPS = {"S0 pH": "Our system pH", "S0 EC": "Our system EC", "S0 CO2": "Our system CO\\textsubscript{2}",
           "S0 Water_Temp": "Our system water temp.", "S1 EC": "Chamber EC"}
 POLICIES = {"timers": "Timers only", "cap2_age0": "Cap 2, $A = 0$", "cap4_age4": "Cap 4, $A = 4\\Delta$",
-            "vcap0.99_age0": "Value cap, $A = 0$", "interlock15": "Interlock, 15 doses"}
+            "vcap0.99_age0": "Value cap, $A = 0$"}
 FIELD = {"naive": "Naive", "timers": "Timers only", "bound": "Bound rejection", "cap2_age0": "Cap 2, $A = 0$",
          "vcap0.99_age4": "Value cap, $A = 4\\Delta$", "lockout": "Low-EC lockout", "interlock15": "Interlock, 15 doses"}
 FIELD_CELLS = {"S0 pH": "Our system pH", "S0 CO2": "Our system CO\\textsubscript{2}", "S1 T2 EC": "Chamber T2 EC",

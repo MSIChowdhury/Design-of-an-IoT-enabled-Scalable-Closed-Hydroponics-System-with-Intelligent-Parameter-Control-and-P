@@ -108,6 +108,8 @@ paper-theory:
 	cd "Paper Files/figure/theory/diagrams" && for f in system_overview fault_episodes stuck_or_flat hold_timeline; do pdflatex -interaction=nonstopmode -halt-on-error $$f.tex; done
 	cd "Paper Files" && latexmk -pdf -interaction=nonstopmode -halt-on-error main_theory.tex
 	cd "Paper Files" && latexmk -pdf -interaction=nonstopmode -halt-on-error main_theory_blinded.tex
+	cd "Paper Files" && latexmk -pdf -interaction=nonstopmode -halt-on-error supplement_theory.tex
+	cd "Paper Files" && latexmk -pdf -interaction=nonstopmode -halt-on-error title_page_theory.tex
 
 paper-docker:
 	docker run --rm --user $(shell id -u):$(shell id -g) -v "$(CURDIR):/workspace" -w /workspace $(TEX_IMAGE) make paper
