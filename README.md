@@ -12,7 +12,7 @@ not be submitted as the current paper.
 
 ## Authors
 
-- MD. Sameer Iqbal Chowdhury - Department of Robotics and Mechatronics Engineering, University of Dhaka, Bangladesh
+- MD Sameer Iqbal Chowdhury - Department of Computer Science, Texas State University, USA
 - Mikdam-Al-Maad Ronoue - Department of Robotics and Mechatronics Engineering, University of Dhaka, Bangladesh
 
 ## Supervisors
