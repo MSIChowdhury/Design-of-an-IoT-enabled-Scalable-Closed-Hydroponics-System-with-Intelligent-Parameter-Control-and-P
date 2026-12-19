@@ -1,0 +1,25 @@
+{
+  "protocol": "docs/theory/PROTOCOL.md",
+  "e1_violations": 0,
+  "e1_episodes": 2874,
+  "e1_s1_bound_equals_count": true,
+  "e2_failed_cells_share_long": {
+    "S1 T1 EC": 0.6363636363636364,
+    "S1 T2 EC": 0.884393063583815,
+    "S1 T3 EC": 0.990805516689986
+  },
+  "e3_pairs": 84,
+  "e3_pairs_within_0.05": 67,
+  "e3_criterion_met": false,
+  "e3_max_cap_minus_exact_d30": 28.006022806130755,
+  "e5_regimes_h30": {
+    "below identifiability ratio": 6,
+    "identifiable in principle": 1,
+    "gain inconsistent with data": 1
+  },
+  "e5_prediction_met": false,
+  "e6_pairs": 1332,
+  "e6_share_below_frontier_by_1": 0.0,
+  "e6_prediction_met": true,
+  "e6_min_excess": -0.14101301419547063
+}

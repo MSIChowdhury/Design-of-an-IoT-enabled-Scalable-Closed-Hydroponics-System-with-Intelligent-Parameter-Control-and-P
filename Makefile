@@ -117,6 +117,11 @@ audit-results:
 	OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 $(PYTHON) scripts/68_deployment_audit.py
 	$(PYTHON) scripts/69_audit_paper_figures.py
 
+gate-theory:
+	$(PYTHON) scripts/78_gate_theory_mc.py
+	$(PYTHON) scripts/77_gate_theory.py
+	$(PYTHON) scripts/79_gate_theory_report.py
+
 livegate-followup:
 	OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 $(PYTHON) scripts/70_livegate_followup.py
 

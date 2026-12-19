@@ -1,0 +1,37 @@
+cell,arm,episodes,violations,commands,bound,fault_initiated_share,duration_median_s,duration_p90_s,duration_max_s,flagged_samples
+S0 pH,naive,422,0,125,422,0.890995,0,15,144,540
+S0 pH,range+persistence,71,0,0,12,0.816901,0,0,31,77
+S0 pH,range+persistence+bound,22,0,0,6,0.727273,0,14.4,16,25
+S0 EC,naive,8,0,6,8,0.875,0,0,0,8
+S0 EC,range+persistence,8,0,0,1,0.875,0,0,0,8
+S0 EC,range+persistence+bound,6,0,0,1,0.833333,0,0,0,6
+S0 Air_Temp,naive,18,0,2,18,0,0,0,0,18
+S0 Air_Temp,range+persistence,17,0,0,17,0,0,0,0,17
+S0 Air_Temp,range+persistence+bound,17,0,0,17,0,0,0,0,17
+S0 CO2,naive,744,0,219,752,0.728495,0,0,3683,1368
+S0 CO2,range+persistence,542,0,9,43,0.817343,0,0,79,568
+S0 CO2,range+persistence+bound,536,0,9,37,0.824627,0,0,79,548
+S1 T1 pH,naive,8,0,23,23,0.625,20,30,30,23
+S1 T1 pH,range+persistence,8,0,13,13,0.625,20,30,30,23
+S1 T1 pH,range+persistence+bound,8,0,13,13,0.625,20,30,30,23
+S1 T1 EC,naive,10,0,22,22,0.5,10,30,30,22
+S1 T1 EC,range+persistence,10,0,12,12,0.5,10,30,30,22
+S1 T1 EC,range+persistence+bound,8,0,5,5,0.625,0,20,20,13
+S1 T2 pH,naive,15,0,18,18,0.866667,0,10,10,18
+S1 T2 pH,range+persistence,15,0,0,0,0.866667,0,10,10,18
+S1 T2 pH,range+persistence+bound,15,0,0,0,0.866667,0,10,10,18
+S1 T2 EC,naive,37,0,346,346,0.405405,0,30,2841,346
+S1 T2 EC,range+persistence,37,0,327,327,0.405405,0,30,2841,346
+S1 T2 EC,range+persistence+bound,22,0,15,15,0.681818,0,10,30,34
+S1 T3 pH,naive,9,0,11,11,0.222222,0,4,20,11
+S1 T3 pH,range+persistence,9,0,8,8,0.222222,0,4,20,11
+S1 T3 pH,range+persistence+bound,9,0,8,8,0.222222,0,4,20,11
+S1 T3 EC,naive,66,0,5003,5003,0.393939,10,735,12156,5003
+S1 T3 EC,range+persistence,66,0,4953,4953,0.393939,10,735,12156,5003
+S1 T3 EC,range+persistence+bound,54,0,70,70,0.37037,10,27,30,106
+S1 T4 pH,naive,2,0,4,4,1,8.5,8.9,9,4
+S1 T4 pH,range+persistence,2,0,0,0,1,8.5,8.9,9,4
+S1 T4 pH,range+persistence+bound,2,0,0,0,1,8.5,8.9,9,4
+S1 T4 EC,naive,17,0,26,26,0.647059,0,14.4,30,26
+S1 T4 EC,range+persistence,17,0,8,8,0.647059,0,14.4,30,26
+S1 T4 EC,range+persistence+bound,17,0,8,8,0.647059,0,14.4,30,26

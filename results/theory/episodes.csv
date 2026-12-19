@@ -1,0 +1,2875 @@
+site,cell,arm,persistence_s,cooldown_s,duration_s,samples,fault_initiated,bound,commands,violation,longer_than_site_persistence
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,False,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,False,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,False,1,0,False,False
+S0,S0 pH,naive,0,600,126,9,False,1,0,False,True
+S0,S0 pH,naive,0,600,126,9,False,1,1,False,True
+S0,S0 pH,naive,0,600,126,9,True,1,0,False,True
+S0,S0 pH,naive,0,600,63,5,False,1,0,False,True
+S0,S0 pH,naive,0,600,144,10,True,1,0,False,True
+S0,S0 pH,naive,0,600,47,4,True,1,0,False,True
+S0,S0 pH,naive,0,600,47,4,False,1,0,False,True
+S0,S0 pH,naive,0,600,16,2,False,1,0,False,False
+S0,S0 pH,naive,0,600,63,5,False,1,0,False,True
+S0,S0 pH,naive,0,600,15,2,False,1,0,False,False
+S0,S0 pH,naive,0,600,16,2,False,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,False,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,False,1,0,False,False
+S0,S0 pH,naive,0,600,63,5,False,1,0,False,True
+S0,S0 pH,naive,0,600,15,2,False,1,0,False,False
+S0,S0 pH,naive,0,600,63,5,False,1,0,False,True
+S0,S0 pH,naive,0,600,16,2,False,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,False,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,15,2,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,False,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,False,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,16,2,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,15,2,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,16,2,False,1,0,False,False
+S0,S0 pH,naive,0,600,16,2,False,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,False,1,0,False,False
+S0,S0 pH,naive,0,600,126,9,False,1,0,False,True
+S0,S0 pH,naive,0,600,126,9,False,1,1,False,True
+S0,S0 pH,naive,0,600,64,5,True,1,0,False,True
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,110,8,False,1,0,False,True
+S0,S0 pH,naive,0,600,79,6,False,1,0,False,True
+S0,S0 pH,naive,0,600,0,1,False,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,False,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,False,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,False,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,False,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,31,3,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,15,2,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,16,2,True,1,1,False,False
+S0,S0 pH,naive,0,600,32,3,True,1,0,False,True
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,False,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,15,2,False,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,False,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,False,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,16,2,True,1,0,False,False
+S0,S0 pH,naive,0,600,16,2,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,16,2,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,15,2,False,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,19,2,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,16,2,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,15,2,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,False,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,16,2,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,16,2,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,15,2,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,16,2,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,False,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,15,2,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,15,2,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,15,2,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,1,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,False,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,False,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,False,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,False,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,False,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,True,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,False,1,0,False,False
+S0,S0 pH,naive,0,600,0,1,False,1,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,16,2,False,1,0,False,False
+S0,S0 pH,range+persistence,32,600,16,2,False,1,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,31,3,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,15,2,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,16,2,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 pH,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 pH,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 pH,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 pH,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence+bound,32,600,16,2,False,1,0,False,False
+S0,S0 pH,range+persistence+bound,32,600,16,2,False,1,0,False,False
+S0,S0 pH,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 pH,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence+bound,32,600,16,2,True,0,0,False,False
+S0,S0 pH,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 pH,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 EC,naive,0,600,0,1,True,1,1,False,False
+S0,S0 EC,naive,0,600,0,1,True,1,1,False,False
+S0,S0 EC,naive,0,600,0,1,True,1,1,False,False
+S0,S0 EC,naive,0,600,0,1,True,1,1,False,False
+S0,S0 EC,naive,0,600,0,1,True,1,1,False,False
+S0,S0 EC,naive,0,600,0,1,True,1,1,False,False
+S0,S0 EC,naive,0,600,0,1,True,1,0,False,False
+S0,S0 EC,naive,0,600,0,1,False,1,0,False,False
+S0,S0 EC,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 EC,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 EC,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 EC,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 EC,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 EC,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 EC,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 EC,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 EC,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 EC,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 EC,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 EC,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 EC,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 EC,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,naive,0,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,naive,0,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,naive,0,600,0,1,False,1,1,False,False
+S0,S0 Air_Temp,naive,0,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,naive,0,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,naive,0,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,naive,0,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,naive,0,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,naive,0,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,naive,0,600,0,1,False,1,1,False,False
+S0,S0 Air_Temp,naive,0,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,naive,0,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,naive,0,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,naive,0,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,naive,0,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,naive,0,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,naive,0,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,naive,0,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 Air_Temp,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,16,2,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,1002,64,True,2,2,False,True
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,15,2,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,15,2,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,15,2,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,321,21,False,1,0,False,True
+S0,S0 CO2,naive,0,600,106,7,False,1,0,False,True
+S0,S0 CO2,naive,0,600,62,5,False,1,0,False,True
+S0,S0 CO2,naive,0,600,160,11,False,1,0,False,True
+S0,S0 CO2,naive,0,600,119,8,False,1,0,False,True
+S0,S0 CO2,naive,0,600,261,17,False,1,0,False,True
+S0,S0 CO2,naive,0,600,857,54,False,2,2,False,True
+S0,S0 CO2,naive,0,600,3683,230,False,7,6,False,True
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,76,5,False,1,0,False,True
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,1,False,False
+S0,S0 CO2,naive,0,600,16,2,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,32,3,False,1,0,False,True
+S0,S0 CO2,naive,0,600,15,2,False,1,0,False,False
+S0,S0 CO2,naive,0,600,48,4,False,1,0,False,True
+S0,S0 CO2,naive,0,600,32,3,False,1,0,False,True
+S0,S0 CO2,naive,0,600,68,5,False,1,1,False,True
+S0,S0 CO2,naive,0,600,47,4,False,1,0,False,True
+S0,S0 CO2,naive,0,600,31,3,False,1,0,False,False
+S0,S0 CO2,naive,0,600,16,2,False,1,0,False,False
+S0,S0 CO2,naive,0,600,31,3,False,1,0,False,False
+S0,S0 CO2,naive,0,600,31,3,False,1,0,False,False
+S0,S0 CO2,naive,0,600,18,2,False,1,0,False,False
+S0,S0 CO2,naive,0,600,47,4,False,1,0,False,True
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,32,3,False,1,1,False,True
+S0,S0 CO2,naive,0,600,16,2,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,16,2,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,20,2,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,268,18,False,1,0,False,True
+S0,S0 CO2,naive,0,600,16,2,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,28,2,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,120,8,False,1,1,False,True
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,15,2,False,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,157,11,False,1,1,False,True
+S0,S0 CO2,naive,0,600,15,2,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,94,7,False,1,0,False,True
+S0,S0 CO2,naive,0,600,16,2,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,47,4,False,1,0,False,True
+S0,S0 CO2,naive,0,600,82,6,False,1,1,False,True
+S0,S0 CO2,naive,0,600,15,2,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,15,2,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,16,2,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,171,11,False,1,1,False,True
+S0,S0 CO2,naive,0,600,15,2,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,283,19,False,1,1,False,True
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,15,2,False,1,0,False,False
+S0,S0 CO2,naive,0,600,280,18,False,1,1,False,True
+S0,S0 CO2,naive,0,600,17,2,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,16,2,True,1,0,False,False
+S0,S0 CO2,naive,0,600,557,31,False,1,1,False,True
+S0,S0 CO2,naive,0,600,51,3,False,1,0,False,True
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,32,3,False,1,0,False,True
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,32,3,False,1,0,False,True
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,465,30,False,1,1,False,True
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,1,False,False
+S0,S0 CO2,naive,0,600,0,1,True,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,94,7,False,1,0,False,True
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,naive,0,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,15,2,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,15,2,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,1,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,58,4,False,1,0,False,True
+S0,S0 CO2,range+persistence,32,600,51,4,True,1,0,False,True
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence,32,600,32,3,False,1,0,False,True
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,79,6,False,1,1,False,True
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence,32,600,15,2,False,1,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,1,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,1,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,31,3,False,1,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,1,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,1,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,15,2,False,1,1,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,16,2,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,63,5,False,1,0,False,True
+S0,S0 CO2,range+persistence,32,600,15,2,False,1,1,False,False
+S0,S0 CO2,range+persistence,32,600,16,2,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,1,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,15,2,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,15,2,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,1,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,79,6,False,1,1,False,True
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,15,2,False,1,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,1,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,1,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,1,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,1,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,15,2,False,1,1,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,16,2,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,15,2,False,1,1,False,False
+S0,S0 CO2,range+persistence+bound,32,600,16,2,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,1,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,True,0,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S0,S0 CO2,range+persistence+bound,32,600,0,1,False,1,0,False,False
+S1,S1 T1 pH,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T1 pH,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T1 pH,naive,0,0,20,3,True,3,3,False,True
+S1,S1 T1 pH,naive,0,0,20,3,True,3,3,False,True
+S1,S1 T1 pH,naive,0,0,30,4,False,4,4,False,True
+S1,S1 T1 pH,naive,0,0,20,3,False,3,3,False,True
+S1,S1 T1 pH,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T1 pH,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T1 pH,range+persistence,20,0,20,3,True,1,1,False,True
+S1,S1 T1 pH,range+persistence,20,0,20,3,True,1,1,False,True
+S1,S1 T1 pH,range+persistence,20,0,30,4,False,3,3,False,True
+S1,S1 T1 pH,range+persistence,20,0,20,3,False,3,3,False,True
+S1,S1 T1 pH,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T1 pH,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T1 pH,range+persistence+bound,20,0,20,3,True,1,1,False,True
+S1,S1 T1 pH,range+persistence+bound,20,0,20,3,True,1,1,False,True
+S1,S1 T1 pH,range+persistence+bound,20,0,30,4,False,3,3,False,True
+S1,S1 T1 pH,range+persistence+bound,20,0,20,3,False,3,3,False,True
+S1,S1 T1 pH,naive,0,0,30,4,True,4,4,False,True
+S1,S1 T1 pH,range+persistence,20,0,30,4,True,2,2,False,True
+S1,S1 T1 pH,range+persistence+bound,20,0,30,4,True,2,2,False,True
+S1,S1 T1 pH,naive,0,0,30,4,True,4,4,False,True
+S1,S1 T1 pH,range+persistence,20,0,30,4,True,2,2,False,True
+S1,S1 T1 pH,range+persistence+bound,20,0,30,4,True,2,2,False,True
+S1,S1 T1 EC,naive,0,0,20,3,True,3,3,False,True
+S1,S1 T1 EC,naive,0,0,30,4,False,4,4,False,True
+S1,S1 T1 EC,range+persistence,20,0,20,3,True,1,1,False,True
+S1,S1 T1 EC,range+persistence,20,0,30,4,False,3,3,False,True
+S1,S1 T1 EC,range+persistence+bound,20,0,20,3,True,1,1,False,True
+S1,S1 T1 EC,naive,0,0,20,3,True,3,3,False,True
+S1,S1 T1 EC,naive,0,0,10,2,False,2,2,False,False
+S1,S1 T1 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T1 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T1 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T1 EC,range+persistence,20,0,20,3,True,1,1,False,True
+S1,S1 T1 EC,range+persistence,20,0,10,2,False,2,2,False,False
+S1,S1 T1 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T1 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T1 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T1 EC,range+persistence+bound,20,0,20,3,True,1,1,False,True
+S1,S1 T1 EC,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T1 EC,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T1 EC,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T1 EC,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T1 EC,naive,0,0,10,2,True,2,2,False,False
+S1,S1 T1 EC,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T1 EC,range+persistence,20,0,10,2,True,0,0,False,False
+S1,S1 T1 EC,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T1 EC,range+persistence+bound,20,0,10,2,True,0,0,False,False
+S1,S1 T1 EC,naive,0,0,30,4,True,4,4,False,True
+S1,S1 T1 EC,range+persistence,20,0,30,4,True,2,2,False,True
+S1,S1 T1 EC,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T2 pH,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T2 pH,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T2 pH,naive,0,0,10,2,True,2,2,False,False
+S1,S1 T2 pH,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T2 pH,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T2 pH,range+persistence,20,0,10,2,True,0,0,False,False
+S1,S1 T2 pH,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T2 pH,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T2 pH,range+persistence+bound,20,0,10,2,True,0,0,False,False
+S1,S1 T2 pH,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T2 pH,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T2 pH,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T2 pH,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T2 pH,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T2 pH,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T2 pH,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T2 pH,naive,0,0,10,2,True,2,2,False,False
+S1,S1 T2 pH,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T2 pH,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T2 pH,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T2 pH,range+persistence,20,0,0,1,False,0,0,False,False
+S1,S1 T2 pH,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T2 pH,range+persistence,20,0,0,1,False,0,0,False,False
+S1,S1 T2 pH,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T2 pH,range+persistence,20,0,10,2,True,0,0,False,False
+S1,S1 T2 pH,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T2 pH,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T2 pH,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T2 pH,range+persistence+bound,20,0,0,1,False,0,0,False,False
+S1,S1 T2 pH,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T2 pH,range+persistence+bound,20,0,0,1,False,0,0,False,False
+S1,S1 T2 pH,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T2 pH,range+persistence+bound,20,0,10,2,True,0,0,False,False
+S1,S1 T2 pH,naive,0,0,10,2,True,2,2,False,False
+S1,S1 T2 pH,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T2 pH,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T2 pH,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T2 pH,range+persistence,20,0,10,2,True,0,0,False,False
+S1,S1 T2 pH,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T2 pH,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T2 pH,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T2 pH,range+persistence+bound,20,0,10,2,True,0,0,False,False
+S1,S1 T2 pH,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T2 pH,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T2 pH,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T2 EC,naive,0,0,30,4,False,4,4,False,True
+S1,S1 T2 EC,range+persistence,20,0,30,4,False,4,4,False,True
+S1,S1 T2 EC,range+persistence+bound,20,0,30,4,False,4,4,False,True
+S1,S1 T2 EC,naive,0,0,10,2,False,2,2,False,False
+S1,S1 T2 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T2 EC,naive,0,0,10,2,False,2,2,False,False
+S1,S1 T2 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T2 EC,naive,0,0,20,3,False,3,3,False,True
+S1,S1 T2 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T2 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T2 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T2 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T2 EC,naive,0,0,40,5,False,5,5,False,True
+S1,S1 T2 EC,naive,0,0,10,2,False,2,2,False,False
+S1,S1 T2 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T2 EC,naive,0,0,2841,285,False,285,285,False,True
+S1,S1 T2 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T2 EC,naive,0,0,40,5,False,5,5,False,True
+S1,S1 T2 EC,naive,0,0,30,4,False,4,4,False,True
+S1,S1 T2 EC,range+persistence,20,0,10,2,False,2,2,False,False
+S1,S1 T2 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T2 EC,range+persistence,20,0,10,2,False,2,2,False,False
+S1,S1 T2 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T2 EC,range+persistence,20,0,20,3,False,3,3,False,True
+S1,S1 T2 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T2 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T2 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T2 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T2 EC,range+persistence,20,0,40,5,False,5,5,False,True
+S1,S1 T2 EC,range+persistence,20,0,10,2,False,2,2,False,False
+S1,S1 T2 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T2 EC,range+persistence,20,0,2841,285,False,285,285,False,True
+S1,S1 T2 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T2 EC,range+persistence,20,0,40,5,False,5,5,False,True
+S1,S1 T2 EC,range+persistence,20,0,30,4,False,4,4,False,True
+S1,S1 T2 EC,range+persistence+bound,20,0,30,4,False,4,4,False,True
+S1,S1 T2 EC,naive,0,0,10,2,False,2,2,False,False
+S1,S1 T2 EC,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T2 EC,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T2 EC,naive,0,0,10,2,True,2,2,False,False
+S1,S1 T2 EC,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T2 EC,naive,0,0,10,2,True,2,2,False,False
+S1,S1 T2 EC,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T2 EC,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T2 EC,naive,0,0,10,2,True,2,2,False,False
+S1,S1 T2 EC,range+persistence,20,0,10,2,False,2,2,False,False
+S1,S1 T2 EC,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T2 EC,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T2 EC,range+persistence,20,0,10,2,True,0,0,False,False
+S1,S1 T2 EC,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T2 EC,range+persistence,20,0,10,2,True,0,0,False,False
+S1,S1 T2 EC,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T2 EC,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T2 EC,range+persistence,20,0,10,2,True,0,0,False,False
+S1,S1 T2 EC,range+persistence+bound,20,0,10,2,False,2,2,False,False
+S1,S1 T2 EC,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T2 EC,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T2 EC,range+persistence+bound,20,0,10,2,True,0,0,False,False
+S1,S1 T2 EC,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T2 EC,range+persistence+bound,20,0,10,2,True,0,0,False,False
+S1,S1 T2 EC,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T2 EC,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T2 EC,range+persistence+bound,20,0,10,2,True,0,0,False,False
+S1,S1 T2 EC,naive,0,0,10,2,False,2,2,False,False
+S1,S1 T2 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T2 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T2 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T2 EC,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T2 EC,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T2 EC,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T2 EC,naive,0,0,10,2,True,2,2,False,False
+S1,S1 T2 EC,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T2 EC,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T2 EC,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T2 EC,range+persistence,20,0,10,2,False,2,2,False,False
+S1,S1 T2 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T2 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T2 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T2 EC,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T2 EC,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T2 EC,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T2 EC,range+persistence,20,0,10,2,True,0,0,False,False
+S1,S1 T2 EC,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T2 EC,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T2 EC,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T2 EC,range+persistence+bound,20,0,10,2,False,2,2,False,False
+S1,S1 T2 EC,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T2 EC,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T2 EC,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T2 EC,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T2 EC,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T2 EC,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T2 EC,range+persistence+bound,20,0,10,2,True,0,0,False,False
+S1,S1 T2 EC,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T2 EC,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T2 EC,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T3 pH,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T3 pH,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T3 pH,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T3 pH,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T3 pH,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T3 pH,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T3 pH,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T3 pH,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T3 pH,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T3 pH,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T3 pH,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T3 pH,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T3 pH,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T3 pH,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T3 pH,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T3 pH,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T3 pH,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T3 pH,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T3 pH,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T3 pH,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T3 pH,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T3 pH,naive,0,0,20,3,True,3,3,False,True
+S1,S1 T3 pH,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T3 pH,range+persistence,20,0,20,3,True,1,1,False,True
+S1,S1 T3 pH,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T3 pH,range+persistence+bound,20,0,20,3,True,1,1,False,True
+S1,S1 T3 pH,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T3 EC,naive,0,0,12156,1216,True,1216,1216,False,True
+S1,S1 T3 EC,naive,0,0,20,3,True,3,3,False,True
+S1,S1 T3 EC,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T3 EC,naive,0,0,10,2,True,2,2,False,False
+S1,S1 T3 EC,range+persistence,20,0,12156,1216,True,1214,1214,False,True
+S1,S1 T3 EC,range+persistence,20,0,20,3,True,1,1,False,True
+S1,S1 T3 EC,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T3 EC,range+persistence,20,0,10,2,True,0,0,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,20,3,True,1,1,False,True
+S1,S1 T3 EC,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,10,2,True,0,0,False,False
+S1,S1 T3 EC,naive,0,0,12156,1216,True,1216,1216,False,True
+S1,S1 T3 EC,naive,0,0,30,4,False,4,4,False,True
+S1,S1 T3 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,range+persistence,20,0,12156,1216,True,1214,1214,False,True
+S1,S1 T3 EC,range+persistence,20,0,30,4,False,3,3,False,True
+S1,S1 T3 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,30,4,False,3,3,False,True
+S1,S1 T3 EC,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,naive,0,0,12156,1216,True,1216,1216,False,True
+S1,S1 T3 EC,naive,0,0,20,3,False,3,3,False,True
+S1,S1 T3 EC,naive,0,0,292,30,True,30,30,False,True
+S1,S1 T3 EC,naive,0,0,20,3,False,3,3,False,True
+S1,S1 T3 EC,naive,0,0,20,3,False,3,3,False,True
+S1,S1 T3 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T3 EC,naive,0,0,20,3,True,3,3,False,True
+S1,S1 T3 EC,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T3 EC,naive,0,0,20,3,False,3,3,False,True
+S1,S1 T3 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,naive,0,0,20,3,False,3,3,False,True
+S1,S1 T3 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,naive,0,0,30,4,False,4,4,False,True
+S1,S1 T3 EC,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T3 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T3 EC,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T3 EC,naive,0,0,10,2,False,2,2,False,False
+S1,S1 T3 EC,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T3 EC,naive,0,0,10,2,True,2,2,False,False
+S1,S1 T3 EC,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T3 EC,naive,0,0,10,2,True,2,2,False,False
+S1,S1 T3 EC,naive,0,0,20,3,True,3,3,False,True
+S1,S1 T3 EC,naive,0,0,20,3,True,3,3,False,True
+S1,S1 T3 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,naive,0,0,10,2,False,2,2,False,False
+S1,S1 T3 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,naive,0,0,20,3,False,3,3,False,True
+S1,S1 T3 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,naive,0,0,30,4,False,4,4,False,True
+S1,S1 T3 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,naive,0,0,20,3,False,3,3,False,True
+S1,S1 T3 EC,range+persistence,20,0,12156,1216,True,1214,1214,False,True
+S1,S1 T3 EC,range+persistence,20,0,20,3,False,3,3,False,True
+S1,S1 T3 EC,range+persistence,20,0,292,30,True,27,27,False,True
+S1,S1 T3 EC,range+persistence,20,0,20,3,False,2,2,False,True
+S1,S1 T3 EC,range+persistence,20,0,20,3,False,3,3,False,True
+S1,S1 T3 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T3 EC,range+persistence,20,0,20,3,True,1,1,False,True
+S1,S1 T3 EC,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T3 EC,range+persistence,20,0,20,3,False,3,3,False,True
+S1,S1 T3 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,range+persistence,20,0,0,1,False,0,0,False,False
+S1,S1 T3 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,range+persistence,20,0,20,3,False,3,3,False,True
+S1,S1 T3 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,range+persistence,20,0,30,4,False,4,4,False,True
+S1,S1 T3 EC,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T3 EC,range+persistence,20,0,0,1,False,0,0,False,False
+S1,S1 T3 EC,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T3 EC,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T3 EC,range+persistence,20,0,10,2,False,1,1,False,False
+S1,S1 T3 EC,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T3 EC,range+persistence,20,0,10,2,True,0,0,False,False
+S1,S1 T3 EC,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T3 EC,range+persistence,20,0,10,2,True,0,0,False,False
+S1,S1 T3 EC,range+persistence,20,0,20,3,True,1,1,False,True
+S1,S1 T3 EC,range+persistence,20,0,20,3,True,1,1,False,True
+S1,S1 T3 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,range+persistence,20,0,10,2,False,2,2,False,False
+S1,S1 T3 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,range+persistence,20,0,20,3,False,3,3,False,True
+S1,S1 T3 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,range+persistence,20,0,30,4,False,4,4,False,True
+S1,S1 T3 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,range+persistence,20,0,20,3,False,3,3,False,True
+S1,S1 T3 EC,range+persistence+bound,20,0,20,3,False,3,3,False,True
+S1,S1 T3 EC,range+persistence+bound,20,0,20,3,False,2,2,False,True
+S1,S1 T3 EC,range+persistence+bound,20,0,20,3,False,3,3,False,True
+S1,S1 T3 EC,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,20,3,True,1,1,False,True
+S1,S1 T3 EC,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,20,3,False,3,3,False,True
+S1,S1 T3 EC,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,0,1,False,0,0,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,20,3,False,3,3,False,True
+S1,S1 T3 EC,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,30,4,False,4,4,False,True
+S1,S1 T3 EC,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,0,1,False,0,0,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,10,2,False,1,1,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,10,2,True,0,0,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,10,2,True,0,0,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,20,3,True,1,1,False,True
+S1,S1 T3 EC,range+persistence+bound,20,0,20,3,True,1,1,False,True
+S1,S1 T3 EC,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,10,2,False,2,2,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,20,3,False,3,3,False,True
+S1,S1 T3 EC,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,30,4,False,4,4,False,True
+S1,S1 T3 EC,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,20,3,False,3,3,False,True
+S1,S1 T3 EC,naive,0,0,450,46,True,46,46,False,True
+S1,S1 T3 EC,naive,0,0,190,20,False,20,20,False,True
+S1,S1 T3 EC,naive,0,0,5343,535,False,535,535,False,True
+S1,S1 T3 EC,naive,0,0,380,39,False,39,39,False,True
+S1,S1 T3 EC,naive,0,0,1020,103,False,103,103,False,True
+S1,S1 T3 EC,naive,0,0,1381,139,False,139,139,False,True
+S1,S1 T3 EC,naive,0,0,3272,328,False,328,328,False,True
+S1,S1 T3 EC,naive,0,0,10,2,True,2,2,False,False
+S1,S1 T3 EC,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T3 EC,naive,0,0,30,4,True,4,4,False,True
+S1,S1 T3 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,naive,0,0,79,9,True,9,9,False,True
+S1,S1 T3 EC,naive,0,0,10,2,True,2,2,False,False
+S1,S1 T3 EC,naive,0,0,30,4,True,4,4,False,True
+S1,S1 T3 EC,naive,0,0,10,2,False,2,2,False,False
+S1,S1 T3 EC,naive,0,0,10,2,False,2,2,False,False
+S1,S1 T3 EC,naive,0,0,10,2,False,2,2,False,False
+S1,S1 T3 EC,naive,0,0,20,3,False,3,3,False,True
+S1,S1 T3 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,naive,0,0,30,4,False,4,4,False,True
+S1,S1 T3 EC,range+persistence,20,0,450,46,True,44,44,False,True
+S1,S1 T3 EC,range+persistence,20,0,190,20,False,20,20,False,True
+S1,S1 T3 EC,range+persistence,20,0,5343,535,False,535,535,False,True
+S1,S1 T3 EC,range+persistence,20,0,380,39,False,39,39,False,True
+S1,S1 T3 EC,range+persistence,20,0,1020,103,False,103,103,False,True
+S1,S1 T3 EC,range+persistence,20,0,1381,139,False,139,139,False,True
+S1,S1 T3 EC,range+persistence,20,0,3272,328,False,328,328,False,True
+S1,S1 T3 EC,range+persistence,20,0,10,2,True,0,0,False,False
+S1,S1 T3 EC,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T3 EC,range+persistence,20,0,30,4,True,2,2,False,True
+S1,S1 T3 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,range+persistence,20,0,79,9,True,6,6,False,True
+S1,S1 T3 EC,range+persistence,20,0,10,2,True,0,0,False,False
+S1,S1 T3 EC,range+persistence,20,0,30,4,True,2,2,False,True
+S1,S1 T3 EC,range+persistence,20,0,10,2,False,2,2,False,False
+S1,S1 T3 EC,range+persistence,20,0,10,2,False,2,2,False,False
+S1,S1 T3 EC,range+persistence,20,0,10,2,False,2,2,False,False
+S1,S1 T3 EC,range+persistence,20,0,20,3,False,3,3,False,True
+S1,S1 T3 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,range+persistence,20,0,30,4,False,4,4,False,True
+S1,S1 T3 EC,range+persistence+bound,20,0,10,2,True,0,0,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,30,4,True,2,2,False,True
+S1,S1 T3 EC,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,10,2,True,0,0,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,30,4,True,2,2,False,True
+S1,S1 T3 EC,range+persistence+bound,20,0,10,2,False,2,2,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,10,2,False,2,2,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,10,2,False,2,2,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,20,3,False,3,3,False,True
+S1,S1 T3 EC,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T3 EC,range+persistence+bound,20,0,30,4,False,4,4,False,True
+S1,S1 T4 pH,naive,0,0,9,2,True,2,2,False,False
+S1,S1 T4 pH,range+persistence,20,0,9,2,True,0,0,False,False
+S1,S1 T4 pH,range+persistence+bound,20,0,9,2,True,0,0,False,False
+S1,S1 T4 pH,naive,0,0,8,2,True,2,2,False,False
+S1,S1 T4 pH,range+persistence,20,0,8,2,True,0,0,False,False
+S1,S1 T4 pH,range+persistence+bound,20,0,8,2,True,0,0,False,False
+S1,S1 T4 EC,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T4 EC,naive,0,0,21,3,True,3,3,False,True
+S1,S1 T4 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T4 EC,naive,0,0,10,2,True,2,2,False,False
+S1,S1 T4 EC,naive,0,0,30,4,False,4,4,False,True
+S1,S1 T4 EC,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T4 EC,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T4 EC,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T4 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T4 EC,naive,0,0,10,2,True,2,2,False,False
+S1,S1 T4 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T4 EC,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T4 EC,naive,0,0,10,2,True,2,2,False,False
+S1,S1 T4 EC,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T4 EC,naive,0,0,10,2,False,2,2,False,False
+S1,S1 T4 EC,naive,0,0,0,1,False,1,1,False,False
+S1,S1 T4 EC,naive,0,0,0,1,True,1,1,False,False
+S1,S1 T4 EC,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T4 EC,range+persistence,20,0,21,3,True,1,1,False,True
+S1,S1 T4 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T4 EC,range+persistence,20,0,10,2,True,0,0,False,False
+S1,S1 T4 EC,range+persistence,20,0,30,4,False,3,3,False,True
+S1,S1 T4 EC,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T4 EC,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T4 EC,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T4 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T4 EC,range+persistence,20,0,10,2,True,0,0,False,False
+S1,S1 T4 EC,range+persistence,20,0,0,1,False,0,0,False,False
+S1,S1 T4 EC,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T4 EC,range+persistence,20,0,10,2,True,0,0,False,False
+S1,S1 T4 EC,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T4 EC,range+persistence,20,0,10,2,False,1,1,False,False
+S1,S1 T4 EC,range+persistence,20,0,0,1,False,1,1,False,False
+S1,S1 T4 EC,range+persistence,20,0,0,1,True,0,0,False,False
+S1,S1 T4 EC,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T4 EC,range+persistence+bound,20,0,21,3,True,1,1,False,True
+S1,S1 T4 EC,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T4 EC,range+persistence+bound,20,0,10,2,True,0,0,False,False
+S1,S1 T4 EC,range+persistence+bound,20,0,30,4,False,3,3,False,True
+S1,S1 T4 EC,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T4 EC,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T4 EC,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T4 EC,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T4 EC,range+persistence+bound,20,0,10,2,True,0,0,False,False
+S1,S1 T4 EC,range+persistence+bound,20,0,0,1,False,0,0,False,False
+S1,S1 T4 EC,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T4 EC,range+persistence+bound,20,0,10,2,True,0,0,False,False
+S1,S1 T4 EC,range+persistence+bound,20,0,0,1,True,0,0,False,False
+S1,S1 T4 EC,range+persistence+bound,20,0,10,2,False,1,1,False,False
+S1,S1 T4 EC,range+persistence+bound,20,0,0,1,False,1,1,False,False
+S1,S1 T4 EC,range+persistence+bound,20,0,0,1,True,0,0,False,False
