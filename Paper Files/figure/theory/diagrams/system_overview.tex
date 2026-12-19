@@ -1,13 +1,14 @@
 \input{preamble}
 \begin{document}
-\begin{tikzpicture}[font=\small,
-  blk/.style={rectangle, rounded corners=2pt, draw=gmuted, line width=0.6pt, fill=white, text width=22mm, minimum height=10mm, align=center, inner sep=2pt},
-  gate/.style={blk, text width=25mm, draw=gblue, fill=gblue!8},
+\begin{tikzpicture}[font=\normalsize,
+  blk/.style={rectangle, rounded corners=2pt, draw=gmuted, line width=0.6pt, fill=white, text width=25mm, minimum height=12mm, align=center, inner sep=2pt},
+  gate/.style={blk, text width=27mm, draw=gblue, fill=gblue!8, dashed},
   sup/.style={blk, draw=gorange, fill=gorange!10},
-  phys/.style={blk, text width=27mm, draw=gmuted, fill=black!6},
+  rep/.style={dashed},
+  phys/.style={blk, text width=31mm, draw=gmuted, fill=black!6},
   mcu/.style={blk, draw=gaqua!70!black, fill=gaqua!10},
-  note/.style={font=\footnotesize, text=gmuted, align=center, text width=34mm},
-  lab/.style={font=\footnotesize, text=gmuted},
+  note/.style={font=\small, text=gmuted, align=center, text width=36mm},
+  lab/.style={font=\small, text=gmuted},
   flow/.style={-{Stealth[length=2.2mm,width=1.6mm]}, line width=0.7pt, draw=gink},
   refuse/.style={-{Stealth[length=1.8mm,width=1.4mm]}, line width=0.6pt, dashed, draw=gmuted}]
 \node[phys] (sensor) at (-1.0,0) {Sensors: pH, EC, CO$_2$, air and water temperature};
@@ -18,11 +19,11 @@
 \node[gate] (range) at (7.0,0) {Range check};
 \node[gate] (bound) at (10.5,0) {Bound rejection};
 \node[gate] (cap) at (14.0,0) {Run cap $c$};
-\node[blk] (src) at (18.1,0) {Last accepted reading};
+\node[blk, dashed] (src) at (18.1,0) {Last accepted reading, valid through age $A$};
 \node[sup] (rule) at (18.1,-6.0) {Threshold rule, executable direction};
-\node[sup] (pers) at (14.0,-6.0) {Persistence $P$};
+\node[sup, rep] (pers) at (14.0,-6.0) {Persistence $P$};
 \node[sup] (cool) at (10.5,-6.0) {Cooldown $L$};
-\node[sup] (bud) at (7.0,-6.0) {Dose budget\\$B$ per $W$};
+\node[sup, rep] (bud) at (7.0,-6.0) {Dose budget\\$B$ per $W$};
 \draw[flow] (plant) -- node[left, lab] {measured} (sensor);
 \draw[flow] (act) -- node[left, lab] {dose} (plant);
 \draw[flow] (sensor) -- (nano);
@@ -31,12 +32,12 @@
 \draw[flow] (range) -- (bound);
 \draw[flow] (bound) -- (cap);
 \draw[flow] (cap) -- node[above=1pt, lab, text=gink] {accept} (src);
-\draw[flow] (src) -- node[right, lab, text=gink] {$y_{\sigma[k]}$} (rule);
+\draw[flow] (src) -- node[right, lab, text=gink, pos=0.3] {$y_{\sigma[k]}$} node[left, lab, pos=0.62, align=right] {older than $A$:\\no demand} (rule);
 \draw[flow] (rule) -- node[above, lab, text=gink] {$d_k$} (pers);
 \draw[flow] (pers) -- (cool);
 \draw[flow] (cool) -- (bud);
 \draw[flow] (bud) -- (mega);
-\node[lab, text=gink, anchor=south] at (4.4,-5.98) {command};
+\node[lab, text=gink, anchor=south] at (4.55,-5.75) {command};
 \draw[flow] (mega) -- (act);
 \node[note, below=1mm of range] (n1) {stops out-of-range\\no healthy loss};
 \node[note, below=1mm of bound] (n2) {stops pinned at a bound\\no healthy loss};
@@ -54,10 +55,11 @@
 \node[draw=gorange, dashed, rounded corners=3pt, inner xsep=4pt, inner ysep=6pt, fit=(rule)(bud)(m1)(m3)] (sbox) {};
 \node[draw=gaqua!70!black, rounded corners=4pt, line width=0.8pt, inner xsep=9pt, inner ysep=18pt, fit=(gbox)(sbox)(src)(rule)] (pi) {};
 \end{scope}
-\node[blk, dashed, text width=34mm] (log) at ($(pi.north)+(0,1.25)$) {ThingSpeak log\\about every 16 s};
+\node[blk, text width=34mm] (log) at ($(pi.north)+(0,1.25)$) {ThingSpeak log\\about every 16 s};
 \draw[flow, dashed] (pi.north) -- node[right, lab] {upload} (log);
-\node[font=\small\bfseries, text=gblue, anchor=south west] at (gbox.north west) {Gate};
-\node[font=\small\bfseries, text=gorange, anchor=north west] at (sbox.south west) {Supervisor};
-\node[font=\small\bfseries, text=gaqua!60!black, anchor=north east] at (pi.south east) {Raspberry Pi 4 Model B: controller};
+\node[font=\normalsize\bfseries, text=gblue, anchor=south west] at (gbox.north west) {Gate: accepts a reading};
+\node[font=\normalsize\bfseries, text=gorange, anchor=north west] at (sbox.south west) {Supervisor: authorizes a dose};
+\node[font=\normalsize\bfseries, text=gaqua!60!black, anchor=north east] at (pi.south east) {Raspberry Pi 4 Model B: controller};
+\node[lab, anchor=north west, text=gink] at ($(act.south west)+(0,-1.15)$) {Solid border: installed in our system (the cooldown for pH and EC). Dashed border: evaluated by replay on its log.};
 \end{tikzpicture}
 \end{document}

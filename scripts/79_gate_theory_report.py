@@ -78,7 +78,7 @@ def frontier_figure(e3):
         ax.set_yscale("log")
         ax.set_xlim(1e-5, 1)
         ax.set_title(title, loc="left")
-        ax.set_xlabel("Healthy readings refused (fraction)")
+        ax.set_xlabel("Unflagged readings refused (fraction)")
         ax.legend(frameon=False, fontsize=8)
         clean_axes(ax)
     axes[0].set_ylabel("Run cap: longest accepted\nunchanged reading (s)")
@@ -171,8 +171,10 @@ def tables(e1, e2, e3, price, e5, bound):
     name = lambda c: (c.replace("S0 ", "Our system ").replace("CO2", "CO\\textsubscript{2}").replace("S1 ", "Chamber ").replace("S2 ", "Greenhouse ")  # noqa: E731
                       .replace("Air_Temp", "air temp.").replace("Water_Temp", "water temp."))
     t = e1.assign(cell=e1.cell.map(name), arm=e1.arm.map(
-        {"naive": "Naive", "range+persistence": "Range check + persistence"}).fillna(e1.arm))
-    latex(t[t.arm != "range+persistence+bound"], "command_bound",
+        {"naive": "Naive", "range+persistence": "Range check + persistence",
+         "range+persistence+bound": "Same + bound rejection"}))
+    assert t.arm.notna().all()
+    latex(t, "command_bound",
           {"cell": ("Channel", "{}"), "arm": ("Arm", "{}"), "episodes": ("Episodes", "{:d}"),
            "commands": ("Commands", "{:d}"), "bound": ("Bound", "{:d}"),
            "duration_max_s": ("Longest (s)", "{:.0f}")})
@@ -180,10 +182,13 @@ def tables(e1, e2, e3, price, e5, bound):
                                               max_run=("max_run", "first")).reset_index()
     p = price.merge(runs, on="cell").merge(e2[["cell", "share_of_samples_in_long_episodes"]], on="cell", how="left")
     p["cell"] = p.cell.map(name)
+    for minutes in (1, 5, 30):  # a horizon shorter than the sampling step cannot be resolved
+        column = f"loss_cap_{minutes}min"
+        p[column] = [f"{v:.3f}" if 60 * minutes >= step else "--" for v, step in zip(p[column], p.step_s)]
     latex(p, "price_of_liveness",
           {"cell": ("Channel", "{}"), "step_s": ("Step (s)", "{:.0f}"), "p99_run": ("99th pct. run", "{:.0f}"),
-           "max_run": ("Longest run", "{:d}"), "loss_cap_1min": ("1 min", "{:.3f}"),
-           "loss_cap_5min": ("5 min", "{:.3f}"), "loss_cap_30min": ("30 min", "{:.3f}")})
+           "max_run": ("Longest run", "{:d}"), "loss_cap_1min": ("1 min", "{:>}"),
+           "loss_cap_5min": ("5 min", "{:>}"), "loss_cap_30min": ("30 min", "{:>}")})
     h = e5[e5.horizon_min == 30].copy()
     h["cell"] = "Line " + h.line.astype(str) + " " + h.trial
     h["regime"] = h.regime.map({"below identifiability ratio": "Below 0.6", "identifiable in principle": "0.6 to 1",

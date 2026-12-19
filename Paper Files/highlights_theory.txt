@@ -1,5 +1,5 @@
 - A closed-form bound gives the commands any fault episode can trigger
-- Persistence removes only fault-initiated episodes shorter than itself
-- A stuck reading cannot be told from a flat healthy record on one channel
-- Sensor resolution relative to signal movement sets the price of liveness
-- Two of five hypotheses fixed in advance were rejected and are reported
+- A held reading can still authorize a dose after the gate refuses repeats
+- No dose from a newly frozen reading if hold time is below the persistence
+- Sensor resolution relative to signal movement sets the price of the rule
+- Two of eight hypotheses fixed in advance were rejected and are reported

@@ -1,0 +1,37 @@
+\input{preamble}
+\begin{document}
+\begin{tikzpicture}[font=\small, x=0.95cm, y=1cm, lab/.style={font=\footnotesize, text=gmuted}]
+\newcommand{\holdpanel}[6]{% yshift, title, accepted repeats after tau, age in samples, verdict, command x or -1
+\begin{scope}[yshift=#1cm]
+  \node[anchor=west, font=\small\bfseries] at (-0.6,2.35) {#2};
+  \draw[lab, ->] (-0.3,0) -- (11.6,0) node[right] {$t$};
+  \fill[gaqua!15] (-0.3,1.45) rectangle (11.3,1.95);
+  \node[lab, anchor=west] at (9.2,2.1) {setpoint band};
+  % healthy readings before the freeze, inside the band
+  \foreach \x/\y in {0/1.75,1/1.6} \fill[gink] (\x,\y) circle (1.8pt);
+  % onset: last healthy reading, below the band
+  \fill[gink] (2,0.95) circle (1.8pt);
+  \foreach \x in {3,...,10} {
+    \pgfmathparse{\x-2 <= #3 ? 1 : 0}
+    \ifnum\pgfmathresult=1 \fill[gink] (\x,0.95) circle (1.8pt); \else \draw[gink] (\x,0.95) circle (1.8pt); \fi}
+  \draw[gmuted, densely dotted] (2,0) -- (2,0.85);
+  \node[lab] at (2,-0.25) {$t_\tau$};
+  % source validity bar
+  \pgfmathsetmacro{\tend}{2+#3+#4}
+  \fill[gblue!45] (2,0.38) rectangle (\tend,0.6);
+  \pgfmathsetmacro{\tlab}{max(\tend,4)+0.15}
+  \node[lab, anchor=west, text=gblue] at (\tlab,0.49) {source valid for the hold time $(c-1)\Delta + A$, until $t_{\text{end}}$};
+  % persistence marker
+  \draw[gorange, line width=0.8pt, densely dashed] (4,-0.05) -- (4,1.3);
+  \node[lab, text=gorange, anchor=south] at (4,1.28) {$t_\tau + P$};
+  \ifnum#6>0 \draw[line width=1.4pt, gorange] (#6,0) -- (#6,0.3); \node[lab, text=gorange, anchor=west] at (#6+0.05,0.12) {}; \fi
+  \node[font=\footnotesize, anchor=west] at (5.6,1.2) {#5};
+\end{scope}}
+\holdpanel{0}{(a) Hold time shorter than the persistence: $c = 1$, $A = \Delta$}{0}{1}{No command during the freeze.}{-1}
+\holdpanel{-3.4}{(b) Hold time not shorter than the persistence: $c = 2$, $A = 4\Delta$}{1}{4}{The held value authorizes a dose.}{4}
+\fill[gink] (0,-4.35) circle (1.8pt); \node[lab, anchor=west, text=gink] at (0.15,-4.35) {accepted};
+\draw[gink] (2.2,-4.35) circle (1.8pt); \node[lab, anchor=west, text=gink] at (2.35,-4.35) {refused repeat};
+\draw[line width=1.4pt, gorange] (5.2,-4.5) -- (5.2,-4.2); \node[lab, anchor=west, text=gink] at (5.3,-4.35) {command};
+\node[lab, anchor=west, text=gink] at (7.0,-4.35) {The sensor is frozen after $t_\tau$, and $P = 2\Delta$.};
+\end{tikzpicture}
+\end{document}

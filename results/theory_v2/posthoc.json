@@ -1,0 +1,438 @@
+{
+  "note": "numbers derived from results/theory_v2 and results/theory for the manuscript",
+  "h2_by_site": {
+    "S0": {
+      "rule_cases": 1971,
+      "rule_violations": 0,
+      "norule_cases": 8907,
+      "norule_with_commands": 6574
+    },
+    "S1": {
+      "rule_cases": 14388,
+      "rule_violations": 0,
+      "norule_cases": 107994,
+      "norule_with_commands": 107676
+    }
+  },
+  "h3_improved_cells": [
+    "S0 Air_Temp",
+    "S1 T1 pH",
+    "S1 T2 pH",
+    "S1 T2 EC",
+    "S1 T3 EC",
+    "S1 T4 pH",
+    "S1 T4 EC"
+  ],
+  "freeze_segments": {
+    "demand": 4992,
+    "uniform": 11100
+  },
+  "frontier_max_deterministic_minus_randomized": 0.42409999999999926,
+  "frontier_max_cap_minus_deterministic": 8.8944,
+  "frontier_max_cap_minus_randomized": 8.9324,
+  "rolling_pairs_within_0.05": 309,
+  "rolling_pairs": 336,
+  "t3_ec_episodes": [
+    {
+      "arm": "naive",
+      "kind": "demand_already_active",
+      "episodes": 40,
+      "samples": 1231,
+      "commands": 1231
+    },
+    {
+      "arm": "naive",
+      "kind": "initiated_longer",
+      "episodes": 26,
+      "samples": 3772,
+      "commands": 3772
+    },
+    {
+      "arm": "range+persistence",
+      "kind": "demand_already_active",
+      "episodes": 40,
+      "samples": 1231,
+      "commands": 1226
+    },
+    {
+      "arm": "range+persistence",
+      "kind": "initiated_longer",
+      "episodes": 12,
+      "samples": 3753,
+      "commands": 3727
+    },
+    {
+      "arm": "range+persistence",
+      "kind": "initiated_shorter_than_P",
+      "episodes": 14,
+      "samples": 19,
+      "commands": 0
+    },
+    {
+      "arm": "range+persistence+bound",
+      "kind": "demand_already_active",
+      "episodes": 34,
+      "samples": 67,
+      "commands": 62
+    },
+    {
+      "arm": "range+persistence+bound",
+      "kind": "initiated_longer",
+      "episodes": 6,
+      "samples": 20,
+      "commands": 8
+    },
+    {
+      "arm": "range+persistence+bound",
+      "kind": "initiated_shorter_than_P",
+      "episodes": 14,
+      "samples": 19,
+      "commands": 0
+    }
+  ],
+  "s0_sampling": {
+    "samples": 121244.0,
+    "elapsed_days": 29.4493,
+    "interval_median": 16.0,
+    "interval_p95": 19.0,
+    "gaps_over_max_gap": 194.0,
+    "time_in_gaps_share": 0.231237,
+    "longest_gap_s": 32295.0,
+    "slots_at_median_interval": 159026.0
+  },
+  "s1_naive_equals_logged": {
+    "EC": {
+      "min": 0.999996,
+      "max": 1.0
+    },
+    "pH": {
+      "min": 0.565196,
+      "max": 0.993696
+    }
+  },
+  "timing": [
+    {
+      "hold": 0,
+      "site": "S0",
+      "rule_cases": 600,
+      "rule_violations": 0.0,
+      "norule_cases": 0,
+      "norule_with_commands": 0.0
+    },
+    {
+      "hold": 0,
+      "site": "S1",
+      "rule_cases": 4992,
+      "rule_violations": 0.0,
+      "norule_cases": 0,
+      "norule_with_commands": 0.0
+    },
+    {
+      "hold": 1,
+      "site": "S0",
+      "rule_cases": 981,
+      "rule_violations": 0.0,
+      "norule_cases": 0,
+      "norule_with_commands": 0.0
+    },
+    {
+      "hold": 1,
+      "site": "S1",
+      "rule_cases": 9276,
+      "rule_violations": 0.0,
+      "norule_cases": 6,
+      "norule_with_commands": 6.0
+    },
+    {
+      "hold": 2,
+      "site": "S0",
+      "rule_cases": 390,
+      "rule_violations": 0.0,
+      "norule_cases": 909,
+      "norule_with_commands": 324.0
+    },
+    {
+      "hold": 2,
+      "site": "S1",
+      "rule_cases": 120,
+      "rule_violations": 0.0,
+      "norule_cases": 13431,
+      "norule_with_commands": 13149.0
+    },
+    {
+      "hold": 3,
+      "site": "S0",
+      "rule_cases": 0,
+      "rule_violations": 0.0,
+      "norule_cases": 1218,
+      "norule_with_commands": 840.0
+    },
+    {
+      "hold": 3,
+      "site": "S1",
+      "rule_cases": 0,
+      "rule_violations": 0.0,
+      "norule_cases": 13374,
+      "norule_with_commands": 13338.0
+    },
+    {
+      "hold": 4,
+      "site": "S0",
+      "rule_cases": 0,
+      "rule_violations": 0.0,
+      "norule_cases": 1182,
+      "norule_with_commands": 855.0
+    },
+    {
+      "hold": 4,
+      "site": "S1",
+      "rule_cases": 0,
+      "rule_violations": 0.0,
+      "norule_cases": 13203,
+      "norule_with_commands": 13203.0
+    },
+    {
+      "hold": 5,
+      "site": "S0",
+      "rule_cases": 0,
+      "rule_violations": 0.0,
+      "norule_cases": 5598,
+      "norule_with_commands": 4555.0
+    },
+    {
+      "hold": 5,
+      "site": "S1",
+      "rule_cases": 0,
+      "rule_violations": 0.0,
+      "norule_cases": 67980,
+      "norule_with_commands": 67980.0
+    }
+  ],
+  "freeze": [
+    {
+      "group": "S0 pH",
+      "policy": "timers",
+      "segments": 150,
+      "reference_per_freeze": 3.68,
+      "extra_per_freeze": 0.62,
+      "missed_per_freeze": 0.4,
+      "service_lost_without_fault": 0.0
+    },
+    {
+      "group": "S0 pH",
+      "policy": "cap2_age0",
+      "segments": 150,
+      "reference_per_freeze": 3.68,
+      "extra_per_freeze": 0.8133,
+      "missed_per_freeze": 3.5333,
+      "service_lost_without_fault": 0.6633
+    },
+    {
+      "group": "S0 pH",
+      "policy": "cap4_age4",
+      "segments": 150,
+      "reference_per_freeze": 3.68,
+      "extra_per_freeze": 0.84,
+      "missed_per_freeze": 3.5,
+      "service_lost_without_fault": 0.1809
+    },
+    {
+      "group": "S0 pH",
+      "policy": "vcap0.99_age0",
+      "segments": 150,
+      "reference_per_freeze": 3.68,
+      "extra_per_freeze": 0.84,
+      "missed_per_freeze": 3.5,
+      "service_lost_without_fault": 0.1683
+    },
+    {
+      "group": "S0 pH",
+      "policy": "interlock15",
+      "segments": 150,
+      "reference_per_freeze": 3.68,
+      "extra_per_freeze": 0.62,
+      "missed_per_freeze": 0.4,
+      "service_lost_without_fault": 0.0
+    },
+    {
+      "group": "S0 EC",
+      "policy": "timers",
+      "segments": 150,
+      "reference_per_freeze": 4.0067,
+      "extra_per_freeze": 0.0,
+      "missed_per_freeze": 0.0,
+      "service_lost_without_fault": 0.0
+    },
+    {
+      "group": "S0 EC",
+      "policy": "cap2_age0",
+      "segments": 150,
+      "reference_per_freeze": 4.0067,
+      "extra_per_freeze": 1.0,
+      "missed_per_freeze": 4.0067,
+      "service_lost_without_fault": 0.4696
+    },
+    {
+      "group": "S0 EC",
+      "policy": "cap4_age4",
+      "segments": 150,
+      "reference_per_freeze": 4.0067,
+      "extra_per_freeze": 1.0067,
+      "missed_per_freeze": 4.0067,
+      "service_lost_without_fault": 0.0
+    },
+    {
+      "group": "S0 EC",
+      "policy": "vcap0.99_age0",
+      "segments": 150,
+      "reference_per_freeze": 4.0067,
+      "extra_per_freeze": 1.0067,
+      "missed_per_freeze": 4.0067,
+      "service_lost_without_fault": 0.0
+    },
+    {
+      "group": "S0 EC",
+      "policy": "interlock15",
+      "segments": 150,
+      "reference_per_freeze": 4.0067,
+      "extra_per_freeze": 0.0,
+      "missed_per_freeze": 0.0,
+      "service_lost_without_fault": 0.0
+    },
+    {
+      "group": "S0 CO2",
+      "policy": "timers",
+      "segments": 150,
+      "reference_per_freeze": 1.0533,
+      "extra_per_freeze": 2.78,
+      "missed_per_freeze": 0.5733,
+      "service_lost_without_fault": 0.0
+    },
+    {
+      "group": "S0 CO2",
+      "policy": "cap2_age0",
+      "segments": 150,
+      "reference_per_freeze": 1.0533,
+      "extra_per_freeze": 0.1,
+      "missed_per_freeze": 0.8467,
+      "service_lost_without_fault": 0.0695
+    },
+    {
+      "group": "S0 CO2",
+      "policy": "cap4_age4",
+      "segments": 150,
+      "reference_per_freeze": 1.0533,
+      "extra_per_freeze": 0.6733,
+      "missed_per_freeze": 0.8133,
+      "service_lost_without_fault": 0.0
+    },
+    {
+      "group": "S0 CO2",
+      "policy": "vcap0.99_age0",
+      "segments": 150,
+      "reference_per_freeze": 1.0533,
+      "extra_per_freeze": 0.04,
+      "missed_per_freeze": 0.8667,
+      "service_lost_without_fault": 0.1985
+    },
+    {
+      "group": "S0 CO2",
+      "policy": "interlock15",
+      "segments": 150,
+      "reference_per_freeze": 1.0533,
+      "extra_per_freeze": 2.78,
+      "missed_per_freeze": 0.5733,
+      "service_lost_without_fault": 0.0
+    },
+    {
+      "group": "S0 Water_Temp",
+      "policy": "timers",
+      "segments": 150,
+      "reference_per_freeze": 4.0,
+      "extra_per_freeze": 0.0,
+      "missed_per_freeze": 0.0,
+      "service_lost_without_fault": 0.0
+    },
+    {
+      "group": "S0 Water_Temp",
+      "policy": "cap2_age0",
+      "segments": 150,
+      "reference_per_freeze": 4.0,
+      "extra_per_freeze": 0.4933,
+      "missed_per_freeze": 3.88,
+      "service_lost_without_fault": 0.8829
+    },
+    {
+      "group": "S0 Water_Temp",
+      "policy": "cap4_age4",
+      "segments": 150,
+      "reference_per_freeze": 4.0,
+      "extra_per_freeze": 0.98,
+      "missed_per_freeze": 3.9867,
+      "service_lost_without_fault": 0.8086
+    },
+    {
+      "group": "S0 Water_Temp",
+      "policy": "vcap0.99_age0",
+      "segments": 150,
+      "reference_per_freeze": 4.0,
+      "extra_per_freeze": 0.8667,
+      "missed_per_freeze": 2.5467,
+      "service_lost_without_fault": 0.3854
+    },
+    {
+      "group": "S0 Water_Temp",
+      "policy": "interlock15",
+      "segments": 150,
+      "reference_per_freeze": 4.0,
+      "extra_per_freeze": 0.0,
+      "missed_per_freeze": 0.0,
+      "service_lost_without_fault": 0.0
+    },
+    {
+      "group": "S1 EC",
+      "policy": "timers",
+      "segments": 2276,
+      "reference_per_freeze": 49.1705,
+      "extra_per_freeze": 132.2935,
+      "missed_per_freeze": 0.0,
+      "service_lost_without_fault": 0.0
+    },
+    {
+      "group": "S1 EC",
+      "policy": "cap2_age0",
+      "segments": 2276,
+      "reference_per_freeze": 49.1705,
+      "extra_per_freeze": 0.0092,
+      "missed_per_freeze": 48.3115,
+      "service_lost_without_fault": 0.5554
+    },
+    {
+      "group": "S1 EC",
+      "policy": "cap4_age4",
+      "segments": 2276,
+      "reference_per_freeze": 49.1705,
+      "extra_per_freeze": 4.3133,
+      "missed_per_freeze": 46.5053,
+      "service_lost_without_fault": 0.3218
+    },
+    {
+      "group": "S1 EC",
+      "policy": "vcap0.99_age0",
+      "segments": 2276,
+      "reference_per_freeze": 49.1705,
+      "extra_per_freeze": 10.525,
+      "missed_per_freeze": 40.1147,
+      "service_lost_without_fault": 0.0745
+    },
+    {
+      "group": "S1 EC",
+      "policy": "interlock15",
+      "segments": 2276,
+      "reference_per_freeze": 49.1705,
+      "extra_per_freeze": 10.8954,
+      "missed_per_freeze": 44.6384,
+      "service_lost_without_fault": 0.2202
+    }
+  ]
+}

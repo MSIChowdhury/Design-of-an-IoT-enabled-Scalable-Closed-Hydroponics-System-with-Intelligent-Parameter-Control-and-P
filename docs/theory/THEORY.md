@@ -145,3 +145,14 @@ They concern commands, not delivered volume or crop effect. Proposition 3
 assumes stationary healthy readings and a stuck-at-last-value fault with an
 onset independent of the signal. Faults that drift or add bias inside the
 normal range are outside every statement here.
+
+## Additions after review (2026-12-19)
+
+The manuscript `Paper Files/main_theory.tex` now holds the current statements.
+Changes against this note: the gate (accepts a reading) is separated from the
+supervisor (authorizes a dose from the last accepted reading, valid through a
+maximum age A); a hold-time proposition and the timing rule (c - 1) * step + A < P
+were added; the frontier proposition is stated for randomized run-length gates,
+with the deterministic case as a 0-1 knapsack; the gate class is restricted to
+run-length gates; the persistence corollary is a bound, not an equality; the
+excitation results moved to an appendix as exploratory. See `RESULTS_V2.md`.
