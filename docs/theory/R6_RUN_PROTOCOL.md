@@ -61,6 +61,10 @@ be overwritten. The untracked `data/Actual/`, `Au25Contingency.pdf`, and private
    completed request block), gap sets and retained-count staircases as CSV/JSON.
    No rendering libraries or graphical outputs. Specify axes, panels, units,
    captions, conditions and provenance in a separate figure-instructions file.
+   The design-value grid is `p=0..8,q=1..50,a=0..80`; the age-zero gap table uses
+   `p in {0,1,2,4,8}`, `q in {1,2,4,8,38}`, gaps `0..50`. Count staircases use
+   `n=0..120` for `(p,q,D,B)=(2,1,5,3),(2,1,5,2),(2,38,190,3)`. These are
+   evaluations of proved formulas, not sampled proportions of feasible plans.
 7. **Existing-data assumption coverage.** Describe the sampling intervals of
    the existing NFT/chamber records and available greenhouse timestamps. Audit
    original order, duplicates and gaps separately from sorted analysis. Report
