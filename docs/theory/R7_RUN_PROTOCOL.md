@@ -32,7 +32,7 @@ independent preregistration or untouched empirical validation.
    reference-subset and freeze-exposure constraints. For `p>=1`, finite horizon
    only, independently establish the proposed formula with
    `r=max(1,1+floor((a-p)/q))`, `h=ceil((a+2)/q)`, and
-   `m=max(ceil(D/q),B+rho)`, enlarged to include `h`. For `0<B<ceil(D/q)`, the
+   `m=max(ceil(D/q),B+rho,h)`. For `0<B<ceil(D/q)`, the
    candidate is `min(n,B)` when `B<r`, otherwise
    `B*floor(n/m)+min(n mod m,B)`. Handle zero budget, empty horizon and vacuous
    budget separately. Establish an explicit witness; report post-horizon
