@@ -255,6 +255,7 @@ Answering these in the text, even with "not computed", closes several rows. Full
 | 2026-12-20 | Claude Code session (review coordinator) | — | Ran the five-seat panel on r5, verified fact V3 in the repository, ran the suggested-reference check, wrote this file. No manuscript, code, data or result changed. | File assembled from the five reports; appendices are verbatim copies | see `AGENTS.md` change log |
 | 2026-12-20 | Codex r6 computation team | T01-T02, T05-T19, T21; F-A-F-F | Implemented finite-age synthesis/age repair and saved proofs, bounded exhaustive checks, existing-data assumption coverage, prior-evidence reconciliation, source audits and numerical figure inputs. Corrected one new chamber source anchor in a separate export. All manuscript/figure work remains pending by instruction. | 108 tests; zero mismatches in full grid; 409 protected files byte-identical; no graphical outputs. Counts/limits in R6_RESULTS.md, commands in R6_RUN_LOG.md | af16ce4 protocol; b90f61e source; 53f90b3 provenance correction; result release recorded in AGENTS.md |
 | 2026-12-20 | Claude Code session (manuscript r6) | T01-T19, T21-T22; F-A-F-F | Rewrote `main_theory.tex` around the finite-age results (p>=0, two terminal contracts, Corollary 2, finite-age WindowGate), added four generated analytical figures, a verification table, the sampling audit and a design procedure, added nine references, and updated the supplement opening, highlights, cover letter and README. Mirrored everything in the Literati project, including the image files. No experiment, replay or analysis was run; figures read only `results/isa_panel_r6/analytical/`. Failed criteria (67/84, 0/8) kept. | Docker LaTeX: author and blinded 30 pages, supplement 30, no overfull boxes or undefined references; abstract 124 words; all pages viewed as contact sheets; Literati compiles main, blinded and supplement | tag `isa-finite-age-r6` |
+| 2026-12-20 | Codex r7 computation team | R7-01–R7-12 below | Completed the updated review's mathematical/software follow-up and saved all values, negative clock-sensitivity findings and future manuscript/figure instructions. No paper, graphic, declaration or Literati edit. | 682,500 retention cells; 3,480,750 schedules per contract; 312 independent MILP cases; zero mathematical/solver disagreements. 171 tests, lint and 469-file integrity pass. See R7_RESULTS.md for limits. | b207ffa protocol; 23a7794 endpoints; d0dc637 retention; aae917a controller source; result release in AGENTS.md |
 
 ---
 
@@ -1594,3 +1595,73 @@ That a *request schedule* is the right object. The paper states that a request i
 **Not checked:** the supplement's propositions and tables in detail, the bibliography, the tests (not run), the blinded PDF, and prior-art claims. Risk to note: my hand check of Prop. 1 is not a substitute for the lemma-level proof asked for in M5.
 
 Source for the venue norm: https://www.isa.org/standards-and-publications/isa-publications/isa-transactions/contributing-to-isa-transactions
+
+---
+
+## 16. Updated r6 evaluation and r7 computational response
+
+**Date: 2026-12-20.** The author supplied an updated evaluation of the 30-page
+`isa-finite-age-r6` manuscript. It describes three simulated reviewers, all
+recommending major revision, and reports independent numerical checks. This is
+not an actual journal decision. The supplied PDF/script links pointed outside
+the accessible workspace; this record is based on the pasted evaluation.
+
+The author then authorized all needed computational work but prohibited
+manuscript and plot/figure changes. The r7 package is complete as supporting
+research. Rows requiring manuscript changes remain **partly done**, consistent
+with this tracker's definition of done. Earlier review appendices and statuses
+remain historical records and are not rewritten to imply that r7 is integrated.
+
+| ID | Updated-review concern | Status | Supporting work / remaining action |
+|---|---|---|---|
+| R7-01 | Practical relevance and a consequential design decision | partly done | Independent controller cases show precise age repair, irreparable schedules, terminal obligations and interface differences. Recorded-clock sensitivity is negative. A matching mandatory deployed interface and physical benefit remain unestablished. |
+| R7-02 | Definition 5 conflates guaranteed and pointwise service | partly done | Correct minimax definition, proof and adaptive-history counterexample saved in R7_RETENTION_THEORY.md and R7_ALGORITHM_AND_AGE.md; manuscript definition unchanged. |
+| R7-03 | Positive-age adjacent-gap claim overgeneralized | partly done | Proved exactness for 0<=a<=p with shortened witness; 614,250 checked cases per contract agree. Future proposition/text correction recorded. |
+| R7-04 | WindowGate quadratic bound and compact output | partly done | Expected O(N+K²) proof and implementation-docstring correction complete; terminal input/output instructions saved. Paper pseudocode and proposition still pending. |
+| R7-05 | Maximum-age endpoint coverage | partly done | Full a=0..16 sweep and every finite ceiling/successor checked. Counts 13,141/14,541 and 127/498 above seven reproduce the review. Verification table pending. |
+| R7-06 | Finite-age retention extension | partly done | Complete constructive minimax proof and implementation; 682,500 cells agree. Finite-horizon caveat is material: all 25,606 terminal-suffix cells leave pending requests. Human proof review and paper integration pending. |
+| R7-07 | General constraint solver comparison | partly done | Independent Boolean MILP, 312/312 resolved with zero disagreement, saved timing/size diagnostics. Scoped to one encoding and tested families; paper presentation pending. |
+| R7-08 | T3 policy attribution and held-source denominator | partly done | Frozen numbers reconciled in R7_CORRECTION_LEDGER.md. 259 plain bound rejection versus 242 with A=0; 60.4% denominator116,901 versus61.8% denominator114,250. Main text unchanged. |
+| R7-09 | Figures, integer age, cost trend and 640 s rounding | partly done | Exact corrections and figure plans with data paths saved. No new or altered graphics, captions or manuscript text. |
+| R7-10 | Source-age repair overpromised | partly done | Distinguish finite/unbounded maximum age from impossible-at-all-ages cases; fixed design examples and instructions saved. Manuscript design procedure unchanged. |
+| R7-11 | Bibliography and research-related AI disclosure | partly done | Local entries already print2024 and LaTeX ampersand correctly; remote rendering uninspected. Current policy and truthful disclosure requirements saved. No bibliography/declaration edit or author-verification claim. |
+| R7-12 | Author-only submission details | needs author decision | Remain blank on the author's explicit instruction; funding, CRediT, competing interests and approvals cannot be inferred. No submission occurred. |
+
+Primary records: `R7_RESULTS.md`, `R7_RUN_LOG.md`, `R7_CORRECTION_LEDGER.md`,
+`R7_FIGURE_INSTRUCTIONS.md`, `R7_LITERATURE_AND_CLAIMS.md`, and
+`results/isa_review_r7/`. The paper remains revision r6.
+
+## 17. Record of the supplied updated review
+
+This is a condensed record of the pasted evaluation, not a transcription of its
+inaccessible eight-page PDF or checking script. It reported stronger rigor and
+novelty, with practical relevance as the principal desk-rejection risk. Its
+scores were explicitly editorial judgments rather than acceptance probabilities.
+
+The substantive recommendations were:
+
+1. Preserve the exact finite-age block theorem, universal boundary, constructive
+   intervals, terminal contracts, forced bursts, maximum age and zero-persistence
+   results.
+2. Correct the guaranteed-service quantifier and the positive-age gap claim.
+3. Strengthen WindowGate's complexity to expected quadratic time and align the
+   pseudocode with compact interval output and explicit terminal input.
+4. Extend maximum-age verification beyond seven and test actual endpoints.
+5. Demonstrate controller-design consequences, recorded-time sensitivity,
+   interface placement and comparison with a general constraint solver.
+6. Correct the T3 policy attribution and the exploratory held-source percentage
+   denominators.
+7. Investigate the proposed finite-age retention formula, which the reviewer
+   reported checking in682,500 combinations without disagreement. Numerical
+   agreement alone was expressly not offered as proof.
+8. Correct tick/expiry wording, placement-cost growth wording, rounded timing,
+   age-repair scope, bibliography formatting and declarations; retain ISA as
+   the preferred target after substantive revision.
+
+The reviewer reported the same earlier schedule/window counts plus3,480,750
+extended-age checks per contract, and finite maximum-age counts13,141/14,541
+with127/498 above seven. R7 independently reproduces those age counts and
+checks the proposed retention expression with separately implemented code.
+No assertion about the inaccessible script's independence, completeness or
+execution provenance is made. The new software evidence improves the package;
+it does not convert these simulated recommendations into journal approval.

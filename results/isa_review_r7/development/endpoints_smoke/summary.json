@@ -1,0 +1,111 @@
+{
+  "classifications": {
+    "finite": {
+      "total": 1134,
+      "finite": 189,
+      "impossible": 753,
+      "unbounded": 192,
+      "finite_above_seven": 0
+    },
+    "permanent": {
+      "total": 1134,
+      "finite": 327,
+      "impossible": 753,
+      "unbounded": 54,
+      "finite_above_seven": 0
+    }
+  },
+  "categories": {
+    "finite_extended_feasibility": {
+      "checks": 11340,
+      "mismatches": 0
+    },
+    "finite_extended_age_certificate": {
+      "checks": 11340,
+      "mismatches": 0
+    },
+    "finite_positive_age_gap_corollary": {
+      "checks": 2268,
+      "mismatches": 0
+    },
+    "permanent_extended_feasibility": {
+      "checks": 11340,
+      "mismatches": 0
+    },
+    "permanent_extended_age_certificate": {
+      "checks": 11340,
+      "mismatches": 0
+    },
+    "permanent_positive_age_gap_corollary": {
+      "checks": 2268,
+      "mismatches": 0
+    },
+    "finite_unbounded_sampled_boundary": {
+      "checks": 384,
+      "mismatches": 0
+    },
+    "permanent_unbounded_sampled_boundary": {
+      "checks": 108,
+      "mismatches": 0
+    },
+    "permanent_finite_ceiling_bound": {
+      "checks": 327,
+      "mismatches": 0
+    },
+    "permanent_endpoint_attainable": {
+      "checks": 327,
+      "mismatches": 0
+    },
+    "permanent_endpoint_successor_unattainable": {
+      "checks": 327,
+      "mismatches": 0
+    },
+    "permanent_endpoint_witness_exists": {
+      "checks": 327,
+      "mismatches": 0
+    },
+    "permanent_endpoint_witness_scalar": {
+      "checks": 327,
+      "mismatches": 0
+    },
+    "permanent_endpoint_witness_existing": {
+      "checks": 327,
+      "mismatches": 0
+    },
+    "finite_finite_ceiling_bound": {
+      "checks": 189,
+      "mismatches": 0
+    },
+    "finite_endpoint_attainable": {
+      "checks": 189,
+      "mismatches": 0
+    },
+    "finite_endpoint_successor_unattainable": {
+      "checks": 189,
+      "mismatches": 0
+    },
+    "finite_endpoint_witness_exists": {
+      "checks": 189,
+      "mismatches": 0
+    },
+    "finite_endpoint_witness_scalar": {
+      "checks": 189,
+      "mismatches": 0
+    },
+    "finite_endpoint_witness_existing": {
+      "checks": 189,
+      "mismatches": 0
+    },
+    "finite_impossible_sampled_boundary": {
+      "checks": 1506,
+      "mismatches": 0
+    },
+    "permanent_impossible_sampled_boundary": {
+      "checks": 1506,
+      "mismatches": 0
+    }
+  },
+  "mismatches": 0,
+  "elapsed_seconds": 0.12417278764769435,
+  "completed": true
+}

@@ -89,3 +89,5 @@ data/raw/multisite/pompeo/repo/
 
 # Local archive of the original project files; contains personal documents. Copy selected files out instead of tracking it.
 /Raw Files/
+# Full R7 verification grid is reproducible; compact summaries remain tracked.
+results/isa_review_r7/**/count_grid.csv.gz

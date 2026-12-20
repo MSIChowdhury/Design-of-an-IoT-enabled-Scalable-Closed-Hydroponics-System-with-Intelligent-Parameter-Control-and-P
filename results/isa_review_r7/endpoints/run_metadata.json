@@ -1,0 +1,25 @@
+{
+  "profile": "full",
+  "started_utc": "2026-12-20T23:42:01.867887+00:00",
+  "command": [
+    "/usr/local/bin/python",
+    "scripts/91_isa_r7_endpoints.py"
+  ],
+  "python": "3.11.17",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.41",
+  "package_versions": {
+    "numpy": "1.26.4",
+    "aasvr-hydroponics": "0.1.0"
+  },
+  "domain": "p=0..4,q=1..5,T=0..11,a=0..16",
+  "endpoint_scope": "each unique schedule per p,q,T,contract; finite max and max+1",
+  "git_commit": "23a7794d93b12fd377d0ca8bf7b3b7f1ed582a80",
+  "source_sha256": {
+    "scripts/91_isa_r7_endpoints.py": "a7fe35696eff43ba8f1afe9a0df1183321f94198f3ee3d75e4fa2260c4f22573",
+    "scripts/85_isa_panel_verification.py": "3145b8b8111cb00e33b4a6f5376e084e335de58d2c8045beabd6d29cffa1e73c",
+    "src/aasvr/finite_age_windows.py": "3483ee367e2b30501f2a979baa9df2b13e84a45798b9067bd90ed604bb8a43ae",
+    "src/aasvr/window_gate.py": "81c32adc736e38c3e4472d4795e28caa3af5bf4eab18a4b273a92490bb697de8",
+    "src/aasvr/reanalysis.py": "1664852a3c2e84c1868d7f2a2d03622b40c6088103ac3e2543430731eb9d98f9"
+  },
+  "evidence": "bounded software conformance, not physical validation or an unbounded proof"
+}

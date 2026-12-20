@@ -1,0 +1,40 @@
+{
+  "cells": 1792,
+  "categories": {
+    "oracle_scalar_crosscheck": {
+      "checks": 96,
+      "mismatches": 0
+    },
+    "retention_formula": {
+      "checks": 1792,
+      "mismatches": 0
+    },
+    "constructed_count": {
+      "checks": 1792,
+      "mismatches": 0
+    },
+    "witness_scalar_requests": {
+      "checks": 1792,
+      "mismatches": 0
+    },
+    "witness_reference_subset": {
+      "checks": 1792,
+      "mismatches": 0
+    },
+    "witness_freeze_budget": {
+      "checks": 1792,
+      "mismatches": 0
+    }
+  },
+  "mismatches": 0,
+  "branch_counts": {
+    "empty": 736,
+    "budget_nonbinding": 704,
+    "terminal_suffix": 75,
+    "periodic": 277
+  },
+  "terminal_suffix_cases_with_pending_requests": 75,
+  "enumerated_acceptance_words_across_horizons": 4064,
+  "elapsed_seconds": 0.0403966368176043,
+  "completed_utc": "2026-12-20T23:42:13.548817+00:00"
+}

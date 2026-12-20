@@ -1,0 +1,277 @@
+{
+  "created_utc": "2026-12-20T23:52:40.007821+00:00",
+  "files": [
+    {
+      "path": "results/isa_review_r7/README.md",
+      "bytes": 1948,
+      "sha256": "ef1afabafa535cdda29031b568fbaa0e80ded29f616cdfe50da5ac8c59b9948a",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/controller/design_cases.csv",
+      "bytes": 3139,
+      "sha256": "cfe05c9c80d6402a0e35d52e1b9de6e89abea9e2943e3a3647731690eafd4576",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/controller/design_traces.csv",
+      "bytes": 6836,
+      "sha256": "8378ff5274843de1c5ba83ddf5b67058d83ba8007f2eb90863ff79cddb937570",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/controller/manifest.json",
+      "bytes": 1374,
+      "sha256": "a215ceb9dbbcaf6f20178d8ae283313b100724918d322f73387b20e35266cee3",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/controller/solver_cases.json",
+      "bytes": 444988,
+      "sha256": "1c9e2a2820695135c6a53df0cfd57dec32390ba1f9d634f3d90b07ed310364df",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/controller/solver_comparison.csv",
+      "bytes": 54199,
+      "sha256": "c6e4622c1cb89524b55a617ba2163ba6efeca166a8c7bd58f7a866b2bed6edf3",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/controller/solver_failures.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/controller/summary.json",
+      "bytes": 464,
+      "sha256": "daf541691d86a3899de5691e761610aaa6eaf34055a28f4d203bda503e72073c",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/controller/timestamp_sensitivity.csv",
+      "bytes": 10849,
+      "sha256": "c33ce681f47c323d39095fdda6547a7c718fdb3dadd521afef8a943d521e4514",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/controller/timestamp_trace_first500.csv",
+      "bytes": 735687,
+      "sha256": "849832790e679f5b2a5fb320971038139b85abccd3fbd243a34a25e1afb82dcd",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/controller_stdout.txt",
+      "bytes": 17571,
+      "sha256": "d77453f4cf8c9c8a234cd854b42bdacc3872e5d69fc2213ca1d90021d4487aa2",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/development/endpoints_smoke/age_classification.csv",
+      "bytes": 2936,
+      "sha256": "89ef02acf126c42ac52f364eb156d8177adef4f67b87379e71a51e5c5ef93f20",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/development/endpoints_smoke/age_grid.csv",
+      "bytes": 9583,
+      "sha256": "3c3bea8a1c111e9957b32a3b3dec63e565e573fcc0db266022e558ca2537696e",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/development/endpoints_smoke/finite_endpoints.csv",
+      "bytes": 16313,
+      "sha256": "5f07af63a2a1d8e9d93aee065dbd95fa2cf5ef8c74b66576667902469de537d5",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/development/endpoints_smoke/mismatches.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/development/endpoints_smoke/run_metadata.json",
+      "bytes": 1249,
+      "sha256": "486e2e586ca4c1bbb2b4a2d076cfb29fe142d394fa2d4f55b4ffb0310c1c9df4",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/development/endpoints_smoke/summary.json",
+      "bytes": 2471,
+      "sha256": "97961bc954dcbf99332c818fa6e2eee80d1fde5d62e572acd5328017c2c3f8ae",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/development/endpoints_smoke/verification_summary.csv",
+      "bytes": 931,
+      "sha256": "68d05f1dc9f15aa7f20d2ba2e9ff3c0127cf7236f1321fff9bfbc6707235520b",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/development/retention_smoke/count_grid.csv.gz",
+      "bytes": 5029,
+      "sha256": "54509d65ec25b97a6bd5b5bf5de8970f7e2a403f40cb5c0de70369346844f189",
+      "local_generated_grid": true
+    },
+    {
+      "path": "results/isa_review_r7/development/retention_smoke/mismatches.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/development/retention_smoke/parameter_summary.csv",
+      "bytes": 2450,
+      "sha256": "fb7122961e59b81f0420e9512f91e4e27a6e5b93591ae602646010fb3f2b419c",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/development/retention_smoke/retention_plot_values.csv",
+      "bytes": 84936,
+      "sha256": "c96d565ffe4730b9fd2bd1c2cab20a6ed4517f9680ca1d92a1a66516ce643bed",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/development/retention_smoke/run_metadata.json",
+      "bytes": 1623,
+      "sha256": "429f019f214ffaa81e0fc9b4b57d0dce8330228d62ed860fa18a9a56f7910be1",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/development/retention_smoke/summary.json",
+      "bytes": 876,
+      "sha256": "0c2215a9732038334e86c72eb3972d4e307fe604449261b96b9df539c36cf5d2",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/development/retention_smoke/verification_summary.csv",
+      "bytes": 206,
+      "sha256": "4b7943ae4e7738e0f56176c75e7c6e27df7f5c9fd6a52b5fb5ec7f912d8348e5",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/endpoints/age_classification.csv",
+      "bytes": 17523,
+      "sha256": "304b547150cf26751608389629736e8e7112c4ae24871322ca58b09a249d027e",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/endpoints/age_grid.csv",
+      "bytes": 99624,
+      "sha256": "6b383acc07bae870e0732adbc4d8869685c069da3ce9005270a2e8b1702104c3",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/endpoints/finite_endpoints.csv",
+      "bytes": 927902,
+      "sha256": "260eb64d64d52b34d009b036a05757d336b706b12c93a8fc896695e531d1f3a5",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/endpoints/mismatches.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/endpoints/run_metadata.json",
+      "bytes": 1165,
+      "sha256": "5d942c9183d9a2438d096b0ec55b30c55370a334ad7ab47da61db0b8a34d4f48",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/endpoints/summary.json",
+      "bytes": 2530,
+      "sha256": "b334932ab808f4187dce4356c9996a987b2a6372646dd7ed875c607c324356f6",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/endpoints/verification_summary.csv",
+      "bytes": 972,
+      "sha256": "515e846e74ad9f2ad5955453f414586021efdc8dd6bdd237c06706627130d0a7",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/endpoints_stdout.txt",
+      "bytes": 3985,
+      "sha256": "1f35fb41c388b2d62a3b2144befed36b56e5bcb4a8c30d23f57247e9b2a35314",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/integrity_check.json",
+      "bytes": 240,
+      "sha256": "bd50fc6aba83e04fdf52fa21e7fec80db1a80e786340eadafc5ad41ce4195cb6",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/lint_stdout.txt",
+      "bytes": 324,
+      "sha256": "ab0fc05ba436a7cdb0af6239e7af6490ae603b77258ac43fc0997e20d5978e8e",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/protected_baseline.json",
+      "bytes": 56295,
+      "sha256": "91e3977d0e15ad06437c359b3b6b1f124b0642887a0587ac8cefa3a6ba161edf",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/retention/count_grid.csv.gz",
+      "bytes": 1810327,
+      "sha256": "9353e79bbf3430d998e5ab1baba4705ab61ea511a66412dd72d8622caf7b460c",
+      "local_generated_grid": true
+    },
+    {
+      "path": "results/isa_review_r7/retention/mismatches.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/retention/parameter_summary.csv",
+      "bytes": 89823,
+      "sha256": "74a60dbf57fa4a117c159eadcb2e468c6a7546cdd94a1f3528df7f5b7d0b848f",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/retention/retention_plot_values.csv",
+      "bytes": 84936,
+      "sha256": "c96d565ffe4730b9fd2bd1c2cab20a6ed4517f9680ca1d92a1a66516ce643bed",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/retention/run_metadata.json",
+      "bytes": 2007,
+      "sha256": "e5d29155c3457ecc926a999fea50973e99221b003ca10c9f214de98e8ba588dc",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/retention/summary.json",
+      "bytes": 908,
+      "sha256": "ee6d6dba28d7da45de6939a37d996957e4e98d97e08f30950f40a82bf42eac73",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/retention/verification_summary.csv",
+      "bytes": 218,
+      "sha256": "5da984715e974d66760b77d1abcecbfdc0fc1f9e13d1e5b6f594d9237be39a3b",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/retention_stdout.txt",
+      "bytes": 12924,
+      "sha256": "b1690bc28024e9c6edf37a5c1f494f99af6c516a05de82e9328e646e2d202e1f",
+      "local_generated_grid": false
+    },
+    {
+      "path": "results/isa_review_r7/tests_stdout.txt",
+      "bytes": 565,
+      "sha256": "ad702def4c5c7263827c360b485ba1074c661f497ca67be1437e1de3634aabaa",
+      "local_generated_grid": false
+    }
+  ],
+  "file_count": 45,
+  "total_bytes": 4517929
+}

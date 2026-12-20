@@ -1,0 +1,292 @@
+ Container design-of-an-iot-enabled-scalable-closed-hydroponics-system-with-intelligent-parameter-control-and-p-project-shell-run-0eab55043da4 Creating 
+ Container design-of-an-iot-enabled-scalable-closed-hydroponics-system-with-intelligent-parameter-control-and-p-project-shell-run-0eab55043da4 Created 
+retention p=1 q=1 age=0: 2730 cells complete
+retention p=1 q=1 age=1: 5460 cells complete
+retention p=1 q=1 age=2: 8190 cells complete
+retention p=1 q=1 age=3: 10920 cells complete
+retention p=1 q=1 age=4: 13650 cells complete
+retention p=1 q=1 age=5: 16380 cells complete
+retention p=1 q=1 age=6: 19110 cells complete
+retention p=1 q=1 age=7: 21840 cells complete
+retention p=1 q=1 age=8: 24570 cells complete
+retention p=1 q=1 age=9: 27300 cells complete
+retention p=1 q=2 age=0: 30030 cells complete
+retention p=1 q=2 age=1: 32760 cells complete
+retention p=1 q=2 age=2: 35490 cells complete
+retention p=1 q=2 age=3: 38220 cells complete
+retention p=1 q=2 age=4: 40950 cells complete
+retention p=1 q=2 age=5: 43680 cells complete
+retention p=1 q=2 age=6: 46410 cells complete
+retention p=1 q=2 age=7: 49140 cells complete
+retention p=1 q=2 age=8: 51870 cells complete
+retention p=1 q=2 age=9: 54600 cells complete
+retention p=1 q=3 age=0: 57330 cells complete
+retention p=1 q=3 age=1: 60060 cells complete
+retention p=1 q=3 age=2: 62790 cells complete
+retention p=1 q=3 age=3: 65520 cells complete
+retention p=1 q=3 age=4: 68250 cells complete
+retention p=1 q=3 age=5: 70980 cells complete
+retention p=1 q=3 age=6: 73710 cells complete
+retention p=1 q=3 age=7: 76440 cells complete
+retention p=1 q=3 age=8: 79170 cells complete
+retention p=1 q=3 age=9: 81900 cells complete
+retention p=1 q=4 age=0: 84630 cells complete
+retention p=1 q=4 age=1: 87360 cells complete
+retention p=1 q=4 age=2: 90090 cells complete
+retention p=1 q=4 age=3: 92820 cells complete
+retention p=1 q=4 age=4: 95550 cells complete
+retention p=1 q=4 age=5: 98280 cells complete
+retention p=1 q=4 age=6: 101010 cells complete
+retention p=1 q=4 age=7: 103740 cells complete
+retention p=1 q=4 age=8: 106470 cells complete
+retention p=1 q=4 age=9: 109200 cells complete
+retention p=1 q=5 age=0: 111930 cells complete
+retention p=1 q=5 age=1: 114660 cells complete
+retention p=1 q=5 age=2: 117390 cells complete
+retention p=1 q=5 age=3: 120120 cells complete
+retention p=1 q=5 age=4: 122850 cells complete
+retention p=1 q=5 age=5: 125580 cells complete
+retention p=1 q=5 age=6: 128310 cells complete
+retention p=1 q=5 age=7: 131040 cells complete
+retention p=1 q=5 age=8: 133770 cells complete
+retention p=1 q=5 age=9: 136500 cells complete
+retention p=2 q=1 age=0: 139230 cells complete
+retention p=2 q=1 age=1: 141960 cells complete
+retention p=2 q=1 age=2: 144690 cells complete
+retention p=2 q=1 age=3: 147420 cells complete
+retention p=2 q=1 age=4: 150150 cells complete
+retention p=2 q=1 age=5: 152880 cells complete
+retention p=2 q=1 age=6: 155610 cells complete
+retention p=2 q=1 age=7: 158340 cells complete
+retention p=2 q=1 age=8: 161070 cells complete
+retention p=2 q=1 age=9: 163800 cells complete
+retention p=2 q=2 age=0: 166530 cells complete
+retention p=2 q=2 age=1: 169260 cells complete
+retention p=2 q=2 age=2: 171990 cells complete
+retention p=2 q=2 age=3: 174720 cells complete
+retention p=2 q=2 age=4: 177450 cells complete
+retention p=2 q=2 age=5: 180180 cells complete
+retention p=2 q=2 age=6: 182910 cells complete
+retention p=2 q=2 age=7: 185640 cells complete
+retention p=2 q=2 age=8: 188370 cells complete
+retention p=2 q=2 age=9: 191100 cells complete
+retention p=2 q=3 age=0: 193830 cells complete
+retention p=2 q=3 age=1: 196560 cells complete
+retention p=2 q=3 age=2: 199290 cells complete
+retention p=2 q=3 age=3: 202020 cells complete
+retention p=2 q=3 age=4: 204750 cells complete
+retention p=2 q=3 age=5: 207480 cells complete
+retention p=2 q=3 age=6: 210210 cells complete
+retention p=2 q=3 age=7: 212940 cells complete
+retention p=2 q=3 age=8: 215670 cells complete
+retention p=2 q=3 age=9: 218400 cells complete
+retention p=2 q=4 age=0: 221130 cells complete
+retention p=2 q=4 age=1: 223860 cells complete
+retention p=2 q=4 age=2: 226590 cells complete
+retention p=2 q=4 age=3: 229320 cells complete
+retention p=2 q=4 age=4: 232050 cells complete
+retention p=2 q=4 age=5: 234780 cells complete
+retention p=2 q=4 age=6: 237510 cells complete
+retention p=2 q=4 age=7: 240240 cells complete
+retention p=2 q=4 age=8: 242970 cells complete
+retention p=2 q=4 age=9: 245700 cells complete
+retention p=2 q=5 age=0: 248430 cells complete
+retention p=2 q=5 age=1: 251160 cells complete
+retention p=2 q=5 age=2: 253890 cells complete
+retention p=2 q=5 age=3: 256620 cells complete
+retention p=2 q=5 age=4: 259350 cells complete
+retention p=2 q=5 age=5: 262080 cells complete
+retention p=2 q=5 age=6: 264810 cells complete
+retention p=2 q=5 age=7: 267540 cells complete
+retention p=2 q=5 age=8: 270270 cells complete
+retention p=2 q=5 age=9: 273000 cells complete
+retention p=3 q=1 age=0: 275730 cells complete
+retention p=3 q=1 age=1: 278460 cells complete
+retention p=3 q=1 age=2: 281190 cells complete
+retention p=3 q=1 age=3: 283920 cells complete
+retention p=3 q=1 age=4: 286650 cells complete
+retention p=3 q=1 age=5: 289380 cells complete
+retention p=3 q=1 age=6: 292110 cells complete
+retention p=3 q=1 age=7: 294840 cells complete
+retention p=3 q=1 age=8: 297570 cells complete
+retention p=3 q=1 age=9: 300300 cells complete
+retention p=3 q=2 age=0: 303030 cells complete
+retention p=3 q=2 age=1: 305760 cells complete
+retention p=3 q=2 age=2: 308490 cells complete
+retention p=3 q=2 age=3: 311220 cells complete
+retention p=3 q=2 age=4: 313950 cells complete
+retention p=3 q=2 age=5: 316680 cells complete
+retention p=3 q=2 age=6: 319410 cells complete
+retention p=3 q=2 age=7: 322140 cells complete
+retention p=3 q=2 age=8: 324870 cells complete
+retention p=3 q=2 age=9: 327600 cells complete
+retention p=3 q=3 age=0: 330330 cells complete
+retention p=3 q=3 age=1: 333060 cells complete
+retention p=3 q=3 age=2: 335790 cells complete
+retention p=3 q=3 age=3: 338520 cells complete
+retention p=3 q=3 age=4: 341250 cells complete
+retention p=3 q=3 age=5: 343980 cells complete
+retention p=3 q=3 age=6: 346710 cells complete
+retention p=3 q=3 age=7: 349440 cells complete
+retention p=3 q=3 age=8: 352170 cells complete
+retention p=3 q=3 age=9: 354900 cells complete
+retention p=3 q=4 age=0: 357630 cells complete
+retention p=3 q=4 age=1: 360360 cells complete
+retention p=3 q=4 age=2: 363090 cells complete
+retention p=3 q=4 age=3: 365820 cells complete
+retention p=3 q=4 age=4: 368550 cells complete
+retention p=3 q=4 age=5: 371280 cells complete
+retention p=3 q=4 age=6: 374010 cells complete
+retention p=3 q=4 age=7: 376740 cells complete
+retention p=3 q=4 age=8: 379470 cells complete
+retention p=3 q=4 age=9: 382200 cells complete
+retention p=3 q=5 age=0: 384930 cells complete
+retention p=3 q=5 age=1: 387660 cells complete
+retention p=3 q=5 age=2: 390390 cells complete
+retention p=3 q=5 age=3: 393120 cells complete
+retention p=3 q=5 age=4: 395850 cells complete
+retention p=3 q=5 age=5: 398580 cells complete
+retention p=3 q=5 age=6: 401310 cells complete
+retention p=3 q=5 age=7: 404040 cells complete
+retention p=3 q=5 age=8: 406770 cells complete
+retention p=3 q=5 age=9: 409500 cells complete
+retention p=4 q=1 age=0: 412230 cells complete
+retention p=4 q=1 age=1: 414960 cells complete
+retention p=4 q=1 age=2: 417690 cells complete
+retention p=4 q=1 age=3: 420420 cells complete
+retention p=4 q=1 age=4: 423150 cells complete
+retention p=4 q=1 age=5: 425880 cells complete
+retention p=4 q=1 age=6: 428610 cells complete
+retention p=4 q=1 age=7: 431340 cells complete
+retention p=4 q=1 age=8: 434070 cells complete
+retention p=4 q=1 age=9: 436800 cells complete
+retention p=4 q=2 age=0: 439530 cells complete
+retention p=4 q=2 age=1: 442260 cells complete
+retention p=4 q=2 age=2: 444990 cells complete
+retention p=4 q=2 age=3: 447720 cells complete
+retention p=4 q=2 age=4: 450450 cells complete
+retention p=4 q=2 age=5: 453180 cells complete
+retention p=4 q=2 age=6: 455910 cells complete
+retention p=4 q=2 age=7: 458640 cells complete
+retention p=4 q=2 age=8: 461370 cells complete
+retention p=4 q=2 age=9: 464100 cells complete
+retention p=4 q=3 age=0: 466830 cells complete
+retention p=4 q=3 age=1: 469560 cells complete
+retention p=4 q=3 age=2: 472290 cells complete
+retention p=4 q=3 age=3: 475020 cells complete
+retention p=4 q=3 age=4: 477750 cells complete
+retention p=4 q=3 age=5: 480480 cells complete
+retention p=4 q=3 age=6: 483210 cells complete
+retention p=4 q=3 age=7: 485940 cells complete
+retention p=4 q=3 age=8: 488670 cells complete
+retention p=4 q=3 age=9: 491400 cells complete
+retention p=4 q=4 age=0: 494130 cells complete
+retention p=4 q=4 age=1: 496860 cells complete
+retention p=4 q=4 age=2: 499590 cells complete
+retention p=4 q=4 age=3: 502320 cells complete
+retention p=4 q=4 age=4: 505050 cells complete
+retention p=4 q=4 age=5: 507780 cells complete
+retention p=4 q=4 age=6: 510510 cells complete
+retention p=4 q=4 age=7: 513240 cells complete
+retention p=4 q=4 age=8: 515970 cells complete
+retention p=4 q=4 age=9: 518700 cells complete
+retention p=4 q=5 age=0: 521430 cells complete
+retention p=4 q=5 age=1: 524160 cells complete
+retention p=4 q=5 age=2: 526890 cells complete
+retention p=4 q=5 age=3: 529620 cells complete
+retention p=4 q=5 age=4: 532350 cells complete
+retention p=4 q=5 age=5: 535080 cells complete
+retention p=4 q=5 age=6: 537810 cells complete
+retention p=4 q=5 age=7: 540540 cells complete
+retention p=4 q=5 age=8: 543270 cells complete
+retention p=4 q=5 age=9: 546000 cells complete
+retention p=5 q=1 age=0: 548730 cells complete
+retention p=5 q=1 age=1: 551460 cells complete
+retention p=5 q=1 age=2: 554190 cells complete
+retention p=5 q=1 age=3: 556920 cells complete
+retention p=5 q=1 age=4: 559650 cells complete
+retention p=5 q=1 age=5: 562380 cells complete
+retention p=5 q=1 age=6: 565110 cells complete
+retention p=5 q=1 age=7: 567840 cells complete
+retention p=5 q=1 age=8: 570570 cells complete
+retention p=5 q=1 age=9: 573300 cells complete
+retention p=5 q=2 age=0: 576030 cells complete
+retention p=5 q=2 age=1: 578760 cells complete
+retention p=5 q=2 age=2: 581490 cells complete
+retention p=5 q=2 age=3: 584220 cells complete
+retention p=5 q=2 age=4: 586950 cells complete
+retention p=5 q=2 age=5: 589680 cells complete
+retention p=5 q=2 age=6: 592410 cells complete
+retention p=5 q=2 age=7: 595140 cells complete
+retention p=5 q=2 age=8: 597870 cells complete
+retention p=5 q=2 age=9: 600600 cells complete
+retention p=5 q=3 age=0: 603330 cells complete
+retention p=5 q=3 age=1: 606060 cells complete
+retention p=5 q=3 age=2: 608790 cells complete
+retention p=5 q=3 age=3: 611520 cells complete
+retention p=5 q=3 age=4: 614250 cells complete
+retention p=5 q=3 age=5: 616980 cells complete
+retention p=5 q=3 age=6: 619710 cells complete
+retention p=5 q=3 age=7: 622440 cells complete
+retention p=5 q=3 age=8: 625170 cells complete
+retention p=5 q=3 age=9: 627900 cells complete
+retention p=5 q=4 age=0: 630630 cells complete
+retention p=5 q=4 age=1: 633360 cells complete
+retention p=5 q=4 age=2: 636090 cells complete
+retention p=5 q=4 age=3: 638820 cells complete
+retention p=5 q=4 age=4: 641550 cells complete
+retention p=5 q=4 age=5: 644280 cells complete
+retention p=5 q=4 age=6: 647010 cells complete
+retention p=5 q=4 age=7: 649740 cells complete
+retention p=5 q=4 age=8: 652470 cells complete
+retention p=5 q=4 age=9: 655200 cells complete
+retention p=5 q=5 age=0: 657930 cells complete
+retention p=5 q=5 age=1: 660660 cells complete
+retention p=5 q=5 age=2: 663390 cells complete
+retention p=5 q=5 age=3: 666120 cells complete
+retention p=5 q=5 age=4: 668850 cells complete
+retention p=5 q=5 age=5: 671580 cells complete
+retention p=5 q=5 age=6: 674310 cells complete
+retention p=5 q=5 age=7: 677040 cells complete
+retention p=5 q=5 age=8: 679770 cells complete
+retention p=5 q=5 age=9: 682500 cells complete
+{
+  "cells": 682500,
+  "categories": {
+    "oracle_scalar_crosscheck": {
+      "checks": 1500,
+      "mismatches": 0
+    },
+    "retention_formula": {
+      "checks": 682500,
+      "mismatches": 0
+    },
+    "constructed_count": {
+      "checks": 682500,
+      "mismatches": 0
+    },
+    "witness_scalar_requests": {
+      "checks": 682500,
+      "mismatches": 0
+    },
+    "witness_reference_subset": {
+      "checks": 682500,
+      "mismatches": 0
+    },
+    "witness_freeze_budget": {
+      "checks": 682500,
+      "mismatches": 0
+    }
+  },
+  "mismatches": 0,
+  "branch_counts": {
+    "empty": 175500,
+    "budget_nonbinding": 409800,
+    "terminal_suffix": 25606,
+    "periodic": 71594
+  },
+  "terminal_suffix_cases_with_pending_requests": 25606,
+  "enumerated_acceptance_words_across_horizons": 16383500,
+  "elapsed_seconds": 11.526152550708503,
+  "completed_utc": "2026-12-20T23:44:51.938816+00:00"
+}

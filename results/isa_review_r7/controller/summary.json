@@ -1,0 +1,21 @@
+{
+  "solver": {
+    "cases": 312,
+    "resolved": 312,
+    "infeasible": 132,
+    "unresolved": 0,
+    "mismatches": 0
+  },
+  "design": {
+    "design_rows": 17,
+    "design_trace_rows": 157
+  },
+  "timestamps": {
+    "timestamp_rows": 121244,
+    "sensitivity_arms": 60,
+    "trace_rows": 10000,
+    "actual_span_s": 2544419.0,
+    "nominal_span_s": 1939888.0,
+    "note": "Declared sustained demand on recorded clocks, not measured-demand or plant replay."
+  }
+}

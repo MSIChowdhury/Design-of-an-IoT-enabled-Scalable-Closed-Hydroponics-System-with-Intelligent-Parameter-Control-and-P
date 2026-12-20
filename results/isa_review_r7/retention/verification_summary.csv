@@ -1,0 +1,7 @@
+category,checks,mismatches
+oracle_scalar_crosscheck,1500,0
+retention_formula,682500,0
+constructed_count,682500,0
+witness_scalar_requests,682500,0
+witness_reference_subset,682500,0
+witness_freeze_budget,682500,0

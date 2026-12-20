@@ -19,6 +19,16 @@ PDF are historical artifacts and should not be submitted as the current paper.
 
 ## Request-Schedule Realizability (ISA Transactions manuscript)
 
+The separate [r7 computational response](docs/theory/R7_RESULTS.md) is complete:
+finite-age guaranteed retention (682,500 checked cells), source-age endpoints
+(3,480,750 schedules per terminal contract), and 312 independent MILP comparisons
+all agree with the stated software models. Recorded-clock sensitivity remains
+negative. The manuscript and graphics are unchanged; later edits are recorded
+in the [correction ledger](docs/theory/R7_CORRECTION_LEDGER.md) and
+[figure instructions](docs/theory/R7_FIGURE_INSTRUCTIONS.md). Numerical artifacts
+are under `results/isa_review_r7/`, with source-frozen commands and limitations
+in [the run log](docs/theory/R7_RUN_LOG.md).
+
 The ISA-targeted manuscript is *Request-Schedule Realizability under Measurement Gating, Source Expiry and Dosing Timers*. Revision `isa-finite-age-r6` integrates the r6 results into the article: zero persistence and two terminal contracts, the largest admissible source age, finite-age WindowGate, exhaustive software verification, the sampling audit of the logs, nine added references and five analytical figures (`scripts/89_isa_panel_figures.py` writes them from `results/isa_panel_r6/analytical/`). No new physical experiment was run. Earlier revisions remain available: `isa-source-expiry-r5` (finite-age block characterization), `isa-request-windows-r4` (presentation), `isa-request-windows-r3` (zero-age windows), `isa-request-frontier-r2` (reviewed article), `isa-request-frontier-r1` (count derivation), and `isa-theory-r2`.
 
 | Item | Location |
