@@ -26,6 +26,12 @@ A second manuscript, *Run-Length and Hold-Time Limits for Single-Sensor Dosing C
 
 `make gate-theory` reruns the analyses and regenerates the tables and figures, and `make paper-theory` builds the PDFs. The chamber and greenhouse data are third-party and are not redistributed; `docs/multisite/` states where they are obtained and they go under `data/raw/multisite/`. The stored results in `results/` let the two report scripts (81 and 84) run without them.
 
+The proposed [request-level theory extension](docs/theory/COMMAND_FRONTIER_PLAN.md)
+sets out proof targets, novelty checks and stopping criteria for an ambitious ISA
+revision using existing evidence only. It permits no new data or experiments,
+including replay or report-driven bootstrap reruns. It is a plan, not a completed
+result or a replacement for the frozen protocols.
+
 ## Authors
 
 - MD Sameer Iqbal Chowdhury (corresponding author, vsj23@txstate.edu) - Department of Computer Science, Texas State University, USA
