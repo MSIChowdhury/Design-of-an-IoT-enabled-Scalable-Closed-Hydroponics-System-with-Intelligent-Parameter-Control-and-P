@@ -19,7 +19,7 @@ PDF are historical artifacts and should not be submitted as the current paper.
 
 ## Request-Schedule Realizability (ISA Transactions manuscript)
 
-The ISA-targeted manuscript is *Request-Schedule Realizability through Measurement Gating before Persistence and Cooldown*. Revision `isa-request-windows-r3` addresses the full internal referee review and adds a purely analytical timing-window extension, using existing empirical evidence only. The reviewed article remains at `isa-request-frontier-r2`, the original request-count derivation at `isa-request-frontier-r1`, and the earlier article at `isa-theory-r2`.
+The ISA-targeted manuscript is *Request-Schedule Realizability through Measurement Gating before Persistence and Cooldown*. Revision `isa-request-windows-r4` rewrites the article's presentation (problem definitions, the named `WindowGate` algorithm walked through by line, setup/results blocks) without changing any result, proof or number; the supplement is unchanged. Revision `isa-request-windows-r3` addresses the full internal referee review and adds a purely analytical timing-window extension, using existing empirical evidence only. The reviewed article remains at `isa-request-frontier-r2`, the original request-count derivation at `isa-request-frontier-r1`, and the earlier article at `isa-theory-r2`.
 
 | Item | Location |
 |---|---|
