@@ -208,7 +208,7 @@ def frontier_at(loss, lengths, duration):
 
 def supervise(times, y, *, low, high, directions, physical, persistence, cooldown, age, cap=np.inf,
               check_range=True, reject_bound=False, latch_reset=0, lockout=-np.inf, budget=np.inf,
-              budget_window=3600.0, interlock=np.inf, max_gap=np.inf):
+              budget_window=3600.0, interlock=np.inf, max_gap=np.inf, interlock_progress=False):
     """Gated supervisor on rows of readings; every keyword except `directions` may differ per row.
 
     A reading is accepted if it is finite, in the physical range (`check_range`),
@@ -219,7 +219,8 @@ def supervise(times, y, *, low, high, directions, physical, persistence, cooldow
     and clears it after that many accepted readings. `lockout` removes the
     demand of a source below it. `budget` is per tumbling `budget_window`.
     `interlock` stops commands once that many were issued without a change of
-    the source value. Returns actions, accepted, source age and demand.
+    the source value; with `interlock_progress` only a change in the demanded
+    direction counts. Returns actions, accepted, source age and demand.
     """
     y = np.atleast_2d(np.asarray(y, dtype=float))
     rows, n = y.shape
@@ -229,6 +230,7 @@ def supervise(times, y, *, low, high, directions, physical, persistence, cooldow
     persistence, cooldown, age, lockout = col(persistence), col(cooldown), col(age), col(lockout)
     budget, interlock, latch_reset = col(budget), col(interlock), col(latch_reset)
     check_range, reject_bound = col(check_range) > 0, col(reject_bound) > 0
+    progress = col(interlock_progress) > 0
     cap = np.asarray(cap, dtype=float)
     up, down = 1 in directions, -1 in directions
     actions = np.zeros((rows, n), dtype=np.int8)
@@ -254,7 +256,8 @@ def supervise(times, y, *, low, high, directions, physical, persistence, cooldow
             tripped = finite & (run > capj) & (latch_reset > 0)
             counted = np.where(tripped, 0, counted + (ok & alarm))
             alarm = tripped | (alarm & (counted < latch_reset))
-            stale = np.where(ok & (yj != value), 0, stale)
+            moved = np.where(progress, (yj - value) * previous > 0, yj != value)
+            stale = np.where(ok & moved, 0, stale)
             value, stamp = np.where(ok, yj, value), np.where(ok, tj, stamp)
             a = tj - stamp
             d = np.where(value < low, 1, np.where(value > high, -1, 0))
@@ -288,6 +291,20 @@ def match_commands(reference, got, tolerance):
         else:
             i += 1
     return len(delays), delays
+
+
+def freeze_requests(repeats, cap, age, persistence, cooldown, step):
+    """Requests during a freeze of `repeats` samples under a regular clock.
+
+    The frozen value was newly accepted at the onset (run length 1) and started
+    an executable demand there; no cooldown is active, nothing resets the run
+    and no other inhibition applies. Repeats j..k are eligible and one request
+    is issued every h samples.
+    """
+    j = int(np.ceil(persistence / step - 1e-9))
+    k = min(repeats, cap - 1 + int(np.floor(age / step + 1e-9)))
+    h = max(1, int(np.ceil(cooldown / step - 1e-9)))
+    return 0 if k < j else 1 + (k - j) // h
 
 
 def hold_deadline(t_last_healthy, run_at_onset, cap, step, age):

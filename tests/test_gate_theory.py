@@ -161,3 +161,26 @@ def test_value_caps_use_the_value():
     levels, caps, fallback = gt.value_caps(v, np.arange(len(v)), 10, 1.0)
     assert levels.tolist() == [1.0, 2.0] and caps.tolist() == [1.0, 2.0] and fallback == 2.0
     assert gt.lookup_caps([1.0, 2.0, 3.0], levels, caps, fallback).tolist() == [1.0, 2.0, 2.0]
+
+
+def test_freeze_request_count_matches_the_supervisor():
+    for step in (1.0, 5.0, 16.0):
+        for repeats in (1, 3, 10):
+            for cap in (1, 2, 3, 8):
+                for age in (0.0, 5.0, 16.0, 40.0):
+                    for persistence in (1.0, 15.0, 32.0):
+                        for cooldown in (0.0, 4.0, 60.0):
+                            y = np.r_[6.0, 6.1, np.full(repeats + 1, 7.0), 6.0]
+                            t = np.arange(len(y)) * step
+                            out = gt.supervise(t, y, low=5.0, high=6.5, directions=(1, -1), physical=(0.0, 14.0),
+                                               persistence=persistence, cooldown=cooldown, age=age, cap=cap)
+                            got = int((out["actions"][0, 3:3 + repeats] != 0).sum())
+                            assert got == gt.freeze_requests(repeats, cap, age, persistence, cooldown, step)
+
+
+def test_interlock_progress_counts_only_movement_in_the_demanded_direction():
+    y = np.r_[4.0, 3.9, 3.8, 3.7, 3.6, 3.5]  # demand to raise while the reading keeps falling
+    t = np.arange(len(y)) * 10.0
+    kw = dict(low=5.0, high=6.5, directions=(1,), physical=(0.0, 14.0), persistence=0.0, cooldown=0.0, age=0.0)
+    assert int((gt.supervise(t, y, interlock=2, **kw)["actions"] != 0).sum()) == len(y)
+    assert int((gt.supervise(t, y, interlock=2, interlock_progress=True, **kw)["actions"] != 0).sum()) == 2
