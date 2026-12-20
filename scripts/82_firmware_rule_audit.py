@@ -3,8 +3,8 @@
 The rule is read from the recovered controller source in
 ``Code Files/Controller Firmware/`` (January 2024, experiment 1). It doses on a
 single reading with a per-channel wait and fixed pump pulses; cooling is on/off
-with hysteresis. The source predates the log by six weeks, so this is the
-documented design replayed on the log, not a verified replay of what ran.
+with hysteresis. The authors confirm that experiment 2 ran the thresholds
+reported in the manuscripts, so this is a sensitivity check under earlier thresholds.
 Post hoc and exploratory; frozen audit outputs are not touched. Run in Docker.
 """
 from __future__ import annotations

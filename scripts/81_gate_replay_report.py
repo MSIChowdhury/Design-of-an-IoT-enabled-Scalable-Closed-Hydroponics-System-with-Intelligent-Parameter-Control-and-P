@@ -28,7 +28,7 @@ FIELD = {"naive": "Naive", "timers": "Timers only", "bound": "Bound rejection", 
 FIELD_CELLS = {"S0 pH": "Our system pH", "S0 CO2": "Our system CO\\textsubscript{2}", "S1 T2 EC": "Chamber T2 EC",
                "S1 T3 EC": "Chamber T3 EC"}
 SENSOR = {"pH": "Atlas Scientific analog pH kit", "EC": "Atlas Scientific analog EC kit", "CO2": "MH-Z19C",
-          "Air_Temp": "DHT22", "Water_Temp": "Not recorded"}
+          "Air_Temp": "DHT22", "Water_Temp": "DS18B20"}
 CHANNEL = {"pH": "pH", "EC": "EC (\\textmu S\\,cm$^{-1}$)", "CO2": "CO\\textsubscript{2} (ppm)",
            "Air_Temp": "Air temp. (\\textdegree C)", "Water_Temp": "Water temp. (\\textdegree C)"}
 

@@ -25,12 +25,17 @@ The ThingSpeak write key was removed; nothing else was edited.
 ## Relation to the published log
 
 The published 30-day log is from experiment 2 (27 February to 28 March 2024), six weeks
-after this source. The log contains 39 isolated water-temperature readings of exactly
-21.0 between neighbours more than 1 C away, which matches the substitution above. The
-code that ran in experiment 2 is not in the archive, so the thresholds below are the
-documented design, not a verified replay.
+after this source. The authors confirm that experiment 2 ran the thresholds reported in
+the manuscripts (pH 5.8 to 6.5, EC 1000 to 1500 uS/cm with nutrient and water dosing, a
+10-minute wait), so the thresholds in this January source are an earlier version. The
+control structure is the same: each reading is compared with its band as it arrives. The
+log contains 39 isolated water-temperature readings of exactly 21.0 between neighbours
+more than 1 C away, which matches the substitution above.
 
-## Replay of the documented rule on the log (post hoc, exploratory)
+## Sensitivity: the earlier January thresholds replayed on the log (post hoc)
+
+This is not what ran in experiment 2. It shows how the result moves under the earlier
+thresholds.
 
 `make firmware-audit` (`scripts/82_firmware_rule_audit.py`) writes
 `results/tables/firmware_rule_audit.csv`. A command is flagged when its reading is
@@ -56,5 +61,5 @@ switch-on follows a substituted 21.0 reading. The draft CO2 rule (on below 2000 
 at 2100 ppm) switches on 15,124 times, 384 of them from flagged readings; it was
 commented out in the source.
 
-Limits: the thresholds are from experiment 1, the replay is open loop (doses do not
+Limits: the replay is open loop (doses do not
 change later readings), and each logged row is taken as one controller reading.
