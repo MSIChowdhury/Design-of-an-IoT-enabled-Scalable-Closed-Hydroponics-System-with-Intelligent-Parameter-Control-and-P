@@ -52,6 +52,13 @@ budget is a different, stricter contract. Originality and journal suitability
 remain review questions, and the authors still need to supply CRediT, funding
 and acknowledgement statements before submission.
 
+The [publication-focused review](docs/theory/ISA_PUBLICATION_REVIEW.md) of
+`isa-request-frontier-r1` recommends **revise before submission**. The central
+proofs survived the review, but the engineering need for exact-time service and
+the significance of the narrow interface result remain the main publication
+questions. The report compares the closest literature, records local statement
+repairs and gives one revision path requiring no new experiments.
+
 ## Authors
 
 - MD Sameer Iqbal Chowdhury (corresponding author, vsj23@txstate.edu) - Department of Computer Science, Texas State University, USA
