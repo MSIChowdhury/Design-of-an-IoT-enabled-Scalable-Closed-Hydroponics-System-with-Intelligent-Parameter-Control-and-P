@@ -84,7 +84,10 @@ independent preregistration or untouched empirical validation.
    designed boundary cases such as `p=2,q=4,a=3` versus `a=4`, forced bursts,
    source-age repair and a structurally impossible schedule. Compare measurement
    gating and output inhibition with cooldown advancing on generated reference
-   requests. No interpolation or claim of requests executed between logged
+   requests. Before execution, choose repeating target periods `3*q` (114 NFT
+   indices and 12 fast-scenario indices), so targets are subsets of the same
+   nominal reference schedule and the comparison has no phase confound.
+   No interpolation or claim of requests executed between logged
    samples. Irregular-clock results are sensitivity outside the theorem, not
    field validation of the regular-clock characterization. Save exact request
    counts, missing/extra requests, selected traces and relevant timing shifts.
