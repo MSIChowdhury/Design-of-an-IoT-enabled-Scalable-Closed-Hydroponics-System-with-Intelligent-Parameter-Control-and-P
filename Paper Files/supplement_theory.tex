@@ -7,15 +7,19 @@
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage{xurl}
+\setlength{\emergencystretch}{2em}
 \newcommand{\COtwo}{CO\textsubscript{2}}
 \newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
+\newtheorem{definition}{Definition}
+\renewcommand{\thedefinition}{S\arabic{definition}}
 \renewcommand{\theproposition}{S\arabic{proposition}}
 \renewcommand{\thecorollary}{S\arabic{corollary}}
 \renewcommand{\thesection}{S\arabic{section}}
 \renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\thetable}{S\arabic{table}}
-\title{Supplementary material\\[4pt]\large Run-Length and Hold-Time Limits for Single-Sensor Dosing Control in Hydroponics}
+\title{Supplementary material\\[4pt]\large Request and Service Limits of Sensor Gating in Dosing Controllers}
+\author{}
 \date{}
 \begin{document}
 \maketitle
@@ -25,7 +29,7 @@ This section holds the tables and figures that the article cites as Table~S1, Ta
 
 \begin{table}[H]
 \centering
-\caption{Fault episodes, commands issued inside them, and the command bound of Proposition~1 of the article for the three arms of the first stage. T1--T4 are the trials of the chamber. The chamber pH rows replay the published rule, which does not reproduce the logged requests. Water temperature has no row because none of its flagged readings caused a demand.}
+\caption{Flagged-source episodes, commands issued inside them, and the command bound of Proposition~1 of the article for the three arms of the first stage. T1--T4 are the trials of the chamber. The chamber pH rows replay the published rule, which does not reproduce the logged requests. Water temperature has no row because none of its flagged readings caused a demand.}
 \label{tab:bound}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -49,7 +53,7 @@ This section holds the tables and figures that the article cites as Table~S1, Ta
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figure/theory/frontier_d30}
-\caption{Fault acceptance against healthy loss for stuck faults of 30 samples. The line is the frontier of Proposition~4 of the article, which mixes two gates between its corners.}
+\caption{Fault acceptance against healthy loss for stuck faults of 30 samples. The line is the frontier of Proposition~\ref{prop:frontier}, which mixes two gates between its corners.}
 \label{fig:fixed}
 \end{figure}
 
@@ -152,11 +156,11 @@ The analyses of this section were added after a review of the second stage and w
 
 \paragraph{Elapsed times} The nominal freezes of 60, 300 and 1800~s lasted 64, 306 and 1820~s on average at our system and 60, 300 and 1801~s at the chamber, and the recovery lasted 612~s and 80~s.
 
-\paragraph{Matching tolerance} Table~\ref{tab:tolerance} repeats the matching of the requests outside the flagged windows at one, two and four sampling intervals. In our system, a cap shifts requests in time, so the unmatched share depends on the tolerance and exceeds the change of the count by far. At the chamber, which has no cooldown, the requests of a cap are a subset of the reference requests, the unmatched share equals the fall of the count at every tolerance, and the matched requests are late by three to four intervals at the median.
+\paragraph{Matching tolerance} Table~\ref{tab:tolerance} repeats the matching of the requests outside the flagged windows at one, two and four sampling intervals. In our system, a cap shifts requests in time, so the unmatched share depends on the tolerance and exceeds the change of the count by far. At the chamber, which has no cooldown, the requests of a cap are a subset of the reference requests, the unmatched share equals the fall of the count at every tolerance, while the matched pairs have a median offset of three to four intervals. Matching greedily pairs the earliest eligible reference request, not the nearest one or an exact-time match first. These offsets can therefore occur even when the policy requests are a subset of the reference requests. They are properties of the pairing convention, not evidence of physical latency or the delay of an identified request.
 
 \begin{table}[H]
 \centering
-\caption{Requests outside the flagged windows on the measured logs: reference requests, requests of the policy, the share of the reference requests without a counterpart within one, two and four sampling intervals, the share of the requests of the policy without a counterpart within four intervals, the change of the count, and the delay of the matched requests at four intervals.}
+\caption{Requests outside the flagged windows on the measured logs: reference requests, requests of the policy, the share of the reference requests without a counterpart within one, two and four sampling intervals, the share of the requests of the policy without a counterpart within four intervals, the change of the count, and the median matching offset at four intervals. Zero offset and median offset describe the greedy pairing convention, not identified-request latency.}
 \label{tab:tolerance}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -206,6 +210,86 @@ The analyses of this section were added after a review of the second stage and w
 \footnotesize
 \setlength{\tabcolsep}{5pt}
 \resizebox{\linewidth}{!}{\input{tables_theory/price_of_liveness}}
+\end{table}
+
+\section{The accepted-reading frontier}
+\label{sec:samplefrontier}
+\subsection{The stuck-reading gating problem}
+\label{sec:stuck}
+Suppose a sensor becomes stuck after sample $\tau$ and repeats its last reading, so $y_k = y_\tau$ for all $k > \tau$. Suppose the gate does not know $\tau$. If the stuck value lies outside the setpoint band in an executable direction, the supervisor issues one command per cooldown for as long as the fault lasts. Before the gate can refuse the stuck readings, it needs to consider two scenarios: ``stuck'' and ``flat''. In the two scenarios, the reading sequences are the same, but in the second scenario the sensor is healthy and the measured quantity has not moved by more than the resolution of the sensor. The gate cannot wait until it knows which scenario holds. In other words, a gate needs a rule that covers both scenarios, and every reading that it refuses in the first scenario is also refused in the second.
+
+Fig.~\ref{fig:scenarios} shows the two scenarios for a gate that accepts the first $c$ readings of a run of identical readings and refuses the rest.
+
+\begin{figure}[!tbp]
+\centering
+\includegraphics[width=0.66\linewidth]{figure/theory/diagrams/stuck_or_flat}
+\caption{The readings of a stuck sensor and of a healthy sensor on a flat signal are identical. A run cap $c$ accepts the first $c$ readings of the run and refuses the rest in both scenarios.}
+\label{fig:scenarios}
+\end{figure}
+
+Let us consider the general case in which stuck faults can start at any time. The run length $r_k$ of sample $k$ is the number of consecutive identical readings that end at $k$. A healthy record is a sequence of readings without faults. Let $\pi(r)$ be the fraction of the samples of a healthy record whose run length is $r$. We call $\pi$ the run-length profile of the sensor. If the healthy record consists of runs of lengths $\lambda_1, \lambda_2, \dots$, then $\pi(r) = |\{i : \lambda_i \geq r\}| / \sum_i \lambda_i$. A stuck fault of duration $D$ starts after a healthy sample that is drawn uniformly at random and lasts $D$ samples, where $D$ can be infinite. An infinite $D$ models a freeze that lasts until somebody intervenes. A freeze whose duration is finite but unknown is a different problem: it needs an objective over the possible durations. This sample-acceptance analysis does not solve it; the request-service analysis of the article solves a separately specified request-exposure problem.
+
+\begin{definition}
+A run-length gate accepts $y_k$ with a probability $a(r_k) \in [0, 1]$ that depends on the run length only. The gate is deterministic if $a(r) \in \{0, 1\}$ for all $r$. Its healthy loss is $\Lambda[a] = \sum_r \pi(r)(1 - a(r))$, which is the expected fraction of healthy readings that it refuses. Its fault acceptance $\Psi[a]$ is the expected number of readings of a stuck fault that it accepts. A run cap is the deterministic run-length gate with $a(r) = 1$ for $r \leq c$ and $a(r) = 0$ otherwise, for some $c \geq 0$.
+\end{definition}
+
+\begin{definition}
+A stuck-reading gating problem is a triple $(\pi, D, \alpha)$, where 1) $\pi$ is a run-length profile, 2) $D$ is the duration of the stuck faults, and 3) $\alpha \in [0, 1]$ is the largest healthy loss that the designer tolerates. The solution of a stuck-reading gating problem is a run-length gate whose healthy loss is at most $\alpha$ and whose fault acceptance is the least among all run-length gates with healthy loss at most $\alpha$.
+\end{definition}
+
+The set of pairs $(\Lambda, \Psi)$ of the solutions for all $\alpha$ is the frontier of $(\pi, D)$. By definition, no run-length gate lies below the frontier. A gate that also uses the value of the reading or the readings before the run is outside this class, and the example below shows that such a gate can lie below it.
+
+\subsection{The Frontier of Run-Length Gates}
+\begin{proposition}
+\label{prop:indistinguishable}
+Let a stuck fault start after sample $\tau$. For any gate $g$, deterministic or randomized, the decision of $g$ on the faulty reading $y_{\tau + j}$ has the same distribution as its decision on a healthy record that has the same readings up to $\tau$ and then a run that reaches the length $r_\tau + j$. The two decisions are equal if $g$ is deterministic or uses the same random numbers on both records.
+\end{proposition}
+\begin{proof}
+A gate is a function of $(y_1, \dots, y_k)$ and, if it is randomized, of its random numbers. Under the fault, this sequence is $(y_1, \dots, y_\tau, y_\tau, \dots, y_\tau)$, which is the healthy record in the statement.
+\end{proof}
+
+Proposition~\ref{prop:indistinguishable} is a statement about identical records. It does not state that the run length is all that a gate can use. We first consider the gates that use the run length only.
+
+\begin{proposition}
+\label{prop:frontier}
+Let $(\pi, D, \alpha)$ be a stuck-reading gating problem. Define
+\[
+m(r) = \sum_{u = \max(r - D, 1)}^{r - 1} \pi(u).
+\]
+Among run-length gates, 1) the fault acceptance is $\Psi[a] = \sum_r m(r)\,a(r)$; 2) the solution refuses run lengths in descending order of $m(r)/\pi(r)$, starting with those that have $\pi(r) = 0$, and accepts the run length at which the healthy loss would exceed $\alpha$ with the probability that makes the healthy loss equal to $\alpha$; and 3) if $D$ is infinite, this order is the descending order of $r$ for every run-length profile, so the solution is a run cap or a mixture of two adjacent caps, and the frontier consists of the pairs
+\begin{equation}
+\Lambda[c] = \frac{\sum_i \max(\lambda_i - c, 0)}{\sum_i \lambda_i}, \qquad \Psi[c] = \frac{\sum_i \left(\mu_i c - \mu_i(\mu_i + 1)/2\right)}{\sum_i \lambda_i},
+\label{eq:frontier}
+\end{equation}
+where $\mu_i = \min(\lambda_i, c)$ and $0 \leq c \leq \max_i \lambda_i$,
+together with the mixtures of adjacent caps. A cap above the longest healthy run has no healthy loss and a larger fault acceptance, so it is not on the frontier. A deterministic run-length gate lies on or above the frontier.
+\end{proposition}
+\begin{proof}
+A fault that starts at run length $r_0$ visits the run lengths $r_0 + 1, \dots, r_0 + D$ once each, and $r_0$ is distributed as $\pi$. Hence, the expected number of fault readings at run length $r$ is $m(r)$, which gives 1). Minimizing $\sum_r m(r)\,a(r)$ subject to $\sum_r \pi(r)(1 - a(r)) \leq \alpha$ and $0 \leq a(r) \leq 1$ is a fractional knapsack problem \cite{dantzig1957discrete}, whose solution takes the items in descending order of $m(r)/\pi(r)$ and a fraction of the last item, which gives 2). A deterministic gate satisfies the same constraints. If $D$ is infinite, $m(r) = \sum_{u < r} \pi(u)$ is non-decreasing in $r$ and $\pi(r)$ is non-increasing in $r$, so the ratio is non-decreasing and the refused run lengths are the largest ones. A run of length $\lambda$ has $\max(\lambda - c, 0)$ samples beyond the cap, and a fault that starts at $r_0 \leq c$ leaves $c - r_0$ accepted readings, which gives 3).
+\end{proof}
+
+If $D$ is finite, the ratio in 2) is non-decreasing whenever the probability that a healthy run ends at length $r$, given that it has reached $r$, does not decrease with $r$. This condition is sufficient and not necessary. For example, healthy runs of the lengths 1 and 3 with $D = 2$ have the ending probabilities $1/2$, 0 and 1 and the ratios 0, 2 and 3. We check the ratios directly. If they are non-decreasing, the ordering in statement 2 agrees with run-length ordering; between its corners the frontier can require a mixture of adjacent caps. In every case we compute the frontier by sorting. For a deterministic gate, the problem is a 0--1 knapsack problem, and its solution does not have to follow this order. For example, let the healthy runs have the lengths 3, 2 and 1, and let $D = 1$ and $\alpha = 1/3$. The order refuses the run length 3 only, which accepts 1/2 faulty reading on average. Refusing the run length 2 instead accepts 1/3, and the solution of Proposition~\ref{prop:frontier}, which refuses the run length 3 and half of the readings at the run length 2, accepts 1/4. The ratio $m(r)/\pi(r)$ compares how often a run length occurs under a fault and in a healthy record, so the ordering in 2) is the likelihood-ratio ordering of Neyman and Pearson \cite{neyman1933efficient}.
+
+Note that Proposition~\ref{prop:frontier} covers three rules that are usually presented as different. A liveness test that learns a threshold from healthy runs, a fixed limit on repeated readings, and a test for no variation in a window \cite{shafer2000mesonetqa} are run caps with different $c$. The frontier is a limit for run-length gates only. A gate can also use the value of the reading. For example, let a healthy record repeat the values $a$, $b$, $b$. A run-length gate with no healthy loss has to accept the run lengths 1 and 2, and it accepts 2/3 faulty reading on average when the fault is permanent. A gate with a cap of one for the value $a$ and a cap of two for the value $b$ also has no healthy loss and accepts 1/3. A rejection of readings at a sensor bound is the extreme case of such a value-dependent cap: a value that a healthy sensor never reports is refused at no healthy loss. A gate can also use the readings before the run. In all these cases Proposition~\ref{prop:indistinguishable} still applies. How far such gates go below the frontier of run-length gates is examined in the retrospective evaluation of the article.
+
+
+\section{Claim and evidence boundaries}
+\begin{table}[H]
+\centering
+\caption{What supports each result and what remains outside its scope. The analytical request construction was derived after the retrospective evaluations; those evaluations were not rerun for it.}
+\small
+\begin{tabular}{p{0.25\linewidth}p{0.32\linewidth}p{0.34\linewidth}}
+\toprule
+Claim & Support & Boundary \\
+\midrule
+Realizable request subsets and exact service & Proofs in the article for immediate expiry, regular sampling and sustained demand & No implementation or empirical evaluation of the periodic gate \\
+Hold deadline and timing condition & Proof and existing injected-freeze replay & Uninterrupted run; timing condition is sufficient; demand and cooldown state matter \\
+Field request reduction & Existing fixed-window replay and logged chamber EC requests & Flags are not independent fault truth; no delivered-volume measurement \\
+Accepted-reading frontier & Sec.~\ref{sec:samplefrontier}, existing simulations and measured run profiles & Sample acceptance differs from request service; unflagged is not known healthy \\
+Hardware failure mechanisms & Released source revisions and matching log patterns & January source predates the log; no verified experiment-2 build \\
+Crop and process consequences & Deployment context only & Open-loop replay cannot establish treatment effect or closed-loop safety \\
+\bottomrule
+\end{tabular}
 \end{table}
 
 \bibliographystyle{elsarticle-num}

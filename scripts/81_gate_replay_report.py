@@ -27,7 +27,7 @@ FIELD = {"naive": "Naive", "timers": "Timers only", "bound": "Bound rejection", 
          "vcap0.99_age4": "Value cap, $A = 4\\Delta$", "lockout": "Low-EC lockout", "interlock15": "Interlock, 15 doses"}
 FIELD_CELLS = {"S0 pH": "Our system pH", "S0 CO2": "Our system CO\\textsubscript{2}", "S1 T2 EC": "Chamber T2 EC",
                "S1 T3 EC": "Chamber T3 EC"}
-SENSOR = {"pH": "Atlas Scientific analog pH kit", "EC": "Atlas Scientific analog EC kit", "CO2": "MH-Z19C",
+SENSOR = {"pH": "Atlas Scientific pH kit", "EC": "Atlas Scientific EC kit", "CO2": "MH-Z19C",
           "Air_Temp": "DHT22", "Water_Temp": "DS18B20"}
 # Rated measuring ranges as stated in the authors' project report; a dash is a range that was not verified.
 RATED = {"pH": "0 to 14", "EC": "--", "CO2": "400 to 5000", "Air_Temp": "-40 to 80", "Water_Temp": "-55 to 125"}

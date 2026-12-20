@@ -35,6 +35,13 @@ the held reading.
 
 ## Mismatch against count (outside the flagged windows)
 
+Interpretation correction (2026-12-20): `match_commands` greedily pairs the
+oldest eligible reference request. Its stored delays are matching offsets, not
+physical latency or delays of identified requests; even a subset of the
+reference times can have nonzero paired offsets. Counts and stored outputs are
+unchanged. The displayed table labels now say "offset".
+
+
 - Our pH, cap 2 with A = 0: 398 reference requests, 370 policy requests (-7.0 %),
   unmatched reference 75.4 / 73.4 / 66.3 % at one / two / four intervals,
   unmatched policy requests 63.8 %.

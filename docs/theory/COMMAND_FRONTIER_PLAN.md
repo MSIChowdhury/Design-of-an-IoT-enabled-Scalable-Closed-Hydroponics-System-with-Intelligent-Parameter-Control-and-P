@@ -5,6 +5,12 @@ Prepared 2026-12-20 at the authors' request. Planning baseline: commit
 `isa-theory-r2`. This is a research plan, not a completed theorem, a new
 experimental protocol, or a claim that publication readiness has been established.
 
+Execution record: [COMMAND_FRONTIER.md](COMMAND_FRONTIER.md) contains the scoped
+result and milestone decisions. The broad optimizer framing was rejected;
+restricted realizability and service bounds were proved and independently
+reviewed. The manuscript now reports that result. The plan below is retained
+as the original decision framework, not as a statement of unfinished derivation.
+
 The goal is to earn a stronger ISA Transactions contribution through mathematics:
 characterize how few requests a causal gate can permit during a sensor freeze
 while preserving a specified level of reference-controller service. A successful

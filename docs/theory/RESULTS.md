@@ -1,5 +1,11 @@
 # Gate-limit theory: results
 
+> Historical stage-1 record. Later corrections and restrictions are stated in
+> `Paper Files/main_theory.tex` and its supplement. The new request-service
+> result and scope audit are in [COMMAND_FRONTIER.md](COMMAND_FRONTIER.md).
+> Do not use this earlier account as the final statement of current claims or
+> rerun its analysis under the present no-new-experiments constraint.
+
 Statements: [THEORY.md](THEORY.md). Protocol: [PROTOCOL.md](PROTOCOL.md),
 frozen with the code at commit `e7aab11` before the measured-data run.
 `scripts/77_gate_theory.py` ran once (92 s in Docker) and needed no fix.

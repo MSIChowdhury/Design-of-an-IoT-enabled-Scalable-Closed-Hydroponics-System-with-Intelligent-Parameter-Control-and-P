@@ -1,5 +1,5 @@
-- A closed-form bound gives the commands any fault episode can trigger
-- Requests in a freeze come from accepted repeats as well as held readings
-- No request from an uninterrupted new freeze if hold time is below persistence
-- Sensor resolution relative to signal movement sets the price of the rule
-- Two of eight hypotheses fixed in advance were rejected and are reported
+- A sensor gate cannot preserve every subset of reference dosing requests
+- Persistence restarts impose an exact minimum gap between request blocks
+- A causal periodic gate attains a restricted freeze-exposure service bound
+- Gate placement can reduce service compared with selecting generated requests
+- Existing hydroponic replays illustrate the limits but do not validate the gate

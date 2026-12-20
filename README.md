@@ -1,36 +1,56 @@
-# Hydroponic Sensor Fault-to-Actuation Audit
+# Hydroponic Sensor Gating and Fault-to-Actuation Analysis
 
 ## Overview
 
-This repository supports a retrospective **fault-to-actuation audit** of a low-cost closed nutrient film technique (NFT) hydroponic system. The current Biosystems Engineering manuscript studies how flagged sensor readings become executable controller commands, compares practical safeguards, and reports the locked LiveGate comparison, including its negative overall result.
+This repository supports an ISA Transactions analytical manuscript on the
+request and service limits of sensor gating, grounded in an existing low-cost
+closed nutrient film technique (NFT) deployment and public logs. The current
+ISA draft is [the theory paper](Paper%20Files/main_theory.pdf), with
+[editable source](Paper%20Files/main_theory.tex), a
+[blinded PDF](Paper%20Files/main_theory_blinded.pdf) and a
+[supplement](Paper%20Files/supplement_theory.pdf). Its scope and remaining
+submission limitations are stated below.
 
-The current manuscript is [the audit paper](Paper%20Files/main_audit.pdf), with
-[editable source](Paper%20Files/main_audit.tex) and a
-[blinded PDF](Paper%20Files/main_audit_blinded.pdf). The AASVR-R manuscript
-(`main_aasvr.tex`) and the original root PDF are historical artifacts and should
-not be submitted as the current paper.
+The companion [fault-to-actuation audit](Paper%20Files/main_audit.pdf), written
+for Biosystems Engineering, remains unchanged. It studies flagged readings,
+practical safeguards and the locked LiveGate comparison, including its negative
+overall result. The AASVR-R manuscript (`main_aasvr.tex`) and the original root
+PDF are historical artifacts and should not be submitted as the current paper.
 
-## Run-Length and Hold-Time Limits (ISA Transactions manuscript)
+## Request and Service Limits (ISA Transactions manuscript)
 
-A second manuscript, *Run-Length and Hold-Time Limits for Single-Sensor Dosing Control in Hydroponics*, uses the same log. Its files at the tagged revision `isa-theory-r2`:
+The ISA-targeted manuscript is now *Request and Service Limits of Sensor Gating in Dosing Controllers*. Revision `isa-request-frontier-r1` adds a restricted analytical result using the existing evidence only. The earlier article remains at `isa-theory-r2`.
 
 | Item | Location |
 |---|---|
 | Manuscript, blinded copy, supplement, title page | `Paper Files/main_theory.pdf`, `main_theory_blinded.pdf`, `supplement_theory.pdf`, `title_page_theory.pdf` |
-| Propositions and proofs | `docs/theory/THEORY.md`, `src/aasvr/gate_theory.py`, `tests/test_gate_theory.py` |
+| Current request-service proofs and scope | `docs/theory/COMMAND_FRONTIER.md`; article Section 6.3 |
+| Earlier propositions and implementation | `docs/theory/THEORY.md` (historical), article/supplement (corrected), `src/aasvr/gate_theory.py`, `tests/test_gate_theory.py` |
 | Stage 1: protocol, results, scripts | `docs/theory/PROTOCOL.md`, `docs/theory/RESULTS.md`, `scripts/77_gate_theory.py` to `scripts/79_gate_theory_report.py`, `results/theory/` |
 | Stage 2: protocol, results, scripts | `docs/theory/PROTOCOL_V2.md`, `docs/theory/RESULTS_V2.md`, `scripts/80_gate_replay.py`, `scripts/81_gate_replay_report.py`, `results/theory_v2/` |
 | Exploratory follow-up after review | `docs/theory/RESULTS_V2_FOLLOWUP.md`, `scripts/83_gate_replay_followup.py`, `scripts/84_gate_replay_followup_report.py`, `results/theory_v2_followup/` |
 | Tables and figures of the manuscript | `Paper Files/tables_theory/`, `Paper Files/figure/theory/` |
 | Controller source of the system | `Code Files/Controller Firmware/` |
 
-`make gate-theory` reruns the analyses and regenerates the tables and figures, and `make paper-theory` builds the PDFs. The chamber and greenhouse data are third-party and are not redistributed; `docs/multisite/` states where they are obtained and they go under `data/raw/multisite/`. The stored results in `results/` let the two report scripts (81 and 84) run without them.
+`make paper-theory` builds the PDFs without running research analyses. The
+chamber and greenhouse data are third-party and are not redistributed;
+`docs/multisite/` documents their sources. `make gate-theory` reruns research
+analyses. Report script 84 also bootstraps, and script 81 regenerates tables that
+received later corrections. Do not run these under the present no-new-experiments
+constraint.
 
-The proposed [request-level theory extension](docs/theory/COMMAND_FRONTIER_PLAN.md)
-sets out proof targets, novelty checks and stopping criteria for an ambitious ISA
-revision using existing evidence only. It permits no new data or experiments,
-including replay or report-driven bootstrap reruns. It is a plan, not a completed
-result or a replacement for the frozen protocols.
+The [original plan](docs/theory/COMMAND_FRONTIER_PLAN.md) and
+[execution record with full proofs](docs/theory/COMMAND_FRONTIER.md) distinguish
+what was proved from what remains open. An upstream acceptance gate has an exact
+request-realizability restriction. Combining it with a finite-window exposure
+budget gives an attainable service bound and a gate-placement penalty. The
+result assumes immediate expiry, regular sampling, empty initialization and a
+sustained demand. Its periodic construction is not implemented or evaluated.
+The nominal NFT settings predict no placement penalty; the hand-worked
+six-versus-eight comparison is not a measured improvement. A lifetime freeze
+budget is a different, stricter contract. Originality and journal suitability
+remain review questions, and the authors still need to supply CRediT, funding
+and acknowledgement statements before submission.
 
 ## Authors
 

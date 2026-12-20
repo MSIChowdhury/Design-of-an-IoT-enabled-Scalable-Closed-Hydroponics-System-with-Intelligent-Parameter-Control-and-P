@@ -120,8 +120,8 @@ def tolerance_table(field):
         rows.append([])
     pre = [" & & & & \\multicolumn{3}{c}{Unmatched reference (\\%) within} & & & \\multicolumn{2}{c}{Matched requests} \\\\"]
     r81.write("matching_tolerance", ["Channel", "Policy", "Reference", "Policy", "$1\\Delta$", "$2\\Delta$", "$4\\Delta$",
-                                     "Unmatched policy (\\%)", "Net count (\\%)", "Same sample (\\%)",
-                                     "Median delay ($\\Delta$)"], rows[:-1], "llrrrrrrrrr", pre)
+                                     "Unmatched policy (\\%)", "Net count (\\%)", "Zero offset (\\%)",
+                                     "Median offset ($\\Delta$)"], rows[:-1], "llrrrrrrrrr", pre)
     return pd.DataFrame(out)
 
 
