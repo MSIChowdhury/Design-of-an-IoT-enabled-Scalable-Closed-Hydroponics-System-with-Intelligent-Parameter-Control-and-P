@@ -1,0 +1,18 @@
+\begin{table}[!tbp]
+\centering
+\caption{Comparison of the implementation with an independent tick-by-tick simulator. The schedule and window checks were run under each terminal contract.}
+\label{tab:verification}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.34\linewidth}p{0.31\linewidth}rr}
+\toprule
+Check & Domain & Instances & Mismatches \\
+\midrule
+Prescribed schedules (Proposition~\ref{prop:held}) & $p\leq4$, $q\leq5$, $a\leq7$, $T\leq11$ & 1,638,000 & 0 \\
+Largest source age (Corollary~\ref{cor:repair}) & Same domain & 1,638,000 & 0 \\
+Timer boundary (Corollary~\ref{cor:timerboundary}) & Triples $(p,q,a)$ & 200 & 0 \\
+Window problems, exhaustive & $p\leq2$, $q\leq3$, $a\leq3$, $T\leq3$, $N\leq3$ & 181,944 & 0 \\
+Window problems, seeded & $p\leq4$, $q\leq5$, $a\leq7$, $T\leq11$, $N\leq5$ & 20,000 & 0 \\
+Exact-time counts (Proposition~\ref{prop:service}) & $a=0$; settings $(p,q,T,D,B)$ & 7,488 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}

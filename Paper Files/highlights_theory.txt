@@ -1,5 +1,5 @@
-- Finite source age creates exact request-block and terminal constraints
-- A constructive theorem decides prescribed-schedule realizability
-- Persistence, cooldown and source age give an exact compatibility boundary
-- WindowGate solves request windows when source expiry is immediate
-- Reference compilers include functional checks against the existing supervisor
+- A held sensor reading limits what refusing later readings can stop
+- An exact block criterion decides which request schedules are realizable
+- Cooldown above persistence and source age removes every restriction
+- The largest admissible source age follows for any given schedule
+- WindowGate returns the earliest feasible schedule within request windows

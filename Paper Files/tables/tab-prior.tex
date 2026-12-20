@@ -1,0 +1,18 @@
+\begin{table}[!tbp]
+\centering\small
+\caption{The capabilities that prior work has established, and the restricted question that we study.}
+\label{tab:prior}
+\begin{tabular}{p{0.24\linewidth}p{0.32\linewidth}p{0.33\linewidth}}
+\toprule
+Prior work & Established capability & Distinction in this paper \\
+\midrule
+Timed enforcement and shields~\cite{falcone2016timedenforcement,bloem2020timedshields} & Suppression, delay, reachability and interference guarantees & Only acceptance before a given persistence and cooldown \\
+Input and output enforcers~\cite{pearce2020smartio,pinisetty2017cps,lanotte2022enforcement} & Editing of measurements and commands at the I/O of a controller & A refusal withholds a reading and edits no value or output \\
+Timed supervisory control~\cite{brandin1994timed,renard2019uncontrollable} & Controllability and optimal supervision with uncontrollable events & Closed-form conditions for one controller structure \\
+Bounded-memory enforcement~\cite{shankar2023boundedmemory} & Retention and delay under finite buffering & The restriction here comes from the timers and the held source \\
+Temporal constraints~\cite{dechter1991temporal} & Unary windows and disjunctive timing relations & A derived block relation and its realization by acceptances \\
+Window constraints~\cite{stark_binaryconstraints,stark2024mixedinteger,qin2013timespace,bernat2001weaklyhard} & Sliding activation limits, off-times and window weights & Omission runs follow from the measurement interface \\
+Alarm timers and filters~\cite{adnan2011delays,wang2016alarmoverview} & Statistical design of delays, false and missed alarms & The exact set of reachable request schedules \\
+\bottomrule
+\end{tabular}
+\end{table}

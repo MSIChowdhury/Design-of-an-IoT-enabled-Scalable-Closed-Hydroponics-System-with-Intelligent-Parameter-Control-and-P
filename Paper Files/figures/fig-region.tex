@@ -1,0 +1,94 @@
+\begin{figure}[!tbp]
+\centering
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tikzpicture}[>=Stealth]
+% p=2 slice of design_regions.csv
+\fill[gray!28] (0.00,0.00) rectangle (6.76,0.52);
+\foreach \a/\n in {0/0,1/0,2/1,3/2,4/3,5/4,6/5,7/6,8/7,9/8,10/9,11/10,12/11} \node[font=\tiny] at ({(\a+0.5)*0.52},0.26) {\n};
+\fill[gray!28] (0.00,0.52) rectangle (6.76,1.04);
+\foreach \a/\n in {0/0,1/0,2/1,3/1,4/2,5/2,6/3,7/3,8/4,9/4,10/5,11/5,12/6} \node[font=\tiny] at ({(\a+0.5)*0.52},0.78) {\n};
+\fill[gray!28] (1.56,1.04) rectangle (6.76,1.56);
+\foreach \a/\n in {3/1,4/1,5/2,6/2,7/2,8/3,9/3,10/3,11/4,12/4} \node[font=\tiny] at ({(\a+0.5)*0.52},1.30) {\n};
+\fill[gray!28] (2.08,1.56) rectangle (6.76,2.08);
+\foreach \a/\n in {4/1,5/1,6/2,7/2,8/2,9/2,10/3,11/3,12/3} \node[font=\tiny] at ({(\a+0.5)*0.52},1.82) {\n};
+\fill[gray!28] (2.60,2.08) rectangle (6.76,2.60);
+\foreach \a/\n in {5/1,6/1,7/2,8/2,9/2,10/2,11/2,12/3} \node[font=\tiny] at ({(\a+0.5)*0.52},2.34) {\n};
+\fill[gray!28] (3.12,2.60) rectangle (6.76,3.12);
+\foreach \a/\n in {6/1,7/1,8/2,9/2,10/2,11/2,12/2} \node[font=\tiny] at ({(\a+0.5)*0.52},2.86) {\n};
+\fill[gray!28] (3.64,3.12) rectangle (6.76,3.64);
+\foreach \a/\n in {7/1,8/1,9/2,10/2,11/2,12/2} \node[font=\tiny] at ({(\a+0.5)*0.52},3.38) {\n};
+\fill[gray!28] (4.16,3.64) rectangle (6.76,4.16);
+\foreach \a/\n in {8/1,9/1,10/2,11/2,12/2} \node[font=\tiny] at ({(\a+0.5)*0.52},3.90) {\n};
+\fill[gray!28] (4.68,4.16) rectangle (6.76,4.68);
+\foreach \a/\n in {9/1,10/1,11/2,12/2} \node[font=\tiny] at ({(\a+0.5)*0.52},4.42) {\n};
+\fill[gray!28] (5.20,4.68) rectangle (6.76,5.20);
+\foreach \a/\n in {10/1,11/1,12/2} \node[font=\tiny] at ({(\a+0.5)*0.52},4.94) {\n};
+\draw[step=0.52,gray!40,very thin] (0,0) grid (6.76,5.20);
+\draw[very thick] (0.00,0.00)--(0.00,0.52)--(0.00,0.52)--(0.00,1.04)--(1.56,1.04)--(1.56,1.56)--(2.08,1.56)--(2.08,2.08)--(2.60,2.08)--(2.60,2.60)--(3.12,2.60)--(3.12,3.12)--(3.64,3.12)--(3.64,3.64)--(4.16,3.64)--(4.16,4.16)--(4.68,4.16)--(4.68,4.68)--(5.20,4.68)--(5.20,5.20);
+\node[font=\scriptsize] at (0.26,-0.22) {0};
+\node[font=\scriptsize] at (1.30,-0.22) {2};
+\node[font=\scriptsize] at (2.34,-0.22) {4};
+\node[font=\scriptsize] at (3.38,-0.22) {6};
+\node[font=\scriptsize] at (4.42,-0.22) {8};
+\node[font=\scriptsize] at (5.46,-0.22) {10};
+\node[font=\scriptsize] at (6.50,-0.22) {12};
+\node[font=\scriptsize] at (-0.22,0.26) {1};
+\node[font=\scriptsize] at (-0.22,0.78) {2};
+\node[font=\scriptsize] at (-0.22,1.30) {3};
+\node[font=\scriptsize] at (-0.22,1.82) {4};
+\node[font=\scriptsize] at (-0.22,2.34) {5};
+\node[font=\scriptsize] at (-0.22,2.86) {6};
+\node[font=\scriptsize] at (-0.22,3.38) {7};
+\node[font=\scriptsize] at (-0.22,3.90) {8};
+\node[font=\scriptsize] at (-0.22,4.42) {9};
+\node[font=\scriptsize] at (-0.22,4.94) {10};
+\node[font=\scriptsize] at (3.38,-0.62) {source age $a$ (ticks)};
+\node[font=\scriptsize,rotate=90] at (-0.68,2.60) {cooldown $q$ (ticks)};
+\node[font=\scriptsize,align=left,anchor=west,fill=white,inner sep=1pt] at (0.1,4.42) {every compatible\\schedule realizable};
+\node[font=\scriptsize,align=right,anchor=east,fill=gray!28,inner sep=1pt] at (6.71,2.34) {check the\\specified schedule};
+\node[draw,thick,circle,inner sep=3.4pt] (ch) at (2.34,0.26) {};
+\node[draw,thick,circle,inner sep=3.4pt] at (7.61,0.62) {};
+\node[font=\scriptsize,anchor=west,align=left] at (7.86,0.62) {chamber replay setting\\($q=1$, $a=4$)};
+\draw[->,thick] (1.30,5.04)--(1.30,5.55);
+\node[font=\scriptsize,anchor=south] at (1.30,5.53) {NFT replay settings: $q=38$, $a\leq4$};
+\node[font=\scriptsize,anchor=west,align=left] at (7.36,4.75) {$p=2$, $q=4$, $U=\langle2,8,12,16\rangle$};
+\node[fill=black,rectangle,inner sep=2pt] at (8.41,4.00) {};
+\node[fill=black,rectangle,inner sep=2pt] at (8.41,3.30) {};
+\node[font=\tiny] at (8.41,2.98) {0};
+\node[fill=black,rectangle,inner sep=2pt] at (8.71,4.00) {};
+\node[fill=black,rectangle,inner sep=2pt] at (8.71,3.30) {};
+\node[fill=black,rectangle,inner sep=2pt] at (9.01,4.00) {};
+\node[fill=black,rectangle,inner sep=2pt] at (9.01,3.30) {};
+\node[font=\tiny] at (9.01,2.98) {2};
+\node[fill=black,rectangle,inner sep=2pt] at (9.31,4.00) {};
+\node[fill=black,rectangle,inner sep=2pt] at (9.31,3.30) {};
+\node[fill=black,rectangle,inner sep=2pt] at (9.61,4.00) {};
+\node[draw,rectangle,inner sep=2pt] at (9.61,3.30) {};
+\node[font=\tiny] at (9.61,2.98) {4};
+\node[draw,rectangle,inner sep=2pt] at (9.91,4.00) {};
+\node[draw,rectangle,inner sep=2pt] at (9.91,3.30) {};
+\node[draw,rectangle,inner sep=2pt] at (10.21,4.00) {};
+\node[draw,rectangle,inner sep=2pt] at (10.21,3.30) {};
+\node[font=\tiny] at (10.21,2.98) {6};
+\node[draw,rectangle,inner sep=2pt] at (10.51,4.00) {};
+\node[draw,rectangle,inner sep=2pt] at (10.51,3.30) {};
+\node[draw,rectangle,inner sep=2pt] at (10.81,4.00) {};
+\node[draw,rectangle,inner sep=2pt] at (10.81,3.30) {};
+\node[font=\tiny] at (10.81,2.98) {8};
+\node[draw,rectangle,inner sep=2pt] at (11.11,4.00) {};
+\node[draw,rectangle,inner sep=2pt] at (11.11,3.30) {};
+\node[draw,rectangle,inner sep=2pt] at (11.41,4.00) {};
+\node[draw,rectangle,inner sep=2pt] at (11.41,3.30) {};
+\node[font=\tiny] at (11.41,2.98) {10};
+\node[draw,rectangle,inner sep=2pt] at (11.71,4.00) {};
+\node[draw,rectangle,inner sep=2pt] at (11.71,3.30) {};
+\node[draw,rectangle,inner sep=2pt] at (12.01,4.00) {};
+\node[draw,rectangle,inner sep=2pt] at (12.01,3.30) {};
+\node[font=\tiny] at (12.01,2.98) {12};
+\node[font=\scriptsize,anchor=east] at (8.26,4.00) {this $U$};
+\node[font=\scriptsize,anchor=east] at (8.26,3.30) {every $U$};
+\node[font=\scriptsize] at (10.21,2.62) {source age $a$};
+\end{tikzpicture}}
+\caption{Left: the timer boundary of Corollary~\ref{cor:timerboundary} for $p=2$. In the white region every schedule that satisfies the startup and the cooldown is realizable. In the gray region a specified schedule must be checked with Proposition~\ref{prop:held}; the number in a cell is the number of requests that one accepted reading forces when no cooldown is running. The marked settings are settings of our replays and not of deployed controllers. Right: the source ages at which the schedule of Fig.~\ref{fig:timing}(b) is realizable (filled) compared with the ages at which every compatible schedule is realizable.}
+\label{fig:region}
+\end{figure}

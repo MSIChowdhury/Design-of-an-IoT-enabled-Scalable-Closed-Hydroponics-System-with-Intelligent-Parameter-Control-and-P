@@ -1,0 +1,41 @@
+\begin{figure}[!tbp]
+\centering
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tikzpicture}[>=Stealth]
+% finite_age_choice: window_candidates.csv and window_solutions.json
+\node[font=\scriptsize,anchor=east] at (-0.25,0.00) {$W_1$};
+\draw[gray!45] (0,0.00)--(10.00,0.00);
+\node[font=\scriptsize,anchor=east] at (-0.25,-0.50) {$W_2$};
+\draw[gray!45] (0,-0.50)--(10.00,-0.50);
+\node[font=\scriptsize,anchor=east] at (-0.25,-1.00) {$W_3$};
+\draw[gray!45] (0,-1.00)--(10.00,-1.00);
+\node[font=\scriptsize,anchor=east] at (-0.25,-1.50) {$W_4$};
+\draw[gray!45] (0,-1.50)--(10.00,-1.50);
+\node[draw,fill=black,rectangle,inner sep=2.6pt] at (1.00,0.00) {};
+\node[draw,fill=black,rectangle,inner sep=2.6pt] at (3.00,-0.50) {};
+\node[draw,rectangle,inner sep=2.6pt] at (4.00,-0.50) {};
+\node[cross out,draw,inner sep=2.6pt] at (4.00,-0.50) {};
+\node[draw,fill=black,rectangle,inner sep=2.6pt] at (6.00,-1.00) {};
+\node[draw,fill=black,rectangle,inner sep=2.6pt] at (8.00,-1.50) {};
+\node[font=\scriptsize,anchor=east] at (-0.25,-2.10) {Accepted};
+\draw[gray!45] (0,-2.10)--(10.00,-2.10);
+\node[fill,rectangle,inner sep=1.7pt] at (0.00,-2.10) {};
+\node[fill,rectangle,inner sep=1.7pt] at (5.00,-2.10) {};
+\node[font=\tiny] at (0.00,-2.45) {0};
+\node[font=\tiny] at (1.00,-2.45) {2};
+\node[font=\tiny] at (2.00,-2.45) {4};
+\node[font=\tiny] at (3.00,-2.45) {6};
+\node[font=\tiny] at (4.00,-2.45) {8};
+\node[font=\tiny] at (5.00,-2.45) {10};
+\node[font=\tiny] at (6.00,-2.45) {12};
+\node[font=\tiny] at (7.00,-2.45) {14};
+\node[font=\tiny] at (8.00,-2.45) {16};
+\node[font=\tiny] at (9.00,-2.45) {18};
+\node[font=\tiny] at (10.00,-2.45) {20};
+\node[font=\scriptsize] at (5.00,-2.82) {tick};
+\node[draw,fill=black,rectangle,inner sep=2.6pt] at (10.50,0) {};\node[font=\scriptsize,anchor=west] at (10.65,0) {selected};
+\node[draw,rectangle,inner sep=2.6pt] at (10.50,-0.5) {};\node[cross out,draw,inner sep=2.6pt] at (10.50,-0.5) {};\node[font=\scriptsize,anchor=west,align=left] at (10.65,-0.5) {in no feasible schedule};
+\end{tikzpicture}}
+\caption{The window problem $W_1=\{2\}$, $W_2=\{6,8\}$, $W_3=\{12\}$ and $W_4=\{16\}$ for $p=2$, $q=4$, $a=6$ and $T=20$ under permanent quiescence. \textsc{WindowGate} selects the ticks 2, 6, 12 and 16 and accepts the readings at the ticks 0 and 10. The tick 8 belongs to no feasible schedule, because closing the first block before it would need the source to expire by tick 4. The windows are illustrative and not crop requirements.}
+\label{fig:windows}
+\end{figure}

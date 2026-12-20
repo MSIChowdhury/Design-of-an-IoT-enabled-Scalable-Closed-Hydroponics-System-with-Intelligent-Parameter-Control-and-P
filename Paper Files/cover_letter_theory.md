@@ -1,6 +1,6 @@
 # ISA Transactions cover letter — author-review draft
 
-This draft matches the R5 revision of `main_theory.tex`. It has not been sent.
+This draft matches the R6 revision (`isa-finite-age-r6`) of `main_theory.tex`. It has not been sent.
 Author-only contributions, funding, acknowledgement and submission declarations
 are intentionally left blank for later author completion. All-author approval,
 originality/exclusive-submission declarations and complete contact details must
@@ -24,14 +24,17 @@ in whole intervals. Two schedules with the same gap multiset can have different
 feasibility when the source is held, so the positive-age result cannot be
 replaced by the earlier adjacent-gap rule.
 
-Immediate expiry is a special case. In that case, WindowGate decides whether
-every ordered request window can be met without extra requests, and an
-exact-reference specialization gives the attainable retained-request count
-under bounded-duration freezes. Equal maximum counts are distinguished from
-equal feasible schedule sets. Reference implementations of the zero-age window
-algorithm and finite-age prescribed-schedule compiler are supplied with focused
-functional checks against the existing timer implementation. These checks
-verify software behavior and are not empirical plant validation.
+The same criterion gives the largest source age that admits a given schedule.
+WindowGate decides, at any finite source age, whether every ordered request
+window can be met without extra requests, and returns the lexicographically
+earliest feasible schedule. For immediate expiry, an exact-reference
+specialization gives the attainable retained-request count under
+bounded-duration freezes. The reference implementation was compared with an
+independent tick-by-tick simulator on bounded domains (1,638,000 prescribed
+schedules under each terminal contract, about 200,000 window problems) with no
+mismatch. These checks verify software behavior and are not empirical plant
+validation. Five analytical figures show the timing examples, the timer
+boundary, the window selection and the request counts.
 
 The contribution is a restricted interface characterization. Timed enforcement,
 temporal constraint networks, measurement-interface enforcement, sliding-window
@@ -43,8 +46,11 @@ tests compatibility with that contract; it is not a general scheduling
 optimizer or a physical dosing-safety guarantee. The project archives establish
 neither a need for exact dose timing nor an immutable acceptance-only interface.
 
-Hand-worked examples show both a finite-age obstruction and the effect of
-permitted lateness at zero age. Under the NFT replay settings, cooldown is long
+Worked examples show both a finite-age obstruction and the effect of
+permitted lateness. The article also reports that the measured logs meet the
+regular-clock assumption only approximately (63.1% of the NFT intervals are
+exactly 16 s), and that a bounded search of vendor documentation found no
+deployed controller on which the restriction binds. Under the NFT replay settings, cooldown is long
 enough to remove any additional upstream restriction at the tested source ages;
 the chamber settings illustrate a forced burst after one accepted source.
 These are conditional design calculations, not demonstrated deployment
@@ -52,8 +58,9 @@ benefits. Existing injected-freeze replays illustrate held sources, request
 counts and timing matches; they do not evaluate the new constructions.
 Both failed predictions remain explicit. The EC identification model met the
 predefined improvement criterion in zero of eight cells, although one cell
-slightly improved over Hold. No new data collection, plant simulation,
-raw-log replay or empirical research experiment was performed for this revision.
+slightly improved over Hold. No new data collection, plant simulation or
+physical experiment was performed for this revision; the new computations are
+software verification and a timing audit of the existing logs.
 
 The accompanying supplement preserves the full retrospective protocol, results,
 supporting bounds and deployment provenance. The code, the authors' measured

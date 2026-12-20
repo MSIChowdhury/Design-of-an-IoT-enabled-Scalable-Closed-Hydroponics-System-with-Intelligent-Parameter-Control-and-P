@@ -19,7 +19,7 @@ PDF are historical artifacts and should not be submitted as the current paper.
 
 ## Request-Schedule Realizability (ISA Transactions manuscript)
 
-The ISA-targeted manuscript is *Request-Schedule Realizability under Measurement Gating, Source Expiry and Dosing Timers*. Revision `isa-source-expiry-r5` adds the exact finite-source-age block characterization, its timer/expiry compatibility boundary, and reference software with deterministic conformance checks. No new empirical study was run. Earlier revisions remain available: `isa-request-windows-r4` (presentation), `isa-request-windows-r3` (zero-age windows), `isa-request-frontier-r2` (reviewed article), `isa-request-frontier-r1` (count derivation), and `isa-theory-r2`.
+The ISA-targeted manuscript is *Request-Schedule Realizability under Measurement Gating, Source Expiry and Dosing Timers*. Revision `isa-finite-age-r6` integrates the r6 results into the article: zero persistence and two terminal contracts, the largest admissible source age, finite-age WindowGate, exhaustive software verification, the sampling audit of the logs, nine added references and five analytical figures (`scripts/89_isa_panel_figures.py` writes them from `results/isa_panel_r6/analytical/`). No new physical experiment was run. Earlier revisions remain available: `isa-source-expiry-r5` (finite-age block characterization), `isa-request-windows-r4` (presentation), `isa-request-windows-r3` (zero-age windows), `isa-request-frontier-r2` (reviewed article), `isa-request-frontier-r1` (count derivation), and `isa-theory-r2`.
 
 | Item | Location |
 |---|---|
@@ -50,7 +50,8 @@ multiset can differ in feasibility because a retained source forces a request.
 The result assumes regular sampling, empty initialization and sustained demand.
 The [window algorithm](docs/theory/REQUEST_WINDOWS.md) and
 [exact-reference count bound](docs/theory/COMMAND_FRONTIER.md) retain immediate
-expiry. Positive-age window selection and joint-budget optimization are not
+expiry. Positive-age window selection is solved by
+`src/aasvr/finite_age_windows.py`; joint-budget optimization is not
 solved. Equal maximum counts do not imply equal feasible schedule sets.
 
 The finite-age compiler and zero-age WindowGate are implemented and have 45
