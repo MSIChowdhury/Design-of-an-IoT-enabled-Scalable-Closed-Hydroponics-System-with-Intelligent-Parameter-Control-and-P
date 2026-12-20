@@ -283,3 +283,14 @@ fixed horizon and makes the budget parameters integers. The article uses
 experiment or controller implementation was added for these checks. The package
 record and remaining application/priority limitations are in
 [ISA_REVISION_R3.md](ISA_REVISION_R3.md).
+
+## 8. R5 implementation and finite-age extension
+
+The current reference software is `src/aasvr/window_gate.py`. Its `window_gate`
+function implements this note's immediate-expiry construction. The separate
+`realize_requests` function implements the finite-age prescribed-schedule
+criterion in [HELD_SOURCE_CANDIDATE.md](HELD_SOURCE_CANDIDATE.md). It does not
+extend this window-selection recursion to positive age. Focused functional
+checks and the revised scope are recorded in [ISA_REVISION_R5.md](ISA_REVISION_R5.md);
+no new empirical evaluation was performed. Earlier package records above remain
+historical and their unimplemented status does not describe the R5 software.

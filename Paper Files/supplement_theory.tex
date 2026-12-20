@@ -22,13 +22,13 @@
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thealgorithm}{S\arabic{algorithm}}
 \renewcommand{\theequation}{S\arabic{equation}}
-\title{Supplementary material\\[4pt]\large Request-Schedule Realizability through Measurement Gating before Persistence and Cooldown}
+\title{Supplementary material\\[4pt]\large Request-Schedule Realizability under Measurement Gating, Source Expiry and Dosing Timers}
 \author{}
 \date{}
 \begin{document}
 \maketitle
 \vspace{-3em}
-This supplement preserves the earlier analyses and deployment record. The article's request-schedule and timing-window results are analytical. Neither its periodic construction nor its window-based construction was evaluated in the simulations or replays documented here.
+This supplement preserves the earlier analyses and deployment record. The article's finite-age request-schedule and zero-age timing-window results are analytical, with separate reference-software checks. None of its new constructions was evaluated in the simulations or replays documented here.
 
 \begin{center}
 \begin{tabular}{p{0.12\linewidth}p{0.74\linewidth}}
@@ -474,7 +474,7 @@ The rule has a price that no gate can avoid. For the same sampling times and ini
 
 \section{Full Retrospective Protocol and Results}
 \label{sec:experiments}
-The existing evidence comprises two stages that predate the request-service analysis. The first checked the command bound, the accepted-reading frontier and dose budgets. The second compared policies on identical events at the controller output. These results motivate the distinction between sample acceptance and request service. They evaluate neither the periodic construction in the article's exact-time count result nor its request-window construction. These constructions have not been implemented or replayed, and no new experiment or data analysis was performed for them.
+The existing evidence comprises two stages that predate the request-service analysis. The first checked the command bound, the accepted-reading frontier and dose budgets. The second compared policies on identical events at the controller output. These results motivate the distinction between sample acceptance and request service. They evaluate none of the article's new constructions. The finite-age compiler and zero-age window algorithm have separate reference implementations and functional checks; the periodic count construction remains analytical. No new empirical analysis was performed for these results.
 
 \medskip\noindent\textbf{Experimental Setup:} The earlier evaluation implemented the gated supervisor, the command and hold bounds, and the accepted-reading frontier in Python. In the simulation, the healthy signal was a first-order autoregressive process with unit variance and lag-one correlation 0.9, 0.99 or 0.999, which was rounded to a resolution of 0.01, 0.05, 0.1, 0.25, 0.5 or 1 standard deviations. Each record had 200,000 samples. We injected 2,000 stuck faults of 30 samples at random onsets into each record. For the command bound, we injected bursts of readings at the low bound with a mean length of 2, 20 or 200 samples and ran the supervisor with $P \in \{0, 32, 96, 320\}$~s and $L \in \{0, 60, 600\}$~s at a sampling interval of 16~s.
 

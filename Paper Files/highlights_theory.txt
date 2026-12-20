@@ -1,5 +1,5 @@
-- We characterize request schedules realizable through measurement acceptance
-- An exact test decides prescribed timing-window feasibility
-- Reference-time service capacity remains an exact special case
-- NFT replay timings add no upstream obstruction beyond cooldown
-- Existing replays illustrate endpoints without validating the new gate
+- Finite source age creates exact request-block and terminal constraints
+- A constructive theorem decides prescribed-schedule realizability
+- Persistence, cooldown and source age give an exact compatibility boundary
+- WindowGate solves request windows when source expiry is immediate
+- Reference compilers include functional checks against the existing supervisor
