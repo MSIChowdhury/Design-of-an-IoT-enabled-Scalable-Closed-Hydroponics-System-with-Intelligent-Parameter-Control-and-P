@@ -1,4 +1,6 @@
-# ISA Transactions panel review of revision r5 — findings, actions and tracker
+# ISA Transactions panel reviews — findings, actions and tracker
+
+**Round 1: revision r5, reviewed 2026-12-20.**
 
 **Living document.** Any agent or author working on the theory manuscript reads this file first, works from the tracker in Section 4, and records what it did in Section 9.
 
@@ -29,7 +31,7 @@
 4. **Never delete a row or a review.** If a finding turns out to be wrong, set `declined` and say why. The appendices are a record and stay verbatim.
 5. **Append to the work log (Section 9)** after every change set: date, who, row IDs, what changed, what was checked, commit.
 6. **Do not mark `done` on the strength of an edit alone.** Build the PDF, check the page count and the abstract length, and say so in the log.
-7. **A later review round gets its own file** (for example `ISA_PANEL_REVIEW_R6.md`) that links back here. Do not overwrite this one.
+7. **Later review rounds go in this same file.** Add a new dated round (decision, new tracker rows with fresh IDs, and the reports in a new appendix) below the existing material. Keep earlier rounds and their rows; do not overwrite them.
 
 ### Standing constraints that every change must respect
 
