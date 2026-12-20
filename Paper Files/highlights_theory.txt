@@ -1,5 +1,5 @@
 - A closed-form bound gives the commands any fault episode can trigger
-- A held reading can still authorize a dose after the gate refuses repeats
-- No dose from a newly frozen reading if hold time is below the persistence
+- Requests in a freeze come from accepted repeats as well as held readings
+- No request from an uninterrupted new freeze if hold time is below persistence
 - Sensor resolution relative to signal movement sets the price of the rule
 - Two of eight hypotheses fixed in advance were rejected and are reported
