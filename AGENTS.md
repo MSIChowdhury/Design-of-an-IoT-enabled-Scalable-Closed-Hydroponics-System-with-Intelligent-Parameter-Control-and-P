@@ -149,6 +149,8 @@ The current MATLAB script uses absolute Windows file paths and may require edits
 
 ## Change Log
 
+- 2026-12-20: The r6 internal technical audit identified a source-anchor issue in the new chamber provenance row: the NFT firmware README did not support chamber behavior. Corrected only that row's source selection in the evidence exporter and added the cited provenance documents to its hash manifest. The original r6 evidence output is retained; a separate `evidence_v2` export will carry the corrected anchors, with numerical equality checked before reuse. No manuscript or old frozen artifact changed.
+
 - 2026-12-20: Implemented the r6 computational package before full runs: a separate finite-age window compiler with zero-persistence support, explicit terminal contracts, lexicographic witnesses and exact source-age repair certificates; a proof note; exhaustive independent-oracle verification, existing-log assumption coverage and analytical-value exporters; and protected-file integrity checks. The combined focused/legacy suite passed 108 tests and targeted lint passed in Docker. Source, methods and bounded grids are frozen before numerical research runs; the r5 compiler, manuscripts, figures and old results are unchanged.
 
 - 2026-12-20: On the authors' new instruction, authorized a separate r6 computational follow-up to the ISA panel review, superseding the earlier no-new-computation restriction for this package. Recorded the bounded verification, finite-age synthesis, source-age repair, existing-data assumption audit and numerical figure-value plan in `docs/theory/R6_RUN_PROTOCOL.md` before full runs. Manuscripts, figures, frozen results and raw data remain protected; no new physical experiment or data collection is planned.

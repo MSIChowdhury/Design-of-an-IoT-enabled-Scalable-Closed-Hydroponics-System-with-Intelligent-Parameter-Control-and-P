@@ -246,7 +246,10 @@ def provenance():
                      "native_rule_status": ("EC high row agreement; pH unverified" if site == "chamber"
                                             else "archived source predates experiment 2"),
                      "unrestricted_nominal_scheduling": q >= max(p, age) + 1,
-                     "source": "docs/theory/PROTOCOL_V2.md:39-50; Code Files/Controller Firmware/README.md:26-35"})
+                     "source": ("docs/theory/PROTOCOL_V2.md:39-50; "
+                                + ("docs/multisite/RESULTS.md:61-74; docs/theory/RESULTS_V2.md:34"
+                                   if site == "chamber" else
+                                   "Code Files/Controller Firmware/README.md:26-35"))})
     return rows
 
 
@@ -293,7 +296,9 @@ def main():
     for name, rows in tables.items():
         pd.DataFrame(rows).to_csv(args.out / f"{name}.csv", index=False)
     for path in (Path(__file__), ROOT / "scripts/74_multisite_audit.py", ROOT / "scripts/68_deployment_audit.py",
-                 ROOT / "docs/theory/R6_EVIDENCE_METHODS.md"):
+                 ROOT / "docs/theory/R6_EVIDENCE_METHODS.md", ROOT / "docs/theory/PROTOCOL_V2.md",
+                 ROOT / "Code Files/Controller Firmware/README.md", ROOT / "docs/multisite/RESULTS.md",
+                 ROOT / "docs/theory/RESULTS_V2.md"):
         manifest.append(source_record(path))
     metadata = {"utc": datetime.now(timezone.utc).isoformat(),
                 "git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
