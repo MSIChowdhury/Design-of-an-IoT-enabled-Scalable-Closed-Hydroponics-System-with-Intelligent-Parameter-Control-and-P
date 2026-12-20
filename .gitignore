@@ -84,3 +84,6 @@ Code Files/Web Interface/*.json
 
 # Third-party clone used by the multi-site audit; has its own .git, never commit it.
 data/raw/multisite/pompeo/repo/
+
+# Local archive of the original project files; contains personal documents. Copy selected files out instead of tracking it.
+/Raw Files/
