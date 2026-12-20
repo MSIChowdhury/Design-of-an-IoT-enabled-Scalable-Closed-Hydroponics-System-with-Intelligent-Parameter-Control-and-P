@@ -110,9 +110,10 @@ def window_gate(p, q, T, windows, age=0, *, permanent=False):
     Windows are ordered finite collections in [0,T], may overlap and may be
     empty. Exactly one distinct increasing request per target is required,
     with no extra requests. No targets returns ([], []); infeasibility returns
-    None. Supports p>=0 and finite age>=0. Under unit-cost integer arithmetic,
-    N windows and K total supplied ticks give O(N + K**3 + K log K) time
-    and O(N + K**2) space. This does not jointly impose a rolling budget.
+    None. Supports p>=0 and finite age>=0. With unit-cost tick arithmetic and
+    expected constant-time hash lookup, N windows and K total supplied ticks
+    give expected O(N + K**2) time and O(N + K**2) space. The witness uses
+    compact inclusive intervals. This does not jointly impose a rolling budget.
     """
     p, q, T, age = _parameters(p, q, T, age, permanent)
     if not isinstance(windows, Sequence):

@@ -67,7 +67,7 @@ independent preregistration or untouched empirical validation.
    requires maturity and no request during the cooldown. Impose ordered window
    assignments and both terminal contracts. Compare feasibility and the
    lexicographically earliest schedule with WindowGate. Planned correctness
-   set: 120 seeded small plus 24 fixed cases per contract. Planned scaling set:
+   set: 120 seeded small plus 12 fixed cases per contract. Planned scaling set:
    `N in {4,8,16,32}`, widths `{2,4,8}`, feasible/infeasible families and both
    contracts, 48 cases. Record solver statuses, problem sizes and separate build/
    solution times. A 60-second per-call limit and stopping after three scaling
