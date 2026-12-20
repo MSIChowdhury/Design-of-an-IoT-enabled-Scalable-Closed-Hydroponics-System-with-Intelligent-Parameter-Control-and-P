@@ -1,5 +1,5 @@
-- A sensor gate cannot preserve every subset of reference dosing requests
-- Persistence restarts impose an exact minimum gap between request blocks
-- A causal periodic gate attains a restricted freeze-exposure service bound
-- Gate placement can reduce service compared with selecting generated requests
-- Existing hydroponic replays illustrate the limits but do not validate the gate
+- We characterize request subsets realizable through measurement acceptance
+- Persistence restarts impose an exact minimum internal omission run
+- The restriction yields an attainable retained-request bound for finite freezes
+- Nominal NFT timings have no added service penalty from upstream placement
+- Existing replays illustrate endpoints without evaluating the periodic gate

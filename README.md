@@ -17,14 +17,15 @@ practical safeguards and the locked LiveGate comparison, including its negative
 overall result. The AASVR-R manuscript (`main_aasvr.tex`) and the original root
 PDF are historical artifacts and should not be submitted as the current paper.
 
-## Request and Service Limits (ISA Transactions manuscript)
+## Request-Schedule Realizability (ISA Transactions manuscript)
 
-The ISA-targeted manuscript is now *Request and Service Limits of Sensor Gating in Dosing Controllers*. Revision `isa-request-frontier-r1` adds a restricted analytical result using the existing evidence only. The earlier article remains at `isa-theory-r2`.
+The ISA-targeted manuscript is now *Request-Schedule Realizability through Measurement Gating before Persistence and Cooldown*. Revision `isa-request-frontier-r2` implements the publication review as a compact analytical article using existing evidence only. The analytical derivation remains at `isa-request-frontier-r1`, and the earlier article at `isa-theory-r2`.
 
 | Item | Location |
 |---|---|
 | Manuscript, blinded copy, supplement, title page | `Paper Files/main_theory.pdf`, `main_theory_blinded.pdf`, `supplement_theory.pdf`, `title_page_theory.pdf` |
-| Current request-service proofs and scope | `docs/theory/COMMAND_FRONTIER.md`; article Section 6.3 |
+| Current request-service proofs and scope | `docs/theory/COMMAND_FRONTIER.md`; article Sections 3–5 |
+| Publication revision and author-review cover letter | `docs/theory/ISA_REVISION_R2.md`; `Paper Files/cover_letter_theory.md` |
 | Earlier propositions and implementation | `docs/theory/THEORY.md` (historical), article/supplement (corrected), `src/aasvr/gate_theory.py`, `tests/test_gate_theory.py` |
 | Stage 1: protocol, results, scripts | `docs/theory/PROTOCOL.md`, `docs/theory/RESULTS.md`, `scripts/77_gate_theory.py` to `scripts/79_gate_theory_report.py`, `results/theory/` |
 | Stage 2: protocol, results, scripts | `docs/theory/PROTOCOL_V2.md`, `docs/theory/RESULTS_V2.md`, `scripts/80_gate_replay.py`, `scripts/81_gate_replay_report.py`, `results/theory_v2/` |
@@ -53,11 +54,14 @@ remain review questions, and the authors still need to supply CRediT, funding
 and acknowledgement statements before submission.
 
 The [publication-focused review](docs/theory/ISA_PUBLICATION_REVIEW.md) of
-`isa-request-frontier-r1` recommends **revise before submission**. The central
-proofs survived the review, but the engineering need for exact-time service and
-the significance of the narrow interface result remain the main publication
-questions. The report compares the closest literature, records local statement
-repairs and gives one revision path requiring no new experiments.
+`isa-request-frontier-r1` led to the [completed structural revision](docs/theory/ISA_REVISION_R2.md).
+The article now leads with realizability and states exact-time service as an
+analytical compatibility contract, not a demonstrated crop requirement. The
+retrospective framework and full results are preserved in supplement S6–S8.
+All six review findings are addressed, but journal-level significance remains
+an editorial question. The package is an author-review draft, not submitted or
+declared submission-ready. Full author contact details, CRediT, funding,
+acknowledgements and submission declarations remain to be confirmed.
 
 ## Authors
 
