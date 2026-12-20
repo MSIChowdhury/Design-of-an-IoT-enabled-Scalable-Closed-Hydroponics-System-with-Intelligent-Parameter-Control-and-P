@@ -63,6 +63,15 @@ an editorial question. The package is an author-review draft, not submitted or
 declared submission-ready. Full author contact details, CRediT, funding,
 acknowledgements and submission declarations remain to be confirmed.
 
+The subsequent [full ISA-style referee review](docs/theory/FULL_ISA_REFEREE_REVIEW_R2.md)
+assesses the fixed `isa-request-frontier-r2` package. Its mathematics and
+evidence passes recommend minor corrections within their remits, while the
+publication-level recommendation is **reject the current regular article**
+because a consequential engineering use of the exact-time contract remains
+unestablished. It records specific correctable statements and distinguishes
+them from that significance limitation. This is an internal AI-assisted
+assessment, not a journal decision. The reviewed manuscripts remain unchanged.
+
 ## Authors
 
 - MD Sameer Iqbal Chowdhury (corresponding author, vsj23@txstate.edu) - Department of Computer Science, Texas State University, USA
