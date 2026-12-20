@@ -1,0 +1,426 @@
+[
+  {
+    "example": "same_gaps_feasible",
+    "p": 2,
+    "q": 4,
+    "a": 6,
+    "T": 20,
+    "requests": [
+      2,
+      6,
+      12,
+      16
+    ],
+    "permanent": false,
+    "certificate": {
+      "feasible": true,
+      "intervals": [
+        [
+          0,
+          0
+        ],
+        [
+          10,
+          10
+        ]
+      ],
+      "blocks": [
+        {
+          "block_index": 0,
+          "first": 2,
+          "last": 6,
+          "start": 0,
+          "minimum_end": 6,
+          "latest_end": 8,
+          "age_limit": 8
+        },
+        {
+          "block_index": 1,
+          "first": 12,
+          "last": 16,
+          "start": 10,
+          "minimum_end": 16,
+          "latest_end": 19,
+          "age_limit": 9
+        }
+      ],
+      "failures": [],
+      "max_age": 8
+    }
+  },
+  {
+    "example": "same_gaps_infeasible",
+    "p": 2,
+    "q": 4,
+    "a": 6,
+    "T": 20,
+    "requests": [
+      2,
+      8,
+      12,
+      16
+    ],
+    "permanent": false,
+    "certificate": {
+      "feasible": false,
+      "intervals": null,
+      "blocks": [
+        {
+          "block_index": 0,
+          "first": 2,
+          "last": 2,
+          "start": 0,
+          "minimum_end": 6,
+          "latest_end": 4,
+          "age_limit": 4
+        },
+        {
+          "block_index": 1,
+          "first": 8,
+          "last": 16,
+          "start": 6,
+          "minimum_end": 16,
+          "latest_end": 19,
+          "age_limit": 13
+        }
+      ],
+      "failures": [
+        {
+          "kind": "unlisted_request",
+          "block_index": 0,
+          "actual": 6,
+          "maximum": 5,
+          "excess": 1
+        },
+        {
+          "kind": "next_block_reset",
+          "block_index": 0,
+          "actual": 6,
+          "maximum": 4,
+          "excess": 2
+        }
+      ],
+      "max_age": 4
+    }
+  },
+  {
+    "example": "specific_repair",
+    "p": 2,
+    "q": 4,
+    "a": 4,
+    "T": 20,
+    "requests": [
+      2,
+      8,
+      12,
+      16
+    ],
+    "permanent": true,
+    "certificate": {
+      "feasible": true,
+      "intervals": [
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          12
+        ]
+      ],
+      "blocks": [
+        {
+          "block_index": 0,
+          "first": 2,
+          "last": 2,
+          "start": 0,
+          "minimum_end": 4,
+          "latest_end": 4,
+          "age_limit": 4
+        },
+        {
+          "block_index": 1,
+          "first": 8,
+          "last": 16,
+          "start": 6,
+          "minimum_end": 16,
+          "latest_end": 19,
+          "age_limit": 13
+        }
+      ],
+      "failures": [],
+      "max_age": 4
+    }
+  },
+  {
+    "example": "universal_age_setting",
+    "p": 2,
+    "q": 4,
+    "a": 3,
+    "T": 20,
+    "requests": [
+      2,
+      8,
+      12,
+      16
+    ],
+    "permanent": true,
+    "certificate": {
+      "feasible": true,
+      "intervals": [
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          13
+        ]
+      ],
+      "blocks": [
+        {
+          "block_index": 0,
+          "first": 2,
+          "last": 2,
+          "start": 0,
+          "minimum_end": 3,
+          "latest_end": 4,
+          "age_limit": 4
+        },
+        {
+          "block_index": 1,
+          "first": 8,
+          "last": 16,
+          "start": 6,
+          "minimum_end": 16,
+          "latest_end": 19,
+          "age_limit": 13
+        }
+      ],
+      "failures": [],
+      "max_age": 4
+    }
+  },
+  {
+    "example": "finite_horizon_hides_request",
+    "p": 2,
+    "q": 1,
+    "a": 4,
+    "T": 2,
+    "requests": [
+      2
+    ],
+    "permanent": false,
+    "certificate": {
+      "feasible": true,
+      "intervals": [
+        [
+          0,
+          0
+        ]
+      ],
+      "blocks": [
+        {
+          "block_index": 0,
+          "first": 2,
+          "last": 2,
+          "start": 0,
+          "minimum_end": 4,
+          "latest_end": "unbounded",
+          "age_limit": "unbounded"
+        }
+      ],
+      "failures": [],
+      "max_age": "unbounded"
+    }
+  },
+  {
+    "example": "permanent_contract_rejects",
+    "p": 2,
+    "q": 1,
+    "a": 4,
+    "T": 2,
+    "requests": [
+      2
+    ],
+    "permanent": true,
+    "certificate": {
+      "feasible": false,
+      "intervals": null,
+      "blocks": [
+        {
+          "block_index": 0,
+          "first": 2,
+          "last": 2,
+          "start": 0,
+          "minimum_end": 4,
+          "latest_end": 2,
+          "age_limit": 2
+        }
+      ],
+      "failures": [
+        {
+          "kind": "terminal_request",
+          "block_index": 0,
+          "actual": 4,
+          "maximum": 2,
+          "excess": 2
+        }
+      ],
+      "max_age": 2
+    }
+  },
+  {
+    "example": "longer_horizon_rejects",
+    "p": 2,
+    "q": 1,
+    "a": 4,
+    "T": 3,
+    "requests": [
+      2
+    ],
+    "permanent": false,
+    "certificate": {
+      "feasible": false,
+      "intervals": null,
+      "blocks": [
+        {
+          "block_index": 0,
+          "first": 2,
+          "last": 2,
+          "start": 0,
+          "minimum_end": 4,
+          "latest_end": 2,
+          "age_limit": 2
+        }
+      ],
+      "failures": [
+        {
+          "kind": "terminal_request",
+          "block_index": 0,
+          "actual": 4,
+          "maximum": 2,
+          "excess": 2
+        }
+      ],
+      "max_age": 2
+    }
+  },
+  {
+    "example": "zero_persistence",
+    "p": 0,
+    "q": 4,
+    "a": 2,
+    "T": 10,
+    "requests": [
+      0,
+      4,
+      10
+    ],
+    "permanent": true,
+    "certificate": {
+      "feasible": true,
+      "intervals": [
+        [
+          0,
+          2
+        ],
+        [
+          10,
+          10
+        ]
+      ],
+      "blocks": [
+        {
+          "block_index": 0,
+          "first": 0,
+          "last": 4,
+          "start": 0,
+          "minimum_end": 4,
+          "latest_end": 7,
+          "age_limit": 7
+        },
+        {
+          "block_index": 1,
+          "first": 10,
+          "last": 10,
+          "start": 10,
+          "minimum_end": 12,
+          "latest_end": 13,
+          "age_limit": 3
+        }
+      ],
+      "failures": [],
+      "max_age": 3
+    }
+  },
+  {
+    "example": "nft_nominal_substitution",
+    "p": 2,
+    "q": 38,
+    "a": 4,
+    "T": 45,
+    "requests": [
+      2,
+      40
+    ],
+    "permanent": true,
+    "certificate": {
+      "feasible": true,
+      "intervals": [
+        [
+          0,
+          36
+        ]
+      ],
+      "blocks": [
+        {
+          "block_index": 0,
+          "first": 2,
+          "last": 40,
+          "start": 0,
+          "minimum_end": 40,
+          "latest_end": 77,
+          "age_limit": 77
+        }
+      ],
+      "failures": [],
+      "max_age": 77
+    }
+  },
+  {
+    "example": "chamber_replay_forced_burst",
+    "p": 2,
+    "q": 1,
+    "a": 4,
+    "T": 8,
+    "requests": [
+      2,
+      3,
+      4
+    ],
+    "permanent": true,
+    "certificate": {
+      "feasible": true,
+      "intervals": [
+        [
+          0,
+          0
+        ]
+      ],
+      "blocks": [
+        {
+          "block_index": 0,
+          "first": 2,
+          "last": 4,
+          "start": 0,
+          "minimum_end": 4,
+          "latest_end": 4,
+          "age_limit": 4
+        }
+      ],
+      "failures": [],
+      "max_age": 4
+    }
+  }
+]

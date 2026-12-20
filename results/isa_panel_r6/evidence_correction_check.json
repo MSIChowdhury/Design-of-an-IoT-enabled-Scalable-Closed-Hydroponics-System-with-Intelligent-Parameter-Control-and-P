@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "numerical_values_unchanged": true,
+  "byte_identical_csvs": [
+    "chamber_parse.csv",
+    "demand_runs.csv",
+    "frozen_evidence.csv",
+    "interval_bins.csv",
+    "optional_evidence_status.csv",
+    "sampling.csv",
+    "source_availability.csv"
+  ],
+  "provenance_rows_with_only_source_anchor_changed": [
+    {
+      "site": "chamber",
+      "old_source": "docs/theory/PROTOCOL_V2.md:39-50; Code Files/Controller Firmware/README.md:26-35",
+      "new_source": "docs/theory/PROTOCOL_V2.md:39-50; docs/multisite/RESULTS.md:61-74; docs/theory/RESULTS_V2.md:34"
+    }
+  ],
+  "old_generator_commit": "b90f61ee764971ff2a359c8eee64eb5050f67d4d",
+  "corrected_generator_commit": "53f90b38f2dcd5388fe65cf1a37adf70a1966ada"
+}

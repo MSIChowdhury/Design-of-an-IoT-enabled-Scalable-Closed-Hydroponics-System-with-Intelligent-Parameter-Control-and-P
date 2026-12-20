@@ -1,0 +1,56 @@
+site,unit,bin,count,seconds,finite_pairs
+S0,S0,nonpositive,0,0.0,121243
+S0,S0,0_to_half_nominal,0,0.0,121243
+S0,S0,half_to_two_nominal,120905,1948718.0,121243
+S0,S0,two_to_ten_nominal,194,14124.0,121243
+S0,S0,over_ten_nominal,144,581577.0,121243
+S1,S1 T1,nonpositive,1,0.0,183580
+S1,S1 T1,0_to_half_nominal,0,0.0,183580
+S1,S1 T1,half_to_two_nominal,183561,1836629.0,183580
+S1,S1 T1,two_to_ten_nominal,5,237.0,183580
+S1,S1 T1,over_ten_nominal,13,492314.0,183580
+S1,S1 T2,nonpositive,0,0.0,245576
+S1,S1 T2,0_to_half_nominal,0,0.0,245576
+S1,S1 T2,half_to_two_nominal,245507,2456106.0,245576
+S1,S1 T2,two_to_ten_nominal,27,1576.0,245576
+S1,S1 T2,over_ten_nominal,42,116368.0,245576
+S1,S1 T3,nonpositive,0,0.0,277843
+S1,S1 T3,0_to_half_nominal,56,138.0,277843
+S1,S1 T3,half_to_two_nominal,277771,2779591.0,277843
+S1,S1 T3,two_to_ten_nominal,7,218.0,277843
+S1,S1 T3,over_ten_nominal,9,157643.0,277843
+S1,S1 T4,nonpositive,0,0.0,219822
+S1,S1 T4,0_to_half_nominal,16,44.0,219822
+S1,S1 T4,half_to_two_nominal,219794,2199357.0,219822
+S1,S1 T4,two_to_ten_nominal,5,161.0,219822
+S1,S1 T4,over_ten_nominal,7,334991.0,219822
+S2,S2 AICU,nonpositive,0,0.0,47808
+S2,S2 AICU,0_to_half_nominal,0,0.0,47808
+S2,S2 AICU,half_to_two_nominal,47808,14342400.0,47808
+S2,S2 AICU,two_to_ten_nominal,0,0.0,47808
+S2,S2 AICU,over_ten_nominal,0,0.0,47808
+S2,S2 Automatoes,nonpositive,0,0.0,47808
+S2,S2 Automatoes,0_to_half_nominal,0,0.0,47808
+S2,S2 Automatoes,half_to_two_nominal,47808,14342400.0,47808
+S2,S2 Automatoes,two_to_ten_nominal,0,0.0,47808
+S2,S2 Automatoes,over_ten_nominal,0,0.0,47808
+S2,S2 Digilog,nonpositive,0,0.0,47808
+S2,S2 Digilog,0_to_half_nominal,0,0.0,47808
+S2,S2 Digilog,half_to_two_nominal,47808,14342400.0,47808
+S2,S2 Digilog,two_to_ten_nominal,0,0.0,47808
+S2,S2 Digilog,over_ten_nominal,0,0.0,47808
+S2,S2 IUACAAS,nonpositive,0,0.0,47808
+S2,S2 IUACAAS,0_to_half_nominal,0,0.0,47808
+S2,S2 IUACAAS,half_to_two_nominal,47808,14342400.0,47808
+S2,S2 IUACAAS,two_to_ten_nominal,0,0.0,47808
+S2,S2 IUACAAS,over_ten_nominal,0,0.0,47808
+S2,S2 Reference,nonpositive,0,0.0,47808
+S2,S2 Reference,0_to_half_nominal,0,0.0,47808
+S2,S2 Reference,half_to_two_nominal,47808,14342400.0,47808
+S2,S2 Reference,two_to_ten_nominal,0,0.0,47808
+S2,S2 Reference,over_ten_nominal,0,0.0,47808
+S2,S2 TheAutomators,nonpositive,0,0.0,47808
+S2,S2 TheAutomators,0_to_half_nominal,0,0.0,47808
+S2,S2 TheAutomators,half_to_two_nominal,47808,14342400.0,47808
+S2,S2 TheAutomators,two_to_ten_nominal,0,0.0,47808
+S2,S2 TheAutomators,over_ten_nominal,0,0.0,47808

@@ -1,0 +1,29 @@
+{
+  "seed": 20261220,
+  "profile": "full",
+  "started_utc": "2026-12-20T22:19:50.237785+00:00",
+  "command": [
+    "/usr/local/bin/python",
+    "scripts/85_isa_panel_verification.py"
+  ],
+  "python": "3.11.17",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.41",
+  "package_versions": {
+    "numpy": "1.26.4",
+    "aasvr-hydroponics": "0.1.0"
+  },
+  "full_domains": {
+    "schedules": "p=0..4,q=1..5,a=0..7,T=0..11",
+    "windows": "p=0..2,q=1..3,a=0..3,T=0..3,N=0..3",
+    "seeded_windows": "20000 cases;p=0..4,q=1..5,a=0..7,T=0..11,N<=5",
+    "counts": "p=1..4,q=1..3,T=0..12,D=1..8,B=0..5"
+  },
+  "git_commit": "b90f61ee764971ff2a359c8eee64eb5050f67d4d",
+  "source_sha256": {
+    "scripts/85_isa_panel_verification.py": "3145b8b8111cb00e33b4a6f5376e084e335de58d2c8045beabd6d29cffa1e73c",
+    "src/aasvr/finite_age_windows.py": "74a8d266d620a22dcae0023ce02ffa18a7d2116f57e9140535415860362bfb80",
+    "src/aasvr/window_gate.py": "81c32adc736e38c3e4472d4795e28caa3af5bf4eab18a4b273a92490bb697de8",
+    "src/aasvr/reanalysis.py": "1664852a3c2e84c1868d7f2a2d03622b40c6088103ac3e2543430731eb9d98f9"
+  },
+  "evidence": "finite-domain deterministic software conformance; no plant validation"
+}

@@ -1,0 +1,8 @@
+metric,numerator,denominator,fraction,criterion,passed,source,interpretation
+outside_rule_request_during_freeze,114250,116901,0.9773226918503691,,,results/theory_v2_followup/x1_split.csv,Injected-freeze cases with any request; not held-source cases or observed field prevalence
+outside_rule_held_source_involved,70629,116901,0.6041778941155337,,,results/theory_v2_followup/x1_split.csv,At least one request attributed to a held source during the injected freeze
+outside_rule_new_repeats_only,43621,116901,0.37314479773483544,,,results/theory_v2_followup/x1_split.csv,Request-bearing cases using newly accepted repeats only
+inside_rule_any_request,0,16359,0.0,,,results/theory_v2_followup/x1_split.csv,Earlier sufficient deadline condition; does not test the finite-age theorem
+transfer_pairs_within_0.05,67,84,0.7976190476190477,at least 80% (68/84),False,results/theory/e3_frontier.csv,Frozen criterion failed; CSV values rounded by original writer
+EC_identification_primary_cells,0,8,0.0,,,results/multisite/identification_validation_EC.csv,20% RMSE reduction versus Hold AND below drift baseline with >=20 starts; NO-GO retained
+EC_any_RMSE_improvement_vs_hold,1,8,0.125,,,results/multisite/identification_validation_EC.csv,Any improvement is a different endpoint; it does not change the failed primary criterion

@@ -1,0 +1,825 @@
+{
+  "utc": "2026-12-20T22:25:32.985992+00:00",
+  "git_commit": "53f90b38f2dcd5388fe65cf1a37adf70a1966ada",
+  "python": "3.11.17",
+  "numpy": "1.26.4",
+  "pandas": "2.2.3",
+  "tables": {
+    "sampling": 22,
+    "interval_bins": 55,
+    "demand_runs": 222,
+    "source_availability": 11,
+    "chamber_parse": 140,
+    "frozen_evidence": 7,
+    "parameter_provenance": 3,
+    "optional_evidence_status": 3
+  },
+  "scope": "Descriptive existing-data assumption coverage; no theorem or physical validation",
+  "sources": [
+    {
+      "path": "Code Files/Controller Firmware/README.md",
+      "bytes": 4090,
+      "sha256": "3e040abddece7773d12223c60d8516d70c4d4fa8d83384440de56b15309f4060"
+    },
+    {
+      "path": "configs/experiments/livegate.yaml",
+      "bytes": 1555,
+      "sha256": "b32155fbd4dd0cfd0522dcb157829924b185bd4cd20fa65ed796d4c775c7d0de"
+    },
+    {
+      "path": "configs/methods/aasvr.yaml",
+      "bytes": 4004,
+      "sha256": "485a1540f1a20f691e65f011fed7ae952a437b5e72454373e5f57cd5b69cb573"
+    },
+    {
+      "path": "data/processed/hydro_exp1_measurements.parquet",
+      "bytes": 2360957,
+      "sha256": "6c034bed3948172e88d5ec9caf1885efe14795e4041c6a4b9cf2decc356e6a71"
+    },
+    {
+      "path": "data/raw/hydroponic/Hydroponics Data First Trial.csv",
+      "bytes": 8249991,
+      "sha256": "b294c8349f8688608187db3a8d8832c762aaa309162712e141292b52d5dfc8db"
+    },
+    {
+      "path": "data/raw/multisite/agc2/x/AICU/GreenhouseClimate.csv",
+      "bytes": 13971302,
+      "sha256": "9642c7561c7e4e2f03240f8ec3c48da7b0aab6c5433460ab0529dc2b1f9cceb3"
+    },
+    {
+      "path": "data/raw/multisite/agc2/x/Automatoes/GreenhouseClimate.csv",
+      "bytes": 13906401,
+      "sha256": "3415b31b7958c735f836c7fa8f890a93020786be5c86dc2e7c42771fb0a02cd3"
+    },
+    {
+      "path": "data/raw/multisite/agc2/x/Digilog/GreenhouseClimate.csv",
+      "bytes": 13994674,
+      "sha256": "5c6650ea8f7e68a455949f5db97e0f8dbb1a2f59cfdc2b9a9648eac99050fcea"
+    },
+    {
+      "path": "data/raw/multisite/agc2/x/IUACAAS/GreenhouseClimate.csv",
+      "bytes": 13961922,
+      "sha256": "8d246c014bdfa82747ffc8f2ab6a7d6658ed3b60402eebfc30db370e1da43863"
+    },
+    {
+      "path": "data/raw/multisite/agc2/x/Reference/GreenhouseClimate.csv",
+      "bytes": 13977512,
+      "sha256": "eb99daf5360315232d4fd7a58f64a7226188d10a650d873e13640606ce076ebc"
+    },
+    {
+      "path": "data/raw/multisite/agc2/x/TheAutomators/GreenhouseClimate.csv",
+      "bytes": 13903136,
+      "sha256": "c059e3510358e4f2d1d3ca07812a7b2043c9c9b43c3427a1822f6b1dca4b2263"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/02.24.2022.txt",
+      "bytes": 628,
+      "sha256": "0454a52500dc875b3a6da6c2faab0ba26521033fe7472c0efdedb36e891c0fa9"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/02.25.2022.txt",
+      "bytes": 628,
+      "sha256": "3af361b1baf396a4836fe34dd1c730099b2661a5528bdad1f316b1f115bbf140"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/02.26.2022.txt",
+      "bytes": 628,
+      "sha256": "589fd9802f7ded3915bafb70ca94dfc4dae36f3779c73811308d7431e3c1b84f"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/02.27.2022.txt",
+      "bytes": 628,
+      "sha256": "e270d09b09998e277d1e1e02351ad82c071a5d98dc90a6dbb420a4c67ccdf8bb"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/02.28.2022.txt",
+      "bytes": 628,
+      "sha256": "fde7a9eaae01921c262e7ee8520e97df9bdff84da23a48e1e6ee65e3703d41e6"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/03.01.2022.txt",
+      "bytes": 628,
+      "sha256": "7b4f245a433a58b46ece79897887386ad95006252f0f163aaec13408e431ab57"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/03.02.2022.txt",
+      "bytes": 628,
+      "sha256": "b44d6bf09d63e8b39858ade45997c81ca8478db990af47f3b64b9dc85a742179"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/03.03.2022.txt",
+      "bytes": 753092,
+      "sha256": "f33648fc367b7786073f20ca1676b89879e625619f62d7572911007eb70f0627"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/03.04.2022.txt",
+      "bytes": 1354274,
+      "sha256": "1bd2d6453552cf0da3924d9ee7c64c4f1d1295a22f1cc8e75bc353bd93568526"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/03.05.2022.txt",
+      "bytes": 2344330,
+      "sha256": "e19b4b61aca80b937a9e94cba5667751dd01884479a0ab946e9958b8cd99e7d9"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/03.06.2022.txt",
+      "bytes": 2417638,
+      "sha256": "eee422c03992c8de74353783bf97a4f52c1469cee0d972408b74ceb31b1780f8"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/03.07.2022.txt",
+      "bytes": 2410097,
+      "sha256": "9a837b0bf15d5595187fff0d74cc66c3e85263dc30520dae7680f8586403f603"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/03.08.2022.txt",
+      "bytes": 2358016,
+      "sha256": "c50ec27786e68455ce30dca70d5ca7ff2317c8ad78fe94e67c00969883f70582"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/03.09.2022.txt",
+      "bytes": 2354850,
+      "sha256": "bb861d72253337662b5db018c5d1f0dd5ca9a53947cfb9f671622487059feb4c"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/03.10.2022.txt",
+      "bytes": 2359047,
+      "sha256": "869520259cdc40324e86ef81ea86c84566ba8baf8366c6e78d7e5474b5209208"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/03.11.2022.txt",
+      "bytes": 2368372,
+      "sha256": "72d644fc889f3d0d5907e314ce06ee315b603901fe878a7aa2cf300252c92548"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/03.12.2022.txt",
+      "bytes": 2368498,
+      "sha256": "bc1b5681d39cd97c0eaebc982f1acaa8704fbba53a5cc2e6e6bb02d209a47a37"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/03.13.2022.txt",
+      "bytes": 2272096,
+      "sha256": "78ca9d892bce33be87bab15c13364e72815adb3b1feeed8bc02fad7c7f8f29de"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/03.14.2022.txt",
+      "bytes": 2376557,
+      "sha256": "8c072318fc0c9a813ecb3a28ee2f3432b225d42ddb1d42b1245eab6c3a0a97fe"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/03.15.2022.txt",
+      "bytes": 2366350,
+      "sha256": "bfe214226c17ce0bad9c1f399b321c3a51a917e74d2040b0106a4f1eddbda7d9"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/03.16.2022.txt",
+      "bytes": 2374560,
+      "sha256": "8adb1aedfb59d533817322b2709f506c71e761343b711b1c04bb1fdec67330f1"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/03.17.2022.txt",
+      "bytes": 2372719,
+      "sha256": "981e72e748675558875e3e961b43120ff73a9dc72a561707636dbbdcd8f7c109"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/03.18.2022.txt",
+      "bytes": 2375593,
+      "sha256": "68d9b51f8d65f34fddb3fa87602eb95c55c501153735f3ae541e40765e324f55"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/03.19.2022.txt",
+      "bytes": 2375430,
+      "sha256": "8628de1c5226aa8366400888c0947f5f67a1dcd10666a657d207d954e03978e8"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/03.20.2022.txt",
+      "bytes": 2366974,
+      "sha256": "f372eaeb106ec2d13f66b1ba48a69549191d63c7ec5a71a6a60eefaf45593029"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/03.21.2022.txt",
+      "bytes": 2367167,
+      "sha256": "d3278dcb17c26566592cfeabf576edeffbaf2583e2ea6371b960357668f0f8e8"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/03.22.2022.txt",
+      "bytes": 2366919,
+      "sha256": "800d03a62ed3777063765964b0c13eedb066baa51913d60ca5555033b07e09af"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/03.23.2022.txt",
+      "bytes": 2370137,
+      "sha256": "3650af3ba4c5ac1f150483ef7c0f1d4b8778f26637362d9b71475596e31e0d4a"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/03.24.2022.txt",
+      "bytes": 1351857,
+      "sha256": "722ba790624d62cf26685b2a425634cfcc3b1d3fb5a7a794973abd3457e5f1b0"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/03.25.2022.txt",
+      "bytes": 628,
+      "sha256": "e9109e6ec98e144cc53e0801f9d9afa420db7a8ebfcc0e717b5e017c58646cf2"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/03.26.2022.txt",
+      "bytes": 628,
+      "sha256": "ac57cfbd69013a20bbea7cd0fe3ecd95b7d2d02d9d87d12f2f4b7dada69d5d27"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/03.27.2022.txt",
+      "bytes": 628,
+      "sha256": "0b222ec68d4552936543e62711139a89fa999ad31fb40297b4a1d54a67240f51"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/03.28.2022.txt",
+      "bytes": 628,
+      "sha256": "eea0f59253dd90161762f07e798f5fcab1fc095c85c2426d489bd4a0678d5ae7"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/03.29.2022.txt",
+      "bytes": 2341044,
+      "sha256": "c50642aa9264a3537300595e33c69512d0db5e31f1aa5e6c7c14924d1fc5d219"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T1 Data (30C)/03.30.2022.txt",
+      "bytes": 1184316,
+      "sha256": "9dcf850bdb50a97caf0c57884b49c9c31b5413429d881257dc3078217d3ad6c0"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/04.07.2022.txt",
+      "bytes": 629,
+      "sha256": "8311bef21a8eb0ead830a5ab8c6794ef54f353620ba02c513e9387face5bbc54"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/04.08.2022.txt",
+      "bytes": 629,
+      "sha256": "254b374b48e8f4b313a6ef745dae7db6947d2521a32e18e233bbc9a78b0c2695"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/04.09.2022.txt",
+      "bytes": 629,
+      "sha256": "38e86406dcbc9407f1f107b5890fbcec253ba6e16787d1d7b8064c33a74926a9"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/04.10.2022.txt",
+      "bytes": 629,
+      "sha256": "8e72905b8de0c2e9b445aa6d66a8c842b712a638d11fef893c7831a0a5fad881"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/04.11.2022.txt",
+      "bytes": 670103,
+      "sha256": "ba1dbe643b59fc4b16c70a2e1c77937c19c15e5bdd17c47d397c94a03915cef9"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/04.12.2022.txt",
+      "bytes": 1341934,
+      "sha256": "9de810fd1c757175197cad20c87440fcd50f2d5950572a993c4175664fd47e24"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/04.13.2022.txt",
+      "bytes": 1364506,
+      "sha256": "12def8b88637b6e6b84c29770a30b62d87b24d67e90aaaa74f486dfc04304090"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/04.14.2022.txt",
+      "bytes": 2317040,
+      "sha256": "991d6ed22dd64fd985294cea76d7f70cccaa1dc4076f833cf878c122438941b2"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/04.15.2022.txt",
+      "bytes": 2315075,
+      "sha256": "0bcc8bf2c994487e17266973b5c068e5992f9272f75eaeee6650aa26239a153e"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/04.16.2022.txt",
+      "bytes": 2315326,
+      "sha256": "15f604b8e9c3c573a221b41f4052dba49c09b6b8c2d2ea296df3a3316bffe00a"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/04.17.2022.txt",
+      "bytes": 2315054,
+      "sha256": "4142556787d98eb32779bc73b76d7393339a53c2f8d3f14f811606eea7b951fe"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/04.18.2022.txt",
+      "bytes": 2315072,
+      "sha256": "aece05ade4937056d866a0bed3090659598fb1be1bd1b1684b27e72aff521a45"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/04.19.2022.txt",
+      "bytes": 2315092,
+      "sha256": "3150d6185f7075489fd502e23e135677699634901d7cf54cdc952ea8f1a0bd98"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/04.20.2022.txt",
+      "bytes": 2318053,
+      "sha256": "88e7383b16b6f5904eebcc8e118b60c2ca4f8abb7059a57ce19e500d5cfe131f"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/04.21.2022.txt",
+      "bytes": 2315354,
+      "sha256": "65f6be12ee8b52f2fc78b8d645baa453b8c0fe0405f63b64bf6dda4c4436363f"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/04.22.2022.txt",
+      "bytes": 2298882,
+      "sha256": "9e82e31160a9222ba820239b575cf73e9d659b4ea64d5b2ac52f2c4575f7bdc9"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/04.23.2022.txt",
+      "bytes": 2315068,
+      "sha256": "06a46265836eabd92ffddf26ad5b8ae137ed7013d8d53f1d524986d4c7ffe2fc"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/04.24.2022.txt",
+      "bytes": 2315397,
+      "sha256": "50c07ba890029264138c3779b23c7deec5d5b1f17f31cbe013776c93f8d332ad"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/04.25.2022.txt",
+      "bytes": 2257385,
+      "sha256": "1493906d54badcd3a3e9638b5b461b2ea5d1a22176ca64762efb2447bdad4f16"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/04.26.2022.txt",
+      "bytes": 2326028,
+      "sha256": "44c15d2700dca6a46fb8a369c020b351cb9f9ec56e9eddf3e7bef16e64236cf4"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/04.27.2022.txt",
+      "bytes": 2315468,
+      "sha256": "423649ee5481f6c60400e92163d9aee1a86b8410aa623d5ef5f82606f96ba0a8"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/04.28.2022.txt",
+      "bytes": 2028139,
+      "sha256": "b0b44ba8a526234b51555b8cd039460b6a02bde05e9fe172bcb402526bd62bdb"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/04.29.2022.txt",
+      "bytes": 2291284,
+      "sha256": "b270c0380e20c0d798670d7489f028e6ad822b0dc328895665b52f439996a86d"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/04.30.2022.txt",
+      "bytes": 2315332,
+      "sha256": "35363172dc15f712ca00fb2d5088448da890a91e07d05b2e6b16c283d428848d"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/05.01.2022.txt",
+      "bytes": 2315444,
+      "sha256": "49f7e0358319d6120871d7a91899e113ad48929516d3a610191b6e2b37fb0cd0"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/05.02.2022.txt",
+      "bytes": 2318877,
+      "sha256": "5193ec2c6ff8a1524587de0660fad4068ed8f5ea6968c884efe15b71479e571a"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/05.03.2022.txt",
+      "bytes": 2324482,
+      "sha256": "1d2d36dff6d5d52a589fee245e2f1fe85577b1b113d2097487b6fd5d5040f2d2"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/05.04.2022.txt",
+      "bytes": 1816210,
+      "sha256": "c8b71649a35e826fe0c37286f7158195a1cebf920f3d81ddc249033090fce829"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/05.05.2022.txt",
+      "bytes": 2112843,
+      "sha256": "60509d5a1b4b440b035a21700cf16b7d200d58081947088b0cc6b2794bdbfd4e"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/05.06.2022.txt",
+      "bytes": 2324327,
+      "sha256": "43ef9de64c49f8f47dbad8bdfcae2ba5900c9a39c21d6da641efbec77603452d"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/05.07.2022.txt",
+      "bytes": 2324028,
+      "sha256": "210825ce9c9ea81d1393cee575d4e77f972b0bc8f0a78552ca58fe88ac682bcc"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/05.08.2022.txt",
+      "bytes": 2318039,
+      "sha256": "c65e7ad77fc14ad243f22e2cdd03b6605306885b1b3d1a8eb904a6d1fe1d1d3d"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/05.09.2022.txt",
+      "bytes": 2321959,
+      "sha256": "60b57629fa17d3b9bb2ab5f669e6d95279a7026443a525abf45cc8ea33855e24"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/05.10.2022.txt",
+      "bytes": 2324054,
+      "sha256": "ad4976a1919e04e91aabce8a815a119c56f1c091cacac62986a7b58b44679f53"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T2 Data (24C)/05.11.2022.txt",
+      "bytes": 1162160,
+      "sha256": "b97ebaa1e004392ed8912264ea8c3b85ee08b007a262b58556019a2d64bec2f8"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/07.08.2022.txt",
+      "bytes": 1185758,
+      "sha256": "a64bb5304f10ef701131b434619f7f2c44374234dc193ad5252945d23a2cde2e"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/07.09.2022.txt",
+      "bytes": 2404143,
+      "sha256": "16085dcfd98983bfe1e7b2e34452b55d42a3795fa750b6a2b1f26a126e3589ab"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/07.10.2022.txt",
+      "bytes": 2405261,
+      "sha256": "377eee80e9b0d6881164462d0499873b17d9c5d3b1b521acb69410b6aaa00eca"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/07.11.2022.txt",
+      "bytes": 2271467,
+      "sha256": "e1c362ce1589099cf21037a25709a374469e511f78f117725ab858198c426169"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/07.12.2022.txt",
+      "bytes": 2341985,
+      "sha256": "eff162b475cc164c70ce34d290d868fa9d47318a86207abde4c5305f745c45ed"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/07.13.2022.txt",
+      "bytes": 2340918,
+      "sha256": "66dd44b797e0d62a1a88db3bf6d146b611837bcef0091b28949865182aea4c9a"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/07.14.2022.txt",
+      "bytes": 2348748,
+      "sha256": "1f04acf54fcc3262b06857b4129998ce610cc5969a78e1a3de5f3f3f83d7e748"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/07.15.2022.txt",
+      "bytes": 2349899,
+      "sha256": "4ebf9f57846639a2cdfb5ef535e0c82c638b52f4b66ef171103de1d46ec2606c"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/07.16.2022.txt",
+      "bytes": 2349594,
+      "sha256": "89ecdb29f0a986a57ebc5d8cbeb5b07c811ab31ea83f3edc11dbc95c4a6fc246"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/07.17.2022.txt",
+      "bytes": 2349572,
+      "sha256": "e718e8e13a35a50aef1104febc8f54fccfe7f6dc08d778a9ea632f0b6ee75f64"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/07.18.2022.txt",
+      "bytes": 2349528,
+      "sha256": "a310910c31c36476a6d4f8490cda909817205d2e4edf4f41dddf1b881c073d8a"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/07.19.2022.txt",
+      "bytes": 2349374,
+      "sha256": "c8692a394778fed3d7bd48d5dc23fa27f9d8bda2afed628986e9ae9635ac214e"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/07.20.2022.txt",
+      "bytes": 2349629,
+      "sha256": "a510c8d50b1703bf4a5b0c05a2fab0a868aadb558c0394a23f98e7fbdd64bcf1"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/07.21.2022.txt",
+      "bytes": 2349728,
+      "sha256": "9f2e8279ccd0e6c434d35f7ba32ef2dae1482e0489ae3bd69663b1a0f0db4023"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/07.22.2022.txt",
+      "bytes": 2349624,
+      "sha256": "f8fb25cab58f37621379fcb71af66543467b806393063d40a1f6490453a1fd6f"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/07.23.2022.txt",
+      "bytes": 2349442,
+      "sha256": "39783a2852be7a13a798f23d604823c5a18a1bb81ef5999d6e5cab0fb1653714"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/07.24.2022.txt",
+      "bytes": 2349649,
+      "sha256": "7f958efd736fb7457a09de8bbe8553dc4da8e8894fac16866f7ece4d80db329e"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/07.25.2022.txt",
+      "bytes": 2349692,
+      "sha256": "551b3c6e4d4d367f780e6ae1a9fce7cf091cdd2b99fee1e4ae8bdad0b6deadb6"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/07.26.2022.txt",
+      "bytes": 2349744,
+      "sha256": "9975e9ca12440ee1cf6094670125d4d5018a7350d6b43efd5559e57400050f87"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/07.27.2022.txt",
+      "bytes": 2349555,
+      "sha256": "9ffef645978588c59069c65cff51973cd5af86ff9d6742a134ba8166ae602d8e"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/07.28.2022.txt",
+      "bytes": 1968484,
+      "sha256": "c6458bf56428b3dfd2bc62cfe61f840c18ecbd07fe5c24c7682b1963143571e0"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/07.29.2022.txt",
+      "bytes": 2323555,
+      "sha256": "72f05ee4305a7f262a63f4081b2667a0953a4e7c51f76c62f0bbdb811bb6a74a"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/07.30.2022.txt",
+      "bytes": 2363180,
+      "sha256": "b26a8fe783bf3877c253ff514b80966d0b6da3e81dbab4953edf89eda581d282"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/07.31.2022.txt",
+      "bytes": 2349598,
+      "sha256": "6c669c5730ef83a09f7af30f7630165a0ab08b5f02f006a13d8399aa62711a89"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/08.01.2022.txt",
+      "bytes": 2345129,
+      "sha256": "4971d2da87f9b043d0638d149939b7cb20622fa393da4f0ffa29f6b92b583b02"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/08.02.2022.txt",
+      "bytes": 2350014,
+      "sha256": "fd849433c743314cda238d52aeb9c64531ab0a74cd340f0c14b7c37617126579"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/08.03.2022.txt",
+      "bytes": 2349953,
+      "sha256": "723ef8cab2ed52deb9b6e2bcb11cff7e7ed4c6e63711d89fc2ffefcb733614d7"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/08.04.2022.txt",
+      "bytes": 2354596,
+      "sha256": "e5695fce17daacc6470084ffee693f220a7548e2631e991e8b926007e3a84e44"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/08.05.2022.txt",
+      "bytes": 2358456,
+      "sha256": "32e96ea87c2d6555809e172f8ceff9aafa5b85cfe6cf5d611e80224d6e907611"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/08.06.2022.txt",
+      "bytes": 2358610,
+      "sha256": "0c3eac13669be4d9889fbe08192d1c6ab9fbc1cce9669f8068e76874cf209ae9"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/08.07.2022.txt",
+      "bytes": 2358655,
+      "sha256": "6103befebed25db70d57a5d96c13b0bfa7a750c27028d4a3eb747c9800df1b7e"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/08.08.2022.txt",
+      "bytes": 2358506,
+      "sha256": "0a5400e5d3a520297f35a325056bc04260b3e7d6a073651b683f0582542c521a"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/08.09.2022.txt",
+      "bytes": 1529888,
+      "sha256": "097e687f03a7da0050acb4d8ccd9a538fb42f2711cbb380e294cfa77bf9b1a63"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/08.10.2022.txt",
+      "bytes": 37604,
+      "sha256": "0a7b37efcdc67dc972301392e348327ecc667f46074463686d2e04cfd19ceb9c"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T3 Data (28C)/08.11.2022.txt",
+      "bytes": 566765,
+      "sha256": "07c98f0845e103de12c442e190d6cbff6e96e94b5716eb61873806a2aa692d23"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/08.25.2022.txt",
+      "bytes": 629,
+      "sha256": "bc4551314e1ff8ae18cdd6cdbabc491563297d131d0f027d53cef9bc549b62c2"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/08.26.2022.txt",
+      "bytes": 629,
+      "sha256": "1e2cc92f3a1a3c7371bf764bde3f0f65f2bd7518bd8c351f4590ab750c3f1746"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/08.27.2022.txt",
+      "bytes": 629,
+      "sha256": "1dea31481c787b5693b89b82424695b8860c33e39c2f1ceaf3060be3bf46ff9e"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/08.28.2022.txt",
+      "bytes": 629,
+      "sha256": "2357be8b9b55df2d8d53c50eed34d166c7a2a1f22d6135e3a36c5ba7d396821b"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/08.29.2022.txt",
+      "bytes": 1417026,
+      "sha256": "5747086b20c6ebb494129d82f7de752544b16706a6880a8698b3942b00c9e5c6"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/08.30.2022.txt",
+      "bytes": 2332330,
+      "sha256": "c888450cd2f683aa3e33ea80f0e5b8de57384cd840e2afe020914a41ea2a8504"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/08.31.2022.txt",
+      "bytes": 1168344,
+      "sha256": "3d4c4c51a5bde480818aa511e225b973a3dd94f3be2ef7f9faedb5b71195b620"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/09.01.2022.txt",
+      "bytes": 2332330,
+      "sha256": "68c73457d0be784d62754134d20a5a5084feee4e99def6e10dee983089453b18"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/09.02.2022.txt",
+      "bytes": 2332349,
+      "sha256": "10c2d0e50f47db871d970fbe85d98f2e5abcfec4591493eb2e4159b5b357cb84"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/09.03.2022.txt",
+      "bytes": 2332324,
+      "sha256": "499afb35d4fb98e80a0a4c5e3e8a135bf37845c93b3fc25664e925e2d23ee8f4"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/09.04.2022.txt",
+      "bytes": 2332374,
+      "sha256": "a9ac4ba84153c763ba4d082e037791cc00a4f40584ffc048f35b0095ff3c6168"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/09.05.2022.txt",
+      "bytes": 2332355,
+      "sha256": "1cd1c36462deb5682e290fc6f3ff0302e56c14eadafaaab6c4f56d7ddbfc6cc6"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/09.06.2022.txt",
+      "bytes": 2329696,
+      "sha256": "2de310b41b877560ac7eac8d4fe00a0a9b036b65b373d85bbb102dcc7109bd76"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/09.07.2022.txt",
+      "bytes": 2332374,
+      "sha256": "5468253502b05db6d1a904c919ac42fa874bbb72106017af8c4146decd5eeb44"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/09.08.2022.txt",
+      "bytes": 2332500,
+      "sha256": "7e3c4f0e248b11ff7ae61d195fd8b6014ce3aa0c6be8fe7de4762ab31fe8cee2"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/09.09.2022.txt",
+      "bytes": 2332395,
+      "sha256": "663fa9fefe83a24750c2911c946f422467978b44ecd52836df3a77b085cbf626"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/09.10.2022.txt",
+      "bytes": 2332516,
+      "sha256": "7565532b7314d934a15c16cee0fe7fa7fc3b54c85c845c355eb732f0d8ea822f"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/09.11.2022.txt",
+      "bytes": 2332468,
+      "sha256": "48ee5861908393f44d0eb6e4e115ebb626c15f334d9007705303efd25ccb0dd6"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/09.12.2022.txt",
+      "bytes": 2332546,
+      "sha256": "211d25c612426a70779d65445cfd2a08339b1d0b5c121ad2998d24db04b81658"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/09.13.2022.txt",
+      "bytes": 2332782,
+      "sha256": "9a03b3208def271c9061d64ec491eda942d7d89c433ccd4f09d15e76b2a6b6d2"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/09.14.2022.txt",
+      "bytes": 1143379,
+      "sha256": "8f349fc121824c681413d0d169dc4d36891e0912c3d8e298d596b70e3645ab67"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/09.15.2022.txt",
+      "bytes": 1147586,
+      "sha256": "168f45d43d0b4398adda0c90746c541ab870181fd0d8ce3552ecba735e817cb0"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/09.16.2022.txt",
+      "bytes": 2332940,
+      "sha256": "5ef93cba4a93d70cb96396f203217faccdeaa19d02864309e860a45ef27739a2"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/09.17.2022.txt",
+      "bytes": 2335582,
+      "sha256": "0b418f25d6684ff2287c4fcbc43480a2e991d112a6f2252d4a07b11dfabecf07"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/09.18.2022.txt",
+      "bytes": 2332644,
+      "sha256": "26155819c0dabae3d92e28d78a4f38df7138292dd59364416ea21f6b90c87396"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/09.19.2022.txt",
+      "bytes": 2332796,
+      "sha256": "f5c11ae61912fb3d0e683b2506334c1b7103e5c548c25ef6c07fe12d41dfe127"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/09.20.2022.txt",
+      "bytes": 2249848,
+      "sha256": "168a520ce097080eb63461d73b9cf7223e7212562a79dfafe96222921044dc5c"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/09.21.2022.txt",
+      "bytes": 1365674,
+      "sha256": "b2d73393ce652c482db701f4ff5ab5438f1e6c18c9902f4faa9f03118bf8fc01"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/09.22.2022.txt",
+      "bytes": 2332864,
+      "sha256": "5027d12d70f7a55baad86b30c3ceb26a39025448a9ae76eb3e38caacada2ea28"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/09.23.2022.txt",
+      "bytes": 2283293,
+      "sha256": "f3e12aa551e168650bc5ec7e80db361f92f9bfb1d7bc15fe64d09c7e9e843d96"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/09.24.2022.txt",
+      "bytes": 1007294,
+      "sha256": "2a6bc54a925c3e49e2a51d0aa152456c895a3bd2cf73235ebdf5811fc9895d6a"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/09.25.2022.txt",
+      "bytes": 628,
+      "sha256": "645d3ac5410bebde2a1702f7f533cac73ec720315f039b4f66bec82cad5751cb"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/09.26.2022.txt",
+      "bytes": 1595589,
+      "sha256": "ffafb3e15a516584407dbb0da801dc09174ae8ac49a8b331e775a0d85a2a60ce"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/09.27.2022.txt",
+      "bytes": 1699895,
+      "sha256": "0ea7c40998529a3da5461b2d1910265728470f73e0bcb337935eb993bf94e6cf"
+    },
+    {
+      "path": "data/raw/multisite/pompeo/repo/Low-Cost Sensor Data/T4 Data (26C)/09.28.2022.txt",
+      "bytes": 628,
+      "sha256": "1ff17a439c033906706c464c0b677009d6a2d990347e28eb2b834b626ec838ef"
+    },
+    {
+      "path": "docs/multisite/RESULTS.md",
+      "bytes": 7119,
+      "sha256": "712fad65a4249fbc7aa05c3dc44b574563358031ec2c6e3472463ecec3922cf1"
+    },
+    {
+      "path": "docs/theory/PROTOCOL_V2.md",
+      "bytes": 7338,
+      "sha256": "6aa7bf58bd7a4e3018c5ee3876a3ba3ca740090a78a2f5bc5a90650ee39596b8"
+    },
+    {
+      "path": "docs/theory/R6_EVIDENCE_METHODS.md",
+      "bytes": 5731,
+      "sha256": "81fad26a4c4fcac087d8e9c88a460bac6a946778af59b8bbd66761eb52893125"
+    },
+    {
+      "path": "docs/theory/RESULTS_V2.md",
+      "bytes": 2410,
+      "sha256": "bfc410393784709de9c9a72220ec189d7aa09fe62373e7eb04d8bd51569ee72e"
+    },
+    {
+      "path": "results/multisite/identification_validation_EC.csv",
+      "bytes": 945,
+      "sha256": "63376692d3ab53b4895d6c24ae2327c3243d8e38068a7b7247f4232129868571"
+    },
+    {
+      "path": "results/theory/e3_frontier.csv",
+      "bytes": 18657,
+      "sha256": "178ad12ed20b1f79b9491bda55b76a163fa93d2231dd4347cfb4e60dcc8c5434"
+    },
+    {
+      "path": "results/theory_v2_followup/x1_split.csv",
+      "bytes": 251061,
+      "sha256": "99fbbdcbb6b1ab86d2033f5824485fd934488cb7344d67c6b9a20877b0de2d50"
+    },
+    {
+      "path": "scripts/68_deployment_audit.py",
+      "bytes": 7875,
+      "sha256": "1648d75ec39a5b1d9fe94796476c5403fd31c19bbfc5f6b533a277202fd4b80b"
+    },
+    {
+      "path": "scripts/74_multisite_audit.py",
+      "bytes": 14199,
+      "sha256": "44e68cbfecb4a13c345a2668fee6574f6da84a6701658e3791550f6eeefdfdaf"
+    },
+    {
+      "path": "scripts/86_isa_panel_evidence.py",
+      "bytes": 18926,
+      "sha256": "dfac1f8911bb55c57ef69c41e7a4413c4d74a36e9c58666e91e8c9a7f5863127"
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+ Container design-of-an-iot-enabled-scalable-closed-hydroponics-system-with-intelligent-parameter-control-and-p-project-shell-run-d98f67a59583 Creating 
+ Container design-of-an-iot-enabled-scalable-closed-hydroponics-system-with-intelligent-parameter-control-and-p-project-shell-run-d98f67a59583 Created 
+schedules p=0 q=1 age=0 complete
+schedules p=0 q=1 age=1 complete
+schedules p=0 q=1 age=2 complete
+schedules p=0 q=1 age=3 complete
+schedules p=0 q=1 age=4 complete
+schedules p=0 q=1 age=5 complete
+schedules p=0 q=1 age=6 complete
+schedules p=0 q=1 age=7 complete
+schedules p=0 q=2 age=0 complete
+schedules p=0 q=2 age=1 complete
+schedules p=0 q=2 age=2 complete
+schedules p=0 q=2 age=3 complete
+schedules p=0 q=2 age=4 complete
+schedules p=0 q=2 age=5 complete
+schedules p=0 q=2 age=6 complete
+schedules p=0 q=2 age=7 complete
+schedules p=0 q=3 age=0 complete
+schedules p=0 q=3 age=1 complete
+schedules p=0 q=3 age=2 complete
+schedules p=0 q=3 age=3 complete
+schedules p=0 q=3 age=4 complete
+schedules p=0 q=3 age=5 complete
+schedules p=0 q=3 age=6 complete
+schedules p=0 q=3 age=7 complete
+schedules p=0 q=4 age=0 complete
+schedules p=0 q=4 age=1 complete
+schedules p=0 q=4 age=2 complete
+schedules p=0 q=4 age=3 complete
+schedules p=0 q=4 age=4 complete
+schedules p=0 q=4 age=5 complete
+schedules p=0 q=4 age=6 complete
+schedules p=0 q=4 age=7 complete
+schedules p=0 q=5 age=0 complete
+schedules p=0 q=5 age=1 complete
+schedules p=0 q=5 age=2 complete
+schedules p=0 q=5 age=3 complete
+schedules p=0 q=5 age=4 complete
+schedules p=0 q=5 age=5 complete
+schedules p=0 q=5 age=6 complete
+schedules p=0 q=5 age=7 complete
+schedules p=1 q=1 age=0 complete
+schedules p=1 q=1 age=1 complete
+schedules p=1 q=1 age=2 complete
+schedules p=1 q=1 age=3 complete
+schedules p=1 q=1 age=4 complete
+schedules p=1 q=1 age=5 complete
+schedules p=1 q=1 age=6 complete
+schedules p=1 q=1 age=7 complete
+schedules p=1 q=2 age=0 complete
+schedules p=1 q=2 age=1 complete
+schedules p=1 q=2 age=2 complete
+schedules p=1 q=2 age=3 complete
+schedules p=1 q=2 age=4 complete
+schedules p=1 q=2 age=5 complete
+schedules p=1 q=2 age=6 complete
+schedules p=1 q=2 age=7 complete
+schedules p=1 q=3 age=0 complete
+schedules p=1 q=3 age=1 complete
+schedules p=1 q=3 age=2 complete
+schedules p=1 q=3 age=3 complete
+schedules p=1 q=3 age=4 complete
+schedules p=1 q=3 age=5 complete
+schedules p=1 q=3 age=6 complete
+schedules p=1 q=3 age=7 complete
+schedules p=1 q=4 age=0 complete
+schedules p=1 q=4 age=1 complete
+schedules p=1 q=4 age=2 complete
+schedules p=1 q=4 age=3 complete
+schedules p=1 q=4 age=4 complete
+schedules p=1 q=4 age=5 complete
+schedules p=1 q=4 age=6 complete
+schedules p=1 q=4 age=7 complete
+schedules p=1 q=5 age=0 complete
+schedules p=1 q=5 age=1 complete
+schedules p=1 q=5 age=2 complete
+schedules p=1 q=5 age=3 complete
+schedules p=1 q=5 age=4 complete
+schedules p=1 q=5 age=5 complete
+schedules p=1 q=5 age=6 complete
+schedules p=1 q=5 age=7 complete
+schedules p=2 q=1 age=0 complete
+schedules p=2 q=1 age=1 complete
+schedules p=2 q=1 age=2 complete
+schedules p=2 q=1 age=3 complete
+schedules p=2 q=1 age=4 complete
+schedules p=2 q=1 age=5 complete
+schedules p=2 q=1 age=6 complete
+schedules p=2 q=1 age=7 complete
+schedules p=2 q=2 age=0 complete
+schedules p=2 q=2 age=1 complete
+schedules p=2 q=2 age=2 complete
+schedules p=2 q=2 age=3 complete
+schedules p=2 q=2 age=4 complete
+schedules p=2 q=2 age=5 complete
+schedules p=2 q=2 age=6 complete
+schedules p=2 q=2 age=7 complete
+schedules p=2 q=3 age=0 complete
+schedules p=2 q=3 age=1 complete
+schedules p=2 q=3 age=2 complete
+schedules p=2 q=3 age=3 complete
+schedules p=2 q=3 age=4 complete
+schedules p=2 q=3 age=5 complete
+schedules p=2 q=3 age=6 complete
+schedules p=2 q=3 age=7 complete
+schedules p=2 q=4 age=0 complete
+schedules p=2 q=4 age=1 complete
+schedules p=2 q=4 age=2 complete
+schedules p=2 q=4 age=3 complete
+schedules p=2 q=4 age=4 complete
+schedules p=2 q=4 age=5 complete
+schedules p=2 q=4 age=6 complete
+schedules p=2 q=4 age=7 complete
+schedules p=2 q=5 age=0 complete
+schedules p=2 q=5 age=1 complete
+schedules p=2 q=5 age=2 complete
+schedules p=2 q=5 age=3 complete
+schedules p=2 q=5 age=4 complete
+schedules p=2 q=5 age=5 complete
+schedules p=2 q=5 age=6 complete
+schedules p=2 q=5 age=7 complete
+schedules p=3 q=1 age=0 complete
+schedules p=3 q=1 age=1 complete
+schedules p=3 q=1 age=2 complete
+schedules p=3 q=1 age=3 complete
+schedules p=3 q=1 age=4 complete
+schedules p=3 q=1 age=5 complete
+schedules p=3 q=1 age=6 complete
+schedules p=3 q=1 age=7 complete
+schedules p=3 q=2 age=0 complete
+schedules p=3 q=2 age=1 complete
+schedules p=3 q=2 age=2 complete
+schedules p=3 q=2 age=3 complete
+schedules p=3 q=2 age=4 complete
+schedules p=3 q=2 age=5 complete
+schedules p=3 q=2 age=6 complete
+schedules p=3 q=2 age=7 complete
+schedules p=3 q=3 age=0 complete
+schedules p=3 q=3 age=1 complete
+schedules p=3 q=3 age=2 complete
+schedules p=3 q=3 age=3 complete
+schedules p=3 q=3 age=4 complete
+schedules p=3 q=3 age=5 complete
+schedules p=3 q=3 age=6 complete
+schedules p=3 q=3 age=7 complete
+schedules p=3 q=4 age=0 complete
+schedules p=3 q=4 age=1 complete
+schedules p=3 q=4 age=2 complete
+schedules p=3 q=4 age=3 complete
+schedules p=3 q=4 age=4 complete
+schedules p=3 q=4 age=5 complete
+schedules p=3 q=4 age=6 complete
+schedules p=3 q=4 age=7 complete
+schedules p=3 q=5 age=0 complete
+schedules p=3 q=5 age=1 complete
+schedules p=3 q=5 age=2 complete
+schedules p=3 q=5 age=3 complete
+schedules p=3 q=5 age=4 complete
+schedules p=3 q=5 age=5 complete
+schedules p=3 q=5 age=6 complete
+schedules p=3 q=5 age=7 complete
+schedules p=4 q=1 age=0 complete
+schedules p=4 q=1 age=1 complete
+schedules p=4 q=1 age=2 complete
+schedules p=4 q=1 age=3 complete
+schedules p=4 q=1 age=4 complete
+schedules p=4 q=1 age=5 complete
+schedules p=4 q=1 age=6 complete
+schedules p=4 q=1 age=7 complete
+schedules p=4 q=2 age=0 complete
+schedules p=4 q=2 age=1 complete
+schedules p=4 q=2 age=2 complete
+schedules p=4 q=2 age=3 complete
+schedules p=4 q=2 age=4 complete
+schedules p=4 q=2 age=5 complete
+schedules p=4 q=2 age=6 complete
+schedules p=4 q=2 age=7 complete
+schedules p=4 q=3 age=0 complete
+schedules p=4 q=3 age=1 complete
+schedules p=4 q=3 age=2 complete
+schedules p=4 q=3 age=3 complete
+schedules p=4 q=3 age=4 complete
+schedules p=4 q=3 age=5 complete
+schedules p=4 q=3 age=6 complete
+schedules p=4 q=3 age=7 complete
+schedules p=4 q=4 age=0 complete
+schedules p=4 q=4 age=1 complete
+schedules p=4 q=4 age=2 complete
+schedules p=4 q=4 age=3 complete
+schedules p=4 q=4 age=4 complete
+schedules p=4 q=4 age=5 complete
+schedules p=4 q=4 age=6 complete
+schedules p=4 q=4 age=7 complete
+schedules p=4 q=5 age=0 complete
+schedules p=4 q=5 age=1 complete
+schedules p=4 q=5 age=2 complete
+schedules p=4 q=5 age=3 complete
+schedules p=4 q=5 age=4 complete
+schedules p=4 q=5 age=5 complete
+schedules p=4 q=5 age=6 complete
+schedules p=4 q=5 age=7 complete
+exhaustive windows complete
+seeded windows complete
+exact count checks complete
+{
+  "categories": {
+    "new_finite_feasibility": {
+      "checks": 1638000,
+      "mismatches": 0
+    },
+    "new_finite_age_certificate": {
+      "checks": 1638000,
+      "mismatches": 0
+    },
+    "new_finite_witness_scalar": {
+      "checks": 43798,
+      "mismatches": 0
+    },
+    "new_finite_witness_existing": {
+      "checks": 43798,
+      "mismatches": 0
+    },
+    "new_permanent_feasibility": {
+      "checks": 1638000,
+      "mismatches": 0
+    },
+    "new_permanent_age_certificate": {
+      "checks": 1638000,
+      "mismatches": 0
+    },
+    "new_permanent_witness_scalar": {
+      "checks": 38999,
+      "mismatches": 0
+    },
+    "new_permanent_witness_existing": {
+      "checks": 38999,
+      "mismatches": 0
+    },
+    "scalar_vs_existing_all_acceptance_words": {
+      "checks": 50800,
+      "mismatches": 0
+    },
+    "legacy_finite_feasibility": {
+      "checks": 1310400,
+      "mismatches": 0
+    },
+    "legacy_witness_scalar": {
+      "checks": 24046,
+      "mismatches": 0
+    },
+    "legacy_witness_existing": {
+      "checks": 24046,
+      "mismatches": 0
+    },
+    "boundary_constructive_counterexample": {
+      "checks": 200,
+      "mismatches": 0
+    },
+    "boundary_sufficiency_checked_grid": {
+      "checks": 55,
+      "mismatches": 0
+    },
+    "boundary_necessity_checked_grid": {
+      "checks": 145,
+      "mismatches": 0
+    },
+    "window_exhaustive_finite_lexicographic_schedule": {
+      "checks": 181944,
+      "mismatches": 0
+    },
+    "window_exhaustive_finite_witness": {
+      "checks": 9392,
+      "mismatches": 0
+    },
+    "window_exhaustive_permanent_lexicographic_schedule": {
+      "checks": 181944,
+      "mismatches": 0
+    },
+    "window_exhaustive_permanent_witness": {
+      "checks": 8202,
+      "mismatches": 0
+    },
+    "window_exhaustive_legacy_feasibility": {
+      "checks": 30324,
+      "mismatches": 0
+    },
+    "window_seeded_finite_lexicographic_schedule": {
+      "checks": 20000,
+      "mismatches": 0
+    },
+    "window_seeded_finite_witness": {
+      "checks": 12879,
+      "mismatches": 0
+    },
+    "window_seeded_permanent_lexicographic_schedule": {
+      "checks": 20000,
+      "mismatches": 0
+    },
+    "window_seeded_permanent_witness": {
+      "checks": 10392,
+      "mismatches": 0
+    },
+    "window_seeded_legacy_feasibility": {
+      "checks": 1887,
+      "mismatches": 0
+    },
+    "capacity_acceptance_gate": {
+      "checks": 7488,
+      "mismatches": 0
+    },
+    "capacity_output_selector": {
+      "checks": 7488,
+      "mismatches": 0
+    }
+  },
+  "mismatches": 0,
+  "elapsed_seconds": 44.60452317027375,
+  "completed_stage": "count_checks"
+}

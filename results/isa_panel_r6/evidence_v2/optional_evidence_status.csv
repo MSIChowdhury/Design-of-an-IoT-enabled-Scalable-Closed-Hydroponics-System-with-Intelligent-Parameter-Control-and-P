@@ -1,0 +1,4 @@
+file,exists,interpretation
+data/raw/hydroponic/actuator_state_log.csv,False,presence only; provenance/contents not validated
+data/raw/hydroponic/reference_measurements.csv,False,presence only; provenance/contents not validated
+data/raw/hydroponic/water_level_calibration.csv,False,presence only; provenance/contents not validated

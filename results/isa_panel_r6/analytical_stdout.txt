@@ -1,0 +1,30 @@
+{
+  "kind": "analytical_formula_values_and_worked_examples",
+  "empirical_validation": false,
+  "plot_files_created": 0,
+  "design_region_rows": 36450,
+  "gap_rows": 1275,
+  "count_rows": 363,
+  "timing_rows": 301,
+  "window_candidate_rows": 20,
+  "repair_maximum_age": 4,
+  "universal_maximum_age": 3,
+  "counterexample_window": [
+    5,
+    5
+  ],
+  "counterexample_counts": {
+    "sustained_demand": 0,
+    "delayed_demand": 1
+  },
+  "python": "3.11.17",
+  "numpy": "1.26.4",
+  "git_revision": "b90f61ee764971ff2a359c8eee64eb5050f67d4d",
+  "source_sha256": {
+    "scripts/87_isa_panel_values.py": "ba55e0a422e65640ab3b12177efb414f3c11d78fcd0da93ac5b42cf2c51766e6",
+    "src/aasvr/finite_age_windows.py": "74a8d266d620a22dcae0023ce02ffa18a7d2116f57e9140535415860362bfb80",
+    "src/aasvr/reanalysis.py": "1664852a3c2e84c1868d7f2a2d03622b40c6088103ac3e2543430731eb9d98f9",
+    "docs/theory/R6_RUN_PROTOCOL.md": "33310acb9a399745f141ea9bcec18763858643f122dfc4b109c1b62b8a677919"
+  },
+  "elapsed_seconds": 0.045499398838728666
+}

@@ -1,0 +1,14 @@
+p,q,a,T,permanent,specific_schedule_feasible,all_compatible_schedules_realizable
+2,4,0,20,True,True,True
+2,4,1,20,True,True,True
+2,4,2,20,True,True,True
+2,4,3,20,True,True,True
+2,4,4,20,True,True,False
+2,4,5,20,True,False,False
+2,4,6,20,True,False,False
+2,4,7,20,True,False,False
+2,4,8,20,True,False,False
+2,4,9,20,True,False,False
+2,4,10,20,True,False,False
+2,4,11,20,True,False,False
+2,4,12,20,True,False,False

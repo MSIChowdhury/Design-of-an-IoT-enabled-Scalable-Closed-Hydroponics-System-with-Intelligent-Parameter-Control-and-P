@@ -1,0 +1,12 @@
+source,status,reason
+S0,available,raw and prepared NFT log
+S1 T1,available,frozen chamber parser
+S1 T2,available,frozen chamber parser
+S1 T3,available,frozen chamber parser
+S1 T4,available,frozen chamber parser
+S2 AICU,timing_only,controller demand rule not established
+S2 Automatoes,timing_only,controller demand rule not established
+S2 Digilog,timing_only,controller demand rule not established
+S2 IUACAAS,timing_only,controller demand rule not established
+S2 Reference,timing_only,controller demand rule not established
+S2 TheAutomators,timing_only,controller demand rule not established
