@@ -443,3 +443,13 @@ changed. The user-supplied untracked reference PDF and `data/Actual/` were not
 staged. PDF ownership and permissions remain suitable for the workspace user.
 This verifies the document package, not the physical or empirical validity of
 the periodic gate. No submission was made.
+
+## 11. Subsequent timing-window revision (2026-12-20)
+
+This note preserves the earlier exact-reference derivation and package record.
+The current manuscript extends schedule realizability to prescribed request
+windows, with full derivations in [REQUEST_WINDOWS.md](REQUEST_WINDOWS.md) and
+the response in [ISA_REVISION_R3.md](ISA_REVISION_R3.md). Equality of the two
+optimal counts in the exact-reference result does not imply equality of their
+feasible schedule sets. The current manuscript states this distinction and
+gives a counterexample. No empirical result was regenerated for the extension.

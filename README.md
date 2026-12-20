@@ -19,13 +19,13 @@ PDF are historical artifacts and should not be submitted as the current paper.
 
 ## Request-Schedule Realizability (ISA Transactions manuscript)
 
-The ISA-targeted manuscript is now *Request-Schedule Realizability through Measurement Gating before Persistence and Cooldown*. Revision `isa-request-frontier-r2` implements the publication review as a compact analytical article using existing evidence only. The analytical derivation remains at `isa-request-frontier-r1`, and the earlier article at `isa-theory-r2`.
+The ISA-targeted manuscript is *Request-Schedule Realizability through Measurement Gating before Persistence and Cooldown*. Revision `isa-request-windows-r3` addresses the full internal referee review and adds a purely analytical timing-window extension, using existing empirical evidence only. The reviewed article remains at `isa-request-frontier-r2`, the original request-count derivation at `isa-request-frontier-r1`, and the earlier article at `isa-theory-r2`.
 
 | Item | Location |
 |---|---|
 | Manuscript, blinded copy, supplement, title page | `Paper Files/main_theory.pdf`, `main_theory_blinded.pdf`, `supplement_theory.pdf`, `title_page_theory.pdf` |
-| Current request-service proofs and scope | `docs/theory/COMMAND_FRONTIER.md`; article Sections 3–5 |
-| Publication revision and author-review cover letter | `docs/theory/ISA_REVISION_R2.md`; `Paper Files/cover_letter_theory.md` |
+| Current request-schedule and window proofs | `docs/theory/REQUEST_WINDOWS.md`; article Sections 3–6; exact-time derivation in `docs/theory/COMMAND_FRONTIER.md` |
+| Current revision response and author-review cover letter | `docs/theory/ISA_REVISION_R3.md`; `Paper Files/cover_letter_theory.md` |
 | Earlier propositions and implementation | `docs/theory/THEORY.md` (historical), article/supplement (corrected), `src/aasvr/gate_theory.py`, `tests/test_gate_theory.py` |
 | Stage 1: protocol, results, scripts | `docs/theory/PROTOCOL.md`, `docs/theory/RESULTS.md`, `scripts/77_gate_theory.py` to `scripts/79_gate_theory_report.py`, `results/theory/` |
 | Stage 2: protocol, results, scripts | `docs/theory/PROTOCOL_V2.md`, `docs/theory/RESULTS_V2.md`, `scripts/80_gate_replay.py`, `scripts/81_gate_replay_report.py`, `results/theory_v2/` |
@@ -40,22 +40,23 @@ analyses. Report script 84 also bootstraps, and script 81 regenerates tables tha
 received later corrections. Do not run these under the present no-new-experiments
 constraint.
 
-The [original plan](docs/theory/COMMAND_FRONTIER_PLAN.md) and
-[execution record with full proofs](docs/theory/COMMAND_FRONTIER.md) distinguish
-what was proved from what remains open. An upstream acceptance gate has an exact
-request-realizability restriction. Combining it with a finite-window exposure
-budget gives an attainable service bound and a gate-placement penalty. The
-result assumes immediate expiry, regular sampling, empty initialization and a
-sustained demand. Its periodic construction is not implemented or evaluated.
-The nominal NFT settings predict no placement penalty; the hand-worked
-six-versus-eight comparison is not a measured improvement. A lifetime freeze
-budget is a different, stricter contract. Originality and journal suitability
-remain review questions, and the authors still need to supply CRediT, funding
-and acknowledgement statements before submission.
+The [current proof note](docs/theory/REQUEST_WINDOWS.md) characterizes arbitrary
+prescribed request times and gives exact feasibility for ordered timing windows.
+It constructs acceptance intervals for feasible plans and separately checks a
+chosen schedule against a rolling budget. It does not jointly optimize both
+constraints. The [earlier derivation](docs/theory/COMMAND_FRONTIER.md) gives the
+exact-reference count bound. Equal maximum counts do not imply equal feasible
+schedule sets. Both results assume immediate expiry, regular sampling, empty
+initialization and sustained demand. Neither construction is implemented or
+empirically evaluated. Under the NFT settings, every startup- and cooldown-
+compatible plan is realizable; this is a conditional integration result, not
+a measured benefit. The worked lateness and six-versus-eight examples are
+analytical. No crop deadlines or mandatory interface restrictions are inferred
+from them. A lifetime freeze budget is a different, stricter contract.
 
 The [publication-focused review](docs/theory/ISA_PUBLICATION_REVIEW.md) of
 `isa-request-frontier-r1` led to the [completed structural revision](docs/theory/ISA_REVISION_R2.md).
-The article now leads with realizability and states exact-time service as an
+That revision led with realizability and stated exact-time service as an
 analytical compatibility contract, not a demonstrated crop requirement. The
 retrospective framework and full results are preserved in supplement S6–S8.
 All six review findings are addressed, but journal-level significance remains
@@ -70,7 +71,14 @@ publication-level recommendation is **reject the current regular article**
 because a consequential engineering use of the exact-time contract remains
 unestablished. It records specific correctable statements and distinguishes
 them from that significance limitation. This is an internal AI-assisted
-assessment, not a journal decision. The reviewed manuscripts remain unchanged.
+assessment, not a journal decision. Its fixed revision remains available.
+
+The [response to all twelve comments](docs/theory/ISA_REVISION_R3.md) records
+the current corrections, timing-window extension and prior-work comparison.
+The derivation broadens the analytical contract; it does not supply missing
+physical validation or establish journal-level significance. Author details
+and submission declarations remain pending. No new data or experiments were
+used, and no submission has been made.
 
 ## Authors
 

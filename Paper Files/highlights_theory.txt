@@ -1,5 +1,5 @@
-- We characterize request subsets realizable through measurement acceptance
-- Persistence restarts impose an exact minimum internal omission run
-- The restriction yields an attainable retained-request bound for finite freezes
-- Nominal NFT timings have no added service penalty from upstream placement
-- Existing replays illustrate endpoints without evaluating the periodic gate
+- We characterize request schedules realizable through measurement acceptance
+- An exact test decides prescribed timing-window feasibility
+- Reference-time service capacity remains an exact special case
+- NFT replay timings add no upstream obstruction beyond cooldown
+- Existing replays illustrate endpoints without validating the new gate

@@ -42,3 +42,22 @@ numbers are not evidence.
 
 A pandas FutureWarning about the downcasting of `fillna` appeared during the
 run. It does not change the boolean mask used here.
+
+## Reporting clarification (2026-12-20)
+
+The historical phrases "never beat" and "a tie" above are too broad. In the
+stored primary 30-minute result for line 2, trial T4, the simulation RMSE is
+9.2495 µS/cm versus 9.3105 µS/cm for Hold (ratio 0.993448), a slight
+improvement. Its drift-only RMSE is 9.3102 µS/cm. These values are recorded
+in `results/multisite/identification_validation_EC.csv`; they have not been
+recomputed or changed.
+
+The predefined cell criterion required at least a 20% RMSE reduction
+relative to Hold and an RMSE below drift-only. Zero of the eight cells met
+that criterion, so the **NO-GO** decision remains unchanged. This corrects
+the reporting of the existing result; it does not validate the fitted
+model. The original account is retained above for provenance.
+
+The NO-GO applies to the specified model and validation protocol. The earlier
+statement that a simulator "cannot be identified and validated" is not a
+proof that every possible model is unidentifiable from these logs.

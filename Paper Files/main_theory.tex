@@ -49,7 +49,7 @@
 \fi
 
 \begin{abstract}
-Refusing a measurement can restart persistence and change later dosing requests. We characterize the request schedules realizable through binary measurement acceptance before fixed persistence and cooldown timers. Under regular sampling, immediate expiry, empty initialization and sustained demand, internal omissions must satisfy an exact minimum run length. This restriction yields an attainable retained-request bound under bounded-duration freezes and a condition for equivalence to output selection. Exact request timing is an analytical compatibility contract, not a demonstrated crop requirement. Existing hydroponic replays illustrate held-source effects and distinguish request counts from timing matches. The nominal NFT timings incur no placement penalty. The result supports interface feasibility assessment; the periodic construction has not been implemented or empirically evaluated.
+Refusing a measurement can restart persistence and change later dosing requests. We characterize schedules realizable through binary measurement acceptance before fixed persistence and cooldown timers. Under regular sampling, immediate expiry, empty initialization and sustained demand, the resulting gap constraint gives an exact feasibility test for prescribed request windows. The test allows timing shifts and constructs an acceptance schedule. When cooldown spacing exceeds persistence by at least one tick, acceptance adds no restriction beyond startup and cooldown. An exact-time specialization gives attainable request counts under bounded-duration freezes. Hydroponic timer settings illustrate contrasting feasibility regimes, while existing replays distinguish held sources, counts and timing matches. The analysis supports checking interface compatibility; neither its constructions nor physical dosing benefits have been empirically evaluated.
 \end{abstract}
 
 \begin{keyword}
@@ -62,17 +62,17 @@ measurement gating \sep timed supervision \sep request scheduling \sep dosing co
 \label{sec:intro}
 A threshold dosing controller turns a sensor reading into a request to add nutrient, acid, base or gas. Refusing an unreliable reading changes the input to that controller, but does not directly select which requests it will issue. If refusal clears a demand, the next accepted reading must rebuild persistence. A measurement gate can therefore be unable to reproduce a request schedule that could be selected directly at the output.
 
-We study this interface restriction. The engineering question is whether binary measurement acceptance can preserve a specified subset of the requests of an accept-all controller with fixed persistence and cooldown. We use exact request times as a compatibility contract: a request retained by the gate must occur at its reference time, and extra requests are excluded. This contract tests equivalence to a specified request schedule. It does not assert that an application requires exact timing, or that a shifted request has less physical value. If timing shifts are acceptable, the present bound does not decide which controller provides better service.
+We study this interface restriction as a design-stage compatibility question. Given an ordered request plan and allowed execution windows, can binary measurement acceptance realize every target through fixed persistence and cooldown timers, without extra requests? A feasible plan gives an acceptance schedule. An infeasible plan requires changing its timing windows, timer settings or intervention interface. Exact-time preservation is the singleton-window case. Allowing windows avoids assuming that every timing shift is unacceptable, while leaving the choice of meaningful deadlines to the application.
 
-Our application context is a closed nutrient film technique (NFT) system that we built and operated for lettuce. Its 29.4-day log and public hydroponic logs contain long repeated readings and motivate restricting requests from potentially stale measurements. Such dosing systems commonly use one sensor per quantity and delays between doses~\cite{domingues2012automated,tatas2022reliable,sportelli2025beyondprototypes}. However, neither these records nor the archived controller establish a deployment requirement for the exact-time contract. We use them to show why accepted readings, held sources, request counts and timing matches must be distinguished.
+Our application context is a closed nutrient film technique (NFT) system that we built and operated for lettuce. Its 29.4-day log and public hydroponic logs contain long repeated readings and motivate restricting requests from potentially stale measurements. Such dosing systems commonly use one sensor per quantity and delays between doses~\cite{domingues2012automated,tatas2022reliable,sportelli2025beyondprototypes}. These records do not establish a mandatory acceptance-only interface, crop deadlines or request budgets. We use their timer settings to illustrate the compatibility test, and their earlier replays to distinguish accepted readings, held sources, request counts and timing matches.
 
 The analytical result concerns one sustained demand under a regular clock, immediate source expiry and empty initialization. Under these restrictions, we make three contributions:
 \begin{itemize}
-\item We characterize exactly the reference-request subsets realizable by an acceptance-only measurement interface before fixed timers.
-\item We derive the retained-request bound under a bounded-duration freeze constraint and construct a causal periodic acceptance schedule that attains it. The same characterization gives the condition under which upstream gating and output selection have equal service at every horizon.
-\item We identify the boundaries of the contract, including the different limit imposed by an indefinite-freeze lifetime budget. Existing replay examples illustrate the endpoints without evaluating the periodic construction.
+\item We characterize exactly the prescribed request schedules realizable by an acceptance-only measurement interface before fixed timers.
+\item We derive an exact feasibility test for ordered request windows, including overlapping windows, and construct an acceptance schedule for every feasible plan.
+\item For exact-time retention, we derive an attainable request-count bound under bounded-duration freezes and distinguish equality of maximum counts from equality of feasible schedules. Existing replays illustrate endpoints without evaluating these constructions.
 \end{itemize}
-The contribution is the mapping from timer semantics to realizable request schedules. Window budgets, minimum off-runs and timed enforcement are established ideas, and the counting result follows from that mapping.
+The contribution is the mapping from timer semantics to realizable request schedules and its specialized feasibility conditions. Temporal constraints, backward reachability, window budgets and minimum off-runs are established ideas.
 
 \section{Related Work}
 \label{sec:related}
@@ -84,6 +84,25 @@ Hydroponic fault supervision predates this analysis~\cite{ferentinos2003hydropon
 
 Commercial dosing controllers already use low-EC lockouts, dose limits and response interlocks~\cite{bluelab2026lockouts,bluelab2026inhibits}. Our earlier replay includes adaptations of these rules. Those comparisons concern practical restrictions on a recorded trajectory and are separate from the fixed-timer interface characterized below.
 
+Unary time windows and disjunctive inter-event constraints are standard temporal constraints~\cite{dechter1991temporal}. Falcone et al. also use forward and backward reachability for timed enforcement~\cite{falcone2016timedenforcement}. Our window recursion is a specialization of these ideas to the explicit gap relation derived below, not a new general scheduling algorithm. Table~\ref{tab:prior} locates that distinction.
+
+\begin{table}[!tbp]
+\centering\small
+\caption{Established capabilities and the restricted question studied here.}
+\label{tab:prior}
+\begin{tabular}{p{0.23\linewidth}p{0.33\linewidth}p{0.33\linewidth}}
+\toprule
+Prior work & Established capability & Distinction in this analysis \\
+\midrule
+Timed enforcement and shields~\cite{falcone2016timedenforcement,bloem2020timedshields} & Suppression, delay, reachability and interference guarantees & Only acceptance before specified persistence and cooldown \\
+Smart I/O~\cite{pearce2020smartio} & Intervention at plant/controller I/O & The measurement-interface architecture is already known \\
+Bounded-memory enforcement~\cite{shankar2023boundedmemory} & Retention and delay under finite buffering & The restriction here comes from timer resets \\
+Temporal constraints~\cite{dechter1991temporal} & Unary windows and disjunctive timing relations & A derived gap relation and acceptance-word realization \\
+Binary input constraints~\cite{stark_binaryconstraints,stark2024mixedinteger,qin2013timespace} & Sliding activation limits, off-times and window weights & Omission runs follow from the measurement interface \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Controller Interface and Timing Contract}
 \label{sec:problem}
 A reading $y$ produces demand $\delta(y)=+1$ below a setpoint band $(\ell,h)$, $-1$ above it and 0 inside it. Only directions in $E\subseteq\{-1,+1\}$ are executable. A gate causally accepts or refuses each reading using the observed values, sampling times and its own software state. The supervisor uses the last accepted reading while its age is at most $A$. Otherwise the demand is zero. Persistence measures the elapsed time since the current nonzero demand started, and restarts when the demand becomes zero or changes direction. Cooldown measures time since the previous request. A request is issued at the first sample at which both timers permit it. A request is a software output, not evidence that an actuator delivered a dose.
@@ -94,7 +113,11 @@ p=\lceil P/\Delta\rceil\geq1,\qquad q=\max\{1,\lceil L/\Delta\rceil\}.
 \]
 The source, demand and cooldown are empty before tick 0. Set $A=0$, so refusal clears the demand immediately. Requests do not reset persistence. There is no additional budget, latch, interlock or gap reset. These restrictions define the analytical problem; they are not assumptions about an entire measured deployment.
 
-Let $\mathcal H$ contain all reading histories whose values stay in the same declared admissible, executable-demand region. Values can vary, but every accepted value demands the same action. In particular, $\mathcal H$ contains a constant history. The reference accepts every reading and requests at $\theta_j=p+jq$, for $j=0,\ldots,n-1$, where $n=0$ if $T<p$ and $n=1+\lfloor(T-p)/q\rfloor$ otherwise. An admissible gate is deterministic and causal. It may use readings, time and its own software state, but cannot issue a request directly, bypass a timer or observe a fault onset. Its requests must be a subset of the reference times on every history in $\mathcal H$. Thus, service means exact-time preservation without extra requests, and its loss is the number of reference requests omitted.
+Let $\mathcal H$ contain all reading histories whose values stay in the same declared admissible, executable-demand region. Values can vary, but every accepted value demands the same action. In particular, $\mathcal H$ contains a constant history. An admissible gate is deterministic and causal. It may use readings, time and its own software state, but cannot issue a request directly, bypass a timer or observe a fault onset.
+
+A prescribed schedule is an increasing list of request ticks $u_1<\cdots<u_N$ within $0,\ldots,T$. A window contract instead prescribes finite allowed sets $W_i\subseteq\{0,\ldots,T\}$ and requires exactly one request $u_i\in W_i$ for each ordered target, with no omitted targets or extra requests. Windows may overlap, but the requests must be distinct and increasing. The plan or windows are known before execution. A gate compiled from them is causal in sensor observations; this does not provide online emulation of a selector whose future decisions are revealed only at request time.
+
+For the exact-time specialization, the reference accepts every reading and requests at $\theta_j=p+jq$, for $j=0,\ldots,n-1$, where $n=0$ if $T<p$ and $n=1+\lfloor(T-p)/q\rfloor$ otherwise. Only subsets of these reference times are then allowed on every history in $\mathcal H$. Service in that specialization counts exact-time retained requests, and loss counts omitted reference requests.
 
 Figure~\ref{fig:interface} fixes the comparison. The upstream gate changes the demand state by refusing a sample. In the downstream benchmark, the reference generator continues to issue its nominal requests even when the selector suppresses an output. Its cooldown advances on those generated requests. A controller that instead starts cooldown only after a delivered action has different semantics and is outside this comparison. We fix the interface and timers for the analysis, without claiming that the deployed hardware makes them immutable.
 
@@ -125,23 +148,62 @@ flow/.style={->,thick}]
 \end{figure}
 
 \FloatBarrier
-\section{Realizable Requests and the Derived Service Bound}
+\section{Request Schedules and Timing Windows}
 \label{sec:requestfrontier}
-\subsection{The Interface Restriction}
-\begin{samepage}
+Define the integer gap set
+\begin{equation}
+g_\star=\max\{q+1,p+2\},\qquad
+\Gamma=\{q\}\cup\{g_\star,g_\star+1,\ldots\}.
+\label{eq:gapset}
+\end{equation}
 \begin{proposition}
-\label{prop:realizable}
-A subset of reference requests is realizable by an upstream acceptance gate if and only if each gap between consecutive retained requests is either $q$ ticks or at least $p+2$ ticks. Equivalently, its binary keep/refuse word has every internal zero run of length at least
+\label{prop:schedule}
+A nonempty prescribed schedule is realizable by an upstream acceptance gate on every history in $\mathcal H$ if and only if $u_1\geq p$ and $u_{i+1}-u_i\in\Gamma$ for every adjacent pair. The empty schedule is realized by refusing every sample.
+\end{proposition}
+\begin{proof}
+Empty initialization prevents a request before $p$, and cooldown prevents a gap smaller than $q$. After a request at $v$, a next request later than $v+q$ requires a refusal by $v+q$. Otherwise demand stays mature and cooldown releases at $v+q$. The first possible refusal is at $v+1$, the next demand starts no earlier than $v+2$, and its first request is no earlier than $v+p+2$. A gap other than $q$ must therefore be at least both $q+1$ and $p+2$.
+
+Conversely, split the desired requests into maximal blocks of $q$-spaced requests. For a block starting at $u$ and ending at $v$, accept every sample from $u-p$ through $v$ and refuse all other samples. The first acceptance interval starts at a nonnegative tick. An interblock gap of at least $p+2$ leaves a refused tick between acceptance intervals, while a gap greater than $q$ clears the preceding cooldown before the next request. Each demand first matures at its block's first request, and requests then occur every $q$ ticks through its last request. Refusal after each block prevents extras. The resulting fixed schedule works on every history in $\mathcal H$ without future values or fault information.
+\end{proof}
+
+If $q\geq p+1$, then $g_\star=q+1$ and $\Gamma$ contains every integer gap at least $q$. After startup, acceptance therefore adds no scheduling restriction beyond cooldown. This equality of feasible schedules is stronger than the equality of maximum counts derived for a particular budget below.
+
+\subsection{Feasibility of Request Windows}
+\label{sec:windows}
+For $N\geq1$, set $R_N=W_N$ and work backward. If $R_{i+1}$ is empty, set $R_i=\varnothing$. Otherwise,
+\begin{equation}
+R_i=W_i\cap\left[(R_{i+1}-q)\cup
+\{t\in\mathbb Z:t\leq\max R_{i+1}-g_\star\}\right],
+\quad i=N-1,\ldots,1,
+\label{eq:windows}
+\end{equation}
+where $R-q=\{v-q:v\in R\}$.
+\begin{proposition}
+\label{prop:windows}
+The ordered window contract is realizable if and only if
+$R_1\cap\{p,\ldots,T\}\ne\varnothing$. The contract with no targets is trivially feasible.
+\end{proposition}
+\begin{proof}
+Backward induction shows that $R_i$ contains exactly the times for target $i$ admitting a complete suffix with gaps in $\Gamma$. For a proposed time $t$, a successor in $R_{i+1}$ is either $t+q$ or at least $t+g_\star$. The latter exists exactly when $\max R_{i+1}\geq t+g_\star$, giving (\ref{eq:windows}). Every allowed gap is positive, so ordering and distinctness hold even for overlapping windows. The remaining initialization constraint is $u_1\geq p$. Proposition~\ref{prop:schedule} then realizes the selected times without extra requests.
+\end{proof}
+
+To recover a witness, choose $u_1$ in the stated intersection. At each step choose $u_i+q$ if it belongs to $R_{i+1}$, and otherwise choose $\max R_{i+1}$. Membership in $R_i$ guarantees that the second choice has a gap at least $g_\star$. Choosing each target's earliest allowed tick without checking its suffix can fail: with $p=2$, $q=1$, $W_1=\{2,3\}$ and $W_2=\{4\}$, times 2 and 4 have a forbidden gap, whereas 3 and 4 are realizable. Enlarging windows cannot destroy feasibility.
+
+Window feasibility does not itself enforce an exposure budget. For a chosen schedule and integers $B\geq1$ and $D\geq1$, at most $B$ requests occur in every $D$ consecutive ticks exactly when
+\begin{equation}
+u_{i+B}-u_i\geq D\qquad(i=1,\ldots,N-B).
+\label{eq:windowbudget}
+\end{equation}
+Indeed, $B+1$ consecutive requests fit in $D$ ticks precisely when their span is at most $D-1$. The test is vacuous for $N\leq B$; $B=0$ permits only the empty schedule. The constructed gate has the same outputs on every history in $\mathcal H$, so this also bounds exposure during any freeze lasting at most $D$ post-onset ticks. Check the budget after choosing or shifting times. A failed witness does not prove all assignments within the windows violate the budget; (\ref{eq:windows}) does not jointly synthesize budget-feasible schedules.
+
+\section{Exact-Time Retention under Freeze Exposure}
+\label{sec:exactservice}
+Restrict the targets to accept-all reference times $p+jq$. Proposition~\ref{prop:schedule} then says that their binary keep/refuse word has every internal zero run of length at least
 \begin{equation}
 \rho=\max\{1,\lceil(p+2)/q\rceil-1\}.
 \label{eq:resetgap}
 \end{equation}
-Leading and trailing zero runs are unrestricted.
-\end{proposition}
-\end{samepage}
-\begin{proof}
-After a request at $v$, skipping the next reference request at $v+q$ requires a refused sample. Otherwise the demand stays mature and the cooldown releases at $v+q$. The first possible refusal is at $v+1$, the next demand starts no earlier than $v+2$, and its first request is no earlier than $v+p+2$. A nonempty zero run of length $z$ therefore needs $(z+1)q\geq p+2$, giving (\ref{eq:resetgap}). Conversely, split the desired requests into blocks of consecutive reference requests. For a block starting at $u$ and ending at $v$, accept every sample from $u-p$ through $v$ and refuse between blocks. The gap condition leaves at least one refused tick between acceptance intervals. Each demand matures exactly at $u$, after the preceding cooldown, and requests occur every $q$ ticks through $v$. The first interval starts at a nonnegative tick. This schedule realizes the subset without fault information.
-\end{proof}
+A nonempty zero run of length $z$ creates a gap $(z+1)q$, which must be at least $p+2$. Leading and trailing zero runs are unrestricted. This request keep-word differs from the per-sample measurement acceptance word used to implement it.
 
 \subsection{Bounded-Duration Exposure and Retained Requests}
 Fix an integer design duration $D\geq1$ ticks and an integer request budget $B\geq0$. A freeze after any unknown tick $\tau\geq0$ repeats its value for an actual duration $1\leq\delta\leq D$, truncated at $T$. Require at most $B$ requests during every such freeze, on every history in $\mathcal H$. The onset sample is excluded; $p\geq1$ ensures no unscored startup request. Let $d=\lceil D/q\rceil$. Any $d$ consecutive reference opportunities fit in $D$ ticks, since their span is $(d-1)q\leq D-1$, and no $D$-tick interval contains more. On a constant history, the exposure requirement is therefore at most $B$ ones in every $d$-position window of the request word, extended by zeros at the analysis boundaries.
@@ -161,7 +223,7 @@ The largest guaranteed exact-time service over $\mathcal H$, subject to the free
 \begin{proof}
 On a constant history, a freeze changes no observation. The clean request word must consequently satisfy the same exposure bound. Every $d$-window has at most $B$ ones, so every one run has length at most $B$. Every $(B+\rho)$-window also has at most $B$ ones: otherwise it contains $B+1$ ones from at least two runs and a complete intervening zero run of at least $\rho$, exceeding its length. One of these two constraints therefore bounds every $m$-window by $B$. Partitioning the $n$ positions into full $m$-blocks and a remainder proves (\ref{eq:requestcapacity}); zero extension bounds the remainder by $\min\{n\bmod m,B\}$. This constant member of $\mathcal H$ bounds every gate's guaranteed service.
 
-For attainment, retain the periodic word $(1^B0^{m-B})^\infty$. Its internal zero runs have length $m-B\geq\rho$, so Proposition~\ref{prop:realizable} constructs an upstream gate. Every $m$-window contains $B$ ones, and every $d$-window contains at most $B$. A finite prefix has exactly $C_m(n,B)$ ones. Specifically, accept ticks from $jmq$ through $p+jmq+(B-1)q$ for each block $j\geq0$, and refuse between these intervals. This produces the same requests on every history in $\mathcal H$, including its frozen versions. The gate needs neither the onset nor the evaluation horizon. The cases $B=0$ and $B\geq d$ follow by refusing everything and accepting everything, respectively.
+For attainment, retain the periodic word $(1^B0^{m-B})^\infty$. Its internal zero runs have length $m-B\geq\rho$, so Proposition~\ref{prop:schedule} constructs an upstream gate. Every $m$-window contains $B$ ones, and every $d$-window contains at most $B$. A finite prefix has exactly $C_m(n,B)$ ones. Specifically, accept ticks from $jmq$ through $p+jmq+(B-1)q$ for each block $j\geq0$, and refuse between these intervals. This produces the same requests on every history in $\mathcal H$, including its frozen versions. The gate needs neither the onset nor the evaluation horizon. The cases $B=0$ and $B\geq d$ follow by refusing everything and accepting everything, respectively.
 \end{proof}
 
 \subsection{Comparison with Output Selection}
@@ -176,15 +238,28 @@ This cost is zero for every horizon if and only if
 \end{equation}
 If the condition fails, $m\geq d+1$, and at $n=d+1$ output selection preserves $B+1$ requests while upstream gating preserves $B$. The asymptotic service fractions are $B/d$ and $B/(B+\rho)$, respectively. Particular finite horizons can still have zero cost.
 
+Equation~(\ref{eq:placement}) equates maximum counts, not feasible schedule sets. For example, take $p=2$, $q=1$, $d=5$, $B=2$ and $n=8$. Both capacities are four. The output-selection word $11000101$ meets the budget but requests at 2, 3, 7 and 9, whose final gap is forbidden upstream. The equally large word $11000110$ requests at 2, 3, 7 and 8 and is realizable. A budget does not force every omission run to meet (\ref{eq:resetgap}).
+
 \subsection{Lifetime Exposure and Scope}
 For $0<B<d$, any fixed run cap admissible on the full class guarantees at most $\min(n,B)$ requests: on the constant history it accepts only a prefix, whose request prefix cannot exceed $B$. The periodic construction exceeds this upper bound when $n\geq m+1$. This does not assert that a fixed cap attains $B$ uniformly over $\mathcal H$. Changing values can restart its raw run during a mature demand and shift request times. Nor is a finite lifetime freeze cap being improved: if one freeze can cover the entire request horizon, indistinguishability limits service to $B$ for every gate. The periodic construction bounds each $D$-tick interval of a longer freeze and continues requesting indefinitely.
 
-The characterization does not solve positive hold age, changing demand directions, unknown initial state, gaps or matching with time tolerance. The earlier frontier for accepted readings, a different endpoint, is given in Sec.~S5 of the supplementary material.
+Section~\ref{sec:windows} allows timing windows for a prescribed target list, but does not maximize retained targets with omissions or implement retrospective matching. Positive hold age, changing demand directions, unknown initial state and sampling gaps remain outside the characterization. The earlier frontier for accepted readings, a different endpoint, is given in Sec.~S5 of the supplementary material.
 
 
 \section{Analytical Examples}
 \label{sec:examples}
-The nominal parameters of our NFT replay give $p=\lceil32/16\rceil=2$ and $q=\lceil600/16\rceil=38$, hence $\rho=1$. For every $0<B<d$, (\ref{eq:placement}) holds and this model predicts no placement penalty. The chamber parameters give $p=2$, $q=1$ and $\rho=3$, so a penalty is possible only when $d-B<3$. These substitutions concern the analytical model, not a replay of the periodic gate on either log.
+\subsection{Conditional Design Decisions}
+For a specified request plan, first check the controller assumptions and define the allowed ticks of each target. Apply (\ref{eq:windows}), recover a witness if feasible, and compile its acceptance intervals using Proposition~\ref{prop:schedule}. If an exposure limit is required, check that witness separately with (\ref{eq:windowbudget}). An infeasible window contract identifies a need to change the permitted timing, the timers or the intervention interface. It does not identify which change is preferable for plant regulation.
+
+The nominal parameters of our NFT replay give $p=\lceil32/16\rceil=2$ and $q=\lceil600/16\rceil=38$. Since $q\geq p+1$, any prescribed schedule satisfying startup and cooldown is realizable through acceptance alone. Under this model, persistence therefore supplies no additional reason to move intervention to the output for such plans. This is a conditional integration decision, not a measured improvement. The positive persistence is a replay setting; the archived single-reading controller did not use it. The chamber replay parameters give $p=2$, $q=1$, which exclude gaps of two and three ticks. The records supply neither required request windows nor validated crop deadlines.
+
+\subsection{A Fixed-Horizon Timing-Window Example}
+Take $p=2$, $q=1$ and fix $T=11$. Prescribe $W_1=\{2\}$, $W_2=\{3\}$, $W_3=\{7\}$ and $W_4=\{9,\ldots,9+\lambda\}$, for lateness allowances $\lambda=0,1,2$. With zero or one tick of lateness, the last gap is two or three ticks and the plan is infeasible. With two ticks, choose requests at 2, 3, 7 and 11. The gate accepts samples on $[0,3]$, $[5,7]$ and $[9,11]$, refusing ticks 4 and 8. Thus two ticks is the smallest lateness allowance for this target while the other windows remain fixed.
+
+This witness also meets a budget of $B=2$ requests in any $D=5$ consecutive ticks: the relevant spans are $7-2=5$ and $11-3=8$. The original times 2, 3, 7 and 9 already meet that budget, but are unrealizable upstream. Timing flexibility removes the interface obstruction in this example. The horizon is identical in all three cases, and the windows are illustrative design inputs, not measured biological requirements.
+
+\subsection{Exact-Time Request Counts}
+For the NFT substitution, $\rho=1$ and (\ref{eq:placement}) holds for every $0<B<d$, giving no maximum-count penalty. For the chamber substitution, $\rho=3$ and a count penalty is possible only when $d-B<3$.
 
 For a hand-worked illustration, take $p=2$, $q=1$, $D=d=5$, $B=3$ and $n=12$. Then $\rho=3$, $m=6$, and upstream service is six: the word $111000111000$ requests at ticks 2, 3, 4, 8, 9 and 10. Accepting ticks 0--4 and 6--10, with refusal at tick 5, rebuilds persistence at ticks 6--7. Output selection preserves eight requests with $111001110011$, but its gap from tick 4 to tick 7 is shorter than $p+2=4$ and cannot be produced upstream. These counts are analytical, not measured performance.
 
@@ -208,7 +283,7 @@ Output selection & 1 & 1 & 1 & 0 & 0 & 1 & 1 & 1 & 0 & 0 & 1 & 1 & 8 \\
 \FloatBarrier
 \section{Existing Evidence and Its Role}
 \label{sec:experiments}
-Table~\ref{tab:evidence} separates the analytical claims from the existing retrospective evidence. The periodic gate was derived after those evaluations and has not been implemented or replayed. Sections~S6--S8 preserve the deployment description, the earlier bounds, the full replay protocol and its results. The simulations and injected freezes reported there are existing analyses, not new tests of the construction.
+Table~\ref{tab:evidence} separates the analytical claims from the existing retrospective evidence. The periodic gate and the request-window construction were derived after those evaluations and have not been implemented or replayed. Sections~S6--S8 preserve the deployment description, the earlier bounds, the full replay protocol and its results. The simulations and injected freezes reported there are existing analyses, not new tests of these constructions.
 
 \begin{table}[!tbp]
 \centering
@@ -219,7 +294,8 @@ Table~\ref{tab:evidence} separates the analytical claims from the existing retro
 \toprule
 Claim & Support & Boundary \\
 \midrule
-Realizable request subsets & Proposition~\ref{prop:realizable} & Fixed timers, immediate expiry and exact-time service \\
+Realizable request schedules & Proposition~\ref{prop:schedule} & Regular clock, fixed timers, immediate expiry and sustained demand \\
+Request-window feasibility & Proposition~\ref{prop:windows} & All prescribed targets, no extras; budget checked separately \\
 Attainable request count & Proposition~\ref{prop:requestservice} and Table~\ref{tab:placementexample} & Analytical construction, not empirical performance \\
 Held-source effects & Earlier bound and injected-freeze replay (Secs.~S7--S8) & Uninterrupted run; demand and cooldown state matter \\
 Request reduction and matching & Fixed-window replay (Sec.~S8) & Flags are not fault truth; timing disagreement is not physical loss \\
@@ -233,39 +309,39 @@ Our closed NFT system logged 121,244 samples over 29.4 days at a median interval
 
 The public chamber of Pompeo et al.~\cite{pompeo2025stability} provides four trials with four nutrient lines each, sampled at 10~s. One line in one trial is a unit. Its replay uses $P=20$~s and no cooldown. Without a gate or persistence, the EC rule agrees with the logged request/no-request decision in more than 99.99\% of rows in each unit. The published pH rule does not reproduce the log, so it is treated only as a simulated rule. The third site, the second Autonomous Greenhouse Challenge~\cite{hemming2020agc}, contributes run-length profiles only because its dosing rule is undocumented.
 
-Readings were flagged by declared range/bound rules and robust spike checks. No site has independent reference measurements, so flagged and unflagged do not mean faulty and healthy. Fixed windows after flagged readings use the same raw-record times for all policies. Outside them, the existing replay matches requests one-to-one with a common reference within a stated time tolerance. It also counts requests directly. Injected freezes repeat a recorded value on fixed segments, with each policy compared with its own clean replay. The plant trajectory remains fixed. The stages' hypotheses were fixed before their respective runs, after the logs already existed; later analyses are labeled exploratory. Overlapping segments and repeated policy settings are not independent field trials.
+Readings were flagged by declared range/bound rules and robust spike checks. No site has independent reference measurements, so flagged and unflagged do not mean faulty and healthy. Fixed windows after flagged readings use the same raw-record times for all policies. Outside them, the existing replay matches requests one-to-one with a common reference within a stated time tolerance. It also counts requests directly. Injected freezes repeat a recorded value on fixed segments, with each policy compared with its own clean replay. The plant trajectory remains fixed. The logs and earlier aggregate outcomes, including command counts, flag fractions, gating-replay counts, benchmark coverages and identification outputs, had already been examined. Each stage's specified calculations and criteria were fixed before its run; later analyses are labeled exploratory. These are retrospective analyses, not untouched holdouts. Overlapping segments and repeated policy settings are not independent field trials.
 
 \subsection{Three Examples of Endpoint Differences}
 \textbf{Held sources.} A gate can refuse repeats while the supervisor continues to use the last accepted value. For a new uninterrupted demand with regular interval $\Delta$, a cap $c$ and maximum source age $A$, the condition $(c-1)\Delta+A<P$ is sufficient to prevent requests during the freeze (Sec.~S7). Failure of this condition does not imply a request: cooldown state and sampling times also matter. The earlier replay evaluated the source-expiry deadline using the recorded timestamps. No request occurred in 16,359 cases where that deadline preceded the demand onset plus persistence, whereas 114,250 of 116,901 remaining cases had a request. The exploratory source split found a held reading involved in 70,629 cases, or 60.4\% of the cases outside the deadline condition. The other requesting cases used newly accepted repeats only. These counts check that particular replay and do not test the new periodic gate.
 
-\textbf{Counts and timing matches.} Outside flagged windows, a cap of two readings with zero source age left 66\% of the NFT pH reference requests unmatched within four sampling intervals, while reducing the request count by only 7\%. At one and two intervals the unmatched shares were 75\% and 73\%. Therefore, unmatched reference requests cannot be interpreted simply as requests not issued. These tolerance-based results also differ from the exact-time, no-extra-request contract of Proposition~\ref{prop:realizable}.
+\textbf{Counts and timing matches.} Outside flagged windows, a cap of two readings with zero source age left 66\% of the NFT pH reference requests unmatched within four sampling intervals, while reducing the request count by only 7\%. At one and two intervals the unmatched shares were 75\% and 73\%. Therefore, unmatched reference requests cannot be interpreted simply as requests not issued. These retrospective matches allow unmatched requests and do not evaluate the all-target, no-extra-request window contract of Section~\ref{sec:windows}.
 
 \textbf{Value restriction and run caps.} In chamber trial T3, bound rejection with zero source age left 242 requests inside the flagged windows and retained all 102,806 requests outside them. Adding the cap of two left the same 242 inside but only 33,326 outside. Thus, the cap added no reduction inside these windows and suppressed about two thirds of the reference requests outside. This example supports comparing simple value restrictions with a run cap on that record. It does not show that readings at a bound are always faulty or that rejection is universally cost-free. The zero-age and vendor-rule follow-ups were exploratory (Secs.~S4 and S8).
 
 \subsection{Negative Findings Retained}
-Two hypotheses from the earlier analysis were rejected. A run-length profile from the first 40\% of a record predicted later acceptance loss within 0.05 in 67 of 84 channel--cap pairs, below the required 68. A chamber EC response model failed to improve on holding the last reading in all eight held-out units. The proposed signal-to-noise interpretation was consistent with the observed failure in six units, which did not meet its criterion and does not identify the cause (Sec.~S2). That failed model is not an available validated dosing simulator. Detailed counts, the value-dependent cap's seven-of-13 result, and the finding that dose budgets remove flagged and unflagged requests in similar proportions remain in Sec.~S8.
+Two hypotheses from the earlier analysis were rejected. A run-length profile from the first 40\% of a record predicted later acceptance loss within 0.05 in 67 of 84 channel--cap pairs, below the required 68. No chamber EC identification unit met the predefined requirement of at least a 20\% RMSE reduction against holding the last reading and an RMSE below the drift-only model. One of eight units improved slightly over Hold: line 2, trial T4 gave RMSE 9.2495 against 9.3105. The proposed signal-to-noise interpretation was consistent with the observed criterion failure in six units, which did not meet its own criterion and does not identify the cause (Sec.~S2). The identification protocol therefore did not supply a validated dosing simulator. Detailed counts, the value-dependent cap's seven-of-13 result, and the finding that dose budgets remove flagged and unflagged requests in similar proportions remain in Sec.~S8.
 
 \section{Discussion}
 \label{sec:discussion}
-The realizability condition answers an interface design question. Given a subset of nominal requests, the designer can check each internal omitted run against $\rho$. If it passes, the proof supplies an acceptance schedule. If it fails, acceptance alone cannot reproduce that schedule under the declared timer semantics. The alternatives are to change the interface, timer semantics or timing requirement. This is a compatibility assessment, not a ranking of their physical control performance.
+The schedule and window conditions provide a compatibility test before implementing a gate. A designer supplies the target windows and the controller semantics. A feasible result supplies acceptance intervals, while an infeasible result identifies a need to change the contract or intervention capability. In the NFT parameter regime, every startup- and cooldown-compatible schedule passes the interface test. In the chamber regime, intermediate gaps can fail it, and allowing lateness can repair a prescribed plan. These conclusions are conditional because the records do not establish an immutable controller or application-required deadlines.
 
-The derived exposure bound adds a second check. If the permitted request budget already forces omissions at least as long as the restart restriction, upstream gating and nominal-clock output selection have the same service for every horizon. Otherwise some horizons incur a count penalty. Our NFT timing substitution is the zero-penalty case. The chamber timing substitution permits a penalty only for the stated tight budgets, and the six-versus-eight schedule is an analytical example. None is a measured improvement in the deployed controller.
+Request timing, target completion and exposure are distinct requirements. The window recursion serves all indexed targets without extras; it does not maximize the number served when omissions are permitted. Its witness must be checked separately against any rolling budget. For exact reference times, condition~(\ref{eq:placement}) equates maximum counts for every horizon but need not equate the feasible schedules. The six-versus-eight example illustrates a count penalty, while the window example illustrates a timing incompatibility despite an already satisfied budget. Neither measures physical control performance.
 
-The attaining gate periodically refuses readings even when the sensor is healthy. It is a feasibility witness rather than a sensor-fault detector or a recommended crop-control policy. On a constant history, healthy and frozen observations at the same times are identical. The rolling exposure constraint consequently limits requests on both histories. A lifetime budget for an indefinite freeze imposes a different service ceiling. Neither the compatibility contract nor the exposure budget establishes which requests are biologically useful.
+The exact-time capacity-attaining gate periodically refuses readings even when the sensor is healthy. It is a feasibility witness rather than a sensor-fault detector or a recommended crop-control policy. On a constant history, healthy and frozen observations at the same times are identical. The rolling exposure constraint consequently limits requests on both histories. A lifetime budget for an indefinite freeze imposes a different service ceiling. Neither the compatibility contract nor the exposure budget establishes which requests are biologically useful.
 
-The result assumes positive persistence, regular sampling, immediate expiry, empty source/demand/cooldown state, one sustained executable demand and no other inhibitor. It excludes positive hold age, changing demand, unknown initialization, gaps, recovery and timing tolerance. Several excluded features occur in the logs. The earlier replay architecture instead allows held sources, range and bound checks, run caps, gap resets and an optional output budget. Its pseudocode in Sec.~S6 is not an implementation of the periodic gate.
+The result assumes positive persistence, regular sampling, immediate expiry, empty source/demand/cooldown state, one sustained executable demand and no other inhibitor. It excludes positive hold age, changing demand, unknown initialization, sampling gaps and recovery. Several excluded features occur in the logs. The earlier replay architecture instead allows held sources, range and bound checks, run caps, gap resets and an optional output budget. Its pseudocode in Sec.~S6 implements neither the periodic gate nor the window construction. Causality of a compiled schedule also does not imply online emulation of a selector whose choices were not known early enough to prepare persistence.
 
-Physical interpretation is further limited by missing independent reference measurements and delivered-dose evidence. The chamber records requests, its pH rule is unverified, and our source archive is not version-matched to the deployment. The replays cannot change the measured plant trajectory. Their many injected cases are repeated evaluations of shared apparatus and traces. The proofs establish a restricted scheduling result, while the records illustrate why its service endpoint must be specified carefully.
+Physical interpretation is further limited by missing independent reference measurements and delivered-dose evidence. The chamber records requests, its pH rule is unverified, and our source archive is not version-matched to the deployment. The replays cannot change the measured plant trajectory. Their many injected cases are repeated evaluations of shared apparatus and traces. The analytical contribution is an explicit interface specialization, not a new general temporal-constraint or reachability method. Its value for a particular installation depends on justified request windows and faithful controller semantics, which the current records alone cannot supply.
 
 \section{Conclusion}
 \label{sec:summary}
-We characterized which reference-request subsets an acceptance-only measurement gate can realize before fixed persistence and cooldown. Restarting persistence imposes an exact minimum internal omission run. Combined with a bounded-duration exposure requirement, it yields an attainable retained-request bound and the condition for equality with nominal-clock output selection. The engineering use is to test compatibility with a specified request schedule. Existing hydroponic evidence illustrates held sources and the distinction between request counts and timing matches, while the nominal NFT timings have no additional placement penalty. Physical dosing benefit and empirical performance of the periodic construction remain unestablished.
+We characterized prescribed request schedules realizable through measurement acceptance before fixed persistence and cooldown, and derived an exact feasibility test for ordered request windows. The construction turns feasible request times into acceptance intervals without extra requests. In the NFT timing regime, the interface imposes no restriction beyond startup and cooldown under the model. Restricting requests to exact reference times yields an attainable count bound under bounded-duration freezes; equal maximum counts need not mean equal feasible schedules. Existing replays distinguish held sources, request counts and timing matches but do not evaluate these constructions. Their physical dosing benefit remains unestablished.
 
 \section*{Data and Code Availability}
 \ifdefined\THEORYBLINDED
 The code, the fixed protocols, the source of our controller, our measured 30-day sensor log and the supporting results are publicly available in the repository disclosed in the submission metadata, at a tagged revision whose README lists the protocols, the scripts, the tables and the supplement of this article. The public datasets are available from their cited sources.
 \else
-The code, the fixed protocols, the source of our controller, our measured 30-day sensor log and the supporting results are publicly available at \url{https://github.com/MSIChowdhury/Design-of-an-IoT-enabled-Scalable-Closed-Hydroponics-System-with-Intelligent-Parameter-Control-and-P}, revision \texttt{isa-request-frontier-r2}. Its README lists the protocols, the scripts, the tables and the supplement of this article. The public datasets are available from their cited sources.
+The code, the fixed protocols, the source of our controller, our measured 30-day sensor log and the supporting results are publicly available at \url{https://github.com/MSIChowdhury/Design-of-an-IoT-enabled-Scalable-Closed-Hydroponics-System-with-Intelligent-Parameter-Control-and-P}, revision \texttt{isa-request-windows-r3}. Its README lists the protocols, the scripts, the tables and the supplement of this article. The public datasets are available from their cited sources.
 \fi
 
 \section*{Declaration of Competing Interest}
