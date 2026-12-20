@@ -1,35 +1,37 @@
-\begin{tabular}{llrrrrr}
+\begin{tabular}{llrrrr}
 \toprule
-Channel & Policy & In windows & Flagged source & Held source & Outside & Matched outside (\%) \\
+Channel & Policy & In windows & Outside & Matched outside & Unmatched reference (\%) \\
 \midrule
-Our system pH & Naive & 141 & 125 & 0 & 514 & 42 \\
- & Timers only & 19 & 0 & 7 & 398 & 100 \\
- & Bound rejection & 19 & 0 & 7 & 398 & 100 \\
- & Cap 2, $A = 0$ & 15 & 0 & 0 & 370 & 34 \\
- & Value cap, $A = 4\Delta$ & 19 & 0 & 7 & 398 & 99 \\
- & Interlock, 15 doses & 19 & 0 & 7 & 398 & 100 \\
+Our system pH & Naive & 141 & 514 & 168 & 58 \\
+ & Timers only & 19 & 398 & 398 & 0 \\
+ & Bound rejection & 19 & 398 & 398 & 0 \\
+ & Cap 2, $A = 0$ & 15 & 370 & 134 & 66 \\
 \midrule
-Our system CO\textsubscript{2} & Naive & 271 & 219 & 0 & 1,878 & 23 \\
- & Timers only & 53 & 9 & 10 & 403 & 100 \\
- & Bound rejection & 53 & 9 & 10 & 403 & 100 \\
- & Cap 2, $A = 0$ & 49 & 8 & 0 & 400 & 93 \\
- & Value cap, $A = 4\Delta$ & 53 & 9 & 10 & 403 & 100 \\
- & Interlock, 15 doses & 53 & 9 & 10 & 403 & 100 \\
+Our system CO\textsubscript{2} & Naive & 271 & 1,878 & 94 & 77 \\
+ & Timers only & 53 & 403 & 403 & 0 \\
+ & Bound rejection & 53 & 403 & 403 & 0 \\
+ & Cap 2, $A = 0$ & 49 & 400 & 375 & 7 \\
 \midrule
-Chamber T2 EC & Naive & 434 & 346 & 0 & 29,565 & 100 \\
- & Timers only & 413 & 327 & 0 & 27,472 & 100 \\
- & Bound rejection & 124 & 15 & 29 & 27,472 & 100 \\
- & Cap 2, $A = 0$ & 50 & 11 & 0 & 21,425 & 78 \\
- & Value cap, $A = 4\Delta$ & 124 & 15 & 29 & 27,053 & 98 \\
- & Low-EC lockout & 54 & 12 & 0 & 25,773 & 94 \\
- & Interlock, 15 doses & 143 & 57 & 0 & 26,544 & 97 \\
+Chamber T2 EC & Naive & 434 & 29,565 & 27,472 & 0 \\
+ & Timers only & 413 & 27,472 & 27,472 & 0 \\
+ & Bound rejection & 124 & 27,472 & 27,472 & 0 \\
+ & Bound rejection, $A = 0$ & 76 & 27,472 & 27,472 & 0 \\
+ & Cap 2, $A = 0$ & 50 & 21,425 & 21,425 & 22 \\
+ & Value cap, $A = 4\Delta$ & 124 & 27,053 & 27,053 & 2 \\
+ & Low-EC lockout, half setpoint & 54 & 25,773 & 25,773 & 6 \\
+ & Low-EC lockout, 0.2~mS\,cm$^{-1}$ & 58 & 25,779 & 25,779 & 6 \\
+ & Interlock, 15 doses, any change & 143 & 26,544 & 26,544 & 3 \\
+ & Interlock, 15 doses, demanded direction & 142 & 26,434 & 26,434 & 4 \\
 \midrule
-Chamber T3 EC & Naive & 5,182 & 5,003 & 0 & 105,093 & 100 \\
- & Timers only & 5,131 & 4,953 & 0 & 102,806 & 100 \\
- & Bound rejection & 259 & 70 & 17 & 102,806 & 100 \\
- & Cap 2, $A = 0$ & 242 & 70 & 0 & 33,326 & 32 \\
- & Value cap, $A = 4\Delta$ & 259 & 69 & 18 & 95,176 & 93 \\
- & Low-EC lockout & 242 & 70 & 0 & 102,806 & 100 \\
- & Interlock, 15 doses & 419 & 241 & 0 & 73,261 & 71 \\
+Chamber T3 EC & Naive & 5,182 & 105,093 & 102,806 & 0 \\
+ & Timers only & 5,131 & 102,806 & 102,806 & 0 \\
+ & Bound rejection & 259 & 102,806 & 102,806 & 0 \\
+ & Bound rejection, $A = 0$ & 242 & 102,806 & 102,806 & 0 \\
+ & Cap 2, $A = 0$ & 242 & 33,326 & 33,326 & 68 \\
+ & Value cap, $A = 4\Delta$ & 259 & 95,176 & 95,176 & 7 \\
+ & Low-EC lockout, half setpoint & 242 & 102,806 & 102,806 & 0 \\
+ & Low-EC lockout, 0.2~mS\,cm$^{-1}$ & 242 & 102,806 & 102,806 & 0 \\
+ & Interlock, 15 doses, any change & 419 & 73,261 & 73,261 & 29 \\
+ & Interlock, 15 doses, demanded direction & 411 & 69,455 & 69,455 & 32 \\
 \bottomrule
 \end{tabular}

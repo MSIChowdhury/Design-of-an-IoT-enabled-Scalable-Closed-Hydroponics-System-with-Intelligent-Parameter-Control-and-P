@@ -1,30 +1,31 @@
-\begin{tabular}{llrrrr}
+\begin{tabular}{llrrrrrrr}
 \toprule
-Channel & Policy & Needed & Extra & Missed & Lost without fault (\%) \\
+ & & \multicolumn{3}{c}{Requests per segment} & \multicolumn{2}{c}{Unmatched reference} & \multicolumn{2}{c}{Outside flagged windows (\%)} \\
+Channel & Policy & Clean & Freeze & Recovery & Clean & Frozen & Unmatched ref. & Net count \\
 \midrule
-Our system pH & Timers only & 3.7 & 0.62 & 0.40 & 0 \\
- & Cap 2, $A = 0$ & 3.7 & 0.81 & 3.53 & 66 \\
- & Cap 4, $A = 4\Delta$ & 3.7 & 0.84 & 3.50 & 18 \\
- & Value cap, $A = 0$ & 3.7 & 0.84 & 3.50 & 17 \\
+Our system pH & Timers only & 3.7 & 3.01 & 0.89 & 0.00 & 0.40 & 0 & +0 \\
+ & Cap 2, $A = 0$ & 3.4 & 0.03 & 0.93 & 2.68 & 3.53 & 66 & -7 \\
+ & Cap 4, $A = 4\Delta$ & 3.7 & 0.07 & 0.95 & 0.34 & 3.50 & 18 & -1 \\
+ & Value cap, $A = 0$ & 3.7 & 0.07 & 0.95 & 0.15 & 3.50 & 17 & +0 \\
 \midrule
-Our system EC & Timers only & 4.0 & 0.00 & 0.00 & 0 \\
- & Cap 2, $A = 0$ & 4.0 & 1.00 & 4.01 & 47 \\
- & Cap 4, $A = 4\Delta$ & 4.0 & 1.01 & 4.01 & 0 \\
- & Value cap, $A = 0$ & 4.0 & 1.01 & 4.01 & 0 \\
+Our system EC & Timers only & 4.0 & 3.01 & 1.00 & 0.00 & 0.00 & 0 & +0 \\
+ & Cap 2, $A = 0$ & 4.0 & 0.00 & 1.00 & 0.47 & 4.01 & 47 & -1 \\
+ & Cap 4, $A = 4\Delta$ & 4.0 & 0.00 & 1.01 & 0.00 & 4.01 & 0 & +0 \\
+ & Value cap, $A = 0$ & 4.0 & 0.00 & 1.01 & 0.00 & 4.01 & 0 & +0 \\
 \midrule
-Our system CO\textsubscript{2} & Timers only & 1.1 & 2.78 & 0.57 & 0 \\
- & Cap 2, $A = 0$ & 1.1 & 0.10 & 0.85 & 7 \\
- & Cap 4, $A = 4\Delta$ & 1.1 & 0.67 & 0.81 & 0 \\
- & Value cap, $A = 0$ & 1.1 & 0.04 & 0.87 & 20 \\
+Our system CO\textsubscript{2} & Timers only & 1.1 & 3.07 & 0.19 & 0.00 & 0.57 & 0 & +0 \\
+ & Cap 2, $A = 0$ & 1.1 & 0.08 & 0.23 & 0.00 & 0.85 & 7 & -1 \\
+ & Cap 4, $A = 4\Delta$ & 1.1 & 0.69 & 0.23 & 0.00 & 0.81 & 0 & +0 \\
+ & Value cap, $A = 0$ & 1.1 & 0.00 & 0.23 & 0.01 & 0.87 & 20 & -0 \\
 \midrule
-Our system water temp. & Timers only & 4.0 & 0.00 & 0.00 & 0 \\
- & Cap 2, $A = 0$ & 4.0 & 0.49 & 3.88 & 88 \\
- & Cap 4, $A = 4\Delta$ & 4.0 & 0.98 & 3.99 & 81 \\
- & Value cap, $A = 0$ & 4.0 & 0.87 & 2.55 & 39 \\
+Our system water temp. & Timers only & 4.0 & 3.00 & 1.00 & 0.00 & 0.00 & 0 & +0 \\
+ & Cap 2, $A = 0$ & 2.0 & 0.00 & 0.61 & 3.48 & 3.88 & 88 & -51 \\
+ & Cap 4, $A = 4\Delta$ & 2.8 & 0.04 & 0.95 & 3.27 & 3.99 & 81 & -30 \\
+ & Value cap, $A = 0$ & 3.8 & 1.37 & 0.95 & 0.69 & 2.55 & 39 & -3 \\
 \midrule
-Chamber EC & Timers only & 49.2 & 132.29 & 0.00 & 0 \\
- & Cap 2, $A = 0$ & 49.2 & 0.01 & 48.31 & 56 \\
- & Cap 4, $A = 4\Delta$ & 49.2 & 4.31 & 46.51 & 32 \\
- & Value cap, $A = 0$ & 49.2 & 10.53 & 40.11 & 7 \\
+Chamber EC & Timers only & 49.2 & 179.42 & 2.05 & 0.00 & 0.00 & 0 & +0 \\
+ & Cap 2, $A = 0$ & 22.2 & 0.12 & 0.75 & 26.94 & 48.31 & 56 & -56 \\
+ & Cap 4, $A = 4\Delta$ & 33.6 & 5.49 & 1.49 & 15.57 & 46.51 & 32 & -32 \\
+ & Value cap, $A = 0$ & 34.1 & 18.43 & 1.15 & 15.04 & 40.11 & 7 & -7 \\
 \bottomrule
 \end{tabular}

@@ -21,7 +21,7 @@
 \maketitle
 \vspace{-3em}
 \section{Additional tables and figures}
-This section holds the tables and figures that the article cites as Table~S1, Table~S2 and Figs.~S1--S6. The terms and the symbols are those of the article.
+This section holds the tables and figures that the article cites as Table~S1, Table~S2 and Figs.~S1--S6. Sec.~\ref{sec:followup} holds Tables~S4--S6. The terms and the symbols are those of the article.
 
 \begin{table}[H]
 \centering
@@ -79,7 +79,7 @@ This section holds the tables and figures that the article cites as Table~S1, Ta
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.95\linewidth]{figure/theory/run_cap_frontier}
-\caption{The run caps of every measured channel for stuck faults of unknown duration. Each point is a run cap, and a loss of zero is drawn at $10^{-5}$.}
+\caption{The run caps of every measured channel for stuck faults that last indefinitely. Each point is a run cap, and a loss of zero is drawn at $10^{-5}$.}
 \label{fig:frontier}
 \end{figure}
 
@@ -100,7 +100,7 @@ The test has power $1 - \epsilon_2$ if and only if $q\gamma \geq (z_{1-\epsilon_
 
 \begin{corollary}
 \label{cor:identifiability}
-Let $\eta$ be the root mean square change of the reading over a horizon and $\nu = \gamma\,\mathrm{rms}(q_H)$, where $q_H$ is the number of doses in the horizon. Consider the predictor that adds $\gamma q_H$ to the last reading, and suppose its residual is uncorrelated with $q_H$. Then its error is at most 0.8 of the error of holding the last reading only if $\nu/\eta \geq 0.6$.
+Let $\eta$ be the root mean square change of the reading over a horizon and $\nu = \gamma\,\mathrm{rms}(q_H)$, where $q_H$ is the number of doses in the horizon. Consider the predictor that adds $\gamma q_H$ to the last reading, and suppose its residual $e$ satisfies $E[q_H e] = 0$. Then its error is at most 0.8 of the error of holding the last reading only if $\nu/\eta \geq 0.6$.
 \end{corollary}
 \begin{proof}
 Under the assumption, $\eta^2 = \nu^2 + \mathrm{rms}(e)^2$ for the residual $e$, so the predictor has the error $\sqrt{\eta^2 - \nu^2}$ and holding has the error $\eta$. The ratio is at most 0.8 if and only if $\nu/\eta \geq 0.6$.
@@ -117,6 +117,95 @@ Table~\ref{tab:excitation} applies both statements to the chamber, in which a mo
 \footnotesize
 \setlength{\tabcolsep}{3pt}
 \resizebox{\linewidth}{!}{\input{tables_theory/excitation}}
+\end{table}
+
+\section{The exact number of commands of a freeze under a regular clock}
+\label{sec:exact}
+Proposition~2 of the article bounds the commands of a freeze. If the samples are equally spaced, the number is exact.
+
+\begin{proposition}
+\label{prop:exact}
+Let the samples be $\Delta$ apart. Let a value that is in range and not at a bound be newly accepted at sample $\tau$ with run length 1, start an executable demand there, and be repeated $D$ times. Suppose $P > 0$, no cooldown is running at $\tau$, no pause exceeds the gap limit, and no budget or other rule inhibits a command. Let
+\begin{equation}
+j = \lceil P/\Delta \rceil, \qquad k = \min\{D,\; c - 1 + \lfloor A/\Delta \rfloor\}, \qquad h = \max\{1, \lceil L/\Delta \rceil\}.
+\end{equation}
+The freeze has no command if $k < j$ and exactly $1 + \lfloor (k - j)/h \rfloor$ commands otherwise.
+\end{proposition}
+\begin{proof}
+The repeat $i$ is sampled at $t_\tau + i\Delta$ and has the run length $i + 1$, so the last accepted repeat is $i^* = \min(c - 1, D)$. The source is valid at the repeat $i \geq i^*$ if and only if $(i - i^*)\Delta \leq A$, so the demand runs without interruption from $\tau$ through the repeat $k$ and is zero afterwards. The demand has persisted at the repeat $i$ if and only if $i\Delta \geq P$, i.e., $i \geq j$. Hence, the first command is at the repeat $j$ if $j \leq k$, and each further command follows the previous one by the least number of samples that covers the cooldown, which is $h$.
+\end{proof}
+
+For a long freeze, the freeze has no command if and only if $c - 1 + \lfloor A/\Delta \rfloor < \lceil P/\Delta \rceil$. Condition~(3) of the article implies this inequality, and the converse fails when $A$ or $P$ is not a multiple of $\Delta$. We compared the count of Proposition~\ref{prop:exact} with the gated supervisor of Algorithm~1 for $\Delta \in \{1, 5, 16\}$~s, $D \in \{1, 3, 10\}$, $c \in \{1, 2, 3, 8\}$, $A \in \{0, 5, 16, 40\}$~s, $P \in \{1, 15, 32\}$~s and $L \in \{0, 4, 60\}$~s. The two agreed in all 1,296 combinations. This check concerns the algorithm and not a physical system.
+
+\section{Exploratory follow-up of the replay}
+\label{sec:followup}
+The analyses of this section were added after a review of the second stage and were not fixed in advance. They reuse the series, the policies, the seed and the onsets of the second stage, and the script first checks that it reproduces the counts of the fixed run (16,359, 116,901 and 114,250 cases, and the commands of every policy in the windows). Table~\ref{tab:timing} is the table of the fixed run by hold time. The cases at a hold time of two sampling intervals appear on both sides because the sampling intervals are not exactly equal, and the rule was evaluated with the recorded times.
+
+\begin{table}[H]
+\centering
+\caption{Injected freezes in which the frozen value started a new demand, by the hold time $(c - 1)\Delta + A$ of the policy. A case is one freeze under one policy. The cases are split by whether the deadline of Proposition~2 of the article was before the onset plus the persistence, and ``Dosed'' counts the cases with at least one request during the freeze. The chamber columns include the simulated pH rule.}
+\label{tab:timing}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{0.92\linewidth}{!}{\input{tables_theory/timing_rule}}
+\end{table}
+
+\paragraph{Elapsed times} The nominal freezes of 60, 300 and 1800~s lasted 64, 306 and 1820~s on average at our system and 60, 300 and 1801~s at the chamber, and the recovery lasted 612~s and 80~s.
+
+\paragraph{Matching tolerance} Table~\ref{tab:tolerance} repeats the matching of the requests outside the flagged windows at one, two and four sampling intervals. In our system, a cap shifts requests in time, so the unmatched share depends on the tolerance and exceeds the change of the count by far. At the chamber, which has no cooldown, the requests of a cap are a subset of the reference requests, the unmatched share equals the fall of the count at every tolerance, and the matched requests are late by three to four intervals at the median.
+
+\begin{table}[H]
+\centering
+\caption{Requests outside the flagged windows on the measured logs: reference requests, requests of the policy, the share of the reference requests without a counterpart within one, two and four sampling intervals, the share of the requests of the policy without a counterpart within four intervals, the change of the count, and the delay of the matched requests at four intervals.}
+\label{tab:tolerance}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\input{tables_theory/matching_tolerance}}
+\end{table}
+
+\paragraph{Paired intervals} Table~\ref{tab:intervals} gives paired intervals for the freezes of 30~min at a demanding value. The clusters are the 16 units of the chamber and five blocks of equal count along the time order of the onsets of our system, resampled 2,000 times with replacement. The clusters of a site share one apparatus and five clusters are few, so the intervals describe the spread over the record and are not confidence statements about other systems.
+
+\begin{table}[H]
+\centering
+\caption{Paired differences per segment with 95\% cluster-bootstrap intervals: requests during the freeze under the policy minus the reference policy, and reference requests left unmatched on the frozen segment minus on the clean segment of the same policy.}
+\label{tab:intervals}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\resizebox{0.95\linewidth}{!}{\input{tables_theory/paired_intervals}}
+\end{table}
+
+\paragraph{Lower limit of the \COtwo{} sensor} The replay accepts \COtwo{} readings from 250~ppm, and the rated range of the sensor starts at 400~ppm. With 400~ppm, 4,852 readings are flagged in place of 4,521. The reference policy then issues 447 commands in place of 456, of which 54 in place of 53 lie in the flagged windows, and the naive arm issues 280 in place of 271 commands in the windows.
+
+\paragraph{Floats moved from the article} Figs.~\ref{fig:episodes}--\ref{fig:tradeoff} and Table~\ref{tab:price} are cited in the article as Figs.~S7--S9 and Table~S7.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\linewidth]{figure/theory/episode_lengths}
+\caption{The share of flagged demand samples in fault episodes up to a given length under the naive arm.}
+\label{fig:episodes}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{figure/theory/trace_t3}
+\caption{The longest run of flagged EC readings in trial T3 of the chamber (shaded). Top: the reading. Middle: the requests logged by the firmware and replayed under three policies, with their numbers in the plotted interval. Bottom: the age of the source under bound rejection, drawn up to 120~s.}
+\label{fig:trace}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\linewidth]{figure/theory/freeze_tradeoff}
+\caption{Requests during an injected freeze of 30~min at a demanding value against the share of the reference requests outside the flagged windows that the policy leaves unmatched, for every policy without a budget (exploratory).}
+\label{fig:tradeoff}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{The run lengths of unflagged readings (in samples) and the fraction of unflagged readings refused by a run cap of 1, 5 and 30 minutes. The cap in samples is the horizon divided by the sampling step, rounded to the nearest integer. A dash marks a horizon that is shorter than the sampling step.}
+\label{tab:price}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\resizebox{\linewidth}{!}{\input{tables_theory/price_of_liveness}}
 \end{table}
 
 \bibliographystyle{elsarticle-num}

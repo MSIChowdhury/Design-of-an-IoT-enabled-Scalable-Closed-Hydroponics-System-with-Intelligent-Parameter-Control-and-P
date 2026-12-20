@@ -10,6 +10,22 @@ The current manuscript is [the audit paper](Paper%20Files/main_audit.pdf), with
 (`main_aasvr.tex`) and the original root PDF are historical artifacts and should
 not be submitted as the current paper.
 
+## Run-Length and Hold-Time Limits (ISA Transactions manuscript)
+
+A second manuscript, *Run-Length and Hold-Time Limits for Single-Sensor Dosing Control in Hydroponics*, uses the same log. Its files at the tagged revision `isa-theory-r2`:
+
+| Item | Location |
+|---|---|
+| Manuscript, blinded copy, supplement, title page | `Paper Files/main_theory.pdf`, `main_theory_blinded.pdf`, `supplement_theory.pdf`, `title_page_theory.pdf` |
+| Propositions and proofs | `docs/theory/THEORY.md`, `src/aasvr/gate_theory.py`, `tests/test_gate_theory.py` |
+| Stage 1: protocol, results, scripts | `docs/theory/PROTOCOL.md`, `docs/theory/RESULTS.md`, `scripts/77_gate_theory.py` to `scripts/79_gate_theory_report.py`, `results/theory/` |
+| Stage 2: protocol, results, scripts | `docs/theory/PROTOCOL_V2.md`, `docs/theory/RESULTS_V2.md`, `scripts/80_gate_replay.py`, `scripts/81_gate_replay_report.py`, `results/theory_v2/` |
+| Exploratory follow-up after review | `docs/theory/RESULTS_V2_FOLLOWUP.md`, `scripts/83_gate_replay_followup.py`, `scripts/84_gate_replay_followup_report.py`, `results/theory_v2_followup/` |
+| Tables and figures of the manuscript | `Paper Files/tables_theory/`, `Paper Files/figure/theory/` |
+| Controller source of the system | `Code Files/Controller Firmware/` |
+
+`make gate-theory` reruns the analyses and regenerates the tables and figures, and `make paper-theory` builds the PDFs. The chamber and greenhouse data are third-party and are not redistributed; `docs/multisite/` states where they are obtained and they go under `data/raw/multisite/`. The stored results in `results/` let the two report scripts (81 and 84) run without them.
+
 ## Authors
 
 - MD Sameer Iqbal Chowdhury (corresponding author, vsj23@txstate.edu) - Department of Computer Science, Texas State University, USA

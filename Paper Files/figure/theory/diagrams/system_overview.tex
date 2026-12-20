@@ -39,8 +39,8 @@
 \draw[flow] (bud) -- (mega);
 \node[lab, text=gink, anchor=south] at (4.55,-5.75) {command};
 \draw[flow] (mega) -- (act);
-\node[note, below=1mm of range] (n1) {stops out-of-range\\no healthy loss};
-\node[note, below=1mm of bound] (n2) {stops pinned at a bound\\no healthy loss};
+\node[note, below=1mm of range] (n1) {stops out-of-range\\readings};
+\node[note, below=1mm of bound] (n2) {stops readings\\pinned at a bound};
 \node[note, below=1mm of cap] (n3) {stops stuck readings\\healthy loss $\Lambda[c]$};
 \node[note, above=1mm of pers] (m1) {removes fault-initiated\\episodes shorter than $P$};
 \node[note, above=1mm of cool] (m2) {at most\\$\lfloor T/L\rfloor+1$ commands};

@@ -14,8 +14,12 @@ Protocol: `docs/theory/PROTOCOL_V2.md`, frozen in commit 0a8710e. Script
 
 Other findings:
 
-- Where the timing rule does not apply, a held reading dosed in 114,250 of
-  116,901 cases (98 %): 74 % on our system, 99.7 % at the chamber.
+- Where the timing rule does not apply, the controller issued at least one
+  request during the freeze in 114,250 of 116,901 cases (97.7 %): 74 % on our
+  system, 99.7 % at the chamber. Correction (2026-12-20): an earlier version of
+  this note attributed all of these requests to a held reading. The follow-up
+  (`RESULTS_V2_FOLLOWUP.md`) shows that a held reading was involved in 70,629
+  cases (60.4 %); in 43,621 cases every request used a newly accepted repeat.
 - Chamber T3 EC, fixed windows: 5,131 requests under timers only, 259 with
   bound rejection (70 flagged source, 17 held unflagged source); all 102,806
   requests outside the windows are kept.

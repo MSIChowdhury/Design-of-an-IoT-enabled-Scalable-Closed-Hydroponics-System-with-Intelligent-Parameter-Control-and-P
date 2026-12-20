@@ -130,6 +130,8 @@ gate-theory:
 	$(PYTHON) scripts/80_gate_replay.py
 	$(PYTHON) scripts/79_gate_theory_report.py
 	$(PYTHON) scripts/81_gate_replay_report.py
+	$(PYTHON) scripts/83_gate_replay_followup.py
+	$(PYTHON) scripts/84_gate_replay_followup_report.py
 
 livegate-followup:
 	OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 $(PYTHON) scripts/70_livegate_followup.py
