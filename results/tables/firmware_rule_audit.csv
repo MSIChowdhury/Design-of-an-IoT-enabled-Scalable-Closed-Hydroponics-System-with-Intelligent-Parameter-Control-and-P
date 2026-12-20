@@ -1,0 +1,14 @@
+rule,sensor,commands,out_of_range_commands,bound_commands,spike_commands,flagged_commands,flagged_fraction,substituted_reading_commands
+Documented rule (17 Jan 2024 source),pH,257,78,27,9,114,0.4436,0
+Documented rule (17 Jan 2024 source),EC,6,0,2,4,6,1,0
+Documented rule (17 Jan 2024 source),Water_Temp,4,0,0,1,1,0.25,1
+Documented rule (17 Jan 2024 source),Air_Temp,1,0,0,0,0,0,0
+Documented rule (17 Jan 2024 source) + range and 32 s persistence,pH,64,0,0,0,0,0,0
+Documented rule (17 Jan 2024 source) + range and 32 s persistence,EC,0,0,0,0,0,,0
+"Draft rule (14 Jan 2024 source, commented out)",pH,446,98,27,9,134,0.3004,0
+"Draft rule (14 Jan 2024 source, commented out)",EC,7,0,2,5,7,1,0
+"Draft rule (14 Jan 2024 source, commented out)",Water_Temp,2,0,0,0,0,0,0
+"Draft rule (14 Jan 2024 source, commented out)",Air_Temp,1,0,0,0,0,0,0
+"Draft rule (14 Jan 2024 source, commented out)",CO2,15124,54,0,330,384,0.02539,0
+"Draft rule (14 Jan 2024 source, commented out) + range and 32 s persistence",pH,197,0,0,0,0,0,0
+"Draft rule (14 Jan 2024 source, commented out) + range and 32 s persistence",EC,0,0,0,0,0,,0

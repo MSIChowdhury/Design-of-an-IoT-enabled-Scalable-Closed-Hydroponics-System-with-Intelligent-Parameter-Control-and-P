@@ -185,3 +185,6 @@ recovery-contract:
 timing-feasibility:
 	OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 $(PYTHON) scripts/52_timing_feasibility.py
 	$(PYTHON) scripts/53_report_timing_feasibility.py
+
+firmware-audit:
+	$(PYTHON) scripts/82_firmware_rule_audit.py
