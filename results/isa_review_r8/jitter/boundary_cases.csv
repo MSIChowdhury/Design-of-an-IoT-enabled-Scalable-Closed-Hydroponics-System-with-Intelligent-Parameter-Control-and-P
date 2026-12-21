@@ -1,0 +1,13 @@
+case,delta,epsilon,P,L,A,expected,p,q,a,certified,persistence,cooldown,source_age
+persistence_upper_included,4,1/2,7,6,6,True,2,2,1,True,True,True,True
+persistence_lower_excluded,4,1/2,9/2,6,6,False,2,2,1,False,False,True,True
+persistence_upper_exceeded,4,1/2,29/4,6,6,False,2,2,1,False,False,True,True
+cooldown_upper_included,4,1/2,6,7,6,True,2,2,1,True,True,True,True
+cooldown_lower_excluded,4,1/2,6,9/2,6,False,2,2,1,False,True,False,True
+cooldown_upper_exceeded,4,1/2,6,29/4,6,False,2,2,1,False,True,False,True
+age_lower_included,4,1/2,6,6,9/2,True,2,2,1,True,True,True,True
+age_lower_undercut,4,1/2,6,6,17/4,False,2,2,1,False,True,True,False
+age_upper_excluded,4,1/2,6,6,7,False,2,2,1,False,True,True,False
+zero_persistence,4,1/2,0,6,6,True,0,2,1,True,True,True,True
+zero_cooldown,4,1/2,6,0,6,True,2,1,1,True,True,True,True
+zero_age,4,1/2,6,6,0,True,2,2,0,True,True,True,True

@@ -1,0 +1,7 @@
+p,q,age,T,requests,contract,feasible,final_run_length,trailing_zeros
+1,1,2,3,"[1, 2]",finite,True,2,1
+1,1,2,3,"[1, 2]",permanent,True,2,1
+1,1,2,3,[2],finite,False,1,1
+1,1,2,3,[2],permanent,False,1,1
+1,1,2,3,[3],finite,True,1,0
+1,1,2,3,[3],permanent,False,1,0

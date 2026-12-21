@@ -1,0 +1,4 @@
+case,delta,P,L,A,epsilon_supremum,epsilon_supremum_s,endpoint_included,active_bounds,p,q,a
+nft_original_cooldown,16,32,600,64,0,0.0,True,persistence_maturity;source_valid_through_a,2,38,4
+nft_quantized_cooldown,16,32,608,64,0,0.0,True,persistence_maturity;cooldown_maturity;source_valid_through_a,2,38,4
+hypothetical_interior_timers,16,24,600,72,4/19,0.21052631578947367,True,cooldown_maturity,2,38,4

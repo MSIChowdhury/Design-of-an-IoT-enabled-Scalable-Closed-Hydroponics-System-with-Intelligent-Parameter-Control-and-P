@@ -1,0 +1,21 @@
+{
+  "cooldown": {
+    "arms": 12,
+    "paired_comparisons": 6,
+    "samples": 121244,
+    "r7_reproduction_rows": 6,
+    "mismatches": 0,
+    "interpretation": "Fixed observation-index contract and declared demand; not physical deadlines."
+  },
+  "scaling": {
+    "unique_cases": 192,
+    "planned_calls": 576,
+    "rows": 576,
+    "resolved": 576,
+    "unresolved": 0,
+    "feasible_calls": 288,
+    "infeasible_calls": 288,
+    "mismatches": 0,
+    "elapsed_s": 502.37250079913065
+  }
+}

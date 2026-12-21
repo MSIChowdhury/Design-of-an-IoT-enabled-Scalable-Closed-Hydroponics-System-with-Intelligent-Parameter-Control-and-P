@@ -1,0 +1,10 @@
+category,checks,mismatches
+interior_configuration_certificate,160,0
+boolean_vs_released_scalar,16256,0
+clock_state_equivalence,1767840,0
+strict_endpoint_certificate,12,0
+nft_zero_margin,1,0
+quantized_zero_margin,1,0
+interior_margin,1,0
+nft_positive_jitter_counterexample,1,0
+failed_certificate_can_still_match,1,0

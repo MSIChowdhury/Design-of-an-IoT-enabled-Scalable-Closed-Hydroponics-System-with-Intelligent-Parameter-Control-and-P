@@ -1,0 +1,20 @@
+{
+  "started_utc": "2026-12-21T07:22:55.746520+00:00",
+  "command": [
+    "/usr/local/bin/python",
+    "scripts/96_isa_r8_precision.py"
+  ],
+  "python": "3.11.17",
+  "git_commit": "5aa3c0a7d380358174459d4b88e05747cae4d68b",
+  "purpose": "Existing-grid reclassification and focused software checks; no paper/graphics",
+  "source_sha256": {
+    "scripts/96_isa_r8_precision.py": "be9fc980b73c331027a64ee18d18d76d38191d0fc59b8f175912620186e203c8",
+    "results/isa_review_r7/retention/count_grid.csv.gz": "9353e79bbf3430d998e5ab1baba4705ab61ea511a66412dd72d8622caf7b460c",
+    "scripts/85_isa_panel_verification.py": "3145b8b8111cb00e33b4a6f5376e084e335de58d2c8045beabd6d29cffa1e73c",
+    "src/aasvr/finite_age_retention.py": "a92e41e988aa773f9e8bd9068be655b37676fb94e87d66c50d8927d88aef7c01",
+    "src/aasvr/finite_age_windows.py": "3483ee367e2b30501f2a979baa9df2b13e84a45798b9067bd90ed604bb8a43ae",
+    "src/aasvr/window_gate.py": "81c32adc736e38c3e4472d4795e28caa3af5bf4eab18a4b273a92490bb697de8",
+    "docs/theory/R8_PRECISION_AND_INTERFACES.md": "2834e4b1fde12f827023ad2a8abd30780fe5f5fe4a64558bca22ccfa82be8142",
+    "docs/theory/R8_RUN_PROTOCOL.md": "44f85b36e931747c7415b1818637f2c4868093296a0ff424d0fda63ecd474fc1"
+  }
+}

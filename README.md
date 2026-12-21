@@ -19,6 +19,17 @@ PDF are historical artifacts and should not be submitted as the current paper.
 
 ## Request-Schedule Realizability (ISA Transactions manuscript)
 
+The [R8 results-only response](docs/theory/R8_RESULTS.md) addresses the supplied
+third-round review. The paired cooldown test changes recorded-clock agreement
+from 783/2,128 at 608 seconds to 903/2,128 at 600 seconds, while extras rise
+from 637 to 749. All 1,767,840 jitter-conformance checks and 576 restricted-region
+solver comparisons agree with their models; 234 regression tests pass.
+The integrated R7 manuscript and figures remain unchanged (535 protected files
+verified). Future edits and numerical plot inputs are in the
+[correction ledger](docs/theory/R8_CORRECTION_LEDGER.md) and
+[figure instructions](docs/theory/R8_FIGURE_INSTRUCTIONS.md); commands are in
+the [run log](docs/theory/R8_RUN_LOG.md). This does not establish physical benefit.
+
 The separate [r7 computational response](docs/theory/R7_RESULTS.md) is complete:
 finite-age guaranteed retention (682,500 checked cells), source-age endpoints
 (3,480,750 schedules per terminal contract), and 312 independent MILP comparisons
@@ -34,10 +45,10 @@ The ISA-targeted manuscript is *Request-Schedule Realizability under Measurement
 | Item | Location |
 |---|---|
 | Manuscript, blinded copy, supplement, title page | `Paper Files/main_theory.pdf`, `main_theory_blinded.pdf`, `supplement_theory.pdf`, `title_page_theory.pdf` |
-| Current finite-age proof and scope | `docs/theory/HELD_SOURCE_CANDIDATE.md` (internally checked derivation); article Section 5 |
-| Immediate-expiry window and count proofs | `docs/theory/REQUEST_WINDOWS.md`, `docs/theory/COMMAND_FRONTIER.md`; article Sections 6–7 |
-| Current revision response and novelty audit | `docs/theory/ISA_REVISION_R5.md`, `docs/theory/R5_NOVELTY_AUDIT.md` |
-| Reference software and functional tests | `src/aasvr/window_gate.py`, `tests/test_window_gate.py` |
+| Finite-age proofs and scope | `docs/theory/HELD_SOURCE_CANDIDATE.md`, `R7_RETENTION_THEORY.md`, `R7_ALGORITHM_AND_AGE.md`; R8 precision/jitter notes |
+| Historical immediate-expiry proofs | `docs/theory/REQUEST_WINDOWS.md`, `docs/theory/COMMAND_FRONTIER.md` |
+| Review response and claim audit | `docs/theory/R7_RESULTS.md`, `R7_LITERATURE_AND_CLAIMS.md`, `R8_CORRECTION_LEDGER.md` |
+| Reference software and functional tests | `src/aasvr/finite_age_windows.py`, `finite_age_retention.py`; corresponding tests under `tests/` |
 | Author-review cover letter and upload bundle | `Paper Files/cover_letter_theory.md`; `Paper Files/literati_upload_r5.zip` (local package, not a verified remote upload) |
 | Earlier propositions and implementation | `docs/theory/THEORY.md` (historical), article/supplement (corrected), `src/aasvr/gate_theory.py`, `tests/test_gate_theory.py` |
 | Stage 1: protocol, results, scripts | `docs/theory/PROTOCOL.md`, `docs/theory/RESULTS.md`, `scripts/77_gate_theory.py` to `scripts/79_gate_theory_report.py`, `results/theory/` |
@@ -48,28 +59,31 @@ The ISA-targeted manuscript is *Request-Schedule Realizability under Measurement
 
 `make paper-theory` builds the PDFs without running research analyses. The
 chamber and greenhouse data are third-party and are not redistributed;
-`docs/multisite/` documents their sources. `make gate-theory` reruns research
-analyses. Report script 84 also bootstraps, and script 81 regenerates tables that
-received later corrections. Do not run these under the present no-new-experiments
-constraint.
+`docs/multisite/` documents their sources. `make gate-theory` reruns historical
+research analyses. Report script 84 also bootstraps, and script 81 regenerates
+tables that received later corrections. The R8 authorization covers only its
+separate protocol; it does not authorize overwriting these frozen artifacts.
 
 The [finite-age proof](docs/theory/HELD_SOURCE_CANDIDATE.md) gives an exact
 request-block condition, an acceptance-interval construction and the boundary
 `q >= max(p,a)+1`, where `a=floor(A/Delta)`. Two schedules with the same gap
 multiset can differ in feasibility because a retained source forces a request.
 The result assumes regular sampling, empty initialization and sustained demand.
-The [window algorithm](docs/theory/REQUEST_WINDOWS.md) and
-[exact-reference count bound](docs/theory/COMMAND_FRONTIER.md) retain immediate
-expiry. Positive-age window selection is solved by
-`src/aasvr/finite_age_windows.py`; joint-budget optimization is not
-solved. Equal maximum counts do not imply equal feasible schedule sets.
+The historical [window algorithm](docs/theory/REQUEST_WINDOWS.md) and
+[count bound](docs/theory/COMMAND_FRONTIER.md) treated immediate expiry.
+Positive-age window selection is now implemented in
+`src/aasvr/finite_age_windows.py`, and finite-horizon exact-reference retention
+in `src/aasvr/finite_age_retention.py`. Joint window-and-budget optimization is
+not solved. Equal maximum counts do not imply equal feasible schedule sets.
 
-The finite-age compiler and zero-age WindowGate are implemented and have 45
-deterministic functional tests against the existing supervisor. They have not
-been deployed or evaluated on the field logs. The NFT settings remain in the
-no-additional-restriction region; the chamber's documented positive-age setting
-illustrates forced requests. These analytical substitutions and worked examples
-do not establish physical benefit, crop deadlines or immutable hardware.
+The compiler and count implementation have functional and exhaustive bounded
+checks, documented in the revision-specific run logs. They have not been
+deployed; R7 and R8 use recorded timestamps with declared sustained demand for
+software sensitivity checks. The NFT nominal settings remain in the region
+without additional schedule restrictions. The chamber's positive source age
+is an analytical replay setting, not a documented installed expiry mechanism.
+These substitutions and worked examples do not establish physical benefit,
+crop deadlines or immutable hardware.
 
 Run only the focused software checks, without research pipelines:
 
@@ -80,7 +94,7 @@ docker compose run --rm project-shell pytest -q -p no:cacheprovider tests/test_w
 Example API usage:
 
 ```python
-from aasvr.window_gate import realize_requests, window_gate
+from aasvr.finite_age_windows import realize_requests, window_gate
 
 realize_requests(2, 4, 20, [2, 6, 12, 16], age=6)  # [(0, 0), (10, 10)]
 realize_requests(2, 4, 20, [2, 8, 12, 16], age=6)  # None: forced request at 6
@@ -108,14 +122,15 @@ them from that significance limitation. This is an internal AI-assisted
 assessment, not a journal decision. Its fixed revision remains available.
 
 The [R3 response](docs/theory/ISA_REVISION_R3.md) records the earlier corrections.
-The [current response](docs/theory/ISA_REVISION_R5.md) maps all six issue groups
+The [R5 response](docs/theory/ISA_REVISION_R5.md) maps all six issue groups
 in the author's quoted review to the finite-age extension, software, corrected
 evidence statements and remaining limits. Author-only fields are intentionally
-blank at the author's request. The WindowGate name is retained. A complete
-local source/figure bundle is supplied, but Literati synchronization is blocked
-by unavailable browser access and is not verified. No new data or empirical
-experiments were used, and no submission has been made. Priority and ISA-level
-significance remain review questions.
+blank at the author's request. The WindowGate name is retained. Later R6
+integration records document Literati synchronization; R8 does not inspect or
+change that remote copy. Local and remotely reviewed versions should be
+reconciled before the next paper edit. No new physical measurements have been
+collected and no submission has been made. Priority and ISA-level significance
+remain review questions.
 
 ## Authors
 

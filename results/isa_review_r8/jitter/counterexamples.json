@@ -1,0 +1,35 @@
+{
+  "nft_startup": {
+    "epsilon_s": "1/4",
+    "actual_times_s": [
+      0,
+      15.75,
+      31.5
+    ],
+    "acceptance": [
+      true,
+      true,
+      true
+    ],
+    "nominal_requests": [
+      2
+    ],
+    "elapsed_requests": [],
+    "P": 32,
+    "L": 600,
+    "A": 64
+  },
+  "failed_certificate_success": {
+    "epsilon_bound_s": "1/4",
+    "actual_times_s": [
+      0,
+      16,
+      32
+    ],
+    "requests": [
+      2
+    ],
+    "certificate": false,
+    "explanation": "The regular clock is inside the wider band; failure is not infeasibility."
+  }
+}

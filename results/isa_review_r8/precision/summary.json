@@ -1,0 +1,90 @@
+{
+  "terminal_totals": {
+    "cells": 682500,
+    "raw_terminal": 30510,
+    "empty_terminal": 4904,
+    "nonempty_terminal": 25606,
+    "nonempty_pending": 25606
+  },
+  "categories": {
+    "saved_branch_label": {
+      "checks": 682500,
+      "mismatches": 0
+    },
+    "nonempty_terminal_saved_pending": {
+      "checks": 25606,
+      "mismatches": 0
+    },
+    "terminal_total_cells": {
+      "checks": 1,
+      "mismatches": 0
+    },
+    "terminal_total_raw_terminal": {
+      "checks": 1,
+      "mismatches": 0
+    },
+    "terminal_total_empty_terminal": {
+      "checks": 1,
+      "mismatches": 0
+    },
+    "terminal_total_nonempty_terminal": {
+      "checks": 1,
+      "mismatches": 0
+    },
+    "terminal_total_nonempty_pending": {
+      "checks": 1,
+      "mismatches": 0
+    },
+    "acceptance_endpoint": {
+      "checks": 4,
+      "mismatches": 0
+    },
+    "trailing_zeros_finite": {
+      "checks": 3,
+      "mismatches": 0
+    },
+    "trailing_compiler_finite": {
+      "checks": 3,
+      "mismatches": 0
+    },
+    "trailing_zeros_permanent": {
+      "checks": 3,
+      "mismatches": 0
+    },
+    "trailing_compiler_permanent": {
+      "checks": 3,
+      "mismatches": 0
+    },
+    "selector_capability": {
+      "checks": 4,
+      "mismatches": 0
+    },
+    "gate_capability": {
+      "checks": 4,
+      "mismatches": 0
+    },
+    "gate_witness_execution": {
+      "checks": 2,
+      "mismatches": 0
+    },
+    "gate_infeasibility_enumerated": {
+      "checks": 2,
+      "mismatches": 0
+    },
+    "all_horizon_condition": {
+      "checks": 4,
+      "mismatches": 0
+    },
+    "retention_count_focused": {
+      "checks": 8,
+      "mismatches": 0
+    },
+    "placement_cost_focused": {
+      "checks": 8,
+      "mismatches": 0
+    }
+  },
+  "mismatches": 0,
+  "elapsed_seconds": 1.2086615450680256,
+  "completed": true
+}

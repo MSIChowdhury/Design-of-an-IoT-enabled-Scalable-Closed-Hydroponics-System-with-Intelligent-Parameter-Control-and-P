@@ -1,0 +1,5 @@
+case,p,q,age,T,desired,reference,gate_feasible,gate_requests,selector_feasible,selector_requests,acceptance_intervals
+both,2,4,1,8,"[2, 6]","[2, 6]",True,"[2, 6]",True,"[2, 6]","[[0, 5]]"
+gate_only,2,4,4,20,"[2, 8, 12, 16]","[2, 6, 10, 14, 18]",True,"[2, 8, 12, 16]",False,[2],"[[0, 0], [6, 12]]"
+selector_only,2,1,0,10,"[2, 4, 8]","[2, 3, 4, 5, 6, 7, 8, 9, 10]",False,null,True,"[2, 4, 8]",null
+neither,5,2,0,8,"[5, 8]","[5, 7]",False,null,False,[5],null

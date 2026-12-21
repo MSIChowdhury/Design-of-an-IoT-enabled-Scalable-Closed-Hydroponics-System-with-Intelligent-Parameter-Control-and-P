@@ -1,0 +1,16 @@
+{
+  "source_hashes_verified": {
+    "jitter": 4,
+    "precision": 8,
+    "controller": 8
+  },
+  "solver_rows": 576,
+  "unique_cases": 192,
+  "repeats_per_case": 3,
+  "statuses": {
+    "optimal": 288,
+    "infeasible": 288
+  },
+  "all_agreements": true,
+  "protected_integrity": true
+}

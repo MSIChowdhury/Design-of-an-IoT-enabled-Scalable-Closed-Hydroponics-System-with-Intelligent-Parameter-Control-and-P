@@ -1,0 +1,5 @@
+case,p,q,age,T,accepted_start,accepted_end,requests,canonical,requested_schedule_met
+nonunique_endpoint,2,4,1,8,0,1,[2],True,True
+nonunique_endpoint,2,4,1,8,0,2,[2],False,True
+nonunique_endpoint,2,4,1,8,0,4,[2],False,True
+nonunique_endpoint,2,4,1,8,0,5,"[2, 6]",False,False

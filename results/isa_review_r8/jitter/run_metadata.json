@@ -1,0 +1,57 @@
+{
+  "started_utc": "2026-12-21T07:22:43.533376+00:00",
+  "command": [
+    "/usr/local/bin/python",
+    "scripts/94_isa_r8_jitter.py"
+  ],
+  "profile": "full",
+  "python": "3.11.17",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.41",
+  "git_commit": "5aa3c0a7d380358174459d4b88e05747cae4d68b",
+  "source_sha256": {
+    "scripts/94_isa_r8_jitter.py": "74491d914194e03a67a947f4fa917850187b81a27113977485353a2230104e0c",
+    "scripts/85_isa_panel_verification.py": "3145b8b8111cb00e33b4a6f5376e084e335de58d2c8045beabd6d29cffa1e73c",
+    "docs/theory/R8_JITTER_PROOF.md": "1d15a7a7136a1d59c2ba56903df6eb8c445365d25551399eb791b902d98bc114",
+    "docs/theory/R8_RUN_PROTOCOL.md": "44f85b36e931747c7415b1818637f2c4868093296a0ff424d0fda63ecd474fc1"
+  },
+  "domain": {
+    "delta": 16,
+    "epsilon": [
+      "0",
+      "1/4"
+    ],
+    "p": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "q": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "a": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "T": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "timer_rule": "P=0 if p=0 else16p-8; L=16q-8, plusL=0 forq=1; A=16a+8",
+    "tail": "a+1 refused observations; two alternating extreme phases, one at epsilon0"
+  },
+  "arithmetic": "exact rational certificate and quarter-second integer execution",
+  "planned_full_pairs": 1767840,
+  "status": "completed",
+  "elapsed_seconds": 4.73349524429068
+}

@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "kind": "saved_artifact_aggregation_and_provenance_check_not_experiment_rerun",
+  "checks": {
+    "target_count": true,
+    "all_12_arms_reconstructed_from_saved_events": true,
+    "all_6_pair_summaries_reconstructed": true,
+    "same_acceptance_hash_across_cooldowns": true,
+    "six_frozen_r7_rows_exact": true,
+    "192_unique_cases_three_repeats_each": true,
+    "all_resolved": true,
+    "status_counts": true,
+    "all_lex_and_family_checks_pass": true,
+    "both_witness_checks_pass": true,
+    "all_192_saved_timing_aggregates_recomputed": true,
+    "build_and_solve_sum_to_total": true,
+    "all_saved_solutions_agree_and_reproduce_across_repeats": true,
+    "all_eight_frozen_inputs_match_manifest": true,
+    "failure_files_empty": true
+  }
+}

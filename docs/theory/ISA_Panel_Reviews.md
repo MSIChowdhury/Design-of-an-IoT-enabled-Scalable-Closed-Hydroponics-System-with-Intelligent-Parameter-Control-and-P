@@ -257,6 +257,7 @@ Answering these in the text, even with "not computed", closes several rows. Full
 | 2026-12-20 | Claude Code session (manuscript r6) | T01-T19, T21-T22; F-A-F-F | Rewrote `main_theory.tex` around the finite-age results (p>=0, two terminal contracts, Corollary 2, finite-age WindowGate), added four generated analytical figures, a verification table, the sampling audit and a design procedure, added nine references, and updated the supplement opening, highlights, cover letter and README. Mirrored everything in the Literati project, including the image files. No experiment, replay or analysis was run; figures read only `results/isa_panel_r6/analytical/`. Failed criteria (67/84, 0/8) kept. | Docker LaTeX: author and blinded 30 pages, supplement 30, no overfull boxes or undefined references; abstract 124 words; all pages viewed as contact sheets; Literati compiles main, blinded and supplement | tag `isa-finite-age-r6` |
 | 2026-12-20 | Claude Code session (manuscript r7) | T01, T13, T14, T17, T18, T22; F-A, F-B, F-D | Integrated the r7 package into `main_theory.tex` as `isa-finite-age-r7`: maximin definition of guaranteed service, finite-age count (Proposition 4 with proof), gap rule for `a<=p`, terminal contract and interval output in Algorithm 1, expected O(N+K^2) bound, corrected T3 and 60.4%/61.8% attributions, design-case table, integer-program comparison, and the negative recorded-clock result (783 of 2,128 targets). Redrew the count figure from the r7 values, added the clock-sensitivity figure, corrected the age span in Fig. 1 and added the `a<=p` band to the region figure. Supplement S9 added. Still open: T01 (no deployed binding case), T08, T20, T23, F-E. |
 | 2026-12-20 | Codex r7 computation team | R7-01–R7-12 below | Completed the updated review's mathematical/software follow-up and saved all values, negative clock-sensitivity findings and future manuscript/figure instructions. No paper, graphic, declaration or Literati edit. | 682,500 retention cells; 3,480,750 schedules per contract; 312 independent MILP cases; zero mathematical/solver disagreements. 171 tests, lint and 469-file integrity pass. See R7_RESULTS.md for limits. | b207ffa protocol; 23a7794 endpoints; d0dc637 retention; aae917a controller source; result release in AGENTS.md |
+| 2026-12-21 | Codex R8 computation team | R8-01–R8-16 below | Completed paired 600/608-second sensitivity, sufficient jitter-equivalence proof/checks, restricted-region solver comparisons and saved-grid precision checks; saved future text/figure instructions. No paper, plot, figure, declaration or remote edit. | 1,767,840 clock/state checks; 576/576 solver comparisons resolved without disagreement; 234 tests and lint pass; 535 protected files unchanged. Paired timing result changes quantitatively and remains negative. | 9f69d50 protocol; 5aa3c0a jitter/precision; d892345 controller; result release in AGENTS.md |
 
 ---
 
@@ -1666,3 +1667,42 @@ checks the proposed retention expression with separately implemented code.
 No assertion about the inaccessible script's independence, completeness or
 execution provenance is made. The new software evidence improves the package;
 it does not convert these simulated recommendations into journal approval.
+
+## 18. Third-round R7 review: R8 results-only response
+
+The author supplied a new three-perspective R7 review, then authorized its
+follow-up analyses while explicitly prohibiting manuscript, plot and figure
+changes. This section tracks the new issues against local baseline `440a5d9`.
+The supplied score of 8.7/10 and simulated minor/minor/major recommendations
+are judgments from that review, not journal decisions or acceptance estimates.
+Earlier sections remain historical records of their stated revisions.
+
+The local PDF is 30 pages, whereas the review describes 31. The two requested
+bibliography repairs are already present locally. The substantive interval,
+trailing-zero, timing and interface wording issues remain in the current paper.
+
+| ID | Review issue | Status | R8 evidence / remaining action |
+|---|---|---|---|
+| R8-01 | Acceptance endpoint presented as necessary | partly done | Executed nonunique witnesses and saved replacement wording; compiler unchanged. Paper edit deferred. |
+| R8-02 | Trailing-zero exception | partly done | Finite/permanent examples and terminal argument saved. Paper edit deferred. |
+| R8-03 | 25,606 terminal cases lack nonempty qualifier | partly done | Existing grid reclassified: 30,510 raw branch, 4,904 empty, 25,606 nonempty/pending; all branch labels agree. Wording deferred. |
+| R8-04 | Complete zero-cost condition | partly done | Proof and focused scalar checks distinguish all-horizons equality from equality at one horizon. Paper edit deferred. |
+| R8-05 | Restricted-region solver coverage | partly done | All 192 problems resolve in all three repetitions (576 calls; 288 feasible, 288 infeasible), zero disagreements/unresolved cases. Genuine multiple-block and obstructed cases, both witness checks, full inputs and timings saved. Manuscript/plot integration deferred. |
+| R8-06 | 600 versus 608 seconds | partly done | Paired 12-arm run saved. Compiled gate matches 903/2,128 at 600 versus 783/2,128 at 608, with 749 versus 637 extras. Old 608 rows reproduce; nominal arms agree. Paper/figure correction deferred. |
+| R8-07 | Target generation and extra-request counts | partly done | Explicit two-request `110` formula, preserved denominators and setting-specific counts saved in correction/figure instructions. |
+| R8-08 | Output inhibition overgeneralized | partly done | Four executed capability cases show reference-subset limitation and incomparable arbitrary-schedule capabilities. Revised decision procedure saved. |
+| R8-09 | Plausible acceptance-only engineering architecture | partly done | Proposed proxy and explicit parameter/intervention rights documented. A matching mandatory deployed interface and physical benefit remain unestablished. |
+| R8-10 | Sampling-jitter bridge | partly done | Sufficient sample-index equivalence proof, exact margin calculation and 1,767,840 conformance checks (zero mismatches) saved. Assumptions, zero timers and non-necessity limitations explicit; human author review and paper integration pending. |
+| R8-11 | Abstract assumptions and all-horizons boundary | partly done | Exact future-edit instructions saved; abstract unchanged. |
+| R8-12 | Exploratory labels, earlier negative findings | partly done | Preservation and interpretation instructions saved; prior results unchanged. |
+| R8-13 | Current README/navigation and version mismatch | done | Navigation/history updated; local 30-page metadata and already-correct references documented. Remote mirror not inspected. |
+| R8-14 | AI-method and writing disclosure | partly done | Factual tool/activity/verification inventory and incomplete separate templates saved. Actual author oversight and historical exact model versions are not invented. |
+| R8-15 | Competing interests, funding, CRediT and approval | needs author decision | Intentionally blank on the author's continuing instruction. No submission. |
+| R8-16 | EuroGNC year and HTML entity | done | Current `.bib` and `.bbl` already contain 2024 and escaped ampersand; official proceedings checked. No bibliography edit required locally. |
+
+The row status distinguishes completed supporting computations from a completed
+paper revision. The latter is intentionally deferred. Read `R8_RESULTS.md`,
+`R8_RUN_LOG.md`, `R8_CORRECTION_LEDGER.md` and `R8_FIGURE_INSTRUCTIONS.md` for
+the exact values and next edits. AI-agent checks are internal assistance, not
+external peer review; mathematical/software progress does not by itself close
+the practical-significance objection.
