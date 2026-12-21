@@ -1,0 +1,42 @@
+{
+  "categories": {
+    "interior_configuration_certificate": {
+      "checks": 24,
+      "mismatches": 0
+    },
+    "boolean_vs_released_scalar": {
+      "checks": 240,
+      "mismatches": 0
+    },
+    "clock_state_equivalence": {
+      "checks": 4440,
+      "mismatches": 0
+    },
+    "strict_endpoint_certificate": {
+      "checks": 12,
+      "mismatches": 0
+    },
+    "nft_zero_margin": {
+      "checks": 1,
+      "mismatches": 0
+    },
+    "quantized_zero_margin": {
+      "checks": 1,
+      "mismatches": 0
+    },
+    "interior_margin": {
+      "checks": 1,
+      "mismatches": 0
+    },
+    "nft_positive_jitter_counterexample": {
+      "checks": 1,
+      "mismatches": 0
+    },
+    "failed_certificate_can_still_match": {
+      "checks": 1,
+      "mismatches": 0
+    }
+  },
+  "mismatches": 0,
+  "elapsed_seconds": 0.011266265995800495
+}
