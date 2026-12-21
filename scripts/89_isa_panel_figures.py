@@ -252,7 +252,7 @@ def staircase():
             o.append(f"\\draw ({x0 + n * sx:.2f},0)--({x0 + n * sx:.2f},-0.06) node[below,font=\\tiny] {{{n}}};")
         for c in range(0, ymax + 1, 4):
             o.append(f"\\draw ({x0:.2f},{c * sy:.2f})--({x0 - 0.06:.2f},{c * sy:.2f}) node[left,font=\\tiny] {{{c}}};")
-        o.append(f"\\node[font=\\scriptsize] at ({x0 + 12 * sx:.2f},-0.6) {{reference opportunities $n$}};")
+        o.append(f"\\node[font=\\scriptsize] at ({x0 + 12 * sx:.2f},-0.6) {{reference ticks $n$}};")
         o.append(f"\\node[font=\\scriptsize,rotate=90] at ({x0 - 0.6:.2f},{ymax * sy / 2:.2f}) {{{ylabel}}};")
         o.append(f"\\node[font=\\footnotesize\\bfseries,anchor=west] at ({x0 + 0.1:.2f},{ymax * sy + 0.3:.2f}) {{{tag}}};")
         return o
