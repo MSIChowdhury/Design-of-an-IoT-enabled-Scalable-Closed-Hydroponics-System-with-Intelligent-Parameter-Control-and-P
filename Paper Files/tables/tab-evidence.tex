@@ -3,17 +3,17 @@
 \caption{The claims of this paper, the evidence that supports each claim, and the boundary of its interpretation.}
 \label{tab:evidence}
 \small
-\begin{tabular}{p{0.24\linewidth}p{0.33\linewidth}p{0.33\linewidth}}
+\begin{tabular}{p{0.2\linewidth}p{0.36\linewidth}p{0.33\linewidth}}
 \toprule
 Claim & Support & Boundary \\
 \midrule
-Finite-age request schedules & Proposition~\ref{prop:held}, Corollaries~\ref{cor:timerboundary} and~\ref{cor:repair}, Figs.~\ref{fig:timing} and~\ref{fig:region} & Regular clock, empty state, sustained demand and a stated terminal contract \\
-Request-window feasibility & Proposition~\ref{prop:windows}, Algorithm~\ref{alg:windowgate} and Fig.~\ref{fig:windows} & All targets and no extra request; the budget is checked separately \\
-Guaranteed request count & Proposition~\ref{prop:service} and Fig.~\ref{fig:staircase} & Finite horizon, reference ticks and $p\geq1$; analytical and not measured \\
-Reference implementation & Comparison with a simulator and an integer program (Table~\ref{tab:verification}) & Bounded domains; not a physical or field validation \\
-Recorded sampling & Lemma~\ref{lem:jitter}; compiled gates on recorded timestamps (Fig.~\ref{fig:clock}) & Negative: no jitter margin, and the compiled schedules are not reproduced \\
-Held-source effects on logs & Earlier injected-freeze replay (Secs.~S7--S8) & Fixed trajectory; does not test the propositions \\
-Physical process benefit & None & No reference measurements or delivered volumes \\
+Finite-age schedules & Proposition~\ref{prop:held}, Corollaries~\ref{cor:timerboundary} and~\ref{cor:repair}, Figs.~\ref{fig:timing} and~\ref{fig:region} & Regular clock, empty state, sustained demand, stated terminal contract \\
+Window feasibility & Proposition~\ref{prop:windows}, Algorithm~\ref{alg:windowgate}, Fig.~\ref{fig:windows} & No extra request; the budget is checked separately \\
+Guaranteed count & Proposition~\ref{prop:service}, Fig.~\ref{fig:staircase} & Finite horizon, reference ticks, $p\geq1$ \\
+Implementation & Simulator and integer program (Table~\ref{tab:verification}) & Bounded domains; not a field validation \\
+Recorded sampling & Lemma~\ref{lem:jitter}, Fig.~\ref{fig:clock} & Negative: no jitter margin, schedules not reproduced \\
+Held-source effects & Earlier injected-freeze replay (Secs.~S7--S8) & Fixed trajectory; does not test the propositions \\
+Physical benefit & None & No reference measurements or delivered volumes \\
 \bottomrule
 \end{tabular}
 \end{table}
