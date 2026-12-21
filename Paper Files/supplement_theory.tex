@@ -5,6 +5,8 @@
 \usepackage[margin=2.5cm]{geometry}
 \usepackage{booktabs}
 \usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 \usepackage{float}
 \usepackage{algorithm}
 \usepackage[noend]{algpseudocode}
@@ -44,11 +46,12 @@ S6 & Deployment provenance and retrospective supervisor \\
 S7 & Earlier command bound, hold deadline and sufficient timing rule \\
 S8 & Full retrospective protocol, results and rejected hypotheses \\
 S9 & Additional examples and software checks for the article \\
+S10 & Sampling jitter, paired cooldowns and further solver comparisons \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-The claim/evidence table in the article distinguishes these retrospective results from the new request-schedule characterization. Flags are not independent fault labels, requests are not delivered doses, and the replays do not change the measured plant trajectory. The replays of Secs.~S1--S8 were not rerun for this revision, and Sec.~S9 adds worked examples and software checks only.
+The claim/evidence table in the article distinguishes these retrospective results from the new request-schedule characterization. Flags are not independent fault labels, requests are not delivered doses, and the replays do not change the measured plant trajectory. The replays of Secs.~S1--S8 were not rerun for this revision, and Secs.~S9 and~S10 add a proof, worked examples and software checks only.
 \clearpage
 \section{Additional tables and figures}
 
@@ -556,7 +559,7 @@ This section supports the article with worked examples and software outputs. It 
 
 \paragraph{The integer program} The independent check of the window problems models the acceptance, the validity of the source, the persistence and the cooldown at each tick with Boolean variables. It does not use the block inequalities. Sequential objectives give the lexicographically smallest schedule under the same terminal contract. All 312 problems were resolved without a time limit being reached: 180 are feasible and 132 infeasible, and both solvers agree on each. For the largest feasible problem ($N=32$, $K=256$, $p=2$, $q=4$, $a=3$), \textsc{WindowGate} took 1.06~ms. The integer program took 2.42~s under the finite-horizon contract (1,060 binary variables and 3,058 constraints) and 3.51~s under permanent quiescence (1,072 and 3,103). These are single runs that include the construction of the model, and they do not rank synthesis tools.
 
-\paragraph{Recorded timestamps} Table~\ref{tab:clockall} gives the clock-sensitivity counts for every source age that was run. The demand is a declared sustained demand, the targets repeat every $3q$ ticks, and only the 121,244 timestamps of our log are measured. On the nominal 16-s clock, every compiled gate and the output selector meet all targets. The offsets between the two clocks are clock offsets and not a latency of the controller.
+\paragraph{Recorded timestamps} Table~\ref{tab:clockall} gives the clock-sensitivity counts for every source age that was run. The demand is a declared sustained demand, the targets are two of every three reference ticks, and only the 121,244 timestamps of our log are measured. On the nominal 16-s clock, every compiled gate and the output selector meet all targets. The offsets between the two clocks are clock offsets and not a latency of the controller.
 
 \begin{table}[!htbp]
 \centering
@@ -580,6 +583,88 @@ $q=4$ & 6 & 20,208 & 5,439 & 14,769 & 4,710 & 4,310 & 10,103 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\section{Sampling jitter, paired cooldowns and further solver comparisons}
+\label{sec:r8extra}
+This section supports the article with a proof, worked examples and software outputs. It contains no measurement of a plant, a relay or a dose.
+
+\paragraph{Proof of the lemma on sampling jitter} Let the sampling times be increasing with every interval in $[\Delta-\varepsilon,\Delta+\varepsilon]$, where $0\leq\varepsilon<\Delta$. The elapsed-time supervisor executes the steps of the supervisor of the article at each sample, with the tests $k-l\leq a$, $k-s\geq p$ and $k\geq c$ replaced by an elapsed age of at most $A$, an elapsed time since the start of the demand of at least $P$, and an elapsed time since the last request of at least $L$. Both supervisors receive the same acceptance decisions and start from the empty state. Across $n$ intervals, the elapsed time lies in $[n(\Delta-\varepsilon),n(\Delta+\varepsilon)]$.
+
+First, consider a source that was accepted $n$ samples ago. For $n\leq a$, its elapsed age is at most $a(\Delta+\varepsilon)\leq A$, and for $n\geq a+1$ it is at least $(a+1)(\Delta-\varepsilon)>A$. The source is therefore valid exactly through $n=a$ in both supervisors. Since an acceptance updates the source before this test, both have the same source and the same validity at every sample, and their demand episodes start and end at the same samples. Second, $n$ samples after the start of an episode, the elapsed time is at most $(p-1)(\Delta+\varepsilon)<P$ for $n\leq p-1$ and at least $p(\Delta-\varepsilon)\geq P$ for $n\geq p$, so the persistence matures at the same sample. Third, suppose that the earlier requests agree. Then $n$ samples after the last request, the elapsed time is below $L$ for $n\leq q-1$ and at least $L$ for $n\geq q$, so the cooldown ends at the same sample. By induction on the samples, the requests agree. For $P=0$, a valid demand is mature at its first sample in both supervisors and the persistence condition is omitted. For $L=0$, $q=1$, and both permit a request at the next sample.
+
+Under permanent quiescence, the bound on the intervals must also hold for the $a+1$ samples after the horizon, after which no source is valid. The lemma does not cover a gate whose decisions depend on the timestamps, an expiry between samples, a changing demand or a nonempty initial state. The elapsed time over many intervals can drift, so the lemma bounds no wall-clock time.
+
+\paragraph{Margins} Solving the conditions of the lemma for $\varepsilon$ gives $\varepsilon\leq\Delta-P/p$ and, for $p>1$, $\varepsilon<P/(p-1)-\Delta$, the same two bounds with $L$ and $q$, and $\varepsilon\leq A/a-\Delta$ for $a>0$ together with $\varepsilon<\Delta-A/(a+1)$. Table~\ref{tab:jitter} evaluates them at $\Delta=16$~s. For the settings of our replay, $P=32$~s and $A=64$~s lie on tick boundaries and leave no margin. For every $0<\varepsilon<16$~s, two intervals of $16-\varepsilon$ give $32-2\varepsilon<32$~s at the second sample, so the startup request of the nominal schedule is not issued there. The third row is a hypothetical setting. It changes the physical timers and is not a recommendation. A clock outside the condition can still give the same requests, since the condition is sufficient only.
+
+\begin{table}[!htbp]
+\centering
+\caption{Largest jitter $\varepsilon$ for which the lemma on sampling jitter applies, at $\Delta=16$~s. All rows give $(p,q,a)=(2,38,4)$.}
+\label{tab:jitter}
+\small
+\begin{tabular}{lrrrll}
+\toprule
+Setting & $P$ (s) & $L$ (s) & $A$ (s) & Largest $\varepsilon$ & Binding timers \\
+\midrule
+Replay of our NFT system & 32 & 600 & 64 & 0 & Persistence, source age \\
+Tick-equivalent cooldown & 32 & 608 & 64 & 0 & Persistence, cooldown, source age \\
+Hypothetical interior timers & 24 & 600 & 72 & $4/19$~s & Cooldown \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The software check enumerated, for 80 timer settings with $p,a\leq3$ and $q\leq4$, $\varepsilon\in\{0,0.25\}$~s and horizons $T\leq6$, every acceptance sequence and every sequence of shortest and longest intervals, with two alternating tails after the horizon. The tick supervisor and the elapsed-time supervisor agree in all 1,767,840 combinations, and twelve further cases test the strict and the inclusive endpoints. The combinations overlap and are not a substitute for the proof.
+
+\paragraph{Paired cooldowns on the recorded timestamps} Table~\ref{tab:cooldown} repeats the clock exercise of Sec.~S9 with two cooldowns. The replay of our NFT system used $L=600$~s, whereas Table~\ref{tab:clockall} used $L=608$~s, which equals $38\times16$~s. Both give $q=38$ on the nominal clock, on which every arm meets all 2,128 targets with no extra request. All arms use $P=32$~s, $A=64$~s, the 121,244 timestamps in their recorded order, a declared sustained demand and the targets $\{2+114j,\,40+114j\}$. The acceptance decisions of a gate are the same for both cooldowns. For the gate that is compiled for $a=4$, the shorter cooldown gains 196 targets and loses 76. The low agreement of the output selector reflects the phase of its reference requests relative to the nominal targets and does not rank the interfaces. The six rows with $L=608$~s on both clocks reproduce the earlier counts.
+
+\begin{table}[!htbp]
+\centering
+\caption{Requests on the recorded timestamps for two cooldowns, with 2,128 targets. Matched requests coincide with a target sample.}
+\label{tab:cooldown}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Interface & $L$ (s) & Requests & Matched & Missed & Extra \\
+\midrule
+Gate compiled for $a=0$ & 600 & 2,141 & 1,022 & 1,106 & 1,119 \\
+Gate compiled for $a=4$ & 600 & 1,652 & 903 & 1,225 & 749 \\
+Output selector & 600 & 60 & 60 & 2,068 & 0 \\
+Gate compiled for $a=0$ & 608 & 2,141 & 886 & 1,242 & 1,255 \\
+Gate compiled for $a=4$ & 608 & 1,420 & 783 & 1,345 & 637 \\
+Output selector & 608 & 59 & 59 & 2,069 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Solver comparison in the restricted region} A further comparison of \textsc{WindowGate} with the integer program uses four settings: $(p,q,a)=(2,4,3)$, which satisfies the timer boundary, and $(2,4,6)$, $(5,2,3)$ and $(2,1,4)$, which violate it through the source age, the persistence and both, respectively. Each setting has $N\in\{6,12,24,48\}$ targets, windows of 2, 4 and 8 ticks, both terminal contracts, a feasible family with at least two separated blocks of three requests, and an infeasible family in which two windows are pinned to an obstruction in a middle block. This gives 192 problems. Each was solved three times by both methods, with a limit of 30~s for a call of the integer program, which no call reached. Both methods agree on the feasibility and on the lexicographically smallest schedule in all 576 comparisons, of which 288 are feasible, and every returned gate reproduces its schedule in a separate tick-by-tick execution. Table~\ref{tab:solver} and Fig.~\ref{fig:solver} give the times of the largest feasible problems. For the corresponding infeasible problems, the medians are 0.3 to 0.5~ms for \textsc{WindowGate} and 4.0 to 7.6~ms for the integer program. The times were measured on one machine without control of the other load. They concern designed instances and one encoding, and they support no general statement on the speed.
+
+\begin{table}[!htbp]
+\centering
+\caption{Median, minimum and maximum time over three repetitions for the feasible problems with $N=48$ and windows of eight ticks. The time of the integer program includes the model construction and all sequential solves.}
+\label{tab:solver}
+\small
+\begin{tabular}{llrrll}
+\toprule
+$(p,q,a)$ & Contract & $T$ & $K$ & \textsc{WindowGate} (ms) & Integer program (s) \\
+\midrule
+$(2,4,3)$ & finite & 340 & 384 & 1.268 [1.254, 1.272] & 23.581 [23.533, 23.609] \\
+$(2,4,3)$ & permanent & 340 & 384 & 1.299 [1.246, 1.344] & 24.831 [24.826, 24.844] \\
+$(2,4,6)$ & finite & 388 & 384 & 0.980 [0.970, 1.000] & 18.943 [18.928, 18.947] \\
+$(2,4,6)$ & permanent & 388 & 384 & 0.945 [0.906, 0.993] & 19.566 [19.539, 19.627] \\
+$(5,2,3)$ & finite & 307 & 384 & 0.913 [0.861, 0.951] & 21.523 [21.447, 21.541] \\
+$(5,2,3)$ & permanent & 307 & 384 & 0.896 [0.890, 0.960] & 21.585 [21.582, 21.594] \\
+$(2,1,4)$ & finite & 257 & 384 & 0.681 [0.628, 0.709] & 0.705 [0.703, 0.720] \\
+$(2,1,4)$ & permanent & 257 & 384 & 0.706 [0.674, 0.727] & 0.708 [0.704, 0.712] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{figures/fig-solver}
+
+\paragraph{Proof of the proposition on \textsc{WindowGate}} Every returned schedule satisfies the startup, has gaps of at least $q$, closes every nonfinal block with the internal block condition and satisfies the terminal condition, so the block criterion of the article realizes it. Conversely, every solution determines a unique sequence of states. Its first state is in $S_1$, each of its steps is one of the two cases of the successor rule, and its last state satisfies the terminal condition. By induction, the forward pass reaches every state of the solution and the backward pass keeps it. Hence $V_1$ is empty exactly when no solution exists. Merging the partial schedules that share a state loses nothing, because the earlier blocks are already closed and the feasibility of the remaining targets depends only on $b$, $t$ and the later ticks.
+
+A kept state has a feasible completion. If a solution first differed from the returned schedule at target $i$ with a smaller tick, that tick would lead to a kept state from the same prefix, which contradicts the choice of the smallest tick. For the cost, a state $(b,t)$ of target $i$ whose block started at target $j\leq i$ has $t=b+(i-j)q$ with $b\in W_j$. Target $i$ therefore has at most $\sum_{j\leq i}|W_j|$ states, and each pass tests at most $\sum_{j<k}|W_j||W_k|\leq K^2/2$ transitions. Sorting, the terminal filter and the compilation of at most $N$ intervals, which are returned by their endpoints, are within the bound.
+
+\paragraph{Further examples} With $p=2$, $q=4$, $a=1$ and $T=8$, accepting the ticks of $[0,1]$, $[0,2]$ or $[0,4]$ gives exactly the schedule $\langle2\rangle$, whereas $[0,5]$ adds a request at tick 6. The acceptance interval of the construction is therefore not the only one. With $p=q=1$, $a=2$ and $T=3$, the reference requests at the ticks 1, 2 and 3. The schedule $\langle1,2\rangle$ is realizable with a trailing omission, $\langle2\rangle$ is not realizable because the request at tick 3 cannot be avoided, and $\langle3\rangle$ is realizable through $T$ only, with a request after it.
 
 \bibliographystyle{elsarticle-num}
 {\small\bibliography{audit_references}}

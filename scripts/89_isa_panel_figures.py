@@ -2,7 +2,7 @@
 
 Reads only results/isa_panel_r6/analytical/*.csv|json (formula evaluations and
 worked examples saved by script 87) and, for the retention staircase and the
-clock-sensitivity counts, results/isa_review_r7/ (scripts 90 and 92). Runs no
+clock and solver figures, results/isa_review_r7/ and r8/ (scripts 90, 95). Runs no
 replay, fit or simulation and creates no measured-looking trace.
 Output: Paper Files/figures/fig-*.tex.
 """
@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "results" / "isa_panel_r6" / "analytical"
 R7 = ROOT / "results" / "isa_review_r7"
+R8 = ROOT / "results" / "isa_review_r8"
 OUT = ROOT / "Paper Files" / "figures"
 
 
@@ -281,18 +282,18 @@ def num(value):
 
 
 def clock():
-    """Clock-sensitivity counts of the age-specific compiled gate at a=4 (script 92)."""
-    data = [r for r in rows("controller/timestamp_sensitivity.csv", R7)
-            if r["interface"] == "age_specific_compiled_gate" and r["age"] == "4"]
-    order = [("nft_nominal_timers", "nominal_16s", "$q=38$, nominal clock"),
-             ("nft_nominal_timers", "recorded", "$q=38$, recorded timestamps"),
-             ("designed_fast_timers", "nominal_16s", "$q=4$, nominal clock"),
-             ("designed_fast_timers", "recorded", "$q=4$, recorded timestamps")]
+    """Paired 600/608-s clock sensitivity of the age-specific compiled gate (script 95)."""
+    data = [r for r in rows("controller/cooldown_arms.csv", R8) if r["interface"] == "age_specific_compiled_gate"]
+    nominal = [r for r in data if r["clock"] == "nominal_16s"]
+    assert len(nominal) == 2 and all(r["exact_row_matches"] == r["requested_targets"] and r["extra_requests"] == "0" for r in nominal)
+    order = [("nominal_16s", "600", "nominal clock, $L=600$ or 608~s"),
+             ("recorded", "600", "recorded timestamps, $L=600$~s"),
+             ("recorded", "608", "recorded timestamps, $L=608$~s")]
     W, hgt = 5.2, 0.3
-    s = ["% age-specific compiled gate, a=4: results/isa_review_r7/controller/timestamp_sensitivity.csv"]
-    for k, (scen, clk, label) in enumerate(order):
-        r = [x for x in data if x["scenario"] == scen and x["clock"] == clk]
-        assert len(r) == 1, (scen, clk)
+    s = ["% age-specific compiled gate, p=2, q=38, a=4: results/isa_review_r8/controller/cooldown_arms.csv"]
+    for k, (clk, cool, label) in enumerate(order):
+        r = [x for x in data if x["clock"] == clk and x["cooldown_s"] == cool]
+        assert len(r) == 1, (clk, cool)
         r = r[0]
         tgt, hit, miss, extra = (int(r[c]) for c in ("requested_targets", "exact_row_matches", "missing_targets", "extra_requests"))
         assert hit + miss == tgt and hit + extra == int(r["total_requests"])
@@ -310,9 +311,51 @@ def clock():
     yb = -len(order) * 0.55 + 0.1
     for frac in (0, 0.5, 1):
         s.append(f"\\node[font=\\tiny] at ({W * frac:.2f},{yb:.2f}) {{{int(frac * 100)}\\%}};")
-    s.append(f"\\node[font=\\scriptsize] at ({W / 2:.2f},{yb - 0.32:.2f}) {{targets matched at the same sample (dark)}};")
+    s.append(f"\\node[font=\\scriptsize] at ({W / 2:.2f},{yb - 0.32:.2f}) {{share of the 2{{,}}128 targets matched at the same sample (dark)}};")
     return wrap("clock", "\n".join(s),
-                "Sensitivity of a compiled gate to the sampling clock, for $p=2$ and $a=4$ on the 121,244 timestamps of our NFT log with a declared sustained demand. The dark part of a bar is the share of the targets that the gate requests at the same sample, the white part is the share that it misses, and the gray bar gives the extra requests on the same scale. The gate meets every target on the nominal 16-s clock and not on the recorded timestamps. The counts are software outputs. They are neither measured requests nor delivered doses, and the timers were not installed in a controller.")
+                "Sensitivity of a compiled gate to the sampling clock, for $P=32$~s, $A=64$~s and two cooldowns that both give $(p,q,a)=(2,38,4)$ at 16~s, on the 121,244 timestamps of our NFT log with a declared sustained demand and unchanged acceptance decisions. The dark part of a bar is the share of the targets that the gate requests at the same sample, the white part is the share that it misses, and the gray bar gives the extra requests on the same scale. The gate meets every target on the nominal clock and less than half on the recorded timestamps. The counts are software outputs. They are neither measured requests nor delivered doses, and the timers were not installed in a controller.")
+
+
+def solver():
+    """Solver times on the restricted-region problems (script 95); supplement only."""
+    import math
+    data = [r for r in rows("controller/restricted_solver_repeats.csv", R8)
+            if r["family"] == "multiblock_feasible" and r["width"] == "8" and r["permanent"] == "False"]
+    assert len(data) == 48 and all(r["status"] == "optimal" and r["agreement"] == "True" for r in data)
+    cfgs = [("2", "4", "3"), ("2", "4", "6"), ("5", "2", "3"), ("2", "1", "4")]
+    ns = [6, 12, 24, 48]
+    PW, PH, lo, hi = 2.9, 3.0, -4.5, 2.0  # log10 seconds
+
+    def y(sec):
+        return PH * (math.log10(sec) - lo) / (hi - lo)
+
+    s = ["% results/isa_review_r8/controller/restricted_solver_repeats.csv: feasible family, width 8, finite horizon"]
+    for i, cfg in enumerate(cfgs):
+        x0 = i * (PW + 0.55)
+        s.append(f"\\draw ({x0:.2f},0) rectangle ({x0 + PW:.2f},{PH});")
+        s.append(f"\\node[font=\\scriptsize] at ({x0 + PW / 2:.2f},{PH + 0.22:.2f}) {{$(p,q,a)=({cfg[0]},{cfg[1]},{cfg[2]})$}};")
+        for e in range(-4, 2):
+            s.append(f"\\draw[gray!40] ({x0:.2f},{y(10 ** e):.2f}) -- ({x0 + PW:.2f},{y(10 ** e):.2f});")
+            if i == 0:
+                s.append(f"\\node[font=\\tiny,anchor=east] at ({x0 - 0.03:.2f},{y(10 ** e):.2f}) {{$10^{{{e}}}$}};")
+        for col, style in (("windowgate_s", "fill=black"), ("milp_s", "fill=white")):
+            med = []
+            for k, n in enumerate(ns):
+                xs = x0 + PW * (k + 0.5) / len(ns)
+                vals = sorted(float(r[col]) for r in data if (r["p"], r["q"], r["age"]) == cfg and int(r["N"]) == n)
+                assert len(vals) == 3, (cfg, n)
+                for v in vals:
+                    s.append(f"\\draw[{style}] ({xs:.2f},{y(v):.3f}) circle (1.4pt);")
+                med.append((xs, y(vals[1])))
+                if col == "windowgate_s":
+                    s.append(f"\\node[font=\\tiny] at ({xs:.2f},-0.2) {{{n}}};")
+            s.append("\\draw[" + ("dashed" if col == "milp_s" else "") + "] " + " -- ".join(f"({a:.2f},{b:.3f})" for a, b in med) + ";")
+        s.append(f"\\node[font=\\scriptsize] at ({x0 + PW / 2:.2f},-0.55) {{targets $N$}};")
+    s.append(f"\\node[font=\\scriptsize,rotate=90] at (-0.85,{PH / 2}) {{time (s)}};")
+    s.append(f"\\draw[fill=black] (0.3,{PH + 0.75:.2f}) circle (1.4pt) node[font=\\scriptsize,anchor=west] {{\\ \\textsc{{WindowGate}}}};")
+    s.append(f"\\draw[fill=white] (3.3,{PH + 0.75:.2f}) circle (1.4pt) node[font=\\scriptsize,anchor=west] {{\\ integer program (model construction and all solves)}};")
+    return wrap("solver", "\n".join(s),
+                "Times of \\textsc{WindowGate} and of the integer program on the feasible problems with several request blocks, for windows of eight ticks under the finite-horizon contract. Each mark is one of three repetitions and the lines join the medians. The horizon grows with $N$ and differs between the settings, so the panels are not comparisons at equal size. The problems are designed instances and the integer program is one encoding in one solver.").replace("[!tbp]", "[!htbp]")
 
 
 def wrap(slug, body, caption):
@@ -325,7 +368,8 @@ def wrap(slug, body, caption):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     made = {"fig-timing": timing(), "fig-region": region(), "fig-windows": windows(),
-            "fig-staircase": staircase(), "fig-interface": interface(), "fig-clock": clock()}
+            "fig-staircase": staircase(), "fig-interface": interface(), "fig-clock": clock(),
+            "fig-solver": solver()}
     for name, text in made.items():
         (OUT / f"{name}.tex").write_text(text)
         print(name, len(text))

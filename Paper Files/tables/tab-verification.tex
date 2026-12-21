@@ -1,6 +1,6 @@
 \begin{table}[!tbp]
 \centering
-\caption{Comparison of the implementation with an independent tick-by-tick simulator and, for the window problems, an independent integer program. The schedule checks were run under each terminal contract, and the checks overlap.}
+\caption{Comparison of the implementation with an independent tick-by-tick simulator, an integer program and, for Lemma~\ref{lem:jitter}, an elapsed-time simulator. The schedule checks were run under each terminal contract, and the checks overlap.}
 \label{tab:verification}
 \small\setlength{\tabcolsep}{4pt}
 \begin{tabular}{p{0.34\linewidth}p{0.31\linewidth}rr}
@@ -16,6 +16,8 @@ Largest source age, extended & $p\leq4$, $q\leq5$, $a\leq16$, $T\leq11$ & 3,480,
 Window problems, integer program & Fixed, seeded and scaling cases & 312 & 0 \\
 Guaranteed counts, immediate expiry & $a=0$; settings $(p,q,T,D,B)$ & 7,488 & 0 \\
 Guaranteed counts (Proposition~\ref{prop:service}) & $p,q\leq5$, $a\leq9$, $T\leq14$, $D,B\leq13$ & 682,500 & 0 \\
+Window problems, restricted region & Four settings $(p,q,a)$, $N\leq48$, three repetitions & 576 & 0 \\
+Sampling jitter (Lemma~\ref{lem:jitter}) & $p,a\leq3$, $q\leq4$, $T\leq6$, $\varepsilon\in\{0,0.25\}$~s & 1,767,840 & 0 \\
 \bottomrule
 \end{tabular}
 \end{table}

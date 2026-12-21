@@ -1,6 +1,6 @@
 # ISA Transactions cover letter — author-review draft
 
-This draft matches the R7 revision (`isa-finite-age-r7`) of `main_theory.tex`. It has not been sent.
+This draft matches the R8 revision (`isa-finite-age-r8`) of `main_theory.tex`. It has not been sent.
 Author-only contributions, funding, acknowledgement and submission declarations
 are intentionally left blank for later author completion. All-author approval,
 originality/exclusive-submission declarations and complete contact details must
@@ -33,7 +33,9 @@ at any finite source age, over a finite horizon. The reference implementation
 was compared with an independent tick-by-tick simulator on bounded domains
 (1,638,000 prescribed schedules under each terminal contract, 682,500 count
 settings) and with an independent Boolean integer program on 312 window
-problems, with no disagreement. These checks verify software behavior and are
+problems and 192 further problems in the restricted region, with no
+disagreement. A sufficient condition states when bounded sampling jitter
+preserves the request samples. These checks verify software behavior and are
 not empirical plant validation. Six figures show the timing examples, the timer
 boundary, the window selection, the guaranteed counts and a clock-sensitivity
 exercise.
@@ -51,8 +53,9 @@ neither a need for exact dose timing nor an immutable acceptance-only interface.
 Worked examples show both a finite-age obstruction and the effect of
 permitted lateness. The article also reports that the measured logs meet the
 regular-clock assumption only approximately (63.1% of the NFT intervals are
-exactly 16 s), that a gate compiled on a nominal clock matched only 783 of
-2,128 targets on the recorded timestamps, and that a bounded search of vendor documentation found no
+exactly 16 s), that a gate compiled on a nominal clock matched only 903 (600 s cooldown) or
+783 (608 s) of 2,128 targets on the recorded timestamps, that the jitter
+condition leaves no margin for the replay timers, and that a bounded search of vendor documentation found no
 deployed controller on which the restriction binds. Under the NFT replay settings, cooldown is long
 enough to remove any additional upstream restriction at the tested source ages;
 the chamber settings illustrate a forced burst after one accepted source.

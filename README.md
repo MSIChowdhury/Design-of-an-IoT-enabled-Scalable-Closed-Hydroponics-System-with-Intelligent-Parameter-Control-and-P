@@ -24,8 +24,9 @@ third-round review. The paired cooldown test changes recorded-clock agreement
 from 783/2,128 at 608 seconds to 903/2,128 at 600 seconds, while extras rise
 from 637 to 749. All 1,767,840 jitter-conformance checks and 576 restricted-region
 solver comparisons agree with their models; 234 regression tests pass.
-The integrated R7 manuscript and figures remain unchanged (535 protected files
-verified). Future edits and numerical plot inputs are in the
+Revision `isa-finite-age-r8` integrates these results into the manuscript, its
+clock figure and supplement Sec. S10 (jitter lemma, interface table, paired
+cooldowns, restricted-region solver comparison). The edits follow the
 [correction ledger](docs/theory/R8_CORRECTION_LEDGER.md) and
 [figure instructions](docs/theory/R8_FIGURE_INSTRUCTIONS.md); commands are in
 the [run log](docs/theory/R8_RUN_LOG.md). This does not establish physical benefit.
