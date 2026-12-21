@@ -9,8 +9,9 @@ Claim & Support & Boundary \\
 \midrule
 Finite-age request schedules & Proposition~\ref{prop:held}, Corollaries~\ref{cor:timerboundary} and~\ref{cor:repair}, Figs.~\ref{fig:timing} and~\ref{fig:region} & Regular clock, empty state, sustained demand and a stated terminal contract \\
 Request-window feasibility & Proposition~\ref{prop:windows}, Algorithm~\ref{alg:windowgate} and Fig.~\ref{fig:windows} & All targets and no extra request; the budget is checked separately \\
-Attainable request count & Proposition~\ref{prop:service} and Fig.~\ref{fig:staircase} & Immediate expiry and $p\geq1$; analytical and not measured \\
-Reference implementation & Exhaustive comparison with an independent simulator (Table~\ref{tab:verification}) & Bounded domains; not a physical or field validation \\
+Guaranteed request count & Proposition~\ref{prop:service} and Fig.~\ref{fig:staircase} & Finite horizon, reference ticks and $p\geq1$; analytical and not measured \\
+Reference implementation & Exhaustive comparison with an independent simulator and an integer program (Table~\ref{tab:verification}) & Bounded domains; not a physical or field validation \\
+Recorded sampling & Compiled gates on the recorded timestamps (Fig.~\ref{fig:clock}) & Negative: the compiled schedules are not reproduced \\
 Held-source effects on logs & Earlier injected-freeze replay (Secs.~S7--S8) & Fixed trajectory; does not test the propositions \\
 Physical process benefit & None & No reference measurements or delivered volumes \\
 \bottomrule

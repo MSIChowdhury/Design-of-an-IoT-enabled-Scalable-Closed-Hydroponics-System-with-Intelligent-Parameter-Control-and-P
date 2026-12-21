@@ -1,6 +1,6 @@
 # ISA Transactions cover letter — author-review draft
 
-This draft matches the R6 revision (`isa-finite-age-r6`) of `main_theory.tex`. It has not been sent.
+This draft matches the R7 revision (`isa-finite-age-r7`) of `main_theory.tex`. It has not been sent.
 Author-only contributions, funding, acknowledgement and submission declarations
 are intentionally left blank for later author completion. All-author approval,
 originality/exclusive-submission declarations and complete contact details must
@@ -27,14 +27,16 @@ replaced by the earlier adjacent-gap rule.
 The same criterion gives the largest source age that admits a given schedule.
 WindowGate decides, at any finite source age, whether every ordered request
 window can be met without extra requests, and returns the lexicographically
-earliest feasible schedule. For immediate expiry, an exact-reference
-specialization gives the attainable retained-request count under
-bounded-duration freezes. The reference implementation was compared with an
-independent tick-by-tick simulator on bounded domains (1,638,000 prescribed
-schedules under each terminal contract, about 200,000 window problems) with no
-mismatch. These checks verify software behavior and are not empirical plant
-validation. Five analytical figures show the timing examples, the timer
-boundary, the window selection and the request counts.
+earliest feasible schedule in expected O(N+K^2) time. A closed form gives the
+largest request count that a gate can guarantee under bounded-duration freezes
+at any finite source age, over a finite horizon. The reference implementation
+was compared with an independent tick-by-tick simulator on bounded domains
+(1,638,000 prescribed schedules under each terminal contract, 682,500 count
+settings) and with an independent Boolean integer program on 312 window
+problems, with no disagreement. These checks verify software behavior and are
+not empirical plant validation. Six figures show the timing examples, the timer
+boundary, the window selection, the guaranteed counts and a clock-sensitivity
+exercise.
 
 The contribution is a restricted interface characterization. Timed enforcement,
 temporal constraint networks, measurement-interface enforcement, sliding-window
@@ -49,7 +51,8 @@ neither a need for exact dose timing nor an immutable acceptance-only interface.
 Worked examples show both a finite-age obstruction and the effect of
 permitted lateness. The article also reports that the measured logs meet the
 regular-clock assumption only approximately (63.1% of the NFT intervals are
-exactly 16 s), and that a bounded search of vendor documentation found no
+exactly 16 s), that a gate compiled on a nominal clock matched only 783 of
+2,128 targets on the recorded timestamps, and that a bounded search of vendor documentation found no
 deployed controller on which the restriction binds. Under the NFT replay settings, cooldown is long
 enough to remove any additional upstream restriction at the tested source ages;
 the chamber settings illustrate a forced burst after one accepted source.

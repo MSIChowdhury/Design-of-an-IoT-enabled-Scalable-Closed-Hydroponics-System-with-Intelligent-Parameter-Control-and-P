@@ -6,7 +6,7 @@ box/.style={draw,rounded corners=2pt,align=center,minimum height=12mm,text width
 flow/.style={->,thick}]
 \node[box] (input) at (0,0) {Readings in one\\demand region};
 \node[box] (gate) at (3.7,0) {Acceptance gate\\accept or refuse};
-\node[box] (src) at (7.4,0) {Held source\\valid for $a$ ticks};
+\node[box] (src) at (7.4,0) {Held source\\valid through age $a$};
 \node[box] (timers) at (11.1,0) {Persistence $p$\\cooldown $q$};
 \node[box] (out) at (14.8,0) {Requests};
 \draw[flow] (input)--(gate);
@@ -51,7 +51,9 @@ flow/.style={->,thick}]
 \node[anchor=west,font=\small] at (-2.6,0.62) {(b)};
 \node[font=\scriptsize] at (2,-2.0) {tick};
 \node[font=\scriptsize,anchor=west,align=left] at (4.6,-0.6) {$p=2$, $q=1$, $a=4$:\\one accepted reading\\forces three requests};
+\draw[densely dashed] (1.25,0.25)--(1.25,-1.5);
+\node[font=\tiny,anchor=south] at (1.25,0.22) {$T=2$};
 \end{tikzpicture}
-\caption{(a) The two interfaces that we compare. In the upper path, an acceptance gate changes the source before the persistence and cooldown timers. The lower path is the comparator, in which a selector keeps or suppresses requests that the timers have already generated. (b) The effect of a held source. The reading at tick 0 is the only accepted reading, its source stays valid through tick 4, and the controller requests at the ticks 2, 3 and 4. The parameters are those of our chamber replay and not of a deployed controller.}
+\caption{(a) The two interfaces that we compare. In the upper path, an acceptance gate changes the source before the persistence and cooldown timers. The lower path is the comparator, in which a selector keeps or suppresses requests that the timers have already generated. (b) The effect of a held source. The reading at tick 0 is the only accepted reading, its source stays valid through tick 4, that is, at $a+1$ sampled ticks, and the controller requests at the ticks 2, 3 and 4. With a horizon of $T=2$ (dashed line), the schedule $\langle2\rangle$ meets the finite-horizon contract although two requests follow it. The parameters are those of our chamber replay and not of a deployed controller.}
 \label{fig:interface}
 \end{figure}

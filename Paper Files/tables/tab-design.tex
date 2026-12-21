@@ -1,0 +1,16 @@
+\begin{table}[!tbp]
+\centering
+\caption{Design cases from the reference implementation. The settings are designed software contracts and not observed controller settings.}
+\label{tab:design}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.3\linewidth}p{0.17\linewidth}p{0.45\linewidth}}
+\toprule
+Settings & Schedule & Outcome \\
+\midrule
+$p=2$, $q=4$, $T=20$ & $\langle2,8,12,16\rangle$ & Not realizable at $a=6$; realizable for $a\leq a_{\max}=4$ \\
+$p=3$, $q=1$, $T=10$ & $\langle3,5\rangle$ & Realizable at no age: the gap of two is below $p+2$ \\
+$p=2$, $q=1$, $a=4$, $T=2$ & $\langle2\rangle$ & Finite horizon: realizable, with requests at 3 and 4 after $T$. Permanent quiescence: only for $a\leq2$ \\
+$p=2$, $q=1$, $T=10$ & $\langle2,4,8\rangle$ & Retained by an output selector; realizable by no acceptance gate \\
+\bottomrule
+\end{tabular}
+\end{table}

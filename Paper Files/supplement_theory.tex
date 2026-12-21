@@ -28,7 +28,7 @@
 \begin{document}
 \maketitle
 \vspace{-3em}
-This supplement preserves the earlier analyses and deployment record. The finite-age request-schedule and request-window results of the article are analytical, and its software was checked separately against an independent simulator. None of its new constructions was evaluated in the simulations or replays documented here.
+This supplement preserves the earlier analyses and deployment record. The finite-age request-schedule, request-window and guaranteed-count results of the article are analytical, and its software was checked separately against an independent simulator and an independent integer program. None of its new constructions was evaluated in the replays of Secs.~S1--S8.
 
 \begin{center}
 \begin{tabular}{p{0.12\linewidth}p{0.74\linewidth}}
@@ -43,11 +43,12 @@ S5 & Accepted-reading frontier and its information assumptions \\
 S6 & Deployment provenance and retrospective supervisor \\
 S7 & Earlier command bound, hold deadline and sufficient timing rule \\
 S8 & Full retrospective protocol, results and rejected hypotheses \\
+S9 & Additional examples and software checks for the article \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-The claim/evidence table in the article distinguishes these retrospective results from the new request-schedule characterization. Flags are not independent fault labels, requests are not delivered doses, and the replays do not change the measured plant trajectory. No new empirical analysis was run for this revision.
+The claim/evidence table in the article distinguishes these retrospective results from the new request-schedule characterization. Flags are not independent fault labels, requests are not delivered doses, and the replays do not change the measured plant trajectory. The replays of Secs.~S1--S8 were not rerun for this revision, and Sec.~S9 adds worked examples and software checks only.
 \clearpage
 \section{Additional tables and figures}
 
@@ -542,6 +543,43 @@ An exploratory analysis further showed that the run cap was not the solution whe
 \medskip\noindent\textbf{Rejected hypotheses:} Two hypotheses of the first stage were rejected. The first one concerns a run cap that is tuned at the start of a deployment. We hypothesized that the run-length profile of the first 40\% of a record gives the loss in the remaining 60\% within 0.05 in at least 80\% of 84 channel--cap pairs (14 channels and six caps), i.e., in at least 68 pairs. This held in 67 pairs (79.8\%), with a median error of 0.018 and a largest error of 0.225 (Fig.~S4 and Table~S2). All 17 misses came from five channels, namely the pH and the water temperature of our system and three channels of the chamber, whose run-length profiles changed during the deployment. In an exploratory test, we divided each record into five blocks of equal duration and predicted the loss of each block from the block before it for each of the same fixed caps. The prediction was within 0.05 in 309 of 336 pairs (92\%), and the misses came from six channels, which include the five above. Adjacent-block profile predictions agreed more often than the initial-40\%/remaining-60\% comparison, although the two comparisons use different temporal partitions. This finding may motivate updating the profiles used to choose a cap, but it does not evaluate an adaptive retuning controller. The second rejected hypothesis concerns a deliberate dose as a second source of information. None of the eight held-out units of the chamber met the predefined requirement of at least a 20\% RMSE reduction relative to holding the last reading and an RMSE below the drift-only model. One unit improved slightly over holding, which is insufficient to meet that criterion. We had hypothesized that the ratio of signal to noise alone explains such failures. The ratio was consistent with the observed failure in six of the eight units, which did not meet the criterion and does not establish the cause (Sec.~S2).
 
 A dose budget removed flagged and unflagged requests in nearly the same proportion (Fig.~S5). In T3, a budget of 200 requests per hour retained 57\% of the unflagged requests and still passed 3,075 of the 5,003 flagged requests. A budget of 10 requests per hour passed 228 flagged requests but retained only 5\% of the unflagged ones. Thus, a budget bounds the commands of a fault as Proposition~\ref{prop:bound} states, but it does not separate flagged readings from unflagged ones.
+
+\section{Additional examples and software checks for the article}
+\label{sec:r7extra}
+This section supports the article with worked examples and software outputs. It contains no measurement of a plant, a relay or a dose.
+
+\paragraph{A lateness allowance} Let $p=2$, $q=1$, $a=0$ and $T=11$, with $W_1=\{2\}$, $W_2=\{3\}$, $W_3=\{7\}$ and $W_4=\{9,\ldots,9+\lambda\}$ for $\lambda\in\{0,1,2\}$. With zero or one tick of lateness, the last gap is two or three ticks and the problem is infeasible. With two ticks, \textsc{WindowGate} returns the requests at the ticks 2, 3, 7 and 11, and the gate accepts the readings on $[0,3]$, $[5,7]$ and $[9,11]$. This schedule also meets a budget of $B=2$ requests in any $D=5$ consecutive ticks, since the relevant spans are $7-2=5$ and $11-3=8$. The original ticks 2, 3, 7 and 9 meet that budget too, but the acceptance gate cannot realize them.
+
+\paragraph{Guaranteed service is a maximin} Let $p=q=1$, $a=0$, $T=D=2$ and $B=1$. Consider the gate that accepts the ticks 0 and 1 and accepts the tick 2 only if the first two values differ. On a changing history it issues both reference requests, at the ticks 1 and 2. A freeze after tick 0 makes the first two values equal and prevents the second request, and a freeze after tick 1 contains only the second request. The gate is therefore admissible. Its guaranteed service is one, which is the value of the proposition on guaranteed retention, although it issues two requests on some histories.
+
+\paragraph{A changing demand} With $p=2$, $q=4$ and $a=0$, a sustained demand with every reading accepted requests at the ticks 2, 6 and 10, whereas a demand that first appears at tick 3 requests at the ticks 5 and 9. The window $\{5\}$ then contains one request instead of none. A budget for arbitrary histories therefore needs its own proof.
+
+\paragraph{The integer program} The independent check of the window problems models the acceptance, the validity of the source, the persistence and the cooldown at each tick with Boolean variables. It does not use the block inequalities. Sequential objectives give the lexicographically smallest schedule under the same terminal contract. All 312 problems were resolved without a time limit being reached: 180 are feasible and 132 infeasible, and both solvers agree on each. For the largest feasible problem ($N=32$, $K=256$, $p=2$, $q=4$, $a=3$), \textsc{WindowGate} took 1.06~ms. The integer program took 2.42~s under the finite-horizon contract (1,060 binary variables and 3,058 constraints) and 3.51~s under permanent quiescence (1,072 and 3,103). These are single runs that include the construction of the model, and they do not rank synthesis tools.
+
+\paragraph{Recorded timestamps} Table~\ref{tab:clockall} gives the clock-sensitivity counts for every source age that was run. The demand is a declared sustained demand, the targets repeat every $3q$ ticks, and only the 121,244 timestamps of our log are measured. On the nominal 16-s clock, every compiled gate and the output selector meet all targets. The offsets between the two clocks are clock offsets and not a latency of the controller.
+
+\begin{table}[!htbp]
+\centering
+\caption{Clock sensitivity for $p=2$. Matched, missed and extra refer to the gate that is compiled for the stated age and run on the recorded timestamps. The last two columns give the targets that an output selector matches on the recorded timestamps, and the extra requests of a gate that is compiled for $a=0$ but run at the stated age on the nominal clock.}
+\label{tab:clockall}
+\small
+\begin{tabular}{lrrrrrrr}
+\toprule
+Timers & $a$ & Targets & Matched & Missed & Extra & Selector & Age-0 gate \\
+\midrule
+$q=38$ & 0 & 2,128 & 886 & 1,242 & 641 & 59 & 0 \\
+$q=38$ & 4 & 2,128 & 783 & 1,345 & 637 & 59 & 0 \\
+$q=38$ & 37 & 2,128 & 591 & 1,537 & 506 & 59 & 0 \\
+$q=38$ & 38 & 2,128 & 596 & 1,532 & 504 & 59 & 1,063 \\
+$q=38$ & 42 & 2,128 & 881 & 1,247 & 1,194 & 59 & 1,063 \\
+$q=4$ & 0 & 20,208 & 7,123 & 13,085 & 4,817 & 4,310 & 0 \\
+$q=4$ & 2 & 20,208 & 6,122 & 14,086 & 4,799 & 4,310 & 0 \\
+$q=4$ & 3 & 20,208 & 5,800 & 14,408 & 4,762 & 4,310 & 0 \\
+$q=4$ & 4 & 20,208 & 5,561 & 14,647 & 4,731 & 4,310 & 10,103 \\
+$q=4$ & 6 & 20,208 & 5,439 & 14,769 & 4,710 & 4,310 & 10,103 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \bibliographystyle{elsarticle-num}
 {\small\bibliography{audit_references}}
