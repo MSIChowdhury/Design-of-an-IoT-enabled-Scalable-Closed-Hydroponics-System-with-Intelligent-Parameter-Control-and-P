@@ -251,7 +251,7 @@ q\geq\max\{p,a\}+1.
 If $p,a\leq q-1$, then $E_j\leq v_j+q-1$, including the final block. Across blocks, $b_{j+1}\geq v_j+q+1$ implies both bounds in (\ref{eq:resumption}), so Proposition~\ref{prop:held} applies. Conversely, if $\max\{p,a\}\geq q$, take the requests at $p$ and $p+q+1$, with $T=p+q+1$. They satisfy (\ref{eq:startupcooldown}), but the first block has $E_1=\max\{p,a\}\geq q$, whereas (\ref{eq:heldinternal}) requires $E_1\leq q-1$.
 \end{proof}
 
-In seconds, (\ref{eq:timerboundary}) holds when $L\geq\max\{P,A\}+\Delta$, which is a sufficient condition on a regular clock. The left part of Fig.~\ref{fig:region} shows the boundary for $p=2$. The settings of our NFT replay, $p=2$, $q=38$ and $a\leq4$, lie in the region without a restriction. A public chamber that we replayed has no cooldown, so $q=1$, and it lies in the restricted region.
+In seconds, (\ref{eq:timerboundary}) holds when $L\geq\max\{P,A\}+\Delta$, which is a sufficient condition on a regular clock. The left part of Fig.~\ref{fig:region} shows the boundary for $p=2$. The settings of our NFT replay, $p=2$, $q=38$ and $a\leq4$, lie in the region without a restriction. A public chamber~\cite{pompeo2025stability} that we replayed has no cooldown, so $q=1$, and it lies in the restricted region.
 
 \input{figures/fig-region}
 
