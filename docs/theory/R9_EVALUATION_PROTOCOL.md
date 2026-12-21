@@ -83,3 +83,13 @@ A reduced development run (20 problems per family, two problems per class) prece
 freeze. Experiment C has no reduced size, so that run also computed it on the full
 log. The definitions, arms and allowances above were written before that run and were
 not changed after it.
+
+## Post hoc addition to A (written after the timing part of A was seen)
+
+On the random problems of A.2 the depth-first search was faster than WindowGate at every
+`N`, because their conflicts are met early in the search. To see the case that the stored
+states address, the same depth-first search is run on the 96 permanent-quiescence problems
+of the saved R8 set (`results/isa_review_r8/controller/restricted_cases.json`), whose
+infeasible family has its obstruction in a middle block. The problems are unchanged.
+WindowGate is timed again in the same process. Limit 30 s per call, one repetition. The integer-program
+times are those already saved by R8. This addition is exploratory, and both outcomes are reported.
