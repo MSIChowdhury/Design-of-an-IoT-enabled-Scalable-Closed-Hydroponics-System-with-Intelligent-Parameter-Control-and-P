@@ -64,3 +64,16 @@ def test_selector_and_matching():
     assert r9.match([0, 10], [1, 2, 30], 5) == [1]
     with pytest.raises(ValueError):
         elapsed_time_gate([0, 1], [1], 1, 5, 5, 1)
+
+
+def test_time_compiled_gate_loses_every_second_target():
+    """Statement of the article on the recorded clock at the primary 64 s allowance."""
+    stamps = r9.pd.to_datetime(r9.pd.read_csv(r9.old.RAW, usecols=["Timestamp"]).Timestamp, utc=True)
+    times = (stamps - stamps.iloc[0]).dt.total_seconds().to_numpy()
+    ticks = [t for b in range(0, int(times[-1] // 16) + 1, 114) for t in (b + 2, b + 40) if t * 16 <= times[-1]]
+    accepted = np.zeros(len(times), dtype=bool)
+    for first, last in r9.schedule_certificate(2, 38, ticks[-1], ticks, 4)["intervals"]:
+        accepted[(times >= 16 * first) & (times <= 16 * last)] = True
+    requests = times[r9.old.elapsed_requests(times, accepted, 32, 600, 64)]
+    served = [bool(((requests >= 16 * t) & (requests <= 16 * t + 64)).any()) for t in ticks]
+    assert sum(served[0::2]) == 1074 and sum(served[1::2]) == 0

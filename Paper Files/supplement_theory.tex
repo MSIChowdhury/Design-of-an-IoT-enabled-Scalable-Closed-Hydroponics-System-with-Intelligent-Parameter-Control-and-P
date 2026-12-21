@@ -47,11 +47,12 @@ S7 & Earlier command bound, hold deadline and sufficient timing rule \\
 S8 & Full retrospective protocol, results and rejected hypotheses \\
 S9 & Additional examples and software checks for the article \\
 S10 & Sampling jitter, paired cooldowns and further solver comparisons \\
+S11 & Random dosing plans, search times and the elapsed-time gate \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-The claim/evidence table in the article distinguishes these retrospective results from the new request-schedule characterization. Flags are not independent fault labels, requests are not delivered doses, and the replays do not change the measured plant trajectory. The replays of Secs.~S1--S8 were not rerun for this revision, and Secs.~S9 and~S10 add a proof, worked examples and software checks only.
+The article distinguishes these retrospective results from the new request-schedule characterization. Flags are not independent fault labels, requests are not delivered doses, and the replays do not change the measured plant trajectory. The replays of Secs.~S1--S8 were not rerun for this revision, and Secs.~S9 to~S11 add a proof, worked examples and software experiments only.
 \clearpage
 \section{Additional tables and figures}
 
@@ -665,6 +666,133 @@ $(2,1,4)$ & permanent & 257 & 384 & 0.706 [0.674, 0.727] & 0.708 [0.704, 0.712] 
 A kept state has a feasible completion. If a solution first differed from the returned schedule at target $i$ with a smaller tick, that tick would lead to a kept state from the same prefix, which contradicts the choice of the smallest tick. For the cost, a state $(b,t)$ of target $i$ whose block started at target $j\leq i$ has $t=b+(i-j)q$ with $b\in W_j$. Target $i$ therefore has at most $\sum_{j\leq i}|W_j|$ states, and each pass tests at most $\sum_{j<k}|W_j||W_k|\leq K^2/2$ transitions. Sorting, the terminal filter and the compilation of at most $N$ intervals, which are returned by their endpoints, are within the bound.
 
 \paragraph{Further examples} With $p=2$, $q=4$, $a=1$ and $T=8$, accepting the ticks of $[0,1]$, $[0,2]$ or $[0,4]$ gives exactly the schedule $\langle2\rangle$, whereas $[0,5]$ adds a request at tick 6. The acceptance interval of the construction is therefore not the only one. With $p=q=1$, $a=2$ and $T=3$, the reference requests at the ticks 1, 2 and 3. The schedule $\langle1,2\rangle$ is realizable with a trailing omission, $\langle2\rangle$ is not realizable because the request at tick 3 cannot be avoided, and $\langle3\rangle$ is realizable through $T$ only, with a request after it.
+
+\section{Random dosing plans, search times and the elapsed-time gate}
+\label{sec:r9extra}
+This section gives the full settings and results of the experiments of the article. All of them are software experiments. The plans are synthetic, and only the 121,244 timestamps of our log are measured. The protocol, the generator and the measures were fixed in the repository before the main runs, after the earlier negative result on the recorded timestamps was known. A reduced development run preceded them. It already covered the full recorded clock, and no definition was changed after it.
+
+\paragraph{Generator and settings} The planned requests are $u_1=p+X_0$ and $u_{i+1}=u_i+q+X_i$, where the $X_i$ are independent and uniform on $\{0,\ldots,G\}$, and the window of a request is $\{u_i,\ldots,u_i+w-1\}$. Table~\ref{tab:share} gives the share of realizable plans under permanent quiescence. The same 1,000 plans of a setting are used for every source age and width. As required, a plan stays realizable when the source age decreases or the windows grow, all plans are realizable at $w=1$ whenever $q\geq\max\{p,a\}+1$, and the selector serves every plan for $w\geq q$. The widest 95\% Wilson interval has a half-width of 3.1 percentage points.
+
+\begin{table}[!htbp]
+\centering
+\caption{Share of realizable plans (\%) for the acceptance gate at eight source ages $a$ and for the output selector, which does not depend on $a$.}
+\label{tab:share}
+\small\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+$(p,q)$ & $N$ & $G$ & $w$ & \multicolumn{8}{c}{Acceptance gate, $a=$} & Selector \\
+ & & & & 0 & 2 & 4 & 5 & 6 & 8 & 10 & 12 & \\
+\midrule
+$(2,4)$ & 12 & 8 & 1 & 100.0 & 100.0 & 31.6 & 8.3 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+ & &  & 4 & 100.0 & 100.0 & 100.0 & 100.0 & 1.6 & 1.6 & 0.0 & 0.0 & 100.0 \\
+ & &  & 8 & 100.0 & 100.0 & 100.0 & 100.0 & 60.7 & 60.7 & 4.9 & 4.9 & 100.0 \\
+\addlinespace
+$(2,4)$ & 6 & 8 & 1 & 100.0 & 100.0 & 58.5 & 33.2 & 0.1 & 0.1 & 0.1 & 0.1 & 0.1 \\
+ & &  & 4 & 100.0 & 100.0 & 100.0 & 100.0 & 8.6 & 8.6 & 2.0 & 2.0 & 100.0 \\
+ & &  & 8 & 100.0 & 100.0 & 100.0 & 100.0 & 73.5 & 73.5 & 19.4 & 19.4 & 100.0 \\
+\addlinespace
+$(2,4)$ & 24 & 8 & 1 & 100.0 & 100.0 & 10.3 & 0.9 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+ & &  & 4 & 100.0 & 100.0 & 100.0 & 100.0 & 0.0 & 0.0 & 0.0 & 0.0 & 100.0 \\
+ & &  & 8 & 100.0 & 100.0 & 100.0 & 100.0 & 49.6 & 49.6 & 0.4 & 0.4 & 100.0 \\
+\addlinespace
+$(2,4)$ & 12 & 4 & 1 & 100.0 & 100.0 & 14.6 & 1.9 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+ & &  & 4 & 100.0 & 100.0 & 100.0 & 100.0 & 37.2 & 37.2 & 3.4 & 3.4 & 100.0 \\
+ & &  & 8 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 88.2 & 88.2 & 100.0 \\
+\addlinespace
+$(2,4)$ & 12 & 16 & 1 & 100.0 & 100.0 & 55.8 & 29.7 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+ & &  & 4 & 100.0 & 100.0 & 100.0 & 100.0 & 0.0 & 0.0 & 0.0 & 0.0 & 100.0 \\
+ & &  & 8 & 100.0 & 100.0 & 100.0 & 100.0 & 1.8 & 1.8 & 0.1 & 0.1 & 100.0 \\
+\addlinespace
+$(5,2)$ & 12 & 8 & 1 & 0.2 & 0.2 & 0.2 & 0.2 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 \\
+ & &  & 4 & 96.2 & 96.2 & 96.2 & 96.2 & 74.4 & 0.3 & 0.0 & 0.0 & 100.0 \\
+ & &  & 8 & 100.0 & 100.0 & 100.0 & 100.0 & 100.0 & 62.4 & 4.0 & 0.1 & 100.0 \\
+\addlinespace
+$(2,1)$ & 12 & 8 & 1 & 6.8 & 6.8 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 100.0 \\
+ & &  & 4 & 100.0 & 100.0 & 0.1 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 100.0 \\
+ & &  & 8 & 100.0 & 100.0 & 5.3 & 0.5 & 0.0 & 0.0 & 0.0 & 0.0 & 100.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The forward-only rule} Over all settings, source ages and widths, the forward-only rule missed 56,227 of the 334,133 feasible problems. The problems share their plans across source ages and widths, so these counts are not independent samples.
+
+\paragraph{Search times on random plans} Table~\ref{tab:random} gives the times for $(p,q,a)=(2,4,6)$, $G=8$ and $w=4$. For each $N$, plans were drawn until ten feasible and ten infeasible ones were found, with at most 20,000 draws. Feasible plans become rare as $N$ grows: one was found for $N=32$ and none for $N=64$. All methods agreed on every problem, and none reached the limit of 30~s. After these times were seen, the depth-first search was also run once on the 96 problems of Sec.~S10 under permanent quiescence. It was the fastest method on the 48 feasible ones, and it reached the limit of 30~s on six of the 48 obstructed ones, with $N\geq24$ and windows of at least four ticks.
+
+\begin{table}[!htbp]
+\centering
+\caption{Median and maximum running time (ms) on random plans.}
+\label{tab:random}
+\small
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Plans & $N$ & Problems & \multicolumn{2}{c}{\textsc{WindowGate}} & \multicolumn{2}{c}{Depth-first search} & \multicolumn{2}{c}{Integer program} \\
+ & & & Median & Max. & Median & Max. & Median & Max. \\
+\midrule
+Feasible & 4 & 10 & 0.065 & 0.140 & 0.015 & 0.028 & 10.4 & 15.0 \\
+Feasible & 8 & 10 & 0.083 & 0.098 & 0.020 & 0.034 & 25.1 & 32.1 \\
+Feasible & 16 & 10 & 0.143 & 0.165 & 0.055 & 0.071 & 93.4 & 198.1 \\
+Feasible & 32 & 1 & 0.230 & 0.230 & 0.075 & 0.075 & 557.6 & 557.6 \\
+Infeasible & 4 & 10 & 0.022 & 0.025 & 0.007 & 0.017 & 1.8 & 1.9 \\
+Infeasible & 8 & 10 & 0.028 & 0.039 & 0.007 & 0.031 & 3.0 & 3.1 \\
+Infeasible & 16 & 10 & 0.043 & 0.047 & 0.017 & 0.034 & 5.3 & 10.3 \\
+Infeasible & 32 & 10 & 0.061 & 0.073 & 0.007 & 0.038 & 22.3 & 24.3 \\
+Infeasible & 64 & 10 & 0.110 & 0.126 & 0.007 & 0.102 & 46.5 & 49.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Recorded timestamps in elapsed time} The targets are at $16(2+114j)$ and $16(40+114j)$ seconds up to the last timestamp, whether or not the log has a sample there. A request serves a target if it occurs within the allowed lateness after it. The matching is one-to-one in time order, and every other request is an extra. Table~\ref{tab:wall} gives the counts. For the elapsed-time gate, the allowed lateness is also a parameter of the gate, so it was run once for each value. With an allowed lateness of 16~s, which is one sampling interval, it issues many requests just after the allowed time. This agrees with the bound of the article, which needs about two sampling intervals. On a regular 16-s clock, every interface serves all 2,128 targets without an extra request.
+
+\begin{table}[!htbp]
+\centering
+\caption{Results on the recorded timestamps with 2,790 targets in elapsed time. Reachable targets have a sample within the allowed lateness. The last two columns are the median and the 95\% quantile of the lateness. They concern the served targets, and all times are in seconds.}
+\label{tab:wall}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Interface & Allowed & Reachable & Served & Extra & Median & 95\% \\
+\midrule
+Index-compiled gate & 16 & 2,113 & 41 & 1,611 & 7.0 & 15.0 \\
+ & 32 & 2,151 & 74 & 1,578 & 14.5 & 30.3 \\
+ & 64 & 2,155 & 128 & 1,524 & 28.0 & 61.0 \\
+ & 128 & 2,173 & 232 & 1,420 & 59.0 & 122.0 \\
+\addlinespace
+Time-compiled gate & 16 & 2,113 & 600 & 557 & 9.0 & 16.0 \\
+ & 32 & 2,151 & 1,059 & 98 & 15.0 & 28.0 \\
+ & 64 & 2,155 & 1,074 & 83 & 15.0 & 29.0 \\
+ & 128 & 2,173 & 1,085 & 72 & 15.0 & 29.0 \\
+\addlinespace
+Elapsed-time gate & 16 & 2,113 & 939 & 1,201 & 9.0 & 16.0 \\
+ & 32 & 2,151 & 2,066 & 79 & 18.0 & 29.0 \\
+ & 64 & 2,155 & 2,136 & 13 & 18.0 & 31.0 \\
+ & 128 & 2,173 & 2,154 & 12 & 18.0 & 32.0 \\
+\addlinespace
+Output selector & 16 & 2,113 & 58 & 0 & 7.0 & 14.1 \\
+ & 32 & 2,151 & 111 & 0 & 15.0 & 31.5 \\
+ & 64 & 2,155 & 251 & 0 & 37.0 & 59.0 \\
+ & 128 & 2,173 & 608 & 0 & 76.0 & 125.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Schedules that separate the two interfaces} Table~\ref{tab:design} lists four schedules, which show that neither interface contains the other.
+
+\begin{table}[!htbp]
+\centering
+\caption{Schedules that an acceptance gate and an output selector of the accept-all reference can realize, from the reference implementation. The settings are designed software contracts and not observed controller settings.}
+\label{tab:design}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{p{0.26\linewidth}p{0.16\linewidth}p{0.24\linewidth}p{0.24\linewidth}}
+\toprule
+Settings & Schedule & Acceptance gate & Output selector \\
+\midrule
+$p=2$, $q=4$, $a=1$, $T=8$ & $\langle2,6\rangle$ & Yes & Yes \\
+$p=2$, $q=4$, $T=20$ & $\langle2,8,12,16\rangle$ & For $a\leq4$, not at $a=6$ & No: the reference has 2, 6, 10, 14, 18 \\
+$p=2$, $q=1$, $T=10$ & $\langle2,4,8\rangle$ & At no age: gap below $p+2$ & Yes \\
+$p=5$, $q=2$, $T=8$ & $\langle5,8\rangle$ & At no age: gap below $p+2$ & No: the reference has 5, 7 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \bibliographystyle{elsarticle-num}
 {\small\bibliography{audit_references}}

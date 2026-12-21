@@ -1707,3 +1707,18 @@ paper revision. The latter is intentionally deferred. Read `R8_RESULTS.md`,
 the exact values and next edits. AI-agent checks are internal assistance, not
 external peer review; mathematical/software progress does not by itself close
 the practical-significance objection.
+
+## 19. R9 revision: evaluation rebuilt (2026-12-21)
+
+Requested by the authors after a further review of the manuscript against the Au (2025) paper and
+the Princeton writing guide. Files: `R9_EVALUATION_PROTOCOL.md`, `R9_RESULTS.md`.
+
+| ID | Issue | Status | Evidence / remaining action |
+|---|---|---|---|
+| R9-01 | Evaluation listed checks instead of answering questions | done | Sec. 9 has one setup and four results, each with a takeaway |
+| R9-02 | Backward pass never evaluated | done | Fig. 7; result is mixed and reported so (backtracking is faster on easy plans) |
+| R9-03 | No evidence of how often the restriction matters | done | Fig. 8, Table S16; synthetic plans only |
+| R9-04 | Recorded-clock failure had no remedy | done | Sec. 8.2, Proposition 5, Fig. 9; author check of the proof pending |
+| R9-05 | Caveats repeated and placed before the contributions | done | Scope in the introduction, limits in Sec. 10 |
+| R9-06 | Deployed binding case and measured dosing benefit | open | Needs evidence that the project does not have |
+| R9-07 | Declarations, CRediT, AI-use statement | needs author decision | Left blank |

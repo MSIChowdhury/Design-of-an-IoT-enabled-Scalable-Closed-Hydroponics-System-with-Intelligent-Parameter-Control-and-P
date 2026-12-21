@@ -2,18 +2,21 @@
 
 Reads only results/isa_panel_r6/analytical/*.csv|json (formula evaluations and
 worked examples saved by script 87) and, for the retention staircase and the
-clock and solver figures, results/isa_review_r7/ and r8/ (scripts 90, 95). Runs no
+solver figures, results/isa_review_r7/ and r8/ (scripts 90, 95). The runtime, share and
+clock figures read results/isa_eval_r9*/ (scripts 98, 99). Runs no
 replay, fit or simulation and creates no measured-looking trace.
 Output: Paper Files/figures/fig-*.tex.
 """
 import csv
 import json
+import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "results" / "isa_panel_r6" / "analytical"
 R7 = ROOT / "results" / "isa_review_r7"
 R8 = ROOT / "results" / "isa_review_r8"
+R9 = ROOT / "results" / "isa_eval_r9"
 OUT = ROOT / "Paper Files" / "figures"
 
 
@@ -37,7 +40,7 @@ def runs(ticks):
     return out
 
 
-def strip(example, y0, label, last, dx, note=None):
+def strip(example, y0, label, last, dx, note=None, show_desired=True):
     """One timing panel: desired, accepted, source-valid and request rows."""
     data = [r for r in rows("worked_timing_values.csv")
             if r["example"] == example and int(r["tick"]) <= last]
@@ -51,13 +54,15 @@ def strip(example, y0, label, last, dx, note=None):
     names = ["Desired", "Accepted", "Source valid", "Requests"]
     s = [f"% {example}: values from worked_timing_values.csv"]
     if label:
-        s.append(f"\\node[anchor=west,font=\\footnotesize\\bfseries] at (-2.6,{y0 + 0.62:.2f}) {{{label}}};")
+        s.append(f"\\node[anchor=west,font=\\footnotesize] at (-2.6,{y0 + 0.62:.2f}) {{{label}}};")
     for i, name in enumerate(names):
+        if i == 0 and not show_desired:
+            continue
         y = y0 - 0.42 * i
-        s.append(f"\\node[anchor=east,font=\\scriptsize] at (-0.25,{y:.2f}) {{{name}}};")
+        s.append(f"\\node[anchor=east,font=\\footnotesize] at (-0.25,{y:.2f}) {{{name}}};")
         s.append(f"\\draw[gray!45] (0,{y:.2f})--({last * dx:.2f},{y:.2f});")
     y = y0
-    for t in desired:
+    for t in desired if show_desired else []:
         s.append(f"\\node[draw,diamond,inner sep=1.3pt] at ({t * dx:.2f},{y:.2f}) {{}};")
     y = y0 - 0.42
     for t in accepted:
@@ -70,11 +75,11 @@ def strip(example, y0, label, last, dx, note=None):
         s.append(f"\\node[fill,circle,inner sep=1.5pt] at ({t * dx:.2f},{y:.2f}) {{}};")
     for t in extra:
         s.append(f"\\node[cross out,draw,thick,inner sep=2.2pt] at ({t * dx:.2f},{y:.2f}) {{}};")
-        s.append(f"\\node[font=\\scriptsize,anchor=west] at ({t * dx + 0.12:.2f},{y - 0.02:.2f}) {{unlisted}};")
+        s.append(f"\\node[font=\\footnotesize,anchor=west] at ({t * dx + 0.12:.2f},{y - 0.02:.2f}) {{unlisted}};")
     for t in range(0, last + 1, 2):
-        s.append(f"\\node[font=\\tiny] at ({t * dx:.2f},{y0 - 1.62:.2f}) {{{t}}};")
+        s.append(f"\\node[font=\\scriptsize] at ({t * dx:.2f},{y0 - 1.62:.2f}) {{{t}}};")
     if note:
-        s.append(f"\\node[anchor=east,font=\\scriptsize,align=right] at ({last * dx:.2f},{y0 + 0.62:.2f}) {{{note}}};")
+        s.append(f"\\node[anchor=east,font=\\footnotesize,align=right] at ({last * dx:.2f},{y0 + 0.62:.2f}) {{{note}}};")
     return "\n".join(s)
 
 
@@ -86,48 +91,47 @@ def timing():
               "not realizable: forced prefix shown"),
         strip("specific_repair", -5.4, "(c) $U=\\langle2,8,12,16\\rangle$, $a=4$", 20, dx,
               "realizable after reducing the source age"),
-        f"\\node[font=\\scriptsize] at ({10 * dx:.2f},-7.35) {{tick}};",
+        f"\\node[font=\\footnotesize] at ({10 * dx:.2f},-7.35) {{Tick}};",
     ])
     return wrap("timing", body,
-                "Three request schedules for $p=2$, $q=4$ and $T=20$. The schedules in (a) and (b) have the same multiset of gaps $\\{4,4,6\\}$. In (b), the acceptance at tick 0 keeps the source valid through tick 6 and forces an unlisted request; only this forced prefix is drawn. In (c), a source age of 4 realizes the same schedule. Diamonds are the desired requests, squares are the accepted readings, bars are the ticks at which the source is valid, and dots are the issued requests. The values are analytical and not measured.")
+                "Three request schedules for $p=2$, $q=4$ and $T=20$. The schedules in (a) and (b) have the same gaps $\\{4,4,6\\}$ in a different order. In (b), the acceptance at tick 0 keeps the source valid through tick 6 and forces an unlisted request, and only this forced prefix is drawn. In (c), a source age of 4 realizes the same schedule.")
 
 
 INTERFACE_HEAD = r"""\begin{figure}[!tbp]
 \centering
+\sffamily
 \resizebox{0.96\linewidth}{!}{%
-\begin{tikzpicture}[font=\small, >=Stealth,
-box/.style={draw,rounded corners=2pt,align=center,minimum height=12mm,text width=27mm},
+\begin{tikzpicture}[font=\normalsize, >=Stealth,
+box/.style={draw,rounded corners=2pt,align=center,minimum height=12mm,text width=31mm},
 flow/.style={->,thick}]
 \node[box] (input) at (0,0) {Readings in one\\demand region};
-\node[box] (gate) at (3.7,0) {Acceptance gate\\accept or refuse};
-\node[box] (src) at (7.4,0) {Held source\\valid through age $a$};
-\node[box] (timers) at (11.1,0) {Persistence $p$\\cooldown $q$};
-\node[box] (out) at (14.8,0) {Requests};
+\node[box] (gate) at (4.1,0) {Acceptance gate\\accept or refuse};
+\node[box] (src) at (8.2,0) {Held source\\valid through age $a$};
+\node[box] (timers) at (12.3,0) {Persistence $p$\\cooldown $q$};
+\node[box] (out) at (16.4,0) {Requests};
 \draw[flow] (input)--(gate);
 \draw[flow] (gate)--(src);
 \draw[flow] (src)--(timers);
 \draw[flow] (timers)--(out);
-\node[box] (ref) at (7.4,-2.1) {Accept-all generator\\same timers};
-\node[box] (select) at (11.1,-2.1) {Output selector\\keep or suppress};
-\node[box] (out2) at (14.8,-2.1) {Requests};
+\node[box] (ref) at (8.2,-1.9) {Accept-all generator\\same timers};
+\node[box] (select) at (12.3,-1.9) {Output selector\\keep or suppress};
+\node[box] (out2) at (16.4,-1.9) {Requests};
 \draw[flow] (input.south) |- (ref.west);
 \draw[flow] (ref)--(select);
 \draw[flow] (select)--(out2);
-\node[align=center] at (7.4,0.98) {A refusal stops refreshing the source; the demand clears only when the source expires};
-\node[align=center] at (11.1,-3.15) {A suppressed request leaves the clock of the generator unchanged};
-\node[anchor=west] at (-1.6,0.98) {(a)};
+\node[anchor=west] at (-1.9,1.05) {(a)};
 \end{tikzpicture}}
 
 \medskip
 \begin{tikzpicture}[>=Stealth]
 """
-INTERFACE_TAIL = r"""\node[anchor=west,font=\small] at (-2.6,0.62) {(b)};
-\node[font=\scriptsize] at (2,-2.0) {tick};
-\node[font=\scriptsize,anchor=west,align=left] at (4.6,-0.6) {$p=2$, $q=1$, $a=4$:\\one accepted reading\\forces three requests};
-\draw[densely dashed] (1.25,0.25)--(1.25,-1.5);
-\node[font=\tiny,anchor=south] at (1.25,0.22) {$T=2$};
-\end{tikzpicture}
-\caption{(a) The two interfaces that we compare. In the upper path, an acceptance gate changes the source before the persistence and cooldown timers. The lower path is the comparator, in which a selector keeps or suppresses requests that the timers have already generated. (b) The effect of a held source. The reading at tick 0 is the only accepted reading, its source stays valid through tick 4, that is, at $a+1$ sampled ticks, and the controller requests at the ticks 2, 3 and 4. With a horizon of $T=2$ (dashed line), the schedule $\langle2\rangle$ meets the finite-horizon contract although two requests follow it. The parameters are those of our chamber replay and not of a deployed controller.}
+INTERFACE_TAIL = r"""\node[anchor=west,font=\small] at (-2.9,0) {(b)};
+\node[font=\footnotesize] at (2,-2.0) {Tick};
+\node[font=\footnotesize,anchor=west,align=left] at (4.6,-0.6) {$p=2$, $q=1$, $a=4$:\\one accepted reading\\forces three requests};
+\draw[densely dashed] (1.25,-0.2)--(1.25,-1.5);
+\node[font=\scriptsize,anchor=south] at (1.25,-0.22) {$T=2$};
+\end{tikzpicture}\normalfont
+\caption{(a) The two interfaces that we compare. In the upper path, an acceptance gate acts before the persistence and the cooldown. In the lower path, a selector keeps or suppresses requests that the timers have already generated. (b) The effect of a held source. The reading at tick 0 is the only accepted reading, but its source stays valid through tick 4, and the controller requests at the ticks 2, 3 and 4. With a horizon of $T=2$ (dashed line), two of these requests are hidden.}
 \label{fig:interface}
 \end{figure}
 """
@@ -135,7 +139,7 @@ INTERFACE_TAIL = r"""\node[anchor=west,font=\small] at (-2.6,0.62) {(b)};
 
 def interface():
     """Block diagram (static) plus the forced-burst strip from the saved values."""
-    return INTERFACE_HEAD + strip("chamber_replay_forced_burst", 0, "", 8, 0.5) + "\n" + INTERFACE_TAIL
+    return INTERFACE_HEAD + strip("chamber_replay_forced_burst", 0, "", 8, 0.5, show_desired=False) + "\n" + INTERFACE_TAIL
 
 
 def region():
@@ -149,7 +153,7 @@ def region():
             s.append(f"\\fill[gray!28] ({lo * u:.2f},{(q - 1) * u:.2f}) rectangle ({(hi + 1) * u:.2f},{q * u:.2f});")
         if bad:
             pairs = ",".join(f"{a}/{cell[a, q]['isolated_source_forced_requests']}" for a in bad)
-            s.append(f"\\foreach \\a/\\n in {{{pairs}}} \\node[font=\\tiny] at ({{(\\a+0.5)*{u}}},{(q - 0.5) * u:.2f}) {{\\n}};")
+            s.append(f"\\foreach \\a/\\n in {{{pairs}}} \\node[font=\\scriptsize] at ({{(\\a+0.5)*{u}}},{(q - 0.5) * u:.2f}) {{\\n}};")
     s.append(f"\\draw[step={u},gray!40,very thin] (0,0) grid ({(amax + 1) * u:.2f},{qmax * u:.2f});")
     edge = []
     for q in range(1, qmax + 1):
@@ -158,25 +162,22 @@ def region():
         edge += [(x, (q - 1) * u), (x, q * u)]
     s.append("\\draw[very thick] " + "--".join(f"({x:.2f},{y:.2f})" for x, y in edge) + ";")
     for a in range(0, amax + 1, 2):
-        s.append(f"\\node[font=\\scriptsize] at ({(a + 0.5) * u:.2f},-0.22) {{{a}}};")
+        s.append(f"\\node[font=\\footnotesize] at ({(a + 0.5) * u:.2f},-0.22) {{{a}}};")
     for q in range(1, qmax + 1):
-        s.append(f"\\node[font=\\scriptsize] at (-0.22,{(q - 0.5) * u:.2f}) {{{q}}};")
-    s.append(f"\\node[font=\\scriptsize] at ({(amax + 1) * u / 2:.2f},-0.62) {{source age $a$ (ticks)}};")
-    s.append(f"\\node[font=\\scriptsize,rotate=90] at (-0.68,{qmax * u / 2:.2f}) {{cooldown $q$ (ticks)}};")
-    s.append(f"\\node[font=\\scriptsize,align=left,anchor=west,fill=white,inner sep=1pt] at ({3 * u + 0.08:.2f},{(qmax - 1.0) * u:.2f}) {{every compatible\\\\schedule realizable}};")
-    s.append(f"\\node[font=\\scriptsize,align=right,anchor=east,fill=gray!28,inner sep=1pt] at ({(amax + 1) * u - 0.05:.2f},{4.5 * u:.2f}) {{check the\\\\specified schedule}};")
+        s.append(f"\\node[font=\\footnotesize] at (-0.22,{(q - 0.5) * u:.2f}) {{{q}}};")
+    s.append(f"\\node[font=\\footnotesize] at ({(amax + 1) * u / 2:.2f},-0.62) {{Source age $a$ (ticks)}};")
+    s.append(f"\\node[font=\\footnotesize,rotate=90] at (-0.68,{qmax * u / 2:.2f}) {{Cooldown $q$ (ticks)}};")
+    s.append(f"\\node[font=\\footnotesize] at ({3.6 * u:.2f},{7.0 * u:.2f}) {{all realizable}};")
     s.append(f"\\node[draw,thick,circle,inner sep=3.4pt] (ch) at ({4.5 * u:.2f},{0.5 * u:.2f}) {{}};")
     s.append(f"\\node[draw,thick,circle,inner sep=3.4pt] at ({(amax + 1) * u + 0.85:.2f},{1.2 * u:.2f}) {{}};")
-    s.append(f"\\node[font=\\scriptsize,anchor=west,align=left] at ({(amax + 1) * u + 1.1:.2f},{1.2 * u:.2f}) {{chamber replay setting\\\\($q=1$, $a=4$)}};")
+    s.append(f"\\node[font=\\footnotesize,anchor=west,align=left] at ({(amax + 1) * u + 1.1:.2f},{1.2 * u:.2f}) {{chamber replay setting\\\\($q=1$, $a=4$)}};")
     s.append(f"\\draw[->,thick] ({2.5 * u:.2f},{qmax * u:.2f})--({2.5 * u:.2f},{qmax * u + 0.35:.2f});")
-    s.append(f"\\node[font=\\scriptsize,anchor=south] at ({2.5 * u:.2f},{qmax * u + 0.33:.2f}) {{NFT replay settings: $q=38$, $a\\leq4$}};")
-    s.append(f"\\draw[densely dashed,thick] ({3 * u:.2f},0)--({3 * u:.2f},{qmax * u:.2f});")
-    s.append(f"\\node[font=\\tiny,align=right,anchor=east,fill=white,inner sep=1pt] at ({3 * u - 0.06:.2f},{6.0 * u:.2f}) {{$a\\leq p$:\\\\gap rule\\\\exact}};")
+    s.append(f"\\node[font=\\footnotesize,anchor=south] at ({2.5 * u:.2f},{qmax * u + 0.33:.2f}) {{NFT replay settings: $q=38$, $a\\leq4$}};")
     # source-age repair strip
     rep = rows("source_age_repair.csv")
-    x0 = (amax + 1) * u + 0.6
+    x0 = (amax + 1) * u + 0.95
     y1, y2 = 4.0, 3.3
-    s.append(f"\\node[font=\\scriptsize,anchor=west,align=left] at ({x0:.2f},{y1 + 0.75:.2f}) {{$p=2$, $q=4$, $U=\\langle2,8,12,16\\rangle$}};")
+    s.append(f"\\node[font=\\footnotesize,anchor=west,align=left] at ({x0:.2f},{y1 + 0.75:.2f}) {{$p=2$, $q=4$, $U=\\langle2,8,12,16\\rangle$}};")
     w = 0.3
     for r in rep:
         a = int(r["a"])
@@ -184,12 +185,12 @@ def region():
             style = "fill=black" if flag(r[key]) else "draw"
             s.append(f"\\node[{style},rectangle,inner sep=2pt] at ({x0 + 1.05 + a * w:.2f},{y:.2f}) {{}};")
         if a % 2 == 0:
-            s.append(f"\\node[font=\\tiny] at ({x0 + 1.05 + a * w:.2f},{y2 - 0.32:.2f}) {{{a}}};")
-    s.append(f"\\node[font=\\scriptsize,anchor=east] at ({x0 + 0.9:.2f},{y1:.2f}) {{this $U$}};")
-    s.append(f"\\node[font=\\scriptsize,anchor=east] at ({x0 + 0.9:.2f},{y2:.2f}) {{every $U$}};")
-    s.append(f"\\node[font=\\scriptsize] at ({x0 + 1.05 + 6 * w:.2f},{y2 - 0.68:.2f}) {{source age $a$}};")
+            s.append(f"\\node[font=\\scriptsize] at ({x0 + 1.05 + a * w:.2f},{y2 - 0.32:.2f}) {{{a}}};")
+    s.append(f"\\node[font=\\footnotesize,anchor=east] at ({x0 + 0.9:.2f},{y1:.2f}) {{this $U$}};")
+    s.append(f"\\node[font=\\footnotesize,anchor=east] at ({x0 + 0.9:.2f},{y2:.2f}) {{every $U$}};")
+    s.append(f"\\node[font=\\footnotesize] at ({x0 + 1.05 + 6 * w:.2f},{y2 - 0.68:.2f}) {{Source age $a$ (ticks)}};")
     return wrap("region", "\n".join(s),
-                "Left: the timer boundary of Corollary~\\ref{cor:timerboundary} for $p=2$. In the white region every schedule that satisfies the startup and the cooldown is realizable. In the gray region a specified schedule must be checked with Proposition~\\ref{prop:held}; the number in a cell is the number of requests that one accepted reading forces when no cooldown is running. Left of the dashed line, $a\\leq p$ and the gap rule of Proposition~\\ref{prop:schedule} is exact. The marked settings are settings of our replays and not of deployed controllers. Right: the source ages at which the schedule of Fig.~\\ref{fig:timing}(b) is realizable (filled) compared with the ages at which every compatible schedule is realizable.")
+                "Left: the timer boundary of Corollary~\\ref{cor:timerboundary} for $p=2$. In the white region, every timer-compatible schedule is realizable. In the gray region, the schedule must be checked with Proposition~\\ref{prop:held}, and the number in a cell is the number of requests that one accepted reading forces. The marked settings are those of our replays and not of deployed controllers. Right: the source ages at which the schedule of Fig.~\\ref{fig:timing}(b) and every timer-compatible schedule are realizable (filled).")
 
 
 def windows():
@@ -200,7 +201,7 @@ def windows():
     s = ["% finite_age_choice: window_candidates.csv and window_solutions.json"]
     for i in range(1, n + 1):
         y = -(i - 1) * 0.5
-        s.append(f"\\node[font=\\scriptsize,anchor=east] at (-0.25,{y:.2f}) {{$W_{i}$}};")
+        s.append(f"\\node[font=\\footnotesize,anchor=east] at (-0.25,{y:.2f}) {{$W_{i}$}};")
         s.append(f"\\draw[gray!45] (0,{y:.2f})--({T * u:.2f},{y:.2f});")
     for r in cand:
         x, y = int(r["tick"]) * u, -(int(r["target"]) - 1) * 0.5
@@ -212,19 +213,19 @@ def windows():
             s.append(f"\\node[draw,rectangle,inner sep=2.6pt] at ({x:.2f},{y:.2f}) {{}};")
             s.append(f"\\node[cross out,draw,inner sep=2.6pt] at ({x:.2f},{y:.2f}) {{}};")
     y = -n * 0.5 - 0.1
-    s.append(f"\\node[font=\\scriptsize,anchor=east] at (-0.25,{y:.2f}) {{Accepted}};")
+    s.append(f"\\node[font=\\footnotesize,anchor=east] at (-0.25,{y:.2f}) {{Accepted}};")
     s.append(f"\\draw[gray!45] (0,{y:.2f})--({T * u:.2f},{y:.2f});")
     for lo, hi in sol["solution"][1]:
         for t in range(lo, hi + 1):
             s.append(f"\\node[fill,rectangle,inner sep=1.7pt] at ({t * u:.2f},{y:.2f}) {{}};")
     for t in range(0, T + 1, 2):
-        s.append(f"\\node[font=\\tiny] at ({t * u:.2f},{y - 0.35:.2f}) {{{t}}};")
-    s.append(f"\\node[font=\\scriptsize] at ({T * u / 2:.2f},{y - 0.72:.2f}) {{tick}};")
+        s.append(f"\\node[font=\\scriptsize] at ({t * u:.2f},{y - 0.35:.2f}) {{{t}}};")
+    s.append(f"\\node[font=\\footnotesize] at ({T * u / 2:.2f},{y - 0.72:.2f}) {{Tick}};")
     lx = T * u + 0.5
-    s.append(f"\\node[draw,fill=black,rectangle,inner sep=2.6pt] at ({lx:.2f},0) {{}};\\node[font=\\scriptsize,anchor=west] at ({lx + 0.15:.2f},0) {{selected}};")
-    s.append(f"\\node[draw,rectangle,inner sep=2.6pt] at ({lx:.2f},-0.5) {{}};\\node[cross out,draw,inner sep=2.6pt] at ({lx:.2f},-0.5) {{}};\\node[font=\\scriptsize,anchor=west,align=left] at ({lx + 0.15:.2f},-0.5) {{in no feasible schedule}};")
+    s.append(f"\\node[draw,fill=black,rectangle,inner sep=2.6pt] at ({lx:.2f},0) {{}};\\node[font=\\footnotesize,anchor=west] at ({lx + 0.15:.2f},0) {{Selected}};")
+    s.append(f"\\node[draw,rectangle,inner sep=2.6pt] at ({lx:.2f},-0.5) {{}};\\node[cross out,draw,inner sep=2.6pt] at ({lx:.2f},-0.5) {{}};\\node[font=\\footnotesize,anchor=west,align=left] at ({lx + 0.15:.2f},-0.5) {{In no feasible schedule}};")
     return wrap("windows", "\n".join(s),
-                "The window problem $W_1=\\{2\\}$, $W_2=\\{6,8\\}$, $W_3=\\{12\\}$ and $W_4=\\{16\\}$ for $p=2$, $q=4$, $a=6$ and $T=20$ under permanent quiescence. \\textsc{WindowGate} selects the ticks 2, 6, 12 and 16 and accepts the readings at the ticks 0 and 10. The tick 8 belongs to no feasible schedule, because closing the first block before it would need the source to expire by tick 4. The windows are illustrative and not crop requirements.")
+                "The window problem $W_1=\\{2\\}$, $W_2=\\{6,8\\}$, $W_3=\\{12\\}$ and $W_4=\\{16\\}$ for $p=2$, $q=4$, $a=6$ and $T=20$ under permanent quiescence. \\textsc{WindowGate} selects the tick 6 for the second target, because no feasible schedule contains the tick 8.")
 
 
 def staircase():
@@ -249,76 +250,163 @@ def staircase():
     def axes(x0, ymax, ylabel, tag):
         o = [f"\\draw[->] ({x0:.2f},0)--({x0 + 24 * sx + 0.3:.2f},0);\\draw[->] ({x0:.2f},0)--({x0:.2f},{ymax * sy + 0.35:.2f});"]
         for n in range(0, 25, 4):
-            o.append(f"\\draw ({x0 + n * sx:.2f},0)--({x0 + n * sx:.2f},-0.06) node[below,font=\\tiny] {{{n}}};")
+            o.append(f"\\draw ({x0 + n * sx:.2f},0)--({x0 + n * sx:.2f},-0.06) node[below,font=\\scriptsize] {{{n}}};")
         for c in range(0, ymax + 1, 4):
-            o.append(f"\\draw ({x0:.2f},{c * sy:.2f})--({x0 - 0.06:.2f},{c * sy:.2f}) node[left,font=\\tiny] {{{c}}};")
-        o.append(f"\\node[font=\\scriptsize] at ({x0 + 12 * sx:.2f},-0.6) {{reference ticks $n$}};")
-        o.append(f"\\node[font=\\scriptsize,rotate=90] at ({x0 - 0.6:.2f},{ymax * sy / 2:.2f}) {{{ylabel}}};")
-        o.append(f"\\node[font=\\footnotesize\\bfseries,anchor=west] at ({x0 + 0.1:.2f},{ymax * sy + 0.3:.2f}) {{{tag}}};")
+            o.append(f"\\draw ({x0:.2f},{c * sy:.2f})--({x0 - 0.06:.2f},{c * sy:.2f}) node[left,font=\\scriptsize] {{{c}}};")
+        o.append(f"\\node[font=\\footnotesize] at ({x0 + 12 * sx:.2f},-0.6) {{Reference ticks $n$}};")
+        o.append(f"\\node[font=\\footnotesize,rotate=90] at ({x0 - 0.78:.2f},{ymax * sy / 2:.2f}) {{{ylabel}}};")
+        o.append(f"\\node[font=\\footnotesize,anchor=west] at ({x0 + 0.1:.2f},{ymax * sy + 0.3:.2f}) {{{tag}}};")
         return o
 
     s = ["% p=q=2, D=6, B=2 family of results/isa_review_r7/retention/retention_plot_values.csv"]
-    s += axes(0, 16, "guaranteed requests", "(a)")
+    s += axes(0, 16, "Guaranteed requests", "(a)")
     s.append(steps([(n, val[0, n][1]) for n in ns], 0, styles["out"]))
     for a in (5, 6):
         s.append(steps([(n, val[a, n][0]) for n in ns], 0, styles[a]))
     for a, anchor in ((4, "south east"), (5, "north west"), (6, "north west")):
         v = val[a, 8][0]
-        s.append(f"\\node[fill,circle,inner sep=1.3pt] at ({8 * sx:.2f},{v * sy:.2f}) {{}};\\node[font=\\tiny,anchor={anchor}] at ({8 * sx:.2f},{v * sy:.2f}) {{{v}}};")
+        s.append(f"\\node[fill,circle,inner sep=1.3pt] at ({8 * sx:.2f},{v * sy:.2f}) {{}};\\node[font=\\scriptsize,anchor={anchor}] at ({8 * sx:.2f},{v * sy:.2f}) {{{v}}};")
     x1 = 24 * sx + 1.7
-    s += axes(x1, 16, "placement cost $\\Pi(n)$", "(b)")
+    s += axes(x1, 16, "Lost requests", "(b)")
     for a in (5, 6):
         s.append(steps([(n, val[a, n][1] - val[a, n][0]) for n in ns], x1, styles[a]))
     ly = 16 * sy + 1.0
-    for k, (key, text) in enumerate((("out", "output selection, and the gate for $a\\leq4$"), (5, "gate, $a=5$"), (6, "gate, $a=6$ (terminal branch)"))):
-        lx = [0.0, 6.2, 9.2][k]
-        s.append(f"\\draw[{styles[key]}] ({lx:.2f},{ly:.2f})--({lx + 0.5:.2f},{ly:.2f});\\node[font=\\scriptsize,anchor=west] at ({lx + 0.55:.2f},{ly:.2f}) {{{text}}};")
+    for k, (key, text) in enumerate((("out", "Output selection, and gate for $a\\leq4$"), (5, "Gate, $a=5$"), (6, "Gate, $a=6$"))):
+        lx = [-0.6, 6.9, 9.5][k]
+        s.append(f"\\draw[{styles[key]}] ({lx:.2f},{ly:.2f})--({lx + 0.5:.2f},{ly:.2f});\\node[font=\\footnotesize,anchor=west] at ({lx + 0.55:.2f},{ly:.2f}) {{{text}}};")
     return wrap("staircase", "\n".join(s),
-                "(a) The largest guaranteed number of retained requests of Proposition~\\ref{prop:service} for $p=q=2$, $D=6$ and $B=2$, as a function of the number $n$ of reference request opportunities. For $a\\leq4$ the acceptance gate attains the count of output selection. The dots mark $n=8$, at which the source ages 4, 5 and 6 give 6, 4 and 2 requests. (b) The cost of placing the gate before the timers. For $a=6$ the count uses the terminal branch, which needs the horizon and leaves requests pending after it. The steps evaluate (\\ref{eq:service}) at integer $n$ and are not measured performance.")
+                "(a) The guaranteed count of Proposition~\\ref{prop:service} for $p=q=2$, $D=6$ and $B=2$, against the number $n$ of reference ticks. The dots mark $n=8$, at which the source ages 4, 5 and 6 give 6, 4 and 2 requests. (b) The number of requests that are lost by placing the gate before the timers. For $a=6$, the gate can guarantee only one final burst.")
 
 
 def num(value):
     return f"{value:,}".replace(",", "{,}")
 
 
+def panel(x0, W, H, xs, ys, xlabel, ylabel, tag, log=False):
+    """Axes with a faint dashed grid. xs, ys: (low, high, ticks). Returns (code, x map, y map)."""
+    t = math.log10 if log else float
+
+    def X(v):
+        return x0 + W * (v - xs[0]) / (xs[1] - xs[0])
+
+    def Y(v):
+        return H * (t(v) - t(ys[0])) / (t(ys[1]) - t(ys[0]))
+
+    o = []
+    for v, text in ys[2]:
+        o.append(f"\\draw[gray!45,densely dashed,very thin] ({x0:.2f},{Y(v):.3f})--({x0 + W:.2f},{Y(v):.3f});")
+        o.append(f"\\node[font=\\scriptsize,anchor=east] at ({x0 - 0.04:.2f},{Y(v):.3f}) {{{text}}};")
+    for v in xs[2]:
+        o.append(f"\\draw ({X(v):.3f},0)--({X(v):.3f},-0.07) node[below,font=\\scriptsize] {{{v}}};")
+    o.append(f"\\draw ({x0:.2f},{H:.2f})--({x0:.2f},0)--({x0 + W:.2f},0);")
+    o.append(f"\\node[font=\\footnotesize] at ({x0 + W / 2:.2f},-0.72) {{{xlabel}}};")
+    o.append(f"\\node[font=\\footnotesize,rotate=90] at ({x0 - 1.12:.2f},{H / 2:.2f}) {{{ylabel}}};")
+    o.append(f"\\node[font=\\footnotesize,anchor=south west] at ({x0 - 0.1:.2f},{H + 0.02:.2f}) {{{tag}}};")
+    return o, X, Y
+
+
+MARKS = {"c": "circle,inner sep=1.25pt", "s": "rectangle,inner sep=1.7pt", "d": "diamond,inner sep=1.15pt",
+         "t": "regular polygon,regular polygon sides=3,inner sep=0.85pt"}
+
+
+def curve(points, color, mark, X, Y, style="", bars=()):
+    """Line with markers; bars holds optional (x, low, high) intervals."""
+    o = [f"\\draw[{color},thick{',' + style if style else ''}] " + "--".join(f"({X(x):.3f},{Y(y):.3f})" for x, y in points) + ";"]
+    o += [f"\\draw[{color}] ({X(x):.3f},{Y(lo):.3f})--({X(x):.3f},{Y(hi):.3f});" for x, lo, hi in bars]
+    if mark:
+        o += [f"\\node[{MARKS[mark]},draw={color},fill={color}] at ({X(x):.3f},{Y(y):.3f}) {{}};" for x, y in points]
+    return o
+
+
+def legend(entries, x, y):
+    o = []
+    for (label, color, mark, style, width) in entries:
+        o.append(f"\\draw[{color},thick{',' + style if style else ''}] ({x:.2f},{y:.2f})--({x + 0.6:.2f},{y:.2f});")
+        if mark:
+            o.append(f"\\node[{MARKS[mark]},draw={color},fill={color}] at ({x + 0.3:.2f},{y:.2f}) {{}};")
+        o.append(f"\\node[font=\\footnotesize,anchor=west] at ({x + 0.62:.2f},{y:.2f}) {{{label}}};")
+        x += width
+    return o
+
+
+PERCENT = [(v / 100, f"{v}\\%") for v in (0, 25, 50, 75, 100)]
+
+
+def runtime():
+    """Times on the saved R8 problems: scripts 95 (integer program) and 99 (the two searches)."""
+    dfs = [r for r in rows("depth_first.csv", R9.with_name("isa_eval_r9_obstruction"))
+           if (r["p"], r["q"], r["age"], r["width"]) == ("2", "4", "6", "8")]
+    milp = {(r["family"], int(r["N"])): float(r["milp_s_median"]) for r in rows("controller/restricted_solver_summary.csv", R8)
+            if (r["p"], r["q"], r["age"], r["width"], r["permanent"]) == ("2", "4", "6", "8", "True")}
+    assert len(dfs) == 8 and len(milp) == 8
+    yt = (0.01, 1e5, [(10.0 ** e, f"$10^{{{e}}}$") for e in range(-2, 6)])
+    s = ["% results/isa_eval_r9_obstruction/depth_first.csv and isa_review_r8/controller/restricted_solver_summary.csv"]
+    for x0, family, tag in ((0, "multiblock_feasible", "(a) Feasible problems"),
+                            (7.9, "pinned_obstruction", "(b) Obstruction in the middle")):
+        o, X, Y = panel(x0, 5.6, 3.5, (0, 50, (6, 12, 24, 48)), yt, "Number of targets $N$", "Running time (ms)", tag, log=True)
+        s += o
+        data = sorted((int(r["N"]), float(r["windowgate_s"]) * 1e3, float(r["depth_first_s"]) * 1e3, r["depth_first_status"])
+                      for r in dfs if r["family"] == family)
+        s += curve([(n, milp[family, n] * 1e3) for n, *_ in data], "figorange", "s", X, Y, "densely dashed")
+        s += curve([(n, d) for n, _, d, _ in data], "figblue", "t", X, Y, "densely dotted")
+        s += curve([(n, g) for n, g, *_ in data], "figpurple", "c", X, Y)
+        hit = [n for n, *_, status in data if status == "limit"]
+        if hit:
+            s.append(f"\\node[font=\\scriptsize,anchor=east] at ({X(sum(hit) / len(hit)) - 0.12:.2f},{Y(3e4):.2f}) {{stopped at 30~s}};")
+    s += legend([("\\textsc{WindowGate}", "figpurple", "c", "", 3.6), ("Without the backward pass", "figblue", "t", "densely dotted", 4.9),
+                 ("Integer program", "figorange", "s", "densely dashed", 3)], 0.6, 4.4)
+    return wrap("runtime", "\n".join(s),
+                "Running time of \\textsc{WindowGate}, of the search without the backward pass and of the integer program for $(p,q,a)=(2,4,6)$ and windows of eight ticks. (a) Without an obstruction, the search without the backward pass is the fastest method. (b) With an obstruction in a middle block, it tries every combination of the earlier targets, and only the other two methods remain fast.")
+
+
+def share():
+    data = {(int(r["age"]), int(r["width"])): r for r in rows("feasible_share.csv", R9) if r["family"] == "base"}
+    s = ["% base family of results/isa_eval_r9/feasible_share.csv"]
+    o, X, Y = panel(0, 5.6, 3.5, (0, 12, range(0, 13, 2)), (0, 1, PERCENT), "Source age $a$ (ticks)", "Feasible plans", "(a)")
+    s += o
+    looks = [(1, "black", "d", "densely dotted"), (2, "figorange", "s", "densely dashed"), (4, "figblue", "t", ""), (8, "figpurple", "c", "")]
+    for w, color, mark, style in looks:
+        pts = [(a, data[a, w]) for a in range(13)]
+        s += curve([(a, float(r["share"])) for a, r in pts], color, mark, X, Y, style, [(a, float(r["low"]), float(r["high"])) for a, r in pts])
+    s += legend([(f"$w={w}$", c, m, st, 1.85) for w, c, m, st in looks], -0.95, 4.35)
+    o, X, Y = panel(7.9, 5.6, 3.5, (1, 8, range(1, 9)), (0, 1, PERCENT), "Window width $w$ (ticks)", "Feasible plans", "(b)")
+    s += o
+    looks = [(5, "figorange", "s", "densely dashed"), (6, "figblue", "t", ""), (10, "figpurple", "c", "")]
+    for a, color, mark, style in looks:
+        pts = [(w, data[a, w]) for w in range(1, 9)]
+        s += curve([(w, float(r["share"])) for w, r in pts], color, mark, X, Y, style, [(w, float(r["low"]), float(r["high"])) for w, r in pts])
+    s += curve([(w, float(data[0, w]["selector_share"])) for w in range(1, 9)], "black", "d", X, Y, "densely dotted")
+    s += legend([("$a=5$", "figorange", "s", "densely dashed", 1.75), ("$a=6$", "figblue", "t", "", 1.75), ("$a=10$", "figpurple", "c", "", 1.95),
+                 ("Selector", "black", "d", "densely dotted", 2)], 6.75, 4.35)
+    return wrap("share", "\n".join(s),
+                "Share of 1,000 random plans with $p=2$, $q=4$ and $N=12$ targets that can be realized. (a) The acceptance gate, against the source age, for four window widths $w$. (b) The acceptance gate at three source ages and the output selector, against the window width. The bars are 95\\% Wilson intervals. The plans are synthetic.")
+
+
 def clock():
-    """Paired 600/608-s clock sensitivity of the age-specific compiled gate (script 95)."""
-    data = [r for r in rows("controller/cooldown_arms.csv", R8) if r["interface"] == "age_specific_compiled_gate"]
-    nominal = [r for r in data if r["clock"] == "nominal_16s"]
-    assert len(nominal) == 2 and all(r["exact_row_matches"] == r["requested_targets"] and r["extra_requests"] == "0" for r in nominal)
-    order = [("nominal_16s", "600", "nominal clock, $L=600$ or 608~s"),
-             ("recorded", "600", "recorded timestamps, $L=600$~s"),
-             ("recorded", "608", "recorded timestamps, $L=608$~s")]
-    W, hgt = 5.2, 0.3
-    s = ["% age-specific compiled gate, p=2, q=38, a=4: results/isa_review_r8/controller/cooldown_arms.csv"]
-    for k, (clk, cool, label) in enumerate(order):
-        r = [x for x in data if x["clock"] == clk and x["cooldown_s"] == cool]
-        assert len(r) == 1, (clk, cool)
-        r = r[0]
-        tgt, hit, miss, extra = (int(r[c]) for c in ("requested_targets", "exact_row_matches", "missing_targets", "extra_requests"))
-        assert hit + miss == tgt and hit + extra == int(r["total_requests"])
-        y = -k * 0.55
-        xm = W * hit / tgt
-        s.append(f"\\node[font=\\scriptsize,anchor=east] at (-0.15,{y:.2f}) {{{label}}};")
-        s.append(f"\\fill[black!75] (0,{y - hgt / 2:.2f}) rectangle ({xm:.2f},{y + hgt / 2:.2f});")
-        s.append(f"\\draw (0,{y - hgt / 2:.2f}) rectangle ({W:.2f},{y + hgt / 2:.2f});")
-        xe = W + 0.35
-        s.append(f"\\fill[gray!45] ({xe:.2f},{y - hgt / 2:.2f}) rectangle ({xe + W * extra / tgt:.2f},{y + hgt / 2:.2f});")
-        s.append(f"\\node[font=\\tiny,anchor=west] at ({xe + W * extra / tgt + 0.05:.2f},{y:.2f}) {{{num(extra)} extra}};")
-        s.append(f"\\node[font=\\tiny,text=white] at ({xm / 2:.2f},{y:.2f}) {{{num(hit)}}};")
-        if miss:
-            s.append(f"\\node[font=\\tiny] at ({(xm + W) / 2:.2f},{y:.2f}) {{{num(miss)} missed}};")
-    yb = -len(order) * 0.55 + 0.1
-    for frac in (0, 0.5, 1):
-        s.append(f"\\node[font=\\tiny] at ({W * frac:.2f},{yb:.2f}) {{{int(frac * 100)}\\%}};")
-    s.append(f"\\node[font=\\scriptsize] at ({W / 2:.2f},{yb - 0.32:.2f}) {{share of the 2{{,}}128 targets matched at the same sample (dark)}};")
+    """Wall-time scoring on the recorded timestamps (script 98, experiment C)."""
+    data = [r for r in rows("recorded_clock.csv", R9) if r["clock"] == "recorded"]
+    looks = [("elapsed_time_gate", "Elapsed-time gate", "figpurple", "c", "", 3.75), ("time_compiled", "Time-compiled", "figblue", "t", "", 3.2),
+             ("index_compiled", "Index-compiled", "figorange", "s", "densely dashed", 3.3), ("output_selector", "Output selector", "black", "d", "densely dotted", 3)]
+    xt = (0, 136, (16, 32, 48, 64, 96, 128))
+    s = ["% recorded clock of results/isa_eval_r9/recorded_clock.csv"]
+    left, X1, Y1 = panel(0, 5.6, 3.5, xt, (0, 1, PERCENT), "Allowed lateness (s)", "Targets served", "(a)")
+    right, X2, Y2 = panel(7.9, 5.6, 3.5, xt, (0, 2000, [(v, num(v)) for v in (0, 500, 1000, 1500, 2000)]), "Allowed lateness (s)", "Extra requests", "(b)")
+    s += left + right
+    for arm, _, color, mark, style, _ in looks:
+        pts = [r for r in data if r["arm"] == arm]
+        assert len(pts) == 6
+        s += curve([(int(r["allowance_s"]), float(r["share"])) for r in pts], color, mark, X1, Y1, style)
+        s += curve([(int(r["allowance_s"]), int(r["extra"])) for r in pts], color, mark, X2, Y2, style)
+    bound = [(int(r["allowance_s"]), float(r["reachable_share"])) for r in data if r["arm"] == "elapsed_time_gate"]
+    s += curve(bound, "gray", "", X1, Y1)
+    s.append(f"\\node[font=\\scriptsize,anchor=south east] at ({X1(136):.2f},{Y1(0.78):.2f}) {{targets with a sample in time}};")
+    s += legend([(label, color, mark, style, width) for _, label, color, mark, style, width in looks], -0.4, 4.35)
     return wrap("clock", "\n".join(s),
-                "Sensitivity of a compiled gate to the sampling clock, for $P=32$~s, $A=64$~s and two cooldowns that both give $(p,q,a)=(2,38,4)$ at 16~s, on the 121,244 timestamps of our NFT log with a declared sustained demand and unchanged acceptance decisions. The dark part of a bar is the share of the targets that the gate requests at the same sample, the white part is the share that it misses, and the gray bar gives the extra requests on the same scale. The gate meets every target on the nominal clock and less than half on the recorded timestamps. The counts are software outputs. They are neither measured requests nor delivered doses, and the timers were not installed in a controller.")
+                "Four interfaces on the 121,244 recorded timestamps of our NFT log with a declared sustained demand and 2,790 targets in elapsed time. (a) Share of the targets with a request within the allowed lateness. The gray line is the share that any method can reach, since the log has gaps. (b) Requests that match no target. The counts are software outputs and not delivered doses.")
 
 
 def solver():
     """Solver times on the restricted-region problems (script 95); supplement only."""
-    import math
     data = [r for r in rows("controller/restricted_solver_repeats.csv", R8)
             if r["family"] == "multiblock_feasible" and r["width"] == "8" and r["permanent"] == "False"]
     assert len(data) == 48 and all(r["status"] == "optimal" and r["agreement"] == "True" for r in data)
@@ -333,11 +421,11 @@ def solver():
     for i, cfg in enumerate(cfgs):
         x0 = i * (PW + 0.55)
         s.append(f"\\draw ({x0:.2f},0) rectangle ({x0 + PW:.2f},{PH});")
-        s.append(f"\\node[font=\\scriptsize] at ({x0 + PW / 2:.2f},{PH + 0.22:.2f}) {{$(p,q,a)=({cfg[0]},{cfg[1]},{cfg[2]})$}};")
+        s.append(f"\\node[font=\\footnotesize] at ({x0 + PW / 2:.2f},{PH + 0.22:.2f}) {{$(p,q,a)=({cfg[0]},{cfg[1]},{cfg[2]})$}};")
         for e in range(-4, 2):
             s.append(f"\\draw[gray!40] ({x0:.2f},{y(10 ** e):.2f}) -- ({x0 + PW:.2f},{y(10 ** e):.2f});")
             if i == 0:
-                s.append(f"\\node[font=\\tiny,anchor=east] at ({x0 - 0.03:.2f},{y(10 ** e):.2f}) {{$10^{{{e}}}$}};")
+                s.append(f"\\node[font=\\scriptsize,anchor=east] at ({x0 - 0.03:.2f},{y(10 ** e):.2f}) {{$10^{{{e}}}$}};")
         for col, style in (("windowgate_s", "fill=black"), ("milp_s", "fill=white")):
             med = []
             for k, n in enumerate(ns):
@@ -348,20 +436,24 @@ def solver():
                     s.append(f"\\draw[{style}] ({xs:.2f},{y(v):.3f}) circle (1.4pt);")
                 med.append((xs, y(vals[1])))
                 if col == "windowgate_s":
-                    s.append(f"\\node[font=\\tiny] at ({xs:.2f},-0.2) {{{n}}};")
+                    s.append(f"\\node[font=\\scriptsize] at ({xs:.2f},-0.2) {{{n}}};")
             s.append("\\draw[" + ("dashed" if col == "milp_s" else "") + "] " + " -- ".join(f"({a:.2f},{b:.3f})" for a, b in med) + ";")
-        s.append(f"\\node[font=\\scriptsize] at ({x0 + PW / 2:.2f},-0.55) {{targets $N$}};")
-    s.append(f"\\node[font=\\scriptsize,rotate=90] at (-0.85,{PH / 2}) {{time (s)}};")
-    s.append(f"\\draw[fill=black] (0.3,{PH + 0.75:.2f}) circle (1.4pt) node[font=\\scriptsize,anchor=west] {{\\ \\textsc{{WindowGate}}}};")
-    s.append(f"\\draw[fill=white] (3.3,{PH + 0.75:.2f}) circle (1.4pt) node[font=\\scriptsize,anchor=west] {{\\ integer program (model construction and all solves)}};")
+        s.append(f"\\node[font=\\footnotesize] at ({x0 + PW / 2:.2f},-0.55) {{targets $N$}};")
+    s.append(f"\\node[font=\\footnotesize,rotate=90] at (-1.05,{PH / 2}) {{Time (s)}};")
+    s.append(f"\\draw[fill=black] (0.3,{PH + 0.75:.2f}) circle (1.4pt) node[font=\\footnotesize,anchor=west] {{\\ \\textsc{{WindowGate}}}};")
+    s.append(f"\\draw[fill=white] (3.3,{PH + 0.75:.2f}) circle (1.4pt) node[font=\\footnotesize,anchor=west] {{\\ integer program (model construction and all solves)}};")
     return wrap("solver", "\n".join(s),
                 "Times of \\textsc{WindowGate} and of the integer program on the feasible problems with several request blocks, for windows of eight ticks under the finite-horizon contract. Each mark is one of three repetitions and the lines join the medians. The horizon grows with $N$ and differs between the settings, so the panels are not comparisons at equal size. The problems are designed instances and the integer program is one encoding in one solver.").replace("[!tbp]", "[!htbp]")
+
+
+COLORS = ("\\definecolor{figpurple}{HTML}{483E8C}\\definecolor{figblue}{HTML}{1B76D2}"
+          "\\definecolor{figorange}{HTML}{DC8969}%\n")
 
 
 def wrap(slug, body, caption):
     # shrink only if wider than the text block
     return ("\\begin{figure}[!tbp]\n\\centering\n\\resizebox{\\ifdim\\width>\\linewidth\\linewidth\\else\\width\\fi}{!}{%\n"
-            "\\begin{tikzpicture}[>=Stealth]\n" + body +
+            "\\sffamily" + COLORS + "\\begin{tikzpicture}[>=Stealth]\n" + body +
             "\n\\end{tikzpicture}}\n\\caption{" + caption + "}\n\\label{fig:" + slug + "}\n\\end{figure}\n")
 
 
@@ -369,7 +461,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     made = {"fig-timing": timing(), "fig-region": region(), "fig-windows": windows(),
             "fig-staircase": staircase(), "fig-interface": interface(), "fig-clock": clock(),
-            "fig-solver": solver()}
+            "fig-solver": solver(), "fig-runtime": runtime(), "fig-share": share()}
     for name, text in made.items():
         (OUT / f"{name}.tex").write_text(text)
         print(name, len(text))

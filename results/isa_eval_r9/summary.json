@@ -1,0 +1,60 @@
+{
+  "seed": 20261223,
+  "smoke": false,
+  "python": "3.11.17",
+  "command": [
+    "scripts/98_isa_r9_evaluation.py"
+  ],
+  "commit": "2b011e7d5c146c86a39983ff9def37fbaa45d040",
+  "sha256": {
+    "scripts/98_isa_r9_evaluation.py": "87846d9fb2b60eb5d6478b3bd7f52c095be015097f1fd12af3bc89afdc5cd3de",
+    "src/aasvr/elapsed_gate.py": "a6f435f610ae2e69daa1dab5d893a3fb7fc15a4e207149bbaa4553a13a659869",
+    "src/aasvr/finite_age_windows.py": "3483ee367e2b30501f2a979baa9df2b13e84a45798b9067bd90ed604bb8a43ae",
+    "scripts/92_isa_r7_controller_demo.py": "626671696aef745998852a7d5f84452ad670152425513bf3d0bca09170aaa5de",
+    "docs/theory/R9_EVALUATION_PROTOCOL.md": "2e54409cf14f9c9ed39895c4293c03394dcff84790c57305135f39eafd0fcbf9",
+    "data/raw/hydroponic/Hydroponics Data First Trial.csv": "b294c8349f8688608187db3a8d8832c762aaa309162712e141292b52d5dfc8db"
+  },
+  "running_time": {
+    "rows": 243,
+    "mismatches": 0,
+    "draws": {
+      "4": {
+        "draws": 59,
+        "feasible": 10,
+        "infeasible": 10
+      },
+      "8": {
+        "draws": 229,
+        "feasible": 10,
+        "infeasible": 10
+      },
+      "16": {
+        "draws": 1870,
+        "feasible": 10,
+        "infeasible": 10
+      },
+      "32": {
+        "draws": 20000,
+        "feasible": 1,
+        "infeasible": 10
+      },
+      "64": {
+        "draws": 20000,
+        "feasible": 0,
+        "infeasible": 10
+      }
+    },
+    "not_run_at_larger_N": []
+  },
+  "feasible_share": {
+    "families": 7,
+    "problems_per_family": 1000,
+    "failed_checks": 0
+  },
+  "recorded_clock": {
+    "rows": 48,
+    "samples": 121244,
+    "failed_checks": 0
+  },
+  "elapsed_s": 24.986714025959373
+}

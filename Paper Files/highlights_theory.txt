@@ -1,5 +1,5 @@
 - A held sensor reading limits what refusing later readings can stop
 - An exact block criterion decides which request schedules are realizable
 - Cooldown above persistence and source age removes every restriction
-- Closed forms give the largest source age and the guaranteed request count
 - WindowGate returns the earliest feasible schedule within request windows
+- An elapsed-time gate serves 99% of reachable targets on recorded timestamps

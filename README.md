@@ -24,7 +24,10 @@ third-round review. The paired cooldown test changes recorded-clock agreement
 from 783/2,128 at 608 seconds to 903/2,128 at 600 seconds, while extras rise
 from 637 to 749. All 1,767,840 jitter-conformance checks and 576 restricted-region
 solver comparisons agree with their models; 234 regression tests pass.
-Revision `isa-finite-age-r8` integrates these results into the manuscript, its
+Revision `isa-finite-age-r9` is current. It rebuilds the evaluation around three
+new software experiments ([protocol](docs/theory/R9_EVALUATION_PROTOCOL.md),
+[results](docs/theory/R9_RESULTS.md), `scripts/98`--`99`, `results/isa_eval_r9*/`) and adds an
+elapsed-time gate (`src/aasvr/elapsed_gate.py`). Revision `isa-finite-age-r8` integrated these results into the manuscript, its
 clock figure and supplement Sec. S10 (jitter lemma, interface table, paired
 cooldowns, restricted-region solver comparison). The edits follow the
 [correction ledger](docs/theory/R8_CORRECTION_LEDGER.md) and

@@ -1,0 +1,98 @@
+\begin{figure}[!tbp]
+\centering
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\sffamily\definecolor{figpurple}{HTML}{483E8C}\definecolor{figblue}{HTML}{1B76D2}\definecolor{figorange}{HTML}{DC8969}%
+\begin{tikzpicture}[>=Stealth]
+% results/isa_eval_r9_obstruction/depth_first.csv and isa_review_r8/controller/restricted_solver_summary.csv
+\draw[gray!45,densely dashed,very thin] (0.00,0.000)--(5.60,0.000);
+\node[font=\scriptsize,anchor=east] at (-0.04,0.000) {$10^{-2}$};
+\draw[gray!45,densely dashed,very thin] (0.00,0.500)--(5.60,0.500);
+\node[font=\scriptsize,anchor=east] at (-0.04,0.500) {$10^{-1}$};
+\draw[gray!45,densely dashed,very thin] (0.00,1.000)--(5.60,1.000);
+\node[font=\scriptsize,anchor=east] at (-0.04,1.000) {$10^{0}$};
+\draw[gray!45,densely dashed,very thin] (0.00,1.500)--(5.60,1.500);
+\node[font=\scriptsize,anchor=east] at (-0.04,1.500) {$10^{1}$};
+\draw[gray!45,densely dashed,very thin] (0.00,2.000)--(5.60,2.000);
+\node[font=\scriptsize,anchor=east] at (-0.04,2.000) {$10^{2}$};
+\draw[gray!45,densely dashed,very thin] (0.00,2.500)--(5.60,2.500);
+\node[font=\scriptsize,anchor=east] at (-0.04,2.500) {$10^{3}$};
+\draw[gray!45,densely dashed,very thin] (0.00,3.000)--(5.60,3.000);
+\node[font=\scriptsize,anchor=east] at (-0.04,3.000) {$10^{4}$};
+\draw[gray!45,densely dashed,very thin] (0.00,3.500)--(5.60,3.500);
+\node[font=\scriptsize,anchor=east] at (-0.04,3.500) {$10^{5}$};
+\draw (0.672,0)--(0.672,-0.07) node[below,font=\scriptsize] {6};
+\draw (1.344,0)--(1.344,-0.07) node[below,font=\scriptsize] {12};
+\draw (2.688,0)--(2.688,-0.07) node[below,font=\scriptsize] {24};
+\draw (5.376,0)--(5.376,-0.07) node[below,font=\scriptsize] {48};
+\draw (0.00,3.50)--(0.00,0)--(5.60,0);
+\node[font=\footnotesize] at (2.80,-0.72) {Number of targets $N$};
+\node[font=\footnotesize,rotate=90] at (-1.12,1.75) {Running time (ms)};
+\node[font=\footnotesize,anchor=south west] at (-0.10,3.52) {(a) Feasible problems};
+\draw[figorange,thick,densely dashed] (0.672,1.811)--(1.344,2.110)--(2.688,2.666)--(5.376,3.146);
+\node[rectangle,inner sep=1.7pt,draw=figorange,fill=figorange] at (0.672,1.811) {};
+\node[rectangle,inner sep=1.7pt,draw=figorange,fill=figorange] at (1.344,2.110) {};
+\node[rectangle,inner sep=1.7pt,draw=figorange,fill=figorange] at (2.688,2.666) {};
+\node[rectangle,inner sep=1.7pt,draw=figorange,fill=figorange] at (5.376,3.146) {};
+\draw[figblue,thick,densely dotted] (0.672,0.012)--(1.344,0.165)--(2.688,0.323)--(5.376,0.484);
+\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (0.672,0.012) {};
+\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (1.344,0.165) {};
+\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (2.688,0.323) {};
+\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (5.376,0.484) {};
+\draw[figpurple,thick] (0.672,0.483)--(1.344,0.643)--(2.688,0.805)--(5.376,0.977);
+\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (0.672,0.483) {};
+\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (1.344,0.643) {};
+\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (2.688,0.805) {};
+\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (5.376,0.977) {};
+\draw[gray!45,densely dashed,very thin] (7.90,0.000)--(13.50,0.000);
+\node[font=\scriptsize,anchor=east] at (7.86,0.000) {$10^{-2}$};
+\draw[gray!45,densely dashed,very thin] (7.90,0.500)--(13.50,0.500);
+\node[font=\scriptsize,anchor=east] at (7.86,0.500) {$10^{-1}$};
+\draw[gray!45,densely dashed,very thin] (7.90,1.000)--(13.50,1.000);
+\node[font=\scriptsize,anchor=east] at (7.86,1.000) {$10^{0}$};
+\draw[gray!45,densely dashed,very thin] (7.90,1.500)--(13.50,1.500);
+\node[font=\scriptsize,anchor=east] at (7.86,1.500) {$10^{1}$};
+\draw[gray!45,densely dashed,very thin] (7.90,2.000)--(13.50,2.000);
+\node[font=\scriptsize,anchor=east] at (7.86,2.000) {$10^{2}$};
+\draw[gray!45,densely dashed,very thin] (7.90,2.500)--(13.50,2.500);
+\node[font=\scriptsize,anchor=east] at (7.86,2.500) {$10^{3}$};
+\draw[gray!45,densely dashed,very thin] (7.90,3.000)--(13.50,3.000);
+\node[font=\scriptsize,anchor=east] at (7.86,3.000) {$10^{4}$};
+\draw[gray!45,densely dashed,very thin] (7.90,3.500)--(13.50,3.500);
+\node[font=\scriptsize,anchor=east] at (7.86,3.500) {$10^{5}$};
+\draw (8.572,0)--(8.572,-0.07) node[below,font=\scriptsize] {6};
+\draw (9.244,0)--(9.244,-0.07) node[below,font=\scriptsize] {12};
+\draw (10.588,0)--(10.588,-0.07) node[below,font=\scriptsize] {24};
+\draw (13.276,0)--(13.276,-0.07) node[below,font=\scriptsize] {48};
+\draw (7.90,3.50)--(7.90,0)--(13.50,0);
+\node[font=\footnotesize] at (10.70,-0.72) {Number of targets $N$};
+\node[font=\footnotesize,rotate=90] at (6.78,1.75) {Running time (ms)};
+\node[font=\footnotesize,anchor=south west] at (7.80,3.52) {(b) Obstruction in the middle};
+\draw[figorange,thick,densely dashed] (8.572,1.074)--(9.244,1.179)--(10.588,1.305)--(13.276,1.442);
+\node[rectangle,inner sep=1.7pt,draw=figorange,fill=figorange] at (8.572,1.074) {};
+\node[rectangle,inner sep=1.7pt,draw=figorange,fill=figorange] at (9.244,1.179) {};
+\node[rectangle,inner sep=1.7pt,draw=figorange,fill=figorange] at (10.588,1.305) {};
+\node[rectangle,inner sep=1.7pt,draw=figorange,fill=figorange] at (13.276,1.442) {};
+\draw[figblue,thick,densely dotted] (8.572,0.262)--(9.244,0.760)--(10.588,1.669)--(13.276,3.239);
+\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (8.572,0.262) {};
+\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (9.244,0.760) {};
+\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (10.588,1.669) {};
+\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (13.276,3.239) {};
+\draw[figpurple,thick] (8.572,0.237)--(9.244,0.427)--(10.588,0.600)--(13.276,0.762);
+\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (8.572,0.237) {};
+\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (9.244,0.427) {};
+\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (10.588,0.600) {};
+\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (13.276,0.762) {};
+\node[font=\scriptsize,anchor=east] at (13.16,3.24) {stopped at 30~s};
+\draw[figpurple,thick] (0.60,4.40)--(1.20,4.40);
+\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (0.90,4.40) {};
+\node[font=\footnotesize,anchor=west] at (1.22,4.40) {\textsc{WindowGate}};
+\draw[figblue,thick,densely dotted] (4.20,4.40)--(4.80,4.40);
+\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (4.50,4.40) {};
+\node[font=\footnotesize,anchor=west] at (4.82,4.40) {Without the backward pass};
+\draw[figorange,thick,densely dashed] (9.10,4.40)--(9.70,4.40);
+\node[rectangle,inner sep=1.7pt,draw=figorange,fill=figorange] at (9.40,4.40) {};
+\node[font=\footnotesize,anchor=west] at (9.72,4.40) {Integer program};
+\end{tikzpicture}}
+\caption{Running time of \textsc{WindowGate}, of the search without the backward pass and of the integer program for $(p,q,a)=(2,4,6)$ and windows of eight ticks. (a) Without an obstruction, the search without the backward pass is the fastest method. (b) With an obstruction in a middle block, it tries every combination of the earlier targets, and only the other two methods remain fast.}
+\label{fig:runtime}
+\end{figure}

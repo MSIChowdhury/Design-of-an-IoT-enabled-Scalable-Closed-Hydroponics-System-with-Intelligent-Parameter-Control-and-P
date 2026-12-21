@@ -1,6 +1,6 @@
 # ISA Transactions cover letter — author-review draft
 
-This draft matches the R8 revision (`isa-finite-age-r8`) of `main_theory.tex`. It has not been sent.
+This draft matches the R9 revision (`isa-finite-age-r9`) of `main_theory.tex`. It has not been sent.
 Author-only contributions, funding, acknowledgement and submission declarations
 are intentionally left blank for later author completion. All-author approval,
 originality/exclusive-submission declarations and complete contact details must
@@ -30,33 +30,34 @@ window can be met without extra requests, and returns the lexicographically
 earliest feasible schedule in expected O(N+K^2) time. A closed form gives the
 largest request count that a gate can guarantee under bounded-duration freezes
 at any finite source age, over a finite horizon. The reference implementation
-was compared with an independent tick-by-tick simulator on bounded domains
-(1,638,000 prescribed schedules under each terminal contract, 682,500 count
-settings) and with an independent Boolean integer program on 312 window
-problems and 192 further problems in the restricted region, with no
-disagreement. A sufficient condition states when bounded sampling jitter
-preserves the request samples. These checks verify software behavior and are
-not empirical plant validation. Six figures show the timing examples, the timer
-boundary, the window selection, the guaranteed counts and a clock-sensitivity
-exercise.
+was compared with a separately written tick-by-tick simulator on bounded domains
+(1,638,000 schedules under each terminal contract, 682,500 count settings) and
+with a Boolean integer program on 585 window problems, with no disagreement.
+These checks verify software behavior and are not empirical plant validation.
+
+The evaluation asks when the restriction matters. On 1,000 synthetic plans with
+windows of four ticks, every plan is realizable up to a source age of five
+ticks and 1.6% at six ticks. A search without the backward pass of WindowGate is
+faster on easy plans, but it did not finish within 30 s on six of 48 plans with
+an obstruction in the middle. For irregular sampling, the article adds an
+elapsed-time gate with a lateness bound.
 
 The contribution is a restricted interface characterization. Timed enforcement,
 temporal constraint networks, measurement-interface enforcement, sliding-window
 budgets and minimum off-time constraints are established precedents and are
-explicitly acknowledged. The result assumes regular sampling, a declared
+explicitly acknowledged. The exact characterization assumes regular sampling, a declared
 finite source age, empty initialization and sustained executable demand. The request
 targets and their windows are prescribed before execution. The construction
 tests compatibility with that contract; it is not a general scheduling
 optimizer or a physical dosing-safety guarantee. The project archives establish
 neither a need for exact dose timing nor an immutable acceptance-only interface.
 
-Worked examples show both a finite-age obstruction and the effect of
-permitted lateness. The article also reports that the measured logs meet the
-regular-clock assumption only approximately (63.1% of the NFT intervals are
-exactly 16 s), that a gate compiled on a nominal clock matched only 903 (600 s cooldown) or
-783 (608 s) of 2,128 targets on the recorded timestamps, that the jitter
-condition leaves no margin for the replay timers, and that a bounded search of vendor documentation found no
-deployed controller on which the restriction binds. Under the NFT replay settings, cooldown is long
+The article reports that the regular-clock assumption fails on our log, on which
+gates compiled in advance lose most targets. On the same recorded timestamps, the
+elapsed-time gate serves 2,136 of the 2,155 targets that have a sample within 64 s,
+with 13 extra requests. The demand in this test was declared and not measured. A
+bounded search of vendor documentation found no deployed controller on which the
+restriction binds. Under the NFT replay settings, cooldown is long
 enough to remove any additional upstream restriction at the tested source ages;
 the chamber settings illustrate a forced burst after one accepted source.
 These are conditional design calculations, not demonstrated deployment
