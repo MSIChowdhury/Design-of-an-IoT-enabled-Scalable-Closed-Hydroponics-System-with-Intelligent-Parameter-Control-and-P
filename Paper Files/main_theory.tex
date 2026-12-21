@@ -449,8 +449,6 @@ We separate proofs, analytical results on worked examples, software verification
 
 \input{figures/fig-windows}
 
-
-
 \medskip\noindent\textbf{Results on guaranteed request counts:} Fig.~\ref{fig:staircase} evaluates Proposition~\ref{prop:service} for $p=q=2$, $D=6$ and $B=2$, for which $d=3$ and $\rho=1$. For $a\leq4$, $m=3$, and the acceptance gate guarantees the same count as output selection. At $a=5$, the separation $h=4$ of the run starts binds and $m=4$. At $n=8$, the guaranteed count then falls from six to four. At $a=6$, $r_{\min}=3$ exceeds the budget. Only two requests at the end of the horizon are then guaranteed, and requests remain pending after $T$. Fig.~\ref{fig:staircase}(b) shows the placement cost, which oscillates for $a=5$ and grows for $a=6$. With immediate expiry, a cost requires $p+2>q(d-B+1)$. For example, with $p=2$, $q=1$, $D=5$ and $B=3$, the gate retains six of twelve reference requests and output selection eight. The settings of the NFT replay give $\rho=h=r_{\min}=1$ and no cost for every $0<B<d$.
 
 \input{figures/fig-staircase}
