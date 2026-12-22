@@ -1,5 +1,10 @@
 # Candidate real-controller case: Mycodo pH/EC dosing
 
+2026-12-22 follow-up: [source assessment and proposed software study](MYCODO_ASSESSMENT_AND_PLAN.md).
+It qualifies the timing and 720-second arguments below, distinguishes raw
+acquisition from republished-row age, and records the query helper's zero-age
+behavior. The original source-reading record is retained here.
+
 2026-12-21. Follow-up to [R6_BINDING_CASE_SEARCH.md](R6_BINDING_CASE_SEARCH.md), which covered commercial
 manuals only. Source reading only: **nothing was run**, and no manuscript, figure or result changed.
 
