@@ -1,0 +1,11 @@
+{
+  "cells": 5,
+  "exact": 5,
+  "unresolved": 0,
+  "validation": {
+    "scalar_cases": 1215,
+    "compiler_cases": 1701,
+    "mismatches": 0
+  },
+  "elapsed_s": 0.3701758533716202
+}

@@ -1,0 +1,56 @@
+{
+  "started_utc": "2026-12-22T00:48:46.061718+00:00",
+  "command": [
+    "scripts/102_isa_r10_exact_share.py",
+    "--smoke",
+    "--out",
+    "results/isa_review_r10/development/exact_share_smoke"
+  ],
+  "python": "3.11.17",
+  "profile": "smoke",
+  "commit": "3a9e016924c45fc823b1ff86b46d4a163b0a61ce",
+  "source_sha256": {
+    "scripts/102_isa_r10_exact_share.py": "d578b9ed0a767f27b34ed5d8fc40437244140a903b67d48a836ac573b3fadd7a",
+    "scripts/85_isa_panel_verification.py": "3145b8b8111cb00e33b4a6f5376e084e335de58d2c8045beabd6d29cffa1e73c",
+    "scripts/98_isa_r9_evaluation.py": "87846d9fb2b60eb5d6478b3bd7f52c095be015097f1fd12af3bc89afdc5cd3de",
+    "src/aasvr/finite_age_windows.py": "3483ee367e2b30501f2a979baa9df2b13e84a45798b9067bd90ed604bb8a43ae",
+    "docs/theory/R10_EXACT_FEASIBILITY.md": "dd90b446c7de65622b8a070564c83bdb3d1d90693d2a5ea42ec2edf541bf507a",
+    "docs/theory/R10_RUN_PROTOCOL.md": "7237862afb132a61e01121cce46f4957740dffbfaf760795e012fe38ac8b0faa"
+  },
+  "model": {
+    "p": 2,
+    "q": 4,
+    "N": 6,
+    "G": 8,
+    "ages": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "widths": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "limits": {
+    "seconds_per_cell": 120,
+    "total_seconds": 900,
+    "live_states": 200000
+  }
+}
