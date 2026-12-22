@@ -1,0 +1,19 @@
+{
+  "grid": {
+    "cases": 1050
+  },
+  "precision": {
+    "cases": 7
+  },
+  "recorded": {
+    "arms": 7,
+    "samples": 121244,
+    "horizon": 2544419.0
+  },
+  "schedule": {
+    "cases": 144,
+    "compiler_feasible": 48,
+    "mismatches": 0
+  },
+  "elapsed_s": 9.813533919863403
+}

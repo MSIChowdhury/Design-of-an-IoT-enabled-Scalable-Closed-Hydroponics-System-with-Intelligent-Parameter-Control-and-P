@@ -1,0 +1,321 @@
+[
+  {
+    "case": "lower_before",
+    "age": 360,
+    "rows": [
+      {
+        "timestamp": 1704110039.999999,
+        "available_at": 1704110039.999999,
+        "value": 7.0,
+        "row_id": "row_360.000001",
+        "raw_id": "raw_360.000001",
+        "raw_time": 1704110039.999999
+      }
+    ]
+  },
+  {
+    "case": "lower_exact",
+    "age": 360,
+    "rows": [
+      {
+        "timestamp": 1704110040.0,
+        "available_at": 1704110040.0,
+        "value": 7.0,
+        "row_id": "row_360",
+        "raw_id": "raw_360",
+        "raw_time": 1704110040.0
+      }
+    ]
+  },
+  {
+    "case": "lower_after",
+    "age": 360,
+    "rows": [
+      {
+        "timestamp": 1704110040.000001,
+        "available_at": 1704110040.000001,
+        "value": 7.0,
+        "row_id": "row_359.999999",
+        "raw_id": "raw_359.999999",
+        "raw_time": 1704110040.000001
+      }
+    ]
+  },
+  {
+    "case": "stop_before",
+    "age": 360,
+    "rows": [
+      {
+        "timestamp": 1704110399.999999,
+        "available_at": 1704110399.999999,
+        "value": 7.0,
+        "row_id": "row_1e-06",
+        "raw_id": "raw_1e-06",
+        "raw_time": 1704110399.999999
+      }
+    ]
+  },
+  {
+    "case": "stop_exact",
+    "age": 360,
+    "rows": [
+      {
+        "timestamp": 1704110400.0,
+        "available_at": 1704110400.0,
+        "value": 7.0,
+        "row_id": "row_0",
+        "raw_id": "raw_0",
+        "raw_time": 1704110400.0
+      }
+    ]
+  },
+  {
+    "case": "stop_future",
+    "age": 360,
+    "rows": [
+      {
+        "timestamp": 1704110400.000001,
+        "available_at": 1704110400.000001,
+        "value": 7.0,
+        "row_id": "row_-1e-06",
+        "raw_id": "raw_-1e-06",
+        "raw_time": 1704110400.000001
+      }
+    ]
+  },
+  {
+    "case": "out_of_order",
+    "age": 360,
+    "rows": [
+      {
+        "timestamp": 1704110370.0,
+        "available_at": 1704110370.0,
+        "value": 5,
+        "row_id": "row_30",
+        "raw_id": "raw_30",
+        "raw_time": 1704110370.0
+      },
+      {
+        "timestamp": 1704110390.0,
+        "available_at": 1704110390.0,
+        "value": 7,
+        "row_id": "row_10",
+        "raw_id": "raw_10",
+        "raw_time": 1704110390.0
+      },
+      {
+        "timestamp": 1704110380.0,
+        "available_at": 1704110380.0,
+        "value": 6,
+        "row_id": "row_20",
+        "raw_id": "raw_20",
+        "raw_time": 1704110380.0
+      }
+    ]
+  },
+  {
+    "case": "expired_and_boundary",
+    "age": 360,
+    "rows": [
+      {
+        "timestamp": 1704110000.0,
+        "available_at": 1704110000.0,
+        "value": 5,
+        "row_id": "row_400",
+        "raw_id": "raw_400",
+        "raw_time": 1704110000.0
+      },
+      {
+        "timestamp": 1704110040.0,
+        "available_at": 1704110040.0,
+        "value": 6,
+        "row_id": "row_360",
+        "raw_id": "raw_360",
+        "raw_time": 1704110040.0
+      }
+    ]
+  },
+  {
+    "case": "new_equal_value",
+    "age": 360,
+    "rows": [
+      {
+        "timestamp": 1704110300.0,
+        "available_at": 1704110300.0,
+        "value": 7,
+        "row_id": "old",
+        "raw_id": "old",
+        "raw_time": 1704110300.0
+      },
+      {
+        "timestamp": 1704110399.0,
+        "available_at": 1704110399.0,
+        "value": 7,
+        "row_id": "new",
+        "raw_id": "new",
+        "raw_time": 1704110399.0
+      }
+    ]
+  },
+  {
+    "case": "all_expired",
+    "age": 360,
+    "rows": [
+      {
+        "timestamp": 1704109900.0,
+        "available_at": 1704109900.0,
+        "value": 7.0,
+        "row_id": "row_500",
+        "raw_id": "raw_500",
+        "raw_time": 1704109900.0
+      },
+      {
+        "timestamp": 1704110000.0,
+        "available_at": 1704110000.0,
+        "value": 7.0,
+        "row_id": "row_400",
+        "raw_id": "raw_400",
+        "raw_time": 1704110000.0
+      }
+    ]
+  },
+  {
+    "case": "empty",
+    "age": 360,
+    "rows": []
+  },
+  {
+    "case": "short_lower_exact",
+    "age": 299,
+    "rows": [
+      {
+        "timestamp": 1704110101.0,
+        "available_at": 1704110101.0,
+        "value": 7.0,
+        "row_id": "row_299",
+        "raw_id": "raw_299",
+        "raw_time": 1704110101.0
+      }
+    ]
+  },
+  {
+    "case": "short_lower_before",
+    "age": 299,
+    "rows": [
+      {
+        "timestamp": 1704110100.999999,
+        "available_at": 1704110100.999999,
+        "value": 7.0,
+        "row_id": "row_299.000001",
+        "raw_id": "raw_299.000001",
+        "raw_time": 1704110100.999999
+      }
+    ]
+  },
+  {
+    "case": "zero_fallback",
+    "age": 0,
+    "rows": [
+      {
+        "timestamp": 1704109680.0,
+        "available_at": 1704109680.0,
+        "value": 7.0,
+        "row_id": "row_720",
+        "raw_id": "raw_720",
+        "raw_time": 1704109680.0
+      }
+    ]
+  },
+  {
+    "case": "none_fallback",
+    "age": null,
+    "rows": [
+      {
+        "timestamp": 1704109680.0,
+        "available_at": 1704109680.0,
+        "value": 7.0,
+        "row_id": "row_720",
+        "raw_id": "raw_720",
+        "raw_time": 1704109680.0
+      }
+    ]
+  },
+  {
+    "case": "integer_duration_cast",
+    "age": 299.9,
+    "rows": [
+      {
+        "timestamp": 1704110100.5,
+        "available_at": 1704110100.5,
+        "value": 7.0,
+        "row_id": "row_299.5",
+        "raw_id": "raw_299.5",
+        "raw_time": 1704110100.5
+      }
+    ]
+  },
+  {
+    "case": "duplicate_point_upsert",
+    "age": 360,
+    "rows": [
+      {
+        "timestamp": 1704110380.0,
+        "available_at": 1704110380.0,
+        "value": 7,
+        "row_id": "first_write",
+        "raw_id": "first_write",
+        "raw_time": 1704110380.0
+      },
+      {
+        "timestamp": 1704110380.0,
+        "available_at": 1704110380.0,
+        "value": 8,
+        "row_id": "last_write",
+        "raw_id": "last_write",
+        "raw_time": 1704110380.0
+      }
+    ]
+  },
+  {
+    "case": "delayed_not_visible",
+    "age": 360,
+    "rows": [
+      {
+        "timestamp": 1704110370.0,
+        "available_at": 1704110470.0,
+        "value": 7.0,
+        "row_id": "row_30",
+        "raw_id": "raw_30",
+        "raw_time": 1704110370.0
+      }
+    ]
+  },
+  {
+    "case": "origin_preserved_expired",
+    "age": 360,
+    "rows": [
+      {
+        "timestamp": 1704109600.0,
+        "available_at": 1704109600.0,
+        "value": 7.0,
+        "row_id": "row_800",
+        "raw_id": "raw_800",
+        "raw_time": 1704109600.0
+      }
+    ]
+  },
+  {
+    "case": "republished_old_origin",
+    "age": 360,
+    "rows": [
+      {
+        "timestamp": 1704110370.0,
+        "available_at": 1704110370.0,
+        "value": 7.0,
+        "row_id": "row_30",
+        "raw_id": "old_origin",
+        "raw_time": 1704109600.0
+      }
+    ]
+  }
+]

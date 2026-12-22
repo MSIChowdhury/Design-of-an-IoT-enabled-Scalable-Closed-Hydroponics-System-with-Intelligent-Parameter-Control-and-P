@@ -25,8 +25,19 @@ removed, a fixed window gate is added, the shares of realizable plans are exact,
 Proposition 5 is repaired and the jitter lemma moved to Sec. S10. The figures are
 written by `scripts/89_isa_panel_figures.py`.
 
-The latest computations are the [R10 results-only response](docs/theory/R10_RESULTS.md).
-They changed no paper or image; revision r11 did that.
+The latest computations are the [Mycodo software study](docs/theory/MYCODO_RESULTS.md):
+1,050 controller cases, seven arms using the existing 121,244 timestamps,
+72 required-schedule instances and 20 real InfluxDB fixtures. The actual pinned
+functions show that a freshly published row can still carry an old acquisition:
+Verification produces 121 requests at original age above 360 s on the recorded
+clock; reducing row age leaves 99, while origin preservation leaves zero in
+this test. All 48 compiler-feasible schedules execute exactly, all 20 database
+checks pass, and 541 repository tests pass. This is simulated-hardware software
+evidence, not a deployed dosing trial. [Values and future figure ideas](docs/theory/MYCODO_FIGURE_INSTRUCTIONS.md)
+are saved; no paper or image was changed. Release: `isa-mycodo-software-study`.
+
+The [R10 results-only response](docs/theory/R10_RESULTS.md) underlies revision r11.
+Those computations changed no paper or image; revision r11 did that.
 The fair comparison changes the interpretation: a predetermined gate with the
 same lateness allowance serves the same 2,136 of 2,790 targets as the elapsed
 gate at 64 seconds, with 13 extras each. This is 76.56% overall and 99.12%
@@ -72,6 +83,7 @@ The ISA-targeted manuscript is *Which Dosing Schedules Can a Measurement Gate Re
 | Manuscript, blinded copy, supplement, title page | `Paper Files/main_theory.pdf`, `main_theory_blinded.pdf`, `supplement_theory.pdf`, `title_page_theory.pdf` |
 | Finite-age proofs and scope | `docs/theory/HELD_SOURCE_CANDIDATE.md`, `R7_RETENTION_THEORY.md`, `R7_ALGORITHM_AND_AGE.md`; R8 precision/jitter notes |
 | Historical immediate-expiry proofs | `docs/theory/REQUEST_WINDOWS.md`, `docs/theory/COMMAND_FRONTIER.md` |
+| Mycodo software study, values and future figures | `docs/theory/MYCODO_RESULTS.md`, `MYCODO_RUN_LOG.md`, `MYCODO_FIGURE_INSTRUCTIONS.md`; `results/mycodo_study/` |
 | Latest results-only review response and future edits | `docs/theory/R10_RESULTS.md`, `R10_CORRECTION_LEDGER.md`, `R10_FIGURE_INSTRUCTIONS.md`, `R10_AUTHOR_REVIEW.md` |
 | Earlier review response and claim audit | `docs/theory/R7_RESULTS.md`, `R7_LITERATURE_AND_CLAIMS.md`, `R8_CORRECTION_LEDGER.md` |
 | Reference software and functional tests | `src/aasvr/finite_age_windows.py`, `finite_age_retention.py`; corresponding tests under `tests/` |
@@ -87,9 +99,9 @@ The ISA-targeted manuscript is *Which Dosing Schedules Can a Measurement Gate Re
 chamber and greenhouse data are third-party and are not redistributed;
 `docs/multisite/` documents their sources. `make gate-theory` reruns historical
 research analyses. Report script 84 also bootstraps, and script 81 regenerates
-tables that received later corrections. The current R10 authorization covers
-only its separate results protocol; it does not authorize overwriting these
-frozen artifacts or rebuilding the paper and graphics.
+tables that received later corrections. The current Mycodo study authorization
+covers its separate software results and documentation; it does not authorize
+overwriting these frozen artifacts or rebuilding the paper and graphics.
 
 The [finite-age proof](docs/theory/HELD_SOURCE_CANDIDATE.md) gives an exact
 request-block condition, an acceptance-interval construction and the boundary

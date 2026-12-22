@@ -262,6 +262,7 @@ Answering these in the text, even with "not computed", closes several rows. Full
 | 2026-12-21 | Codex R10 computation team | R10-01–R10-13 below | Completed fair fixed-gate comparison, assigned-target proof/coverage checks and exact synthetic probabilities; saved corrections and figure ideas without editing the paper or images. The fixed gate matches primary elapsed-gate performance, so feedback superiority is unsupported. | 48 original rows reproduce; 62,344 synthetic cases, zero mismatches; 104 exact cells; 283 tests and lint pass; preservation record in R10 run log. Human verification remains pending. | 3a9e016 protocol; 6696945 comparison/exact; 7c3e6d4 elapsed; isa-review-r10-results |
 | 2026-12-21 | Codex documentation follow-up | R10-01, R10-10, R10-11 | Saved the author's requested plain-language explanation in R10_INTERPRETATION.md: empirical feedback superiority is unsupported; core mathematics remains supported; engineering significance is the remaining publication risk. | Checked against existing R10 results; documentation only, no reruns or paper/image changes. | Follow-up commit after isa-review-r10-results |
 | 2026-12-22 | Codex source investigation | R10-10; Mycodo candidate | Checked the saved Mycodo finding and similar systems; saved a source-faithful software plan and qualified timing/provenance claims in MYCODO_ASSESSMENT_AND_PLAN.md. | Pinned source/docs and hashes inspected; no third-party execution, new experiment, paper or image change. | Follow-up after 7fe041f |
+| 2026-12-22 | Codex Mycodo software study | R10-10; Sections 22–24 | Executed pinned unmodified pH/Verification functions with explicit adapters, real InfluxDB query fixtures and fixed-opportunity checks. Saved all values, negative cases and figure instructions; no paper or image edits. | 1,050 grid cases; seven recorded-clock arms; 48/48 feasible schedules executed exactly; 20/20 DB checks; 541 tests. Human proof review and physical benefit remain open. | d981bd5 protocol; 30356c7 support; 664d78f controller/database; isa-mycodo-software-study |
 
 ---
 
@@ -1805,3 +1806,28 @@ software demonstration with fair simple-policy controls and a small fixed-slot
 validity argument, using existing/synthetic timing only. R10-10 remains partly
 done; no actual controller experiment, manuscript/figure edit or physical
 validation has occurred in this source investigation.
+
+## 24. Completed Mycodo software study (2026-12-22)
+
+The author authorized the software plan following Section 23. The complete
+[results](MYCODO_RESULTS.md), [run log](MYCODO_RUN_LOG.md) and
+[future figure/table instructions](MYCODO_FIGURE_INSTRUCTIONS.md) are saved.
+This section supersedes the earlier “nothing run” status for this candidate.
+No physical trial, manuscript, graphic, old result or Literati edit occurred.
+
+| Question | Completed evidence | Interpretation / remaining limit |
+|---|---|---|
+| Real software retaining measurements | Pinned Mycodo v8.20.3 function constructors/loops executed; 1,050 synthetic cases | Actual function behavior, with framework/output adapters; not installed-stack validation |
+| Derived-row versus original-source freshness | Recorded clock: Verification 121 original-age >360 s requests; shorter row age 99; origin preservation 0 | Timestamp composition matters; simple origin preservation suffices for this tested age contract |
+| Negative controls and timing caveats | Healthy new equal-valued acquisitions, sparse/stopped inputs, late calls, exact timer equality and zero-range behavior saved | No blanket default restriction, no automatic inference that repeated values or requests are bad |
+| Database mock conformance | 20/20 cases against real isolated InfluxDB 2.7.12 using actual query/read helper | Supports tested boundaries and point identity; concurrency/async writes untested |
+| Fixed-opportunity synthesis | 48/72 instances feasible; all 48 execute exactly; latest-source comparator exact in 36/72 | Distinct from the paper's persistence/cooldown model; both policies know the plan in advance |
+| Proof and bounded checks | 326,592 desired schedules per contract, 200 irregular cases per contract, 288 phase/freshness cells; zero mismatches | Elementary interval bridge; human proof verification remains required |
+| Missing-reading behavior | Actual `[None,None]` sentinel preserved, dosing TypeErrors recorded; initial incorrect development mock corrected before full freeze/run | Expiry may suppress requests via exceptions; do not claim graceful or error-free execution |
+| Submission significance | Concrete source-grounded engineering mechanism and software evidence now available | Mandatory acceptance-only deployment, physical benefit, human review and author declarations remain open |
+
+R10-10 is strengthened but remains **partly done**. The work does not restore
+the unsupported feedback-superiority claim or replace the central paper with a
+new Mycodo theorem. The next editorial step, when authorized, is a compact case
+and supplementary values, not another wholesale restructuring. Declarations
+remain blank under the author's standing instruction.

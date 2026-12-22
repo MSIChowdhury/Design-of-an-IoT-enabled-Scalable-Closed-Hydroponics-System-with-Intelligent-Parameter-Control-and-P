@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "pinned_upstream_files": 10,
+  "full_run_manifest_hashes": {
+    "support": 3,
+    "database": 4,
+    "controller": 11
+  },
+  "full_run_failure_records": 0,
+  "model_or_database_mismatches": 0,
+  "expected_source_exceptions": 25456,
+  "scope": "artifact and source integrity; no experiment rerun"
+}

@@ -1,0 +1,38 @@
+{
+  "exhaustive": {
+    "finite": {
+      "settings": 28672,
+      "acceptance_words": 326592,
+      "desired_schedules": 326592,
+      "feasible_schedules": 75240,
+      "universal_settings": 2696
+    },
+    "quiescent": {
+      "settings": 28672,
+      "acceptance_words": 326592,
+      "desired_schedules": 326592,
+      "feasible_schedules": 56812,
+      "universal_settings": 1966
+    }
+  },
+  "irregular": {
+    "finite": {
+      "settings": 200,
+      "acceptance_words": 11273,
+      "desired_schedules": 9404,
+      "feasible_schedules": 414,
+      "universal_settings": 29
+    },
+    "quiescent": {
+      "settings": 200,
+      "acceptance_words": 11273,
+      "desired_schedules": 9404,
+      "feasible_schedules": 365,
+      "universal_settings": 25
+    }
+  },
+  "phase_cells": 288,
+  "mismatches": 0,
+  "elapsed_s": 5.577236988116056,
+  "scope": "ideal source-preserving fixed opportunities; not Mycodo execution"
+}

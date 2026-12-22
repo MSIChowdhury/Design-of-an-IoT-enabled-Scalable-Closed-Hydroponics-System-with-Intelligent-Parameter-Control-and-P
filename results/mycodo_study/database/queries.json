@@ -1,0 +1,82 @@
+[
+  {
+    "generated": "from(bucket: \"mycodo_fixture\") |> range(start: -360s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"lower_before\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()",
+    "executed": "option now = () => 2024-01-01T12:00:00Z\nfrom(bucket: \"mycodo_fixture\") |> range(start: -360s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"lower_before\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()"
+  },
+  {
+    "generated": "from(bucket: \"mycodo_fixture\") |> range(start: -360s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"lower_exact\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()",
+    "executed": "option now = () => 2024-01-01T12:00:00Z\nfrom(bucket: \"mycodo_fixture\") |> range(start: -360s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"lower_exact\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()"
+  },
+  {
+    "generated": "from(bucket: \"mycodo_fixture\") |> range(start: -360s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"lower_after\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()",
+    "executed": "option now = () => 2024-01-01T12:00:00Z\nfrom(bucket: \"mycodo_fixture\") |> range(start: -360s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"lower_after\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()"
+  },
+  {
+    "generated": "from(bucket: \"mycodo_fixture\") |> range(start: -360s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"stop_before\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()",
+    "executed": "option now = () => 2024-01-01T12:00:00Z\nfrom(bucket: \"mycodo_fixture\") |> range(start: -360s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"stop_before\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()"
+  },
+  {
+    "generated": "from(bucket: \"mycodo_fixture\") |> range(start: -360s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"stop_exact\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()",
+    "executed": "option now = () => 2024-01-01T12:00:00Z\nfrom(bucket: \"mycodo_fixture\") |> range(start: -360s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"stop_exact\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()"
+  },
+  {
+    "generated": "from(bucket: \"mycodo_fixture\") |> range(start: -360s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"stop_future\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()",
+    "executed": "option now = () => 2024-01-01T12:00:00Z\nfrom(bucket: \"mycodo_fixture\") |> range(start: -360s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"stop_future\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()"
+  },
+  {
+    "generated": "from(bucket: \"mycodo_fixture\") |> range(start: -360s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"out_of_order\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()",
+    "executed": "option now = () => 2024-01-01T12:00:00Z\nfrom(bucket: \"mycodo_fixture\") |> range(start: -360s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"out_of_order\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()"
+  },
+  {
+    "generated": "from(bucket: \"mycodo_fixture\") |> range(start: -360s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"expired_and_boundary\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()",
+    "executed": "option now = () => 2024-01-01T12:00:00Z\nfrom(bucket: \"mycodo_fixture\") |> range(start: -360s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"expired_and_boundary\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()"
+  },
+  {
+    "generated": "from(bucket: \"mycodo_fixture\") |> range(start: -360s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"new_equal_value\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()",
+    "executed": "option now = () => 2024-01-01T12:00:00Z\nfrom(bucket: \"mycodo_fixture\") |> range(start: -360s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"new_equal_value\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()"
+  },
+  {
+    "generated": "from(bucket: \"mycodo_fixture\") |> range(start: -360s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"all_expired\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()",
+    "executed": "option now = () => 2024-01-01T12:00:00Z\nfrom(bucket: \"mycodo_fixture\") |> range(start: -360s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"all_expired\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()"
+  },
+  {
+    "generated": "from(bucket: \"mycodo_fixture\") |> range(start: -360s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"empty\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()",
+    "executed": "option now = () => 2024-01-01T12:00:00Z\nfrom(bucket: \"mycodo_fixture\") |> range(start: -360s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"empty\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()"
+  },
+  {
+    "generated": "from(bucket: \"mycodo_fixture\") |> range(start: -299s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"short_lower_exact\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()",
+    "executed": "option now = () => 2024-01-01T12:00:00Z\nfrom(bucket: \"mycodo_fixture\") |> range(start: -299s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"short_lower_exact\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()"
+  },
+  {
+    "generated": "from(bucket: \"mycodo_fixture\") |> range(start: -299s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"short_lower_before\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()",
+    "executed": "option now = () => 2024-01-01T12:00:00Z\nfrom(bucket: \"mycodo_fixture\") |> range(start: -299s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"short_lower_before\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()"
+  },
+  {
+    "generated": "from(bucket: \"mycodo_fixture\") |> range(start: -99999d) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"zero_fallback\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()",
+    "executed": "option now = () => 2024-01-01T12:00:00Z\nfrom(bucket: \"mycodo_fixture\") |> range(start: -99999d) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"zero_fallback\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()"
+  },
+  {
+    "generated": "from(bucket: \"mycodo_fixture\") |> range(start: -99999d) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"none_fallback\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()",
+    "executed": "option now = () => 2024-01-01T12:00:00Z\nfrom(bucket: \"mycodo_fixture\") |> range(start: -99999d) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"none_fallback\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()"
+  },
+  {
+    "generated": "from(bucket: \"mycodo_fixture\") |> range(start: -299s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"integer_duration_cast\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()",
+    "executed": "option now = () => 2024-01-01T12:00:00Z\nfrom(bucket: \"mycodo_fixture\") |> range(start: -299s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"integer_duration_cast\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()"
+  },
+  {
+    "generated": "from(bucket: \"mycodo_fixture\") |> range(start: -360s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"duplicate_point_upsert\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()",
+    "executed": "option now = () => 2024-01-01T12:00:00Z\nfrom(bucket: \"mycodo_fixture\") |> range(start: -360s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"duplicate_point_upsert\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()"
+  },
+  {
+    "generated": "from(bucket: \"mycodo_fixture\") |> range(start: -360s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"delayed_not_visible\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()",
+    "executed": "option now = () => 2024-01-01T12:00:00Z\nfrom(bucket: \"mycodo_fixture\") |> range(start: -360s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"delayed_not_visible\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()"
+  },
+  {
+    "generated": "from(bucket: \"mycodo_fixture\") |> range(start: -360s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"origin_preserved_expired\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()",
+    "executed": "option now = () => 2024-01-01T12:00:00Z\nfrom(bucket: \"mycodo_fixture\") |> range(start: -360s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"origin_preserved_expired\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()"
+  },
+  {
+    "generated": "from(bucket: \"mycodo_fixture\") |> range(start: -360s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"republished_old_origin\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()",
+    "executed": "option now = () => 2024-01-01T12:00:00Z\nfrom(bucket: \"mycodo_fixture\") |> range(start: -360s) |> filter(fn: (r) => r[\"_measurement\"] == \"pH\") |> filter(fn: (r) => r[\"device_id\"] == \"republished_old_origin\") |> filter(fn: (r) => r[\"channel\"] == \"0\") |> filter(fn: (r) => r[\"measure\"] == \"ion_concentration\") |> last()"
+  }
+]

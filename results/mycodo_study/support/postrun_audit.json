@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "scope": "saved support artifacts; not an experiment rerun",
+  "source_hashes_checked": 3,
+  "phase_rows_checked": 288,
+  "phase_feasible": 159,
+  "exhaustive_desired_schedules_per_contract": 326592,
+  "irregular_desired_schedules_per_contract": 9404
+}

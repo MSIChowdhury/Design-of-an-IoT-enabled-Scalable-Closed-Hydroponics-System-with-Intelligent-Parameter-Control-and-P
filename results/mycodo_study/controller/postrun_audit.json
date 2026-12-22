@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "kind": "saved_artifact_reaggregation_not_experiment",
+  "cases_checked": 1050,
+  "recorded_arms_checked": 7,
+  "schedule_rows_checked": 144,
+  "precision_cases_checked": 7,
+  "scalar_summary_values_checked": 15855,
+  "request_events": 45655,
+  "publication_events": 183185,
+  "query_events": 570381,
+  "controller_error_events": 25456,
+  "expected_controller_errors_only": true,
+  "source_hashes_checked": 11,
+  "requests_match_available_dosing_query_rows": true,
+  "request_timestamps_and_original_ages_verified": true,
+  "recorded_original_acquisition_ids_verified": true,
+  "manifest_commit": "664d78f0da02c98da7dba2153e4e43bb207687c8"
+}

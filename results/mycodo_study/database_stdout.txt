@@ -1,0 +1,8 @@
+{
+  "cases": 20,
+  "passed": 20,
+  "mismatches": 0,
+  "actual_database": true,
+  "scope": "Pinned query/read helper with real InfluxDB 2; not full Mycodo stack",
+  "elapsed_s": 0.3171669449657202
+}

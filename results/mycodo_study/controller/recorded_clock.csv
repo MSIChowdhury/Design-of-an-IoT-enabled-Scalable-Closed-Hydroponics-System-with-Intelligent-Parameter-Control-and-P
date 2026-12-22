@@ -1,0 +1,8 @@
+case_id,arm,raw_samples,horizon,attempts,allowed,requests_in_horizon,controller_exceptions,pending_after_horizon,blocked,publications,stored_derived_rows,max_requests_per_raw,max_requests_per_stored_row,repeated_raw_requests,repeated_stored_requests,source_age_over_360,max_source_age,last_request
+recorded_direct,direct,121244,2544419.0,6722,6722,6721,1764,1,0,0,0,2,2,30,30,0,354.0009999999311,2544610.001
+recorded_withhold,withhold,121244,2544419.0,2,2,2,8484,0,0,0,0,2,2,1,1,0,310.001,310.001
+recorded_verification,verification,121244,2544419.0,6837,6837,6835,1649,2,0,33567,33567,3,2,141,22,121,665.0009999999311,2544910.001
+recorded_verification_short,verification_short,121244,2544419.0,6815,6815,6813,1671,2,0,33567,33567,2,1,119,0,99,609.0009999999966,2544910.001
+recorded_origin,origin,121244,2544419.0,6715,6715,6714,1771,1,0,33567,32795,2,2,20,20,0,354.0009999999311,2544610.001
+recorded_origin_short,origin_short,121244,2544419.0,6685,6685,6684,1801,1,0,33567,32795,1,1,0,0,0,296.0010000001639,2544610.001
+recorded_once_per_raw,once_per_raw,121244,2544419.0,6837,6695,6694,1649,1,142,33567,33567,1,1,0,0,0,309.00099999999657,2544610.001

@@ -1,0 +1,12 @@
+{
+  "started_utc": "2026-12-22T22:21:32.280229+00:00",
+  "commit": "664d78f0da02c98da7dba2153e4e43bb207687c8",
+  "image": "influxdb@sha256:b8d940ca9376f85118260f5b6bd236b8a00b1749c3350c5578d4cde8e27f31f2",
+  "image_id": "sha256:b8d940ca9376f85118260f5b6bd236b8a00b1749c3350c5578d4cde8e27f31f2",
+  "source_sha256": {
+    "scripts/106_mycodo_influx_check.py": "3b95d01e858c070a8883301fd0e9c5cf4f2c6703a490ad16c5f2bba5631d387e",
+    "data/third_party/mycodo_v8.20.3/mycodo/utils/influx.py": "284c45027306ba006b542ebfa623cfae74db267869e0ab7568bbb1e213ab7970",
+    "src/aasvr/mycodo_harness.py": "4275bd2fc8372d040c70e815ca04c7067ea3b53ebd9b0150ef4b5d40d734869c",
+    "docs/theory/MYCODO_DATABASE_METHODS.md": "2128b09ae1bf1f39668e3b244521936032408079adedfa97141167a767a8f6a2"
+  }
+}
