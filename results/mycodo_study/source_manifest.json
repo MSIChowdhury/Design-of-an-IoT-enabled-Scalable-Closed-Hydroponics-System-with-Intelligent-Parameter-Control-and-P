@@ -1,0 +1,19 @@
+{
+  "verified_utc": "2026-12-22T22:09:24.757763+00:00",
+  "repository": "https://github.com/kizniche/Mycodo",
+  "tag": "v8.20.3",
+  "revision": "f243e649c0a846fe83fe94907c7f2c23bdc2c473",
+  "source_base": "https://raw.githubusercontent.com/kizniche/Mycodo/f243e649c0a846fe83fe94907c7f2c23bdc2c473/",
+  "sha256": {
+    "LICENSE.txt": "d62f065830aa3739cc031156b9690805c7b2e811b4a178c8b4acd8725d561c94",
+    "mycodo/functions/regulate_ph_ec.py": "e639456aa6a94f990ca997dce7872d27d227ef73e65a7e869deab2b2e69edc19",
+    "mycodo/functions/verification.py": "d0334fc47d53da7e1d634681d3991aa962def52143daa7433d5e812537fe541c",
+    "mycodo/utils/influx.py": "284c45027306ba006b542ebfa623cfae74db267869e0ab7568bbb1e213ab7970",
+    "mycodo/databases/models/input.py": "6a47f4e023e11ce5068bedba3b0323eb6edb0c948b8c0828c6b5932bfdd43064",
+    "mycodo/mycodo_flask/utils/utils_input.py": "0374d42af11ce9d90818f946f03899a5ea2cdc0be0e8b88fe11dec244e991542",
+    "mycodo/inputs/atlas_ph.py": "e5fca76ff2713c8b2ff7492daf621b46dd5bead94b6992a105e7573822a5bd40"
+  },
+  "license": "GPL-3.0-or-later; original LICENSE.txt retained in cache",
+  "cache": "/workspace/data/third_party/mycodo_v8.20.3",
+  "execution": "source retrieval/check only"
+}

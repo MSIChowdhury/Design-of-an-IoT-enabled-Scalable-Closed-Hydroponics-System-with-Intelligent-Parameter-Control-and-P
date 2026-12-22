@@ -91,3 +91,6 @@ data/raw/multisite/pompeo/repo/
 /Raw Files/
 # Full R7 verification grid is reproducible; compact summaries remain tracked.
 results/isa_review_r7/**/count_grid.csv.gz
+
+# Pinned third-party source is fetched and hash-checked by script 107.
+/data/third_party/mycodo_v8.20.3/
