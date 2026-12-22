@@ -1,0 +1,16 @@
+{
+  "started_utc": "2026-12-22T22:12:16.843598+00:00",
+  "commit": "d981bd586ad18f9b23a53ac1408506fbb676a2d0",
+  "python": "3.11.17",
+  "profile": "smoke",
+  "domain": {
+    "integer_positions": 3,
+    "irregular_cases": 10,
+    "seed": 20261222
+  },
+  "source_sha256": {
+    "scripts/105_mycodo_support.py": "c339c4acfbf6a931da03a8ec38ee2933211660d95cee39d996c89754645bd0c2",
+    "src/aasvr/fixed_opportunity.py": "eb71d72037463e929977bfae1c7408fd69ecb35aff502932ac5c5b75a06e964a",
+    "docs/theory/MYCODO_FIXED_OPPORTUNITY.md": "823229e72a9300df08fcec4a51050eab3aeba64b0a3b46192c2cc773b180ac43"
+  }
+}
