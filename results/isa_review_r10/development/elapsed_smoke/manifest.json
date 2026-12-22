@@ -1,0 +1,23 @@
+{
+  "started_utc": "2026-12-22T00:49:58.499167+00:00",
+  "command": [
+    "scripts/100_isa_r10_elapsed_checks.py",
+    "--smoke",
+    "--out",
+    "results/isa_review_r10/development/elapsed_smoke"
+  ],
+  "python": "3.11.17",
+  "seed": 20261224,
+  "smoke": true,
+  "commit": "3a9e016924c45fc823b1ff86b46d4a163b0a61ce",
+  "sha256": {
+    "scripts/100_isa_r10_elapsed_checks.py": "2beac12d406d88f03bd5a8936c0f994700b8bb928c93f91b806fd6ad5bd5951c",
+    "src/aasvr/elapsed_gate.py": "a6f435f610ae2e69daa1dab5d893a3fb7fc15a4e207149bbaa4553a13a659869",
+    "scripts/98_isa_r9_evaluation.py": "87846d9fb2b60eb5d6478b3bd7f52c095be015097f1fd12af3bc89afdc5cd3de",
+    "scripts/92_isa_r7_controller_demo.py": "626671696aef745998852a7d5f84452ad670152425513bf3d0bca09170aaa5de",
+    "docs/theory/R10_ELAPSED_THEORY.md": "e2b0a9fc94b3b32c1f76f085246f1b5a146638294474c80f723b1abf75e9568b",
+    "data/raw/hydroponic/Hydroponics Data First Trial.csv": "b294c8349f8688608187db3a8d8832c762aaa309162712e141292b52d5dfc8db",
+    "results/isa_eval_r9/recorded_clock.csv": "a2dd6532670aa4acbb179aad824d97639fe076d7be6217a8b92d0ef9f7e39590",
+    "docs/theory/R10_RUN_PROTOCOL.md": "7237862afb132a61e01121cce46f4957740dffbfaf760795e012fe38ac8b0faa"
+  }
+}

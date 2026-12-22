@@ -1,0 +1,29 @@
+{
+  "synthetic": {
+    "exhaustive": {
+      "cases": 576,
+      "certified_transitions": 16,
+      "assigned_requests": 622,
+      "frozen_gate_equal_checks": 576,
+      "independent_supervisor_equal_checks": 576,
+      "assignment_unique_checks": 576,
+      "episode_unique_checks": 576,
+      "assigned_request_envelope_checks": 576,
+      "certified_service_checks": 576
+    },
+    "total": {
+      "cases": 626,
+      "certified_transitions": 21,
+      "assigned_requests": 754,
+      "frozen_gate_equal_checks": 626,
+      "independent_supervisor_equal_checks": 626,
+      "assignment_unique_checks": 626,
+      "episode_unique_checks": 626,
+      "assigned_request_envelope_checks": 626,
+      "certified_service_checks": 626
+    },
+    "seeded_cases": 50
+  },
+  "elapsed_s": 0.034839716739952564,
+  "mismatches": 0
+}
