@@ -1,0 +1,14 @@
+{
+  "started_utc": "2026-12-22T22:13:41.898002+00:00",
+  "commit": "30356c7011da23e29a34bdc951d51bc56bcf71be",
+  "smoke": true,
+  "source_sha256": {
+    "scripts/104_mycodo_study.py": "2911109c4d3d432d55cdcd29be05fe7980bb1565997097d229aec3ec884b4b80",
+    "src/aasvr/mycodo_harness.py": "b9b6c037c78c364aa7713fd7594ad4a45fcc5ba703baff6e82694f6eafe33102",
+    "src/aasvr/fixed_opportunity.py": "eb71d72037463e929977bfae1c7408fd69ecb35aff502932ac5c5b75a06e964a",
+    "docs/theory/MYCODO_STUDY_METHODS.md": "2a506f09c518e4b73761b1cc19644f5611cd17f5845e00a389ba22d37626e4b7",
+    "data/raw/hydroponic/Hydroponics Data First Trial.csv": "b294c8349f8688608187db3a8d8832c762aaa309162712e141292b52d5dfc8db",
+    "data/third_party/mycodo_v8.20.3/mycodo/functions/regulate_ph_ec.py": "e639456aa6a94f990ca997dce7872d27d227ef73e65a7e869deab2b2e69edc19",
+    "data/third_party/mycodo_v8.20.3/mycodo/functions/verification.py": "d0334fc47d53da7e1d634681d3991aa962def52143daa7433d5e812537fe541c"
+  }
+}

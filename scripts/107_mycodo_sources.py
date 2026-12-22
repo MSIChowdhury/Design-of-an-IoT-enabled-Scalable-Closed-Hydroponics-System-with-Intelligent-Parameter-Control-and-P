@@ -19,6 +19,9 @@ SOURCES = {
     "mycodo/databases/models/input.py": "6a47f4e023e11ce5068bedba3b0323eb6edb0c948b8c0828c6b5932bfdd43064",
     "mycodo/mycodo_flask/utils/utils_input.py": "0374d42af11ce9d90818f946f03899a5ea2cdc0be0e8b88fe11dec244e991542",
     "mycodo/inputs/atlas_ph.py": "e5fca76ff2713c8b2ff7492daf621b46dd5bead94b6992a105e7573822a5bd40",
+    "mycodo/abstract_base_controller.py": "0898ea10a681de6d1c84d89b482a83349a983062574646c89b7170d144e1cfef",
+    "mycodo/functions/base_function.py": "194b905de412d81416ee1eff03c89f53b337553549c48dc1c195463d8fdfb1db",
+    "mycodo/controllers/controller_function.py": "36a452f6687aa8ffe7aacfeb8280d4bc724e54052b3288d8166a9b853a97cfb7",
 }
 
 

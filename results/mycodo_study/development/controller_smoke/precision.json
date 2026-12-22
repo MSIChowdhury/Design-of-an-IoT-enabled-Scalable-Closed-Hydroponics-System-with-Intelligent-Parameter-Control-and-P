@@ -1,0 +1,107 @@
+[
+  {
+    "case_id": "age359999",
+    "age": 360,
+    "phase": 0,
+    "sources": [
+      0
+    ],
+    "calls": [
+      359.999
+    ],
+    "requests": [
+      359.999
+    ],
+    "next_timer": 600.0
+  },
+  {
+    "case_id": "age360",
+    "age": 360,
+    "phase": 0,
+    "sources": [
+      0
+    ],
+    "calls": [
+      360
+    ],
+    "requests": [
+      360.0
+    ],
+    "next_timer": 600.0
+  },
+  {
+    "case_id": "age360001",
+    "age": 360,
+    "phase": 0,
+    "sources": [
+      0
+    ],
+    "calls": [
+      360.001
+    ],
+    "requests": [],
+    "next_timer": 600.0
+  },
+  {
+    "case_id": "same_timestamp",
+    "age": 360,
+    "phase": 300,
+    "sources": [
+      300
+    ],
+    "calls": [
+      300
+    ],
+    "requests": [],
+    "next_timer": 300.0
+  },
+  {
+    "case_id": "zero_age_fallback",
+    "age": 0,
+    "phase": 0,
+    "sources": [
+      0
+    ],
+    "calls": [
+      10000
+    ],
+    "requests": [
+      10000.0
+    ],
+    "next_timer": 10200.0
+  },
+  {
+    "case_id": "timer_equality",
+    "age": 360,
+    "phase": 300,
+    "sources": [
+      299
+    ],
+    "calls": [
+      300,
+      300.001
+    ],
+    "requests": [
+      300.0,
+      300.001
+    ],
+    "next_timer": 600.0
+  },
+  {
+    "case_id": "late_short_spacing",
+    "age": 299,
+    "phase": 300,
+    "sources": [
+      598
+    ],
+    "calls": [
+      599,
+      600
+    ],
+    "requests": [
+      599.0,
+      600.0
+    ],
+    "next_timer": 600.0
+  }
+]
