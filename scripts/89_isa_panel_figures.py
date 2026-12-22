@@ -3,7 +3,7 @@
 Reads only results/isa_panel_r6/analytical/*.csv|json (formula evaluations and
 worked examples saved by script 87) and, for the retention staircase and the
 solver figures, results/isa_review_r7/ and r8/ (scripts 90, 95). The runtime, share and
-clock figures read results/isa_eval_r9*/ (scripts 98, 99). Runs no
+clock figures read results/isa_eval_r9*/ and isa_review_r10/ (scripts 98-102). Runs no
 replay, fit or simulation and creates no measured-looking trace.
 Output: Paper Files/figures/fig-*.tex.
 """
@@ -17,6 +17,7 @@ SRC = ROOT / "results" / "isa_panel_r6" / "analytical"
 R7 = ROOT / "results" / "isa_review_r7"
 R8 = ROOT / "results" / "isa_review_r8"
 R9 = ROOT / "results" / "isa_eval_r9"
+R10 = ROOT / "results" / "isa_review_r10"
 OUT = ROOT / "Paper Files" / "figures"
 
 
@@ -104,7 +105,7 @@ INTERFACE_HEAD = r"""\begin{figure}[!tbp]
 \begin{tikzpicture}[font=\normalsize, >=Stealth,
 box/.style={draw,rounded corners=2pt,align=center,minimum height=12mm,text width=31mm},
 flow/.style={->,thick}]
-\node[box] (input) at (0,0) {Readings in one\\demand region};
+\node[box] (input) at (0,0) {Sensor\\readings};
 \node[box] (gate) at (4.1,0) {Acceptance gate\\accept or refuse};
 \node[box] (src) at (8.2,0) {Held source\\valid through age $a$};
 \node[box] (timers) at (12.3,0) {Persistence $p$\\cooldown $q$};
@@ -119,6 +120,8 @@ flow/.style={->,thick}]
 \draw[flow] (input.south) |- (ref.west);
 \draw[flow] (ref)--(select);
 \draw[flow] (select)--(out2);
+\draw[densely dashed,rounded corners=3pt] (6.35,-0.95) rectangle (14.15,1.6);
+\node[font=\normalsize] at (10.25,1.27) {controller with fixed timers};
 \node[anchor=west] at (-1.9,1.05) {(a)};
 \end{tikzpicture}}
 
@@ -128,10 +131,8 @@ flow/.style={->,thick}]
 INTERFACE_TAIL = r"""\node[anchor=west,font=\small] at (-2.9,0) {(b)};
 \node[font=\footnotesize] at (2,-2.0) {Tick};
 \node[font=\footnotesize,anchor=west,align=left] at (4.6,-0.6) {$p=2$, $q=1$, $a=4$:\\one accepted reading\\forces three requests};
-\draw[densely dashed] (1.25,-0.2)--(1.25,-1.5);
-\node[font=\scriptsize,anchor=south] at (1.25,-0.22) {$T=2$};
 \end{tikzpicture}\normalfont
-\caption{(a) The two interfaces that we compare. In the upper path, an acceptance gate acts before the persistence and the cooldown. In the lower path, a selector keeps or suppresses requests that the timers have already generated. (b) The effect of a held source. The reading at tick 0 is the only accepted reading, but its source stays valid through tick 4, and the controller requests at the ticks 2, 3 and 4. With a horizon of $T=2$ (dashed line), two of these requests are hidden.}
+\caption{(a) The two interfaces that we compare. In the upper path, an acceptance gate acts on the readings before a controller that holds the last accepted reading, the source, and applies two timers. In the lower path, a selector keeps or suppresses requests that the timers have already generated. (b) A refusal does not stop the requests. The reading at tick 0 is the only accepted reading, but it stays valid through tick 4, and the controller requests at the ticks 2, 3 and 4.}
 \label{fig:interface}
 \end{figure}
 """
@@ -306,7 +307,7 @@ def panel(x0, W, H, xs, ys, xlabel, ylabel, tag, log=False):
 
 
 MARKS = {"c": "circle,inner sep=1.25pt", "s": "rectangle,inner sep=1.7pt", "d": "diamond,inner sep=1.15pt",
-         "t": "regular polygon,regular polygon sides=3,inner sep=0.85pt"}
+         "o": "circle,thick,inner sep=2.2pt", "t": "regular polygon,regular polygon sides=3,inner sep=0.85pt"}
 
 
 def curve(points, color, mark, X, Y, style="", bars=()):
@@ -314,7 +315,8 @@ def curve(points, color, mark, X, Y, style="", bars=()):
     o = [f"\\draw[{color},thick{',' + style if style else ''}] " + "--".join(f"({X(x):.3f},{Y(y):.3f})" for x, y in points) + ";"]
     o += [f"\\draw[{color}] ({X(x):.3f},{Y(lo):.3f})--({X(x):.3f},{Y(hi):.3f});" for x, lo, hi in bars]
     if mark:
-        o += [f"\\node[{MARKS[mark]},draw={color},fill={color}] at ({X(x):.3f},{Y(y):.3f}) {{}};" for x, y in points]
+        fill = "none" if mark == "o" else color
+        o += [f"\\node[{MARKS[mark]},draw={color},fill={fill}] at ({X(x):.3f},{Y(y):.3f}) {{}};" for x, y in points]
     return o
 
 
@@ -323,7 +325,7 @@ def legend(entries, x, y):
     for (label, color, mark, style, width) in entries:
         o.append(f"\\draw[{color},thick{',' + style if style else ''}] ({x:.2f},{y:.2f})--({x + 0.6:.2f},{y:.2f});")
         if mark:
-            o.append(f"\\node[{MARKS[mark]},draw={color},fill={color}] at ({x + 0.3:.2f},{y:.2f}) {{}};")
+            o.append(f"\\node[{MARKS[mark]},draw={color},fill={'none' if mark == 'o' else color}] at ({x + 0.3:.2f},{y:.2f}) {{}};")
         o.append(f"\\node[font=\\footnotesize,anchor=west] at ({x + 0.62:.2f},{y:.2f}) {{{label}}};")
         x += width
     return o
@@ -353,56 +355,58 @@ def runtime():
         hit = [n for n, *_, status in data if status == "limit"]
         if hit:
             s.append(f"\\node[font=\\scriptsize,anchor=east] at ({X(sum(hit) / len(hit)) - 0.12:.2f},{Y(3e4):.2f}) {{stopped at 30~s}};")
-    s += legend([("\\textsc{WindowGate}", "figpurple", "c", "", 3.6), ("Without the backward pass", "figblue", "t", "densely dotted", 4.9),
+    s += legend([("\\textsc{WindowGate}", "figpurple", "c", "", 3.6), ("Search without stored states", "figblue", "t", "densely dotted", 5.2),
                  ("Integer program", "figorange", "s", "densely dashed", 3)], 0.6, 4.4)
     return wrap("runtime", "\n".join(s),
-                "Running time of \\textsc{WindowGate}, of the search without the backward pass and of the integer program for $(p,q,a)=(2,4,6)$ and windows of eight ticks. (a) Without an obstruction, the search without the backward pass is the fastest method. (b) With an obstruction in a middle block, it tries every combination of the earlier targets, and only the other two methods remain fast.")
+                "Running time of \\textsc{WindowGate}, of the depth-first search without stored states and of the integer program for $(p,q,a)=(2,4,6)$ and windows of eight ticks. (a) Without an obstruction, the depth-first search is the fastest method. (b) With an obstruction in a middle block, it tries every combination of the earlier targets, whereas \\textsc{WindowGate} stays below 1~ms.")
 
 
 def share():
-    data = {(int(r["age"]), int(r["width"])): r for r in rows("feasible_share.csv", R9) if r["family"] == "base"}
-    s = ["% base family of results/isa_eval_r9/feasible_share.csv"]
+    data = {(int(r["age"]), int(r["width"])): r for r in rows("exact_share/exact_probabilities.csv", R10)}
+    selector = {int(r["width"]): float(r["selector_share"]) for r in rows("feasible_share.csv", R9) if r["family"] == "base"}
+    assert len(data) == 104 and all(r["status"] == "exact" for r in data.values())
+    s = ["% results/isa_review_r10/exact_share/exact_probabilities.csv; selector from results/isa_eval_r9/feasible_share.csv"]
     o, X, Y = panel(0, 5.6, 3.5, (0, 12, range(0, 13, 2)), (0, 1, PERCENT), "Source age $a$ (ticks)", "Feasible plans", "(a)")
     s += o
     looks = [(1, "black", "d", "densely dotted"), (2, "figorange", "s", "densely dashed"), (4, "figblue", "t", ""), (8, "figpurple", "c", "")]
     for w, color, mark, style in looks:
-        pts = [(a, data[a, w]) for a in range(13)]
-        s += curve([(a, float(r["share"])) for a, r in pts], color, mark, X, Y, style, [(a, float(r["low"]), float(r["high"])) for a, r in pts])
+        s += curve([(a, float(data[a, w]["probability"])) for a in range(13)], color, mark, X, Y, style)
     s += legend([(f"$w={w}$", c, m, st, 1.85) for w, c, m, st in looks], -0.95, 4.35)
     o, X, Y = panel(7.9, 5.6, 3.5, (1, 8, range(1, 9)), (0, 1, PERCENT), "Window width $w$ (ticks)", "Feasible plans", "(b)")
     s += o
     looks = [(5, "figorange", "s", "densely dashed"), (6, "figblue", "t", ""), (10, "figpurple", "c", "")]
     for a, color, mark, style in looks:
-        pts = [(w, data[a, w]) for w in range(1, 9)]
-        s += curve([(w, float(r["share"])) for w, r in pts], color, mark, X, Y, style, [(w, float(r["low"]), float(r["high"])) for w, r in pts])
-    s += curve([(w, float(data[0, w]["selector_share"])) for w in range(1, 9)], "black", "d", X, Y, "densely dotted")
+        s += curve([(w, float(data[a, w]["probability"])) for w in range(1, 9)], color, mark, X, Y, style)
+    s += curve(sorted(selector.items()), "black", "d", X, Y, "densely dotted")
     s += legend([("$a=5$", "figorange", "s", "densely dashed", 1.75), ("$a=6$", "figblue", "t", "", 1.75), ("$a=10$", "figpurple", "c", "", 1.95),
                  ("Selector", "black", "d", "densely dotted", 2)], 6.75, 4.35)
     return wrap("share", "\n".join(s),
-                "Share of 1,000 random plans with $p=2$, $q=4$ and $N=12$ targets that can be realized. (a) The acceptance gate, against the source age, for four window widths $w$. (b) The acceptance gate at three source ages and the output selector, against the window width. The bars are 95\\% Wilson intervals. The plans are synthetic.")
+                "Share of the random plans with $p=2$, $q=4$ and $N=12$ targets that can be realized. (a) The acceptance gate, against the source age, for four window widths $w$. (b) The acceptance gate at three source ages and the output selector, against the window width. The shares of the gate are exact over all $9^{11}$ gap sequences of the generator, and those of the selector are from 1,000 plans. The plans are synthetic.")
 
 
 def clock():
-    """Wall-time scoring on the recorded timestamps (script 98, experiment C)."""
-    data = [r for r in rows("recorded_clock.csv", R9) if r["clock"] == "recorded"]
-    looks = [("elapsed_time_gate", "Elapsed-time gate", "figpurple", "c", "", 3.75), ("time_compiled", "Time-compiled", "figblue", "t", "", 3.2),
-             ("index_compiled", "Index-compiled", "figorange", "s", "densely dashed", 3.3), ("output_selector", "Output selector", "black", "d", "densely dotted", 3)]
+    """Wall-time scoring on the recorded timestamps (script 101)."""
+    data = [r for r in rows("comparison/arm_summary.csv", R10) if r["clock"] == "recorded"]
+    looks = [("index_compiled", "Schedule by sample number", "figorange", "s", "densely dashed", 5.1), ("time_compiled", "Schedule by time", "figblue", "t", "", 3.6),
+             ("output_selector", "Output selector", "black", "d", "densely dotted", 3), ("predetermined_lateness_gate", "Fixed window gate", "black", "o", "", 5.1),
+             ("elapsed_time_gate", "Elapsed-time gate", "figpurple", "c", "", 3.6)]
     xt = (0, 136, (16, 32, 48, 64, 96, 128))
-    s = ["% recorded clock of results/isa_eval_r9/recorded_clock.csv"]
+    s = ["% recorded clock of results/isa_review_r10/comparison/arm_summary.csv"]
     left, X1, Y1 = panel(0, 5.6, 3.5, xt, (0, 1, PERCENT), "Allowed lateness (s)", "Targets served", "(a)")
     right, X2, Y2 = panel(7.9, 5.6, 3.5, xt, (0, 2000, [(v, num(v)) for v in (0, 500, 1000, 1500, 2000)]), "Allowed lateness (s)", "Extra requests", "(b)")
     s += left + right
+    bound = [(int(r["allowance_s"]), int(r["reachable"]) / int(r["targets"])) for r in data if r["arm"] == "elapsed_time_gate"]
+    s += curve(bound, "gray", "", X1, Y1)
     for arm, _, color, mark, style, _ in looks:
         pts = [r for r in data if r["arm"] == arm]
-        assert len(pts) == 6
+        assert len(pts) == 6, arm
         s += curve([(int(r["allowance_s"]), float(r["share"])) for r in pts], color, mark, X1, Y1, style)
         s += curve([(int(r["allowance_s"]), int(r["extra"])) for r in pts], color, mark, X2, Y2, style)
-    bound = [(int(r["allowance_s"]), float(r["reachable_share"])) for r in data if r["arm"] == "elapsed_time_gate"]
-    s += curve(bound, "gray", "", X1, Y1)
-    s.append(f"\\node[font=\\scriptsize,anchor=south east] at ({X1(136):.2f},{Y1(0.78):.2f}) {{targets with a sample in time}};")
-    s += legend([(label, color, mark, style, width) for _, label, color, mark, style, width in looks], -0.4, 4.35)
+    s.append(f"\\node[font=\\scriptsize,anchor=south east] at ({X1(136):.2f},{Y1(0.79):.2f}) {{targets with a sample in time}};")
+    entries = [(label, color, mark, style, width) for _, label, color, mark, style, width in looks]
+    s += legend(entries[:3], 0.2, 4.85) + legend(entries[3:], 0.2, 4.4)
     return wrap("clock", "\n".join(s),
-                "Four interfaces on the 121,244 recorded timestamps of our NFT log with a declared sustained demand and 2,790 targets in elapsed time. (a) Share of the targets with a request within the allowed lateness. The gray line is the share that any method can reach, since the log has gaps. (b) Requests that match no target. The counts are software outputs and not delivered doses.")
+                "Five interfaces on the 121,244 recorded timestamps of our NFT log with a declared sustained demand and 2,790 targets in elapsed time. (a) Share of all targets with a request within the allowed lateness. The gray line is the share of the targets with a sample in time, which no method can exceed. (b) Requests that match no target. The curves of the fixed window gate (rings) and the elapsed-time gate nearly coincide. The counts are software outputs and not delivered doses.")
 
 
 def solver():

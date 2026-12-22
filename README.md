@@ -17,10 +17,16 @@ practical safeguards and the locked LiveGate comparison, including its negative
 overall result. The AASVR-R manuscript (`main_aasvr.tex`) and the original root
 PDF are historical artifacts and should not be submitted as the current paper.
 
-## Request-Schedule Realizability (ISA Transactions manuscript)
+## Which Dosing Schedules Can a Measurement Gate Realize? (ISA Transactions manuscript)
 
-The latest work is the [R10 results-only response](docs/theory/R10_RESULTS.md).
-The manuscript remains `isa-finite-age-r9`; no paper or image was changed.
+Revision `isa-finite-age-r11` is current. It integrates the R10 results into the
+article, the supplement (Secs. S10 and S11) and the figures: the feedback claim is
+removed, a fixed window gate is added, the shares of realizable plans are exact,
+Proposition 5 is repaired and the jitter lemma moved to Sec. S10. The figures are
+written by `scripts/89_isa_panel_figures.py`.
+
+The latest computations are the [R10 results-only response](docs/theory/R10_RESULTS.md).
+They changed no paper or image; revision r11 did that.
 The fair comparison changes the interpretation: a predetermined gate with the
 same lateness allowance serves the same 2,136 of 2,790 targets as the elapsed
 gate at 64 seconds, with 13 extras each. This is 76.56% overall and 99.12%
@@ -30,7 +36,7 @@ The package also contains repaired target-assignment/sampling arguments,
 all served), and exact probabilities for all 104 synthetic-model cells.
 [Correction instructions](docs/theory/R10_CORRECTION_LEDGER.md),
 [figure ideas and data paths](docs/theory/R10_FIGURE_INSTRUCTIONS.md) and
-[the run log](docs/theory/R10_RUN_LOG.md) are saved for later integration.
+[the run log](docs/theory/R10_RUN_LOG.md) are the basis of revision r11.
 Human proof approval and author declarations remain outstanding. Release:
 `isa-review-r10-results`; numerical artifacts: `results/isa_review_r10/`.
 
@@ -39,9 +45,9 @@ third-round review. The paired cooldown test changes recorded-clock agreement
 from 783/2,128 at 608 seconds to 903/2,128 at 600 seconds, while extras rise
 from 637 to 749. All 1,767,840 jitter-conformance checks and 576 restricted-region
 solver comparisons agree with their models; 234 regression tests pass.
-Revision `isa-finite-age-r9` is current. It rebuilds the evaluation around three
+Revision `isa-finite-age-r9` rebuilt the evaluation around three
 new software experiments ([protocol](docs/theory/R9_EVALUATION_PROTOCOL.md),
-[results](docs/theory/R9_RESULTS.md), `scripts/98`--`99`, `results/isa_eval_r9*/`) and adds an
+[results](docs/theory/R9_RESULTS.md), `scripts/98`--`99`, `results/isa_eval_r9*/`) and added an
 elapsed-time gate (`src/aasvr/elapsed_gate.py`). Revision `isa-finite-age-r8` integrated these results into the manuscript, its
 clock figure and supplement Sec. S10 (jitter lemma, interface table, paired
 cooldowns, restricted-region solver comparison). The edits follow the
@@ -59,7 +65,7 @@ manuscript and its figures; the edits follow the [correction ledger](docs/theory
 are under `results/isa_review_r7/`, with source-frozen commands and limitations
 in [the run log](docs/theory/R7_RUN_LOG.md).
 
-The ISA-targeted manuscript is *Request-Schedule Realizability under Measurement Gating, Source Expiry and Dosing Timers*. Revision `isa-finite-age-r7` adds the r7 results (finite-age guaranteed request count, expected O(N+K^2) WindowGate bound, the gap rule for source ages up to the persistence, the integer-program comparison and the negative recorded-clock result, with a redrawn count figure and a clock-sensitivity figure). Revision `isa-finite-age-r6` integrated the r6 results into the article: zero persistence and two terminal contracts, the largest admissible source age, finite-age WindowGate, exhaustive software verification, the sampling audit of the logs, nine added references and five analytical figures (`scripts/89_isa_panel_figures.py` writes them from `results/isa_panel_r6/analytical/` and `results/isa_review_r7/`). No new physical experiment was run. Earlier revisions remain available: `isa-source-expiry-r5` (finite-age block characterization), `isa-request-windows-r4` (presentation), `isa-request-windows-r3` (zero-age windows), `isa-request-frontier-r2` (reviewed article), `isa-request-frontier-r1` (count derivation), and `isa-theory-r2`.
+The ISA-targeted manuscript is *Which Dosing Schedules Can a Measurement Gate Realize?* (titled *Request-Schedule Realizability under Measurement Gating, Source Expiry and Dosing Timers* up to r9). Revision `isa-finite-age-r7` adds the r7 results (finite-age guaranteed request count, expected O(N+K^2) WindowGate bound, the gap rule for source ages up to the persistence, the integer-program comparison and the negative recorded-clock result, with a redrawn count figure and a clock-sensitivity figure). Revision `isa-finite-age-r6` integrated the r6 results into the article: zero persistence and two terminal contracts, the largest admissible source age, finite-age WindowGate, exhaustive software verification, the sampling audit of the logs, nine added references and five analytical figures (`scripts/89_isa_panel_figures.py` writes them from `results/isa_panel_r6/analytical/` and `results/isa_review_r7/`). No new physical experiment was run. Earlier revisions remain available: `isa-source-expiry-r5` (finite-age block characterization), `isa-request-windows-r4` (presentation), `isa-request-windows-r3` (zero-age windows), `isa-request-frontier-r2` (reviewed article), `isa-request-frontier-r1` (count derivation), and `isa-theory-r2`.
 
 | Item | Location |
 |---|---|

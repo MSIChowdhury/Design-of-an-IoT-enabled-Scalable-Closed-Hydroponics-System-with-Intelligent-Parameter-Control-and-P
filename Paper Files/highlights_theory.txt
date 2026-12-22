@@ -2,4 +2,4 @@
 - An exact block criterion decides which request schedules are realizable
 - Cooldown above persistence and source age removes every restriction
 - WindowGate returns the earliest feasible schedule within request windows
-- An elapsed-time gate serves 99% of reachable targets on recorded timestamps
+- Accepting through the allowed lateness doubles targets met on a recorded clock

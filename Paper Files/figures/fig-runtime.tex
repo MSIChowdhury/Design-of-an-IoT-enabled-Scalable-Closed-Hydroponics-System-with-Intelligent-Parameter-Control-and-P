@@ -88,11 +88,11 @@
 \node[font=\footnotesize,anchor=west] at (1.22,4.40) {\textsc{WindowGate}};
 \draw[figblue,thick,densely dotted] (4.20,4.40)--(4.80,4.40);
 \node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (4.50,4.40) {};
-\node[font=\footnotesize,anchor=west] at (4.82,4.40) {Without the backward pass};
-\draw[figorange,thick,densely dashed] (9.10,4.40)--(9.70,4.40);
-\node[rectangle,inner sep=1.7pt,draw=figorange,fill=figorange] at (9.40,4.40) {};
-\node[font=\footnotesize,anchor=west] at (9.72,4.40) {Integer program};
+\node[font=\footnotesize,anchor=west] at (4.82,4.40) {Search without stored states};
+\draw[figorange,thick,densely dashed] (9.40,4.40)--(10.00,4.40);
+\node[rectangle,inner sep=1.7pt,draw=figorange,fill=figorange] at (9.70,4.40) {};
+\node[font=\footnotesize,anchor=west] at (10.02,4.40) {Integer program};
 \end{tikzpicture}}
-\caption{Running time of \textsc{WindowGate}, of the search without the backward pass and of the integer program for $(p,q,a)=(2,4,6)$ and windows of eight ticks. (a) Without an obstruction, the search without the backward pass is the fastest method. (b) With an obstruction in a middle block, it tries every combination of the earlier targets, and only the other two methods remain fast.}
+\caption{Running time of \textsc{WindowGate}, of the depth-first search without stored states and of the integer program for $(p,q,a)=(2,4,6)$ and windows of eight ticks. (a) Without an obstruction, the depth-first search is the fastest method. (b) With an obstruction in a middle block, it tries every combination of the earlier targets, whereas \textsc{WindowGate} stays below 1~ms.}
 \label{fig:runtime}
 \end{figure}

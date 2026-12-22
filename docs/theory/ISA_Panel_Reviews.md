@@ -1757,3 +1757,21 @@ instructions, author-review record and run log. Numerical artifacts are under
 supporting analyses do not mean the intentionally deferred paper edits or
 human proof approval are complete. The original regular-clock contribution
 survives; the newly tested comparison requires a narrower engineering claim.
+
+## 21. Integration of R10 into revision `isa-finite-age-r11` (2026-12-21)
+
+| ID | Status in the paper | Where |
+|---|---|---|
+| R10-01 | done | Sec. 8, Sec. 9 (recorded timestamps), Fig. 9, conclusions |
+| R10-02, R10-03 | done; human proof check pending | Proposition 5; supplement Sec. S11 (coverage table) |
+| R10-04 | done | Sec. 9 (restriction), design step 4, supplement Sec. S11 |
+| R10-05 | done | Proposition 4 and the text after it; Sec. 8 |
+| R10-06 | done | Fig. 7, supplement Sec. S11 |
+| R10-07 | done | Sec. 9 (running time), Fig. 8, Table 1 |
+| R10-08, R10-09 | done | Abstract, Sec. 9, Fig. 9 |
+| R10-10 | partly done | Gateway stated as a proposed application in the introduction; no installed case |
+| R10-11, R10-12 | needs author decision | Proof checks, AI disclosure and declarations |
+| R10-13 | done | Rebuilt: 29 pages locally, 30 in Literati |
+
+The authors kept the elapsed-time gate as a smaller result, kept Table 1 in the main text and chose the title
+"Which Dosing Schedules Can a Measurement Gate Realize?".

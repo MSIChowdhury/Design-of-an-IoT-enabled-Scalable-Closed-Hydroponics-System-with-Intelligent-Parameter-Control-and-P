@@ -3,7 +3,7 @@
 \resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
 \sffamily\definecolor{figpurple}{HTML}{483E8C}\definecolor{figblue}{HTML}{1B76D2}\definecolor{figorange}{HTML}{DC8969}%
 \begin{tikzpicture}[>=Stealth]
-% recorded clock of results/isa_eval_r9/recorded_clock.csv
+% recorded clock of results/isa_review_r10/comparison/arm_summary.csv
 \draw[gray!45,densely dashed,very thin] (0.00,0.000)--(5.60,0.000);
 \node[font=\scriptsize,anchor=east] at (-0.04,0.000) {0\%};
 \draw[gray!45,densely dashed,very thin] (0.00,0.875)--(5.60,0.875);
@@ -44,34 +44,7 @@
 \node[font=\footnotesize] at (10.70,-0.72) {Allowed lateness (s)};
 \node[font=\footnotesize,rotate=90] at (6.78,1.75) {Extra requests};
 \node[font=\footnotesize,anchor=south west] at (7.80,3.52) {(b)};
-\draw[figpurple,thick] (0.659,1.178)--(1.318,2.592)--(1.976,2.676)--(2.635,2.680)--(3.953,2.697)--(5.271,2.702);
-\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (0.659,1.178) {};
-\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (1.318,2.592) {};
-\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (1.976,2.676) {};
-\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (2.635,2.680) {};
-\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (3.953,2.697) {};
-\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (5.271,2.702) {};
-\draw[figpurple,thick] (8.559,2.102)--(9.218,0.138)--(9.876,0.026)--(10.535,0.023)--(11.853,0.011)--(13.171,0.021);
-\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (8.559,2.102) {};
-\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (9.218,0.138) {};
-\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (9.876,0.026) {};
-\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (10.535,0.023) {};
-\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (11.853,0.011) {};
-\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (13.171,0.021) {};
-\draw[figblue,thick] (0.659,0.753)--(1.318,1.328)--(1.976,1.346)--(2.635,1.347)--(3.953,1.355)--(5.271,1.361);
-\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (0.659,0.753) {};
-\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (1.318,1.328) {};
-\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (1.976,1.346) {};
-\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (2.635,1.347) {};
-\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (3.953,1.355) {};
-\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (5.271,1.361) {};
-\draw[figblue,thick] (8.559,0.975)--(9.218,0.172)--(9.876,0.147)--(10.535,0.145)--(11.853,0.135)--(13.171,0.126);
-\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (8.559,0.975) {};
-\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (9.218,0.172) {};
-\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (9.876,0.147) {};
-\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (10.535,0.145) {};
-\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (11.853,0.135) {};
-\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (13.171,0.126) {};
+\draw[gray,thick] (0.659,2.651)--(1.318,2.698)--(1.976,2.702)--(2.635,2.703)--(3.953,2.713)--(5.271,2.726);
 \draw[figorange,thick,densely dashed] (0.659,0.051)--(1.318,0.093)--(1.976,0.115)--(2.635,0.161)--(3.953,0.232)--(5.271,0.291);
 \node[rectangle,inner sep=1.7pt,draw=figorange,fill=figorange] at (0.659,0.051) {};
 \node[rectangle,inner sep=1.7pt,draw=figorange,fill=figorange] at (1.318,0.093) {};
@@ -86,6 +59,20 @@
 \node[rectangle,inner sep=1.7pt,draw=figorange,fill=figorange] at (10.535,2.667) {};
 \node[rectangle,inner sep=1.7pt,draw=figorange,fill=figorange] at (11.853,2.567) {};
 \node[rectangle,inner sep=1.7pt,draw=figorange,fill=figorange] at (13.171,2.485) {};
+\draw[figblue,thick] (0.659,0.753)--(1.318,1.328)--(1.976,1.346)--(2.635,1.347)--(3.953,1.355)--(5.271,1.361);
+\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (0.659,0.753) {};
+\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (1.318,1.328) {};
+\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (1.976,1.346) {};
+\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (2.635,1.347) {};
+\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (3.953,1.355) {};
+\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (5.271,1.361) {};
+\draw[figblue,thick] (8.559,0.975)--(9.218,0.172)--(9.876,0.147)--(10.535,0.145)--(11.853,0.135)--(13.171,0.126);
+\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (8.559,0.975) {};
+\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (9.218,0.172) {};
+\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (9.876,0.147) {};
+\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (10.535,0.145) {};
+\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (11.853,0.135) {};
+\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (13.171,0.126) {};
 \draw[black,thick,densely dotted] (0.659,0.073)--(1.318,0.139)--(1.976,0.216)--(2.635,0.315)--(3.953,0.468)--(5.271,0.763);
 \node[diamond,inner sep=1.15pt,draw=black,fill=black] at (0.659,0.073) {};
 \node[diamond,inner sep=1.15pt,draw=black,fill=black] at (1.318,0.139) {};
@@ -100,21 +87,51 @@
 \node[diamond,inner sep=1.15pt,draw=black,fill=black] at (10.535,0.000) {};
 \node[diamond,inner sep=1.15pt,draw=black,fill=black] at (11.853,0.000) {};
 \node[diamond,inner sep=1.15pt,draw=black,fill=black] at (13.171,0.000) {};
-\draw[gray,thick] (0.659,2.651)--(1.318,2.698)--(1.976,2.702)--(2.635,2.703)--(3.953,2.713)--(5.271,2.726);
-\node[font=\scriptsize,anchor=south east] at (5.60,2.73) {targets with a sample in time};
-\draw[figpurple,thick] (-0.40,4.35)--(0.20,4.35);
-\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (-0.10,4.35) {};
-\node[font=\footnotesize,anchor=west] at (0.22,4.35) {Elapsed-time gate};
-\draw[figblue,thick] (3.35,4.35)--(3.95,4.35);
-\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (3.65,4.35) {};
-\node[font=\footnotesize,anchor=west] at (3.97,4.35) {Time-compiled};
-\draw[figorange,thick,densely dashed] (6.55,4.35)--(7.15,4.35);
-\node[rectangle,inner sep=1.7pt,draw=figorange,fill=figorange] at (6.85,4.35) {};
-\node[font=\footnotesize,anchor=west] at (7.17,4.35) {Index-compiled};
-\draw[black,thick,densely dotted] (9.85,4.35)--(10.45,4.35);
-\node[diamond,inner sep=1.15pt,draw=black,fill=black] at (10.15,4.35) {};
-\node[font=\footnotesize,anchor=west] at (10.47,4.35) {Output selector};
+\draw[black,thick] (0.659,1.179)--(1.318,2.593)--(1.976,2.677)--(2.635,2.680)--(3.953,2.700)--(5.271,2.708);
+\node[circle,thick,inner sep=2.2pt,draw=black,fill=none] at (0.659,1.179) {};
+\node[circle,thick,inner sep=2.2pt,draw=black,fill=none] at (1.318,2.593) {};
+\node[circle,thick,inner sep=2.2pt,draw=black,fill=none] at (1.976,2.677) {};
+\node[circle,thick,inner sep=2.2pt,draw=black,fill=none] at (2.635,2.680) {};
+\node[circle,thick,inner sep=2.2pt,draw=black,fill=none] at (3.953,2.700) {};
+\node[circle,thick,inner sep=2.2pt,draw=black,fill=none] at (5.271,2.708) {};
+\draw[black,thick] (8.559,2.102)--(9.218,0.137)--(9.876,0.025)--(10.535,0.023)--(11.853,0.009)--(13.171,0.014);
+\node[circle,thick,inner sep=2.2pt,draw=black,fill=none] at (8.559,2.102) {};
+\node[circle,thick,inner sep=2.2pt,draw=black,fill=none] at (9.218,0.137) {};
+\node[circle,thick,inner sep=2.2pt,draw=black,fill=none] at (9.876,0.025) {};
+\node[circle,thick,inner sep=2.2pt,draw=black,fill=none] at (10.535,0.023) {};
+\node[circle,thick,inner sep=2.2pt,draw=black,fill=none] at (11.853,0.009) {};
+\node[circle,thick,inner sep=2.2pt,draw=black,fill=none] at (13.171,0.014) {};
+\draw[figpurple,thick] (0.659,1.178)--(1.318,2.592)--(1.976,2.676)--(2.635,2.680)--(3.953,2.697)--(5.271,2.702);
+\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (0.659,1.178) {};
+\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (1.318,2.592) {};
+\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (1.976,2.676) {};
+\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (2.635,2.680) {};
+\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (3.953,2.697) {};
+\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (5.271,2.702) {};
+\draw[figpurple,thick] (8.559,2.102)--(9.218,0.138)--(9.876,0.026)--(10.535,0.023)--(11.853,0.011)--(13.171,0.021);
+\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (8.559,2.102) {};
+\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (9.218,0.138) {};
+\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (9.876,0.026) {};
+\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (10.535,0.023) {};
+\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (11.853,0.011) {};
+\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (13.171,0.021) {};
+\node[font=\scriptsize,anchor=south east] at (5.60,2.77) {targets with a sample in time};
+\draw[figorange,thick,densely dashed] (0.20,4.85)--(0.80,4.85);
+\node[rectangle,inner sep=1.7pt,draw=figorange,fill=figorange] at (0.50,4.85) {};
+\node[font=\footnotesize,anchor=west] at (0.82,4.85) {Schedule by sample number};
+\draw[figblue,thick] (5.30,4.85)--(5.90,4.85);
+\node[regular polygon,regular polygon sides=3,inner sep=0.85pt,draw=figblue,fill=figblue] at (5.60,4.85) {};
+\node[font=\footnotesize,anchor=west] at (5.92,4.85) {Schedule by time};
+\draw[black,thick,densely dotted] (8.90,4.85)--(9.50,4.85);
+\node[diamond,inner sep=1.15pt,draw=black,fill=black] at (9.20,4.85) {};
+\node[font=\footnotesize,anchor=west] at (9.52,4.85) {Output selector};
+\draw[black,thick] (0.20,4.40)--(0.80,4.40);
+\node[circle,thick,inner sep=2.2pt,draw=black,fill=none] at (0.50,4.40) {};
+\node[font=\footnotesize,anchor=west] at (0.82,4.40) {Fixed window gate};
+\draw[figpurple,thick] (5.30,4.40)--(5.90,4.40);
+\node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (5.60,4.40) {};
+\node[font=\footnotesize,anchor=west] at (5.92,4.40) {Elapsed-time gate};
 \end{tikzpicture}}
-\caption{Four interfaces on the 121,244 recorded timestamps of our NFT log with a declared sustained demand and 2,790 targets in elapsed time. (a) Share of the targets with a request within the allowed lateness. The gray line is the share that any method can reach, since the log has gaps. (b) Requests that match no target. The counts are software outputs and not delivered doses.}
+\caption{Five interfaces on the 121,244 recorded timestamps of our NFT log with a declared sustained demand and 2,790 targets in elapsed time. (a) Share of all targets with a request within the allowed lateness. The gray line is the share of the targets with a sample in time, which no method can exceed. (b) Requests that match no target. The curves of the fixed window gate (rings) and the elapsed-time gate nearly coincide. The counts are software outputs and not delivered doses.}
 \label{fig:clock}
 \end{figure}

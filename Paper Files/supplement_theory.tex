@@ -24,7 +24,7 @@
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thealgorithm}{S\arabic{algorithm}}
 \renewcommand{\theequation}{S\arabic{equation}}
-\title{Supplementary material\\[4pt]\large Request-Schedule Realizability under Measurement Gating, Source Expiry and Dosing Timers}
+\title{Supplementary material\\[4pt]\large Which Dosing Schedules Can a Measurement Gate Realize?}
 \author{}
 \date{}
 \begin{document}
@@ -47,7 +47,7 @@ S7 & Earlier command bound, hold deadline and sufficient timing rule \\
 S8 & Full retrospective protocol, results and rejected hypotheses \\
 S9 & Additional examples and software checks for the article \\
 S10 & Sampling jitter, paired cooldowns and further solver comparisons \\
-S11 & Random dosing plans, search times and the elapsed-time gate \\
+S11 & Random dosing plans, search times and gates in elapsed time \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -589,6 +589,15 @@ $q=4$ & 6 & 20,208 & 5,439 & 14,769 & 4,710 & 4,310 & 10,103 \\
 \label{sec:r8extra}
 This section supports the article with a proof, worked examples and software outputs. It contains no measurement of a plant, a relay or a dose.
 
+\paragraph{Sampling jitter} A schedule that is stated in ticks carries over to an irregular clock under the following sufficient condition. Suppose that every sampling interval lies in $[\Delta-\varepsilon,\Delta+\varepsilon]$ with $0\leq\varepsilon<\Delta$, let $P>0$ and $L>0$, and let
+\[
+\begin{aligned}
+(p-1)(\Delta+\varepsilon)&<P\leq p(\Delta-\varepsilon),\qquad (q-1)(\Delta+\varepsilon)<L\leq q(\Delta-\varepsilon),\\
+a(\Delta+\varepsilon)&\leq A<(a+1)(\Delta-\varepsilon).
+\end{aligned}
+\]
+Then, for every sequence of acceptance decisions, the elapsed-time supervisor issues its requests at the same samples as the supervisor of the article. We call this statement the lemma on sampling jitter.
+
 \paragraph{Proof of the lemma on sampling jitter} Let the sampling times be increasing with every interval in $[\Delta-\varepsilon,\Delta+\varepsilon]$, where $0\leq\varepsilon<\Delta$. The elapsed-time supervisor executes the steps of the supervisor of the article at each sample, with the tests $k-l\leq a$, $k-s\geq p$ and $k\geq c$ replaced by an elapsed age of at most $A$, an elapsed time since the start of the demand of at least $P$, and an elapsed time since the last request of at least $L$. Both supervisors receive the same acceptance decisions and start from the empty state. Across $n$ intervals, the elapsed time lies in $[n(\Delta-\varepsilon),n(\Delta+\varepsilon)]$.
 
 First, consider a source that was accepted $n$ samples ago. For $n\leq a$, its elapsed age is at most $a(\Delta+\varepsilon)\leq A$, and for $n\geq a+1$ it is at least $(a+1)(\Delta-\varepsilon)>A$. The source is therefore valid exactly through $n=a$ in both supervisors. Since an acceptance updates the source before this test, both have the same source and the same validity at every sample, and their demand episodes start and end at the same samples. Second, $n$ samples after the start of an episode, the elapsed time is at most $(p-1)(\Delta+\varepsilon)<P$ for $n\leq p-1$ and at least $p(\Delta-\varepsilon)\geq P$ for $n\geq p$, so the persistence matures at the same sample. Third, suppose that the earlier requests agree. Then $n$ samples after the last request, the elapsed time is below $L$ for $n\leq q-1$ and at least $L$ for $n\geq q$, so the cooldown ends at the same sample. By induction on the samples, the requests agree. For $P=0$, a valid demand is mature at its first sample in both supervisors and the persistence condition is omitted. For $L=0$, $q=1$, and both permit a request at the next sample.
@@ -667,11 +676,11 @@ A kept state has a feasible completion. If a solution first differed from the re
 
 \paragraph{Further examples} With $p=2$, $q=4$, $a=1$ and $T=8$, accepting the ticks of $[0,1]$, $[0,2]$ or $[0,4]$ gives exactly the schedule $\langle2\rangle$, whereas $[0,5]$ adds a request at tick 6. The acceptance interval of the construction is therefore not the only one. With $p=q=1$, $a=2$ and $T=3$, the reference requests at the ticks 1, 2 and 3. The schedule $\langle1,2\rangle$ is realizable with a trailing omission, $\langle2\rangle$ is not realizable because the request at tick 3 cannot be avoided, and $\langle3\rangle$ is realizable through $T$ only, with a request after it.
 
-\section{Random dosing plans, search times and the elapsed-time gate}
+\section{Random dosing plans, search times and gates in elapsed time}
 \label{sec:r9extra}
-This section gives the full settings and results of the experiments of the article. All of them are software experiments. The plans are synthetic, and only the 121,244 timestamps of our log are measured. The protocol, the generator and the measures were fixed in the repository before the main runs, after the earlier negative result on the recorded timestamps was known. A reduced development run preceded them. It already covered the full recorded clock, and no definition was changed after it.
+This section gives the full settings and results of the experiments of the article. All of them are software experiments. The plans are synthetic, and only the 121,244 timestamps of our log are measured. The protocol, the generator and the measures were fixed in the repository before the main runs, after the earlier negative result on the recorded timestamps was known. A reduced development run preceded them. It already covered the full recorded clock, and no definition was changed after it. The exact shares, the fixed window gate and the coverage of the lateness bound were added later under a separate protocol, after the other results were known.
 
-\paragraph{Generator and settings} The planned requests are $u_1=p+X_0$ and $u_{i+1}=u_i+q+X_i$, where the $X_i$ are independent and uniform on $\{0,\ldots,G\}$, and the window of a request is $\{u_i,\ldots,u_i+w-1\}$. Table~\ref{tab:share} gives the share of realizable plans under permanent quiescence. The same 1,000 plans of a setting are used for every source age and width. As required, a plan stays realizable when the source age decreases or the windows grow, all plans are realizable at $w=1$ whenever $q\geq\max\{p,a\}+1$, and the selector serves every plan for $w\geq q$. The widest 95\% Wilson interval has a half-width of 3.1 percentage points.
+\paragraph{Generator and settings} The planned requests are $u_1=p+X_0$ and $u_{i+1}=u_i+q+X_i$, where the $X_i$ are independent and uniform on $\{0,\ldots,G\}$, and the window of a request is $\{u_i,\ldots,u_i+w-1\}$. Table~\ref{tab:share} gives the share of realizable plans under permanent quiescence. The same 1,000 plans of a setting are used for every source age and width. As required, a plan stays realizable when the source age decreases or the windows grow, all plans are realizable at $w=1$ whenever $q\geq\max\{p,a\}+1$, and the selector serves every plan for $w\geq q$. The last property holds because the windows of these plans start at least $q$ ticks apart, so each contains a different reference tick. It fails in general: for $p=2$ and $q=4$, two equal windows $\{2,3,4,5\}$ share the only reference tick 2. The widest 95\% Wilson interval has a half-width of 3.1 percentage points.
 
 \begin{table}[!htbp]
 \centering
@@ -714,6 +723,26 @@ $(2,1)$ & 12 & 8 & 1 & 6.8 & 6.8 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 0.0 & 100.0 \\
 \end{tabular}
 \end{table}
 
+\paragraph{Exact shares of the base setting} For $(p,q)=(2,4)$, $N=12$ and $G=8$, the share of realizable plans was also computed exactly. The first offset only translates a plan, so there are $9^{11}=31{,}381{,}059{,}609$ equally likely sequences of gaps. A recursion over the targets counts the sequences, and it merges those that reach the same set of states. Table~\ref{tab:exact} gives the shares for selected settings. They agree with the estimates in Table~\ref{tab:share} within 1.7 percentage points. A share of zero among 1,000 plans does not mean that no plan is realizable: at $a=6$ and $w=1$, 113,993 of the sequences are. The recursion agreed with an exhaustive simulator on 1,215 small problems and with \textsc{WindowGate} on 1,701.
+
+\begin{table}[!htbp]
+\centering
+\caption{Exact share of realizable plans (\%) for $(p,q)=(2,4)$, $N=12$ and $G=8$, by source age $a$ and window width $w$.}
+\label{tab:exact}
+\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$w$ & $a=3$ & $a=4$ & $a=5$ & $a=6$ & $a=9$ & $a=10$ \\
+\midrule
+1 & 100 & 31.9 & 9.3 & 0.00036 & 0.00016 & 0.0000039 \\
+2 & 100 & 100 & 90.4 & 0.023 & 0.016 & 0.00027 \\
+4 & 100 & 100 & 100 & 1.45 & 1.45 & 0.031 \\
+6 & 100 & 100 & 100 & 14.7 & 14.7 & 0.58 \\
+8 & 100 & 100 & 100 & 62.4 & 62.4 & 4.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \paragraph{The forward-only rule} Over all settings, source ages and widths, the forward-only rule missed 56,227 of the 334,133 feasible problems. The problems share their plans across source ages and widths, so these counts are not independent samples.
 
 \paragraph{Search times on random plans} Table~\ref{tab:random} gives the times for $(p,q,a)=(2,4,6)$, $G=8$ and $w=4$. For each $N$, plans were drawn until ten feasible and ten infeasible ones were found, with at most 20,000 draws. Feasible plans become rare as $N$ grows: one was found for $N=32$ and none for $N=64$. All methods agreed on every problem, and none reached the limit of 30~s. After these times were seen, the depth-first search was also run once on the 96 problems of Sec.~S10 under permanent quiescence. It was the fastest method on the 48 feasible ones, and it reached the limit of 30~s on six of the 48 obstructed ones, with $N\geq24$ and windows of at least four ticks.
@@ -741,23 +770,23 @@ Infeasible & 64 & 10 & 0.110 & 0.126 & 0.007 & 0.102 & 46.5 & 49.0 \\
 \end{tabular}
 \end{table}
 
-\paragraph{Recorded timestamps in elapsed time} The targets are at $16(2+114j)$ and $16(40+114j)$ seconds up to the last timestamp, whether or not the log has a sample there. A request serves a target if it occurs within the allowed lateness after it. The matching is one-to-one in time order, and every other request is an extra. Table~\ref{tab:wall} gives the counts. For the elapsed-time gate, the allowed lateness is also a parameter of the gate, so it was run once for each value. With an allowed lateness of 16~s, which is one sampling interval, it issues many requests just after the allowed time. This agrees with the bound of the article, which needs about two sampling intervals. On a regular 16-s clock, every interface serves all 2,128 targets without an extra request.
+\paragraph{Recorded timestamps in elapsed time} The targets are at $16(2+114j)$ and $16(40+114j)$ seconds up to the last timestamp, whether or not the log has a sample there. A request serves a target if it occurs within the allowed lateness after it. The matching is one-to-one in time order, and every other request is an extra. Table~\ref{tab:wall} gives the counts. For the fixed window gate and the elapsed-time gate, the allowed lateness is also a parameter of the gate, so they were run once for each value. With an allowed lateness of 16~s, which is one sampling interval, they issue many requests just after the allowed time. The two gates serve the same targets at 64~s. At every other value, the targets that the elapsed-time gate serves are a subset of those that the fixed window gate serves. On a regular 16-s clock, every interface serves all 2,128 targets without an extra request.
 
 \begin{table}[!htbp]
 \centering
-\caption{Results on the recorded timestamps with 2,790 targets in elapsed time. Reachable targets have a sample within the allowed lateness. The last two columns are the median and the 95\% quantile of the lateness. They concern the served targets, and all times are in seconds.}
+\caption{Results on the recorded timestamps with 2,790 targets in elapsed time. Covered targets have a sample within the allowed lateness, which does not imply that all of them can be served together. The last two columns are the median and the 95\% quantile of the lateness. They concern the served targets, and all times are in seconds.}
 \label{tab:wall}
 \small
 \begin{tabular}{lrrrrrr}
 \toprule
-Interface & Allowed & Reachable & Served & Extra & Median & 95\% \\
+Interface & Allowed & Covered & Served & Extra & Median & 95\% \\
 \midrule
-Index-compiled gate & 16 & 2,113 & 41 & 1,611 & 7.0 & 15.0 \\
+Schedule by sample number & 16 & 2,113 & 41 & 1,611 & 7.0 & 15.0 \\
  & 32 & 2,151 & 74 & 1,578 & 14.5 & 30.3 \\
  & 64 & 2,155 & 128 & 1,524 & 28.0 & 61.0 \\
  & 128 & 2,173 & 232 & 1,420 & 59.0 & 122.0 \\
 \addlinespace
-Time-compiled gate & 16 & 2,113 & 600 & 557 & 9.0 & 16.0 \\
+Schedule by time & 16 & 2,113 & 600 & 557 & 9.0 & 16.0 \\
  & 32 & 2,151 & 1,059 & 98 & 15.0 & 28.0 \\
  & 64 & 2,155 & 1,074 & 83 & 15.0 & 29.0 \\
  & 128 & 2,173 & 1,085 & 72 & 15.0 & 29.0 \\
@@ -767,10 +796,36 @@ Elapsed-time gate & 16 & 2,113 & 939 & 1,201 & 9.0 & 16.0 \\
  & 64 & 2,155 & 2,136 & 13 & 18.0 & 31.0 \\
  & 128 & 2,173 & 2,154 & 12 & 18.0 & 32.0 \\
 \addlinespace
+Fixed window gate & 16 & 2,113 & 940 & 1,201 & 9.0 & 16.0 \\
+ & 32 & 2,151 & 2,067 & 78 & 18.0 & 29.0 \\
+ & 64 & 2,155 & 2,136 & 13 & 18.0 & 30.3 \\
+ & 128 & 2,173 & 2,159 & 8 & 18.0 & 32.0 \\
+\addlinespace
 Output selector & 16 & 2,113 & 58 & 0 & 7.0 & 14.1 \\
  & 32 & 2,151 & 111 & 0 & 15.0 & 31.5 \\
  & 64 & 2,155 & 251 & 0 & 37.0 & 59.0 \\
  & 128 & 2,173 & 608 & 0 & 76.0 & 125.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Coverage of the lateness bound} Table~\ref{tab:coverage} shows for how many of the 2,789 pairs of consecutive targets the second part of the proposition on the elapsed-time gate applies. For each pair, $\gamma$ is the longest sampling interval between the two samples that enclose the pair and its allowed lateness. The check looks back at the recorded samples and predicts nothing about later ones. Every target to which the bound applies was served. The bound is sufficient only, and up to 2,043 targets were served outside it. The longest interval of the log is 32,295~s, so no single $\gamma$ covers the whole log. In 62,344 synthetic cases, no request violated the first part of the proposition and no target violated the second.
+
+\begin{table}[!htbp]
+\centering
+\caption{Pairs of consecutive targets for which the lateness bound of the elapsed-time gate applies on the recorded timestamps. The first target is served and is not part of a pair.}
+\label{tab:coverage}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+Allowed (s) & Bound applies & Served & Bound does not apply & Served \\
+\midrule
+16 & 0 & 0 & 2,789 & 938 \\
+32 & 22 & 22 & 2,767 & 2,043 \\
+48 & 1,063 & 1,063 & 1,726 & 1,069 \\
+64 & 1,918 & 1,918 & 871 & 217 \\
+96 & 1,969 & 1,969 & 820 & 180 \\
+128 & 1,984 & 1,984 & 805 & 169 \\
 \bottomrule
 \end{tabular}
 \end{table}

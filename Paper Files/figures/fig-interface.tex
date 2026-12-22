@@ -5,7 +5,7 @@
 \begin{tikzpicture}[font=\normalsize, >=Stealth,
 box/.style={draw,rounded corners=2pt,align=center,minimum height=12mm,text width=31mm},
 flow/.style={->,thick}]
-\node[box] (input) at (0,0) {Readings in one\\demand region};
+\node[box] (input) at (0,0) {Sensor\\readings};
 \node[box] (gate) at (4.1,0) {Acceptance gate\\accept or refuse};
 \node[box] (src) at (8.2,0) {Held source\\valid through age $a$};
 \node[box] (timers) at (12.3,0) {Persistence $p$\\cooldown $q$};
@@ -20,6 +20,8 @@ flow/.style={->,thick}]
 \draw[flow] (input.south) |- (ref.west);
 \draw[flow] (ref)--(select);
 \draw[flow] (select)--(out2);
+\draw[densely dashed,rounded corners=3pt] (6.35,-0.95) rectangle (14.15,1.6);
+\node[font=\normalsize] at (10.25,1.27) {controller with fixed timers};
 \node[anchor=west] at (-1.9,1.05) {(a)};
 \end{tikzpicture}}
 
@@ -45,9 +47,7 @@ flow/.style={->,thick}]
 \node[anchor=west,font=\small] at (-2.9,0) {(b)};
 \node[font=\footnotesize] at (2,-2.0) {Tick};
 \node[font=\footnotesize,anchor=west,align=left] at (4.6,-0.6) {$p=2$, $q=1$, $a=4$:\\one accepted reading\\forces three requests};
-\draw[densely dashed] (1.25,-0.2)--(1.25,-1.5);
-\node[font=\scriptsize,anchor=south] at (1.25,-0.22) {$T=2$};
 \end{tikzpicture}\normalfont
-\caption{(a) The two interfaces that we compare. In the upper path, an acceptance gate acts before the persistence and the cooldown. In the lower path, a selector keeps or suppresses requests that the timers have already generated. (b) The effect of a held source. The reading at tick 0 is the only accepted reading, but its source stays valid through tick 4, and the controller requests at the ticks 2, 3 and 4. With a horizon of $T=2$ (dashed line), two of these requests are hidden.}
+\caption{(a) The two interfaces that we compare. In the upper path, an acceptance gate acts on the readings before a controller that holds the last accepted reading, the source, and applies two timers. In the lower path, a selector keeps or suppresses requests that the timers have already generated. (b) A refusal does not stop the requests. The reading at tick 0 is the only accepted reading, but it stays valid through tick 4, and the controller requests at the ticks 2, 3 and 4.}
 \label{fig:interface}
 \end{figure}
