@@ -1,5 +1,8 @@
 # R10 results-only response to the review of R9
 
+For a plain-language explanation of what these findings mean for the paper,
+see [R10_INTERPRETATION.md](R10_INTERPRETATION.md).
+
 **The additional experiment does not support an empirical advantage from
 feedback.** At the primary 64-second allowance, the predetermined gate and
 elapsed-time gate serve the same 2,136 targets and produce 13 extra requests.
