@@ -1775,3 +1775,12 @@ survives; the newly tested comparison requires a narrower engineering claim.
 
 The authors kept the elapsed-time gate as a smaller result, kept Table 1 in the main text and chose the title
 "Which Dosing Schedules Can a Measurement Gate Realize?".
+
+## 22. Candidate real-controller case: Mycodo (2026-12-21)
+
+Source reading of an open-source hydroponic dosing function, saved in
+[BINDING_CASE_MYCODO.md](BINDING_CASE_MYCODO.md). With default settings (period 300 s, maximum age 360 s) one stored
+reading can trigger two doses. Because Mycodo doses on a fixed loop, Corollary 1 does not transfer unchanged, and
+frequent readings between loops remove the restriction. R10-10 stays **partly done**: the case narrows the
+"no installed controller" gap and does not close it. Nothing was run and the paper is unchanged. A software test
+and a bench test are described there and await the authors' decision.
