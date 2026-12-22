@@ -1,0 +1,45 @@
+{
+  "synthetic": {
+    "exhaustive": {
+      "cases": 57344,
+      "certified_transitions": 2790,
+      "assigned_requests": 88501,
+      "frozen_gate_equal_checks": 57344,
+      "independent_supervisor_equal_checks": 57344,
+      "assignment_unique_checks": 57344,
+      "episode_unique_checks": 57344,
+      "assigned_request_envelope_checks": 57344,
+      "certified_service_checks": 57344
+    },
+    "total": {
+      "cases": 62344,
+      "certified_transitions": 3360,
+      "assigned_requests": 101853,
+      "frozen_gate_equal_checks": 62344,
+      "independent_supervisor_equal_checks": 62344,
+      "assignment_unique_checks": 62344,
+      "episode_unique_checks": 62344,
+      "assigned_request_envelope_checks": 62344,
+      "certified_service_checks": 62344
+    },
+    "seeded_cases": 5000
+  },
+  "recorded": {
+    "arms": 12,
+    "samples": 121244,
+    "checks": {
+      "cases": 12,
+      "certified_transitions": 17591,
+      "assigned_requests": 25672,
+      "frozen_gate_equal_checks": 12,
+      "independent_supervisor_equal_checks": 12,
+      "assignment_unique_checks": 12,
+      "episode_unique_checks": 12,
+      "assigned_request_envelope_checks": 12,
+      "certified_service_checks": 12
+    },
+    "interpretation": "Conservative local finite-record sufficient certificate; not necessary feasibility."
+  },
+  "elapsed_s": 4.750120155978948,
+  "mismatches": 0
+}

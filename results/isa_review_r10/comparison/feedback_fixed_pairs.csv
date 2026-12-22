@@ -1,0 +1,13 @@
+clock,allowance_s,targets,sample_covered,both_served,only_feedback,only_predetermined,neither_served,service_difference_feedback_minus_fixed,extra_difference_feedback_minus_fixed,overall_difference_percentage_points,only_feedback_target_ids,only_fixed_target_ids
+regular_16s,16,2128,2128,2128,0,0,0,0,0,0.0,[],[]
+regular_16s,32,2128,2128,2128,0,0,0,0,0,0.0,[],[]
+regular_16s,48,2128,2128,2128,0,0,0,0,0,0.0,[],[]
+regular_16s,64,2128,2128,2128,0,0,0,0,0,0.0,[],[]
+regular_16s,96,2128,2128,2128,0,0,0,0,0,0.0,[],[]
+regular_16s,128,2128,2128,2128,0,0,0,0,0,0.0,[],[]
+recorded,16,2790,2113,939,0,1,1850,-1,0,-0.035842293906812595,[],[1918]
+recorded,32,2790,2151,2066,0,1,723,-1,1,-0.03584229390680704,[],[1918]
+recorded,48,2790,2154,2133,0,1,656,-1,1,-0.03584229390680704,[],[1918]
+recorded,64,2790,2155,2136,0,0,654,0,0,0.0,[],[]
+recorded,96,2790,2163,2150,0,2,638,-2,1,-0.07168458781362519,[],"[1849, 1902]"
+recorded,128,2790,2173,2154,0,5,631,-5,4,-0.17921146953404632,[],"[259, 954, 1861, 1902, 2527]"

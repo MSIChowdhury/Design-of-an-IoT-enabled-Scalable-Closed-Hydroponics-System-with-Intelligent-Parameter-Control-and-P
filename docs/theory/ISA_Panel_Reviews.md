@@ -259,6 +259,7 @@ Answering these in the text, even with "not computed", closes several rows. Full
 | 2026-12-21 | Claude Code session (manuscript r8) | T01, T13, T17, T18 | Integrated the R8 package into `main_theory.tex` as `isa-finite-age-r8`: bounded-jitter lemma (proof in supplement S10), paired 600/608 s clock figure, interface-capability table, restricted-region solver comparison, ledger corrections R8-01 to R8-14. WindowGate proof moved to the supplement for space. Author and blinded 30 pages, supplement 35. Not done: declarations (R8-15, R8-16), vocabulary table, state diagram. |
 | 2026-12-20 | Codex r7 computation team | R7-01–R7-12 below | Completed the updated review's mathematical/software follow-up and saved all values, negative clock-sensitivity findings and future manuscript/figure instructions. No paper, graphic, declaration or Literati edit. | 682,500 retention cells; 3,480,750 schedules per contract; 312 independent MILP cases; zero mathematical/solver disagreements. 171 tests, lint and 469-file integrity pass. See R7_RESULTS.md for limits. | b207ffa protocol; 23a7794 endpoints; d0dc637 retention; aae917a controller source; result release in AGENTS.md |
 | 2026-12-21 | Codex R8 computation team | R8-01–R8-16 below | Completed paired 600/608-second sensitivity, sufficient jitter-equivalence proof/checks, restricted-region solver comparisons and saved-grid precision checks; saved future text/figure instructions. No paper, plot, figure, declaration or remote edit. | 1,767,840 clock/state checks; 576/576 solver comparisons resolved without disagreement; 234 tests and lint pass; 535 protected files unchanged. Paired timing result changes quantitatively and remains negative. | 9f69d50 protocol; 5aa3c0a jitter/precision; d892345 controller; result release in AGENTS.md |
+| 2026-12-21 | Codex R10 computation team | R10-01–R10-13 below | Completed fair fixed-gate comparison, assigned-target proof/coverage checks and exact synthetic probabilities; saved corrections and figure ideas without editing the paper or images. The fixed gate matches primary elapsed-gate performance, so feedback superiority is unsupported. | 48 original rows reproduce; 62,344 synthetic cases, zero mismatches; 104 exact cells; 283 tests and lint pass; preservation record in R10 run log. Human verification remains pending. | 3a9e016 protocol; 6696945 comparison/exact; 7c3e6d4 elapsed; isa-review-r10-results |
 
 ---
 
@@ -1722,3 +1723,36 @@ the Princeton writing guide. Files: `R9_EVALUATION_PROTOCOL.md`, `R9_RESULTS.md`
 | R9-05 | Caveats repeated and placed before the contributions | done | Scope in the introduction, limits in Sec. 10 |
 | R9-06 | Deployed binding case and measured dosing benefit | open | Needs evidence that the project does not have |
 | R9-07 | Declarations, CRediT, AI-use statement | needs author decision | Left blank |
+
+## 20. Review of R9: R10 results-only response (2026-12-21)
+
+The author authorized analyses, values, plans and figure ideas using existing
+data, while prohibiting manuscript and image changes. Earlier status tables
+remain historical; this section supersedes their interpretations where stated.
+The supplied scores and simulated reviewer decisions are not journal ratings.
+Current local PDF: 29 pages; the review describes 30. See the R10 correction
+ledger for the version/rendering distinction.
+
+| ID | Review concern | Supporting-work status | Evidence / remaining action |
+|---|---|---|---|
+| R10-01 | Equal-lateness fixed comparator | complete | 60 arms, all 48 original rows reproduce. At 64 s fixed and elapsed serve identical 2,136-target sets with 13 extras each. Remove the feedback-causality claim in the later paper. |
+| R10-02 | Proposition 5 overlapping service windows | complete; human review pending | Explicit episode ownership repairs uniqueness; counterexample and 62,344 synthetic cases saved. Frozen gate decisions unchanged. |
+| R10-03 | Sampling continuation and empirical Equation 19 coverage | complete | Conservative local check certifies 1,918/2,789 transitions at 64 s, all served; 217 additional successes outside certification. Whole-record maximum gap 32,295 s prevents a global small-gap guarantee. |
+| R10-04 | Output-selector overgeneralization | complete | Duplicate-window counterexample executed; require distinct increasing reference ticks. Generator-specific rounding remains valid with separated starts. |
+| R10-05 | Mathematical edge qualifications | complete | Saved 0<B<d, n>0, A=a=0/P=0 exceptions and sufficient-not-necessary wording; paper deferred. |
+| R10-06 | Exact Figure 8 probabilities | complete | All 104 cells solved exactly over 9^11 gap sequences per cell; five quoted ratios reproduced; rounding proof and rare positive cases saved. |
+| R10-07 | Ablation and solver-count attribution | complete | Rename DFS without memoization and avoid isolated-backward-pass claim; 585 case instances versus 969 actual MILP calls reconciled, with N=32/N=64 draw shortfalls. |
+| R10-08 | Overall versus sample-covered service | complete | 2,136/2,790=76.56% overall; 2,136/2,155=99.12% conditional; 635 without samples, 19 covered misses, 13 extras. Availability is only an upper bound. |
+| R10-09 | Unfavorable 16 s regime | complete | Elapsed 939 served/1,201 extras; fixed 940/1,201. Interpretation and future figure instructions retain this result. |
+| R10-10 | Measurement-proxy motivation and architecture | partly done | Proposed architecture and software interface conformance documented. No mandatory commercial/deployed instance or physical dosing benefit established. |
+| R10-11 | Human verification and AI disclosure | needs author decision | Repaired proofs, internal technical audits and factual disclosure inventory saved; no invented human sign-off or historical model version. |
+| R10-12 | Competing interests and other author fields | needs author decision | Intentionally blank under the continuing author instruction. No submission. |
+| R10-13 | Bibliography, pagination, paper and figures | partly done | Local year 2024/escaped ampersand already correct. Exact future edits/data sources saved; no paper, graphic, build or remote-manuscript change. |
+
+Primary entry: [R10_RESULTS.md](R10_RESULTS.md). Supporting details are in the
+comparison, coverage and exact-result notes, correction ledger, figure
+instructions, author-review record and run log. Numerical artifacts are under
+`results/isa_review_r10/`; release tag `isa-review-r10-results`. Completed
+supporting analyses do not mean the intentionally deferred paper edits or
+human proof approval are complete. The original regular-clock contribution
+survives; the newly tested comparison requires a narrower engineering claim.

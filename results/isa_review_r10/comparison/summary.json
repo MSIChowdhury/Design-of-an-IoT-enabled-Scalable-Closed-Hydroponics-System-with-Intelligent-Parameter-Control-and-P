@@ -1,0 +1,9 @@
+{
+  "arms": 60,
+  "r9_rows_reproduced": 48,
+  "paired_rows": 12,
+  "samples": 121244,
+  "target_record_rows": 147540,
+  "request_event_rows": 108078,
+  "mismatches": 0
+}

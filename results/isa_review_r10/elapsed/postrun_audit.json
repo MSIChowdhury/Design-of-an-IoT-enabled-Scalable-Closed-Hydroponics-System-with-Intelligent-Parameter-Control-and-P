@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "kind": "saved_artifact_aggregation_not_experiment_rerun",
+  "target_rows": 29508,
+  "arms": 12,
+  "source_hashes": 8,
+  "all_category_totals_verified": true,
+  "all_certified_services_verified": true,
+  "recorded_conditional_failure_flags": [
+    {
+      "allowance_s": 16,
+      "previous_served_transitions": 939,
+      "separation_failure": 34,
+      "lateness_failure": 939,
+      "two_gamma_failure": 939,
+      "cooldown_term_failure": 540
+    },
+    {
+      "allowance_s": 32,
+      "previous_served_transitions": 2066,
+      "separation_failure": 77,
+      "lateness_failure": 2044,
+      "two_gamma_failure": 2039,
+      "cooldown_term_failure": 521
+    },
+    {
+      "allowance_s": 48,
+      "previous_served_transitions": 2132,
+      "separation_failure": 77,
+      "lateness_failure": 1069,
+      "two_gamma_failure": 1068,
+      "cooldown_term_failure": 132
+    },
+    {
+      "allowance_s": 64,
+      "previous_served_transitions": 2135,
+      "separation_failure": 82,
+      "lateness_failure": 217,
+      "two_gamma_failure": 217,
+      "cooldown_term_failure": 119
+    },
+    {
+      "allowance_s": 96,
+      "previous_served_transitions": 2149,
+      "separation_failure": 96,
+      "lateness_failure": 180,
+      "two_gamma_failure": 180,
+      "cooldown_term_failure": 129
+    },
+    {
+      "allowance_s": 128,
+      "previous_served_transitions": 2153,
+      "separation_failure": 101,
+      "lateness_failure": 169,
+      "two_gamma_failure": 169,
+      "cooldown_term_failure": 131
+    }
+  ]
+}

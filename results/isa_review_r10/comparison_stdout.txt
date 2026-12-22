@@ -1,0 +1,11 @@
+ Container design-of-an-iot-enabled-scalable-closed-hydroponics-system-with-intelligent-parameter-control-and-p-project-shell-run-3ea263c37c06 Creating 
+ Container design-of-an-iot-enabled-scalable-closed-hydroponics-system-with-intelligent-parameter-control-and-p-project-shell-run-3ea263c37c06 Created 
+{
+  "arms": 60,
+  "r9_rows_reproduced": 48,
+  "paired_rows": 12,
+  "samples": 121244,
+  "target_record_rows": 147540,
+  "request_event_rows": 108078,
+  "mismatches": 0
+}

@@ -1,0 +1,45 @@
+{
+  "started_utc": "2026-12-22T00:50:11.691562+00:00",
+  "command": [
+    "scripts/101_isa_r10_comparator.py"
+  ],
+  "commit": "6696945809a3b6b156199b9db04aa5df0693dd40",
+  "status": "completed",
+  "python": "3.11.17",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.41",
+  "packages": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.3"
+  },
+  "source_sha256": {
+    "scripts/101_isa_r10_comparator.py": "e207f61a4da05c2b59d92499de6eb296d097fe8b09e6f7bb1344fcf004cee5b5",
+    "scripts/98_isa_r9_evaluation.py": "87846d9fb2b60eb5d6478b3bd7f52c095be015097f1fd12af3bc89afdc5cd3de",
+    "scripts/92_isa_r7_controller_demo.py": "626671696aef745998852a7d5f84452ad670152425513bf3d0bca09170aaa5de",
+    "src/aasvr/elapsed_gate.py": "a6f435f610ae2e69daa1dab5d893a3fb7fc15a4e207149bbaa4553a13a659869",
+    "src/aasvr/finite_age_windows.py": "3483ee367e2b30501f2a979baa9df2b13e84a45798b9067bd90ed604bb8a43ae",
+    "data/raw/hydroponic/Hydroponics Data First Trial.csv": "b294c8349f8688608187db3a8d8832c762aaa309162712e141292b52d5dfc8db",
+    "results/isa_eval_r9/recorded_clock.csv": "a2dd6532670aa4acbb179aad824d97639fe076d7be6217a8b92d0ef9f7e39590",
+    "docs/theory/R10_COMPARISON_METHODS.md": "c5884fc8c48d29be16d90467246cd068648a4a4a1547901f582b18057f914547",
+    "docs/theory/R10_RUN_PROTOCOL.md": "7237862afb132a61e01121cce46f4957740dffbfaf760795e012fe38ac8b0faa"
+  },
+  "parameters": {
+    "P": 32,
+    "L": 600,
+    "A": 64,
+    "allowances": [
+      16,
+      32,
+      48,
+      64,
+      96,
+      128
+    ],
+    "clocks": [
+      "regular_16s",
+      "recorded"
+    ],
+    "arms": 5
+  },
+  "interpretation": "Sample-only software comparison on declared sustained demand; no physical validation",
+  "elapsed_s": 2.218681409023702
+}

@@ -1,0 +1,54 @@
+{
+  "overlapping_windows": {
+    "targets": [
+      1,
+      4
+    ],
+    "allowance": 5,
+    "requests": [
+      1,
+      5
+    ],
+    "request_target_ids": [
+      0,
+      1
+    ],
+    "first_window_contains_both": true
+  },
+  "truncated_sampling": {
+    "times": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "targets": [
+      1,
+      10
+    ],
+    "P": 1,
+    "L": 3,
+    "A": 1,
+    "allowance": 2,
+    "statement": "Prefix gaps bounded by1 do not guarantee a request after the record ends."
+  },
+  "selector_overlap": {
+    "p": 2,
+    "q": 4,
+    "windows": [
+      [
+        2,
+        3,
+        4,
+        5
+      ],
+      [
+        2,
+        3,
+        4,
+        5
+      ]
+    ],
+    "feasible": false
+  }
+}

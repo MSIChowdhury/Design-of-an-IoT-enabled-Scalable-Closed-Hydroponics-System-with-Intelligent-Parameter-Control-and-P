@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "kind": "saved_artifact_reaggregation_not_experiment_rerun",
+  "arms_reconstructed": 60,
+  "target_rows": 147540,
+  "request_rows": 108078,
+  "pairs_reconstructed": 12,
+  "source_hashes_matched": 9,
+  "one_to_one_assignments_checked": true,
+  "denominators_and_quantiles_checked": true,
+  "failure_file_empty": true
+}

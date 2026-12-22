@@ -1,0 +1,72 @@
+{
+  "instances": 585,
+  "calls": 969,
+  "rows": [
+    {
+      "package": "R7",
+      "case_instances_excluding_timing_repeats": 312,
+      "solver_calls": 312,
+      "optimal_calls": 180,
+      "infeasible_calls": 132,
+      "unresolved_calls": 0
+    },
+    {
+      "package": "R8",
+      "case_instances_excluding_timing_repeats": 192,
+      "solver_calls": 576,
+      "optimal_calls": 288,
+      "infeasible_calls": 288,
+      "unresolved_calls": 0
+    },
+    {
+      "package": "R9",
+      "case_instances_excluding_timing_repeats": 81,
+      "solver_calls": 81,
+      "optimal_calls": 31,
+      "infeasible_calls": 50,
+      "unresolved_calls": 0
+    }
+  ],
+  "r9_draws": {
+    "4": {
+      "draws": 59,
+      "feasible": 10,
+      "infeasible": 10
+    },
+    "8": {
+      "draws": 229,
+      "feasible": 10,
+      "infeasible": 10
+    },
+    "16": {
+      "draws": 1870,
+      "feasible": 10,
+      "infeasible": 10
+    },
+    "32": {
+      "draws": 20000,
+      "feasible": 1,
+      "infeasible": 10
+    },
+    "64": {
+      "draws": 20000,
+      "feasible": 0,
+      "infeasible": 10
+    }
+  },
+  "source_sha256": {
+    "results/isa_review_r7/controller/solver_comparison.csv": "c6e4622c1cb89524b55a617ba2163ba6efeca166a8c7bd58f7a866b2bed6edf3",
+    "results/isa_review_r8/controller/restricted_solver_repeats.csv": "97d7987171c641e5fccebccb355d2f869ce280b6cd258cb8b3abb0da54993a4b",
+    "results/isa_eval_r9/running_time.csv": "65a73bd99aea938a043d1eb779576fcd43ce1c12ada4433458abdcab5feb5bb9",
+    "results/isa_eval_r9/summary.json": "eff36678aa0e6b904225bc3d74f2f0a471c435279f48a4b051aa2e4418ef928a"
+  },
+  "python": "3.11.17",
+  "packages": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scipy": "1.13.1",
+    "pytest": "8.3.5",
+    "ruff": "0.11.10"
+  },
+  "purpose": "Saved-result reconciliation, not an experiment rerun"
+}

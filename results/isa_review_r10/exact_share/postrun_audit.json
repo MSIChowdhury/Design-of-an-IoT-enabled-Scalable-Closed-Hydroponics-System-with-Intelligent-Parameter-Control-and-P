@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "kind": "saved_artifact_audit_not_new_experiment",
+  "cells": 104,
+  "layer_rows": 1248,
+  "source_hashes_checked": 6,
+  "all_layer_masses_correct": true,
+  "all_rational_fractions_correct": true,
+  "monotone_in_age_and_width": true,
+  "rounding_region_all_exact_one": true,
+  "max_grouped_states": 215,
+  "max_cached_transitions": 1935,
+  "max_cell_seconds": 0.007773328106850386,
+  "largest_absolute_mc_difference_points": 1.6613812020148444,
+  "positive_exact_with_zero_mc": 23,
+  "exact_inside_saved_wilson": 104,
+  "wilson_note": "Descriptive only; cells share Monte Carlo plans and are not independent coverage experiments."
+}

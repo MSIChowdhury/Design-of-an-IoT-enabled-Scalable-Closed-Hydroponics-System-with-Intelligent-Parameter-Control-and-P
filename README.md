@@ -19,6 +19,21 @@ PDF are historical artifacts and should not be submitted as the current paper.
 
 ## Request-Schedule Realizability (ISA Transactions manuscript)
 
+The latest work is the [R10 results-only response](docs/theory/R10_RESULTS.md).
+The manuscript remains `isa-finite-age-r9`; no paper or image was changed.
+The fair comparison changes the interpretation: a predetermined gate with the
+same lateness allowance serves the same 2,136 of 2,790 targets as the elapsed
+gate at 64 seconds, with 13 extras each. This is 76.56% overall and 99.12%
+among sample-covered targets; the data do not demonstrate a feedback advantage.
+The package also contains repaired target-assignment/sampling arguments,
+62,344 synthetic checks, local theorem coverage (1,918 certified transitions,
+all served), and exact probabilities for all 104 synthetic-model cells.
+[Correction instructions](docs/theory/R10_CORRECTION_LEDGER.md),
+[figure ideas and data paths](docs/theory/R10_FIGURE_INSTRUCTIONS.md) and
+[the run log](docs/theory/R10_RUN_LOG.md) are saved for later integration.
+Human proof approval and author declarations remain outstanding. Release:
+`isa-review-r10-results`; numerical artifacts: `results/isa_review_r10/`.
+
 The [R8 results-only response](docs/theory/R8_RESULTS.md) addresses the supplied
 third-round review. The paired cooldown test changes recorded-clock agreement
 from 783/2,128 at 608 seconds to 903/2,128 at 600 seconds, while extras rise
@@ -51,7 +66,8 @@ The ISA-targeted manuscript is *Request-Schedule Realizability under Measurement
 | Manuscript, blinded copy, supplement, title page | `Paper Files/main_theory.pdf`, `main_theory_blinded.pdf`, `supplement_theory.pdf`, `title_page_theory.pdf` |
 | Finite-age proofs and scope | `docs/theory/HELD_SOURCE_CANDIDATE.md`, `R7_RETENTION_THEORY.md`, `R7_ALGORITHM_AND_AGE.md`; R8 precision/jitter notes |
 | Historical immediate-expiry proofs | `docs/theory/REQUEST_WINDOWS.md`, `docs/theory/COMMAND_FRONTIER.md` |
-| Review response and claim audit | `docs/theory/R7_RESULTS.md`, `R7_LITERATURE_AND_CLAIMS.md`, `R8_CORRECTION_LEDGER.md` |
+| Latest results-only review response and future edits | `docs/theory/R10_RESULTS.md`, `R10_CORRECTION_LEDGER.md`, `R10_FIGURE_INSTRUCTIONS.md`, `R10_AUTHOR_REVIEW.md` |
+| Earlier review response and claim audit | `docs/theory/R7_RESULTS.md`, `R7_LITERATURE_AND_CLAIMS.md`, `R8_CORRECTION_LEDGER.md` |
 | Reference software and functional tests | `src/aasvr/finite_age_windows.py`, `finite_age_retention.py`; corresponding tests under `tests/` |
 | Author-review cover letter and upload bundle | `Paper Files/cover_letter_theory.md`; `Paper Files/literati_upload_r5.zip` (local package, not a verified remote upload) |
 | Earlier propositions and implementation | `docs/theory/THEORY.md` (historical), article/supplement (corrected), `src/aasvr/gate_theory.py`, `tests/test_gate_theory.py` |
@@ -65,8 +81,9 @@ The ISA-targeted manuscript is *Request-Schedule Realizability under Measurement
 chamber and greenhouse data are third-party and are not redistributed;
 `docs/multisite/` documents their sources. `make gate-theory` reruns historical
 research analyses. Report script 84 also bootstraps, and script 81 regenerates
-tables that received later corrections. The R8 authorization covers only its
-separate protocol; it does not authorize overwriting these frozen artifacts.
+tables that received later corrections. The current R10 authorization covers
+only its separate results protocol; it does not authorize overwriting these
+frozen artifacts or rebuilding the paper and graphics.
 
 The [finite-age proof](docs/theory/HELD_SOURCE_CANDIDATE.md) gives an exact
 request-block condition, an acceptance-interval construction and the boundary

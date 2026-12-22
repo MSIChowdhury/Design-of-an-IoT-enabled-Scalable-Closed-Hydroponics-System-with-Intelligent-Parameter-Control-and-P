@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "kind": "final_saved_artifact_check_not_experiment",
+  "source_hash_checks": 27,
+  "unique_source_inputs": 18,
+  "markdown_notes": 13,
+  "local_links_checked": 13,
+  "regression_tests": 283,
+  "protected_files": 612,
+  "no_manuscript_or_old_result_diff": true
+}

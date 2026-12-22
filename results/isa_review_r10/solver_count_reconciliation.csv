@@ -1,0 +1,4 @@
+package,case_instances_excluding_timing_repeats,solver_calls,optimal_calls,infeasible_calls,unresolved_calls
+R7,312,312,180,132,0
+R8,192,576,288,288,0
+R9,81,81,31,50,0
