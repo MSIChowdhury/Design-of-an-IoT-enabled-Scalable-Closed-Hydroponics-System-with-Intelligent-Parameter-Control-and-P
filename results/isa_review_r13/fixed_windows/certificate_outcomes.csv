@@ -1,0 +1,13 @@
+clock,allowance_s,certified_targets,timely_requests,late_requests,no_request
+regular_16s,16,2128,2128,0,0
+regular_16s,32,2128,2128,0,0
+regular_16s,48,2128,2128,0,0
+regular_16s,64,2128,2128,0,0
+regular_16s,96,2128,2128,0,0
+regular_16s,128,2128,2128,0,0
+recorded,16,2263,938,1196,129
+recorded,32,2261,2063,74,124
+recorded,48,2261,2129,9,123
+recorded,64,2259,2129,10,120
+recorded,96,2249,2137,1,111
+recorded,128,2242,2136,5,101

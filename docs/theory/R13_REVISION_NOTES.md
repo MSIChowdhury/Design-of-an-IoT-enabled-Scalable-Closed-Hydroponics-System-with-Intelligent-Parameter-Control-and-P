@@ -1,8 +1,7 @@
 # R13 proposed manuscript corrections and figure instructions
 
 These are saved proposals, not edits to the R12 manuscript or graphics.
-The numerical streams are recorded separately in their method/result notes;
-this document will link their completed outputs before the task closes.
+The numerical streams are complete and linked in [R13_RESULTS.md](R13_RESULTS.md).
 Human verification and author-only declarations remain outstanding.
 
 ## Text that can use existing evidence
@@ -81,6 +80,22 @@ not identical observed request times. A sequence-equivalence result requires
 its full conditions, including the incoming cooldown state; do not attach it
 to all recorded targets just because `64+64<600`.
 
+Proposed short corollary, with proof retained in the supporting note:
+
+> Under empty initialization, sustained demand and the stated sample-evaluated
+> update order, suppose lambda+A<L and every open interval
+> (x_i+lambda+A, x_(i+1)-P) contains a sample. Then the fixed and elapsed gates
+> produce the same request sequence and at most one request per target
+> episode, within [x_i,x_i+lambda+A]. This does not guarantee a request in the
+> service window [x_i,x_i+lambda].
+
+For the recorded 64 s arm, report 2,259/2,789 reset-covered transitions and
+2,259 locally certified targets including the first. Of those certificates,
+2,129 have a timely request, 10 a late request and 120 none. Report the local
+incoming-cooldown condition if using that count. It is not the count of
+Proposition 5 service certificates. The two primary request lists share
+2,148 samples and differ at one request by 51 s.
+
 ### Freshness terminology
 
 Define three concepts explicitly: the identity of a stored row, the identity
@@ -94,6 +109,31 @@ Report actual stored-row threshold conformance in a distinct column.
 Timestamp preservation prevented excessively old acquisitions in the tested
 recorded-clock arms, while repeated acquisitions remained possible for some
 timings. Do not describe freshness and single use as interchangeable.
+
+The extracted shorter-age Verification result is **129 original ages above
+299 s**, including the existing **99 above 360 s**, with **zero stored-row
+age violations**. Its maximum original age is 609.001 s and maximum stored
+age 250 s. State the timestamp and threshold next to every number.
+
+### Optional algorithm integration
+
+The separate threshold compiler has a proved expected O(N+K) operation-count
+bound under the stated arithmetic/hash assumptions and passed its bounded
+checks. If selected for the paper, replace the algorithm, complexity statement
+and proof together; do not attach the new bound to the existing quadratic
+pseudocode. Preserve zero persistence, both terminal contracts, arbitrary
+finite windows, lexicographic reconstruction and compact interval output.
+The old compiler remains the frozen reference in this repository.
+
+Suggested results sentence:
+
+> The threshold implementation agreed with the reference compiler and
+> independent finite-domain checks and with 585 optimization case instances.
+> In five paired repetitions over 288 cases, its median runtime was lower
+> on 264 cases; the other 24 were small pinned infeasibility cases.
+
+Use the full domain/count table in R13_RESULTS.md when expanding this sentence.
+Finite timings do not establish the asymptotic bound or universal superiority.
 
 ## Bibliography and publication material
 
@@ -109,6 +149,16 @@ with the actual tagged release. An archival DOI may be used only after it
 exists; none is invented here. The current local PDF has 29 pages and the
 recorded Literati preview had 30. Remote export and final visual pagination
 are not checked in this task.
+
+Concrete author-version link proposal, after the results release is available:
+
+```latex
+\href{https://github.com/MSIChowdhury/Design-of-an-IoT-enabled-Scalable-Closed-Hydroponics-System-with-Intelligent-Parameter-Control-and-P/tree/isa-review-r13-results}{Software and data: release isa-review-r13-results}
+```
+
+This keeps the visible text short without inventing a DOI. Retain the
+repository's anonymized wording/link policy in a blinded submission. This
+snippet has not been inserted or compiled.
 
 Use [R13_AUTHOR_VERIFICATION.md](R13_AUTHOR_VERIFICATION.md) for the new proof,
 code and disclosure checkpoints. Leave competing interests, funding, CRediT,
@@ -136,11 +186,36 @@ human signatures and all-author approval blank until the authors supply them.
    exact outcomes and 26 extras. Both policies have advance plan/arrival
    knowledge. The 24 infeasible cases belong in a separate row, not in a
    denominator that suggests failed compiler execution.
-5. **Optional algorithm panel:** if the candidate passes, plot repeated
+5. **Optional algorithm panel:** plot repeated
    matched-input runtime summaries for both algorithms, identifying parameter
    regime, contract, total supplied ticks and any timeouts. Preserve cases
    where the older compiler is faster; use the proof, not the plot, to justify
    asymptotic complexity. Add only if the authors elect to include the result.
+
+The candidate did pass the full checks. For any later drawing, these are the
+exact data sources; none has been rendered in this task:
+
+| Proposed element | Saved numerical source | Required qualifier |
+|---|---|---|
+| Exact base selector curve | `results/isa_review_r13/evidence/selector_exact.csv` | 9^12 vectors, generator-specific; nonzero rare probabilities |
+| Reset/equality coverage table | `results/isa_review_r13/fixed_windows/sequence_summary.csv`, `certificate_outcomes.csv` | Reset transitions, local target certificates and service have different denominators |
+| 51 s timing example | `results/isa_review_r13/fixed_windows/primary_sequence_difference.json` | Actual saved-clock software example; index 1918 is zero-based |
+| Common versus policy age bars/table | `results/isa_review_r13/evidence/recorded_age_comparison.csv` | Original age versus stored age; thresholds 299/360 s; admitted in-horizon requests |
+| 48/48 versus 36/48 schedule table | `results/isa_review_r13/evidence/schedule_comparison.csv` | Both policies know plan/arrivals; 24 infeasible cases separate |
+| Algorithm runtime panel | `results/isa_review_r13/linear/timing_repeats.csv`, `timing_summary.csv`, `timing_family_summary.csv` | Five paired repeats; all 288 cases; retain 24 slower cases; machine-specific |
+
+Suggested concise caption additions:
+
+- **Exact selector:** “Exact feasibility for the specified random-window model;
+  all initial phases are included. The original Monte Carlo observations are
+  shown only if explicitly labelled as such.”
+- **Freshness:** “Age is measured from either the original acquisition or the
+  stored-row timestamp, as labelled. All stored rows satisfy their configured
+  query-age limits; original-age exceedances measure a separate contract.”
+- **Schedule comparison:** “Exact reproduction on the common 48 feasible
+  instances: 48 for the criterion and 36 for the latest-reading comparator;
+  the latter produces 26 additional requests. Simulated function execution
+  with advance plan and arrival knowledge; no delivered volumes measured.”
 
 All future captions must cite the frozen numerical paths and state whether
 the evidence is analytical, synthetic software verification or retrospective

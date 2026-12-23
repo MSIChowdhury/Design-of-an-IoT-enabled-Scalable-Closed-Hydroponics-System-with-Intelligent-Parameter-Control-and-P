@@ -1,0 +1,31 @@
+{
+  "source_freeze": "0466a52",
+  "source_input_hashes_checked": {
+    "fixed_windows": 9,
+    "evidence": 12,
+    "linear": 13
+  },
+  "summaries_without_mismatches": true,
+  "independent_saved_request_age_recounts": 7,
+  "exact_selector_cells_checked": 8,
+  "clock_coverage_arms_checked": 12,
+  "timing_cases_reaggregated": 288,
+  "timing_calls": 2880,
+  "linear_faster_median": 264,
+  "tests": {
+    "passed": 640,
+    "dependency_warnings": 14
+  },
+  "focused_lint": "passed",
+  "python": "3.11.17",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.41",
+  "packages": {
+    "numpy": "1.26.4",
+    "scipy": "1.13.1",
+    "pandas": "2.2.3",
+    "pytest": "8.3.5",
+    "ruff": "0.11.10"
+  },
+  "method": "Root post-run audit: source hashes, direct saved-request age/reuse recount, exact rational checks, target-level coverage and raw repeated-timing aggregation. No new controller execution.",
+  "human_approval": null
+}

@@ -28,10 +28,15 @@ removed, a fixed window gate is added, the shares of realizable plans are exact,
 Proposition 5 is repaired and the jitter lemma moved to Sec. S10. The figures are
 written by `scripts/89_isa_panel_figures.py`.
 
-The [R12 review assessment and next-step plan](docs/theory/R12_REVIEW_ASSESSMENT.md)
-separates remaining fixed-window and reporting corrections from optional
-equivalence and linear-algorithm research. It changes no manuscript, figure or
-numerical result; human verification and author declarations remain pending.
+The [R13 results-only follow-up](docs/theory/R13_RESULTS.md) completes the
+[R12 review plan](docs/theory/R12_REVIEW_ASSESSMENT.md): fixed-window safeguards
+and recorded reset coverage, clarified Mycodo age/schedule counts, exact
+selector probabilities and a separate expected O(N+K) compiler. Its bounded
+checks have no disagreements; all 585 optimization case instances agree, and
+640 repository tests pass. All 950 protected files remain unchanged. The
+manuscript, figures and existing quadratic compiler remain R12; proposed
+edits and figure instructions are saved separately. Human verification and
+author declarations remain pending. Release: `isa-review-r13-results`.
 
 The latest computations are the [Mycodo software study](docs/theory/MYCODO_RESULTS.md):
 1,050 controller cases, seven arms using the existing 121,244 timestamps,

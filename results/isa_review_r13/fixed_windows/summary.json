@@ -1,0 +1,46 @@
+{
+  "counterexamples": 9,
+  "counterexample_mismatches": 0,
+  "synthetic": {
+    "exhaustive": {
+      "cases": 57600,
+      "global_hypotheses": 17008,
+      "equal_sequences": 34610,
+      "local_certificates": 39760,
+      "outside_global_equal": 17602,
+      "outside_global_different": 22990,
+      "elapsed_trace_matches_checks": 57600,
+      "elapsed_independent_matches_checks": 57600,
+      "fixed_old_supervisor_matches_checks": 57600,
+      "elapsed_old_supervisor_matches_checks": 57600,
+      "independent_fixed_mask_checks": 57600,
+      "global_conclusion_checks": 57600,
+      "local_conclusion_checks": 57600
+    },
+    "total": {
+      "cases": 60600,
+      "global_hypotheses": 17306,
+      "equal_sequences": 35973,
+      "local_certificates": 42139,
+      "outside_global_equal": 18667,
+      "outside_global_different": 24627,
+      "elapsed_trace_matches_checks": 60600,
+      "elapsed_independent_matches_checks": 60600,
+      "fixed_old_supervisor_matches_checks": 60600,
+      "elapsed_old_supervisor_matches_checks": 60600,
+      "independent_fixed_mask_checks": 60600,
+      "global_conclusion_checks": 60600,
+      "local_conclusion_checks": 60600
+    },
+    "mismatches": 0
+  },
+  "recorded": {
+    "arms": 12,
+    "target_rows": 29508,
+    "request_event_rows": 51347,
+    "reproduced_full_sequences": 24,
+    "mismatches": 0
+  },
+  "mismatches": 0,
+  "elapsed_s": 9.18928890209645
+}

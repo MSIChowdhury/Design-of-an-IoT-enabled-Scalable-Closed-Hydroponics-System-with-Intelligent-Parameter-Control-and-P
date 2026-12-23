@@ -1,0 +1,8 @@
+case_id,arm,raw_samples,horizon_s,policy_age_s,calls,repeated_original,repeated_row,max_calls_per_original,max_calls_per_row,original_over_360,stored_over_360,original_over_policy,stored_over_policy,max_original_age_s,max_stored_age_s,attempts_full,admitted_tail,blocked_full,expected_source_errors_full
+recorded_direct,direct,121244,2544419.0,360,6721,30,30,2,2,0,0,0,0,354.0009999999311,354.0009999999311,6722,1,0,1764
+recorded_withhold,withhold,121244,2544419.0,360,2,1,1,2,2,0,0,0,0,310.001,310.001,2,0,0,8484
+recorded_verification,verification,121244,2544419.0,360,6835,141,22,3,2,121,0,121,0,665.0009999999311,310.0,6837,2,0,1649
+recorded_verification_short,verification_short,121244,2544419.0,299,6813,119,0,2,1,99,0,129,0,609.0009999999966,250.0,6815,2,0,1671
+recorded_origin,origin,121244,2544419.0,360,6714,20,20,2,2,0,0,0,0,354.0009999999311,354.0009999999311,6715,1,0,1771
+recorded_origin_short,origin_short,121244,2544419.0,299,6684,0,0,1,1,0,0,0,0,296.0010000001639,296.0010000001639,6685,1,0,1801
+recorded_once_per_raw,once_per_raw,121244,2544419.0,360,6694,0,0,1,1,0,0,0,0,309.00099999999657,10.0,6837,1,142,1649

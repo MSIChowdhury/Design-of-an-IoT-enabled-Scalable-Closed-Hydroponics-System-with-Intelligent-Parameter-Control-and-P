@@ -1,0 +1,12870 @@
+[
+  {
+    "case": "r9_4_1_0",
+    "N": 4,
+    "index": 0,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 29,
+    "permanent": true,
+    "windows": [
+      [
+        7,
+        8,
+        9,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ],
+      [
+        19,
+        20,
+        21,
+        22
+      ],
+      [
+        26,
+        27,
+        28,
+        29
+      ]
+    ],
+    "draws": 59,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      7,
+      11,
+      22,
+      26
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        7,
+        11,
+        22,
+        26
+      ],
+      "accepted": [
+        5,
+        6,
+        20
+      ],
+      "elapsed_s": 0.0076298462226986885,
+      "variables": 160,
+      "constraints": 620,
+      "nonzeros": 1611,
+      "matrix_storage_bytes": 19976,
+      "solves": 4,
+      "build_s": 0.0006864042952656746
+    }
+  },
+  {
+    "case": "r9_4_1_1",
+    "N": 4,
+    "index": 1,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 26,
+    "permanent": true,
+    "windows": [
+      [
+        9,
+        10,
+        11,
+        12
+      ],
+      [
+        13,
+        14,
+        15,
+        16
+      ],
+      [
+        18,
+        19,
+        20,
+        21
+      ],
+      [
+        23,
+        24,
+        25,
+        26
+      ]
+    ],
+    "draws": 59,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      9,
+      13,
+      19,
+      23
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        9,
+        13,
+        19,
+        23
+      ],
+      "accepted": [
+        7,
+        8,
+        9,
+        17
+      ],
+      "elapsed_s": 0.007765074726194143,
+      "variables": 148,
+      "constraints": 566,
+      "nonzeros": 1473,
+      "matrix_storage_bytes": 18272,
+      "solves": 4,
+      "build_s": 0.0005080457776784897
+    }
+  },
+  {
+    "case": "r9_4_1_2",
+    "N": 4,
+    "index": 2,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 28,
+    "permanent": true,
+    "windows": [
+      [
+        10,
+        11,
+        12,
+        13
+      ],
+      [
+        15,
+        16,
+        17,
+        18
+      ],
+      [
+        20,
+        21,
+        22,
+        23
+      ],
+      [
+        25,
+        26,
+        27,
+        28
+      ]
+    ],
+    "draws": 59,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      11,
+      15,
+      21,
+      25
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        11,
+        15,
+        21,
+        25
+      ],
+      "accepted": [
+        9,
+        10,
+        11,
+        19
+      ],
+      "elapsed_s": 0.007497317157685757,
+      "variables": 156,
+      "constraints": 602,
+      "nonzeros": 1565,
+      "matrix_storage_bytes": 19408,
+      "solves": 4,
+      "build_s": 0.0004969458095729351
+    }
+  },
+  {
+    "case": "r9_4_1_3",
+    "N": 4,
+    "index": 3,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 29,
+    "permanent": true,
+    "windows": [
+      [
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        8,
+        9,
+        10,
+        11
+      ],
+      [
+        20,
+        21,
+        22,
+        23
+      ],
+      [
+        26,
+        27,
+        28,
+        29
+      ]
+    ],
+    "draws": 59,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      4,
+      8,
+      22,
+      26
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        4,
+        8,
+        22,
+        26
+      ],
+      "accepted": [
+        2,
+        20
+      ],
+      "elapsed_s": 0.006702254060655832,
+      "variables": 160,
+      "constraints": 620,
+      "nonzeros": 1611,
+      "matrix_storage_bytes": 19976,
+      "solves": 4,
+      "build_s": 0.0005146660842001438
+    }
+  },
+  {
+    "case": "r9_4_1_4",
+    "N": 4,
+    "index": 4,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 20,
+    "permanent": true,
+    "windows": [
+      [
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        9,
+        10,
+        11,
+        12
+      ],
+      [
+        13,
+        14,
+        15,
+        16
+      ],
+      [
+        17,
+        18,
+        19,
+        20
+      ]
+    ],
+    "draws": 59,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      5,
+      9,
+      13,
+      17
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        5,
+        9,
+        13,
+        17
+      ],
+      "accepted": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "elapsed_s": 0.009910217020660639,
+      "variables": 124,
+      "constraints": 458,
+      "nonzeros": 1197,
+      "matrix_storage_bytes": 14864,
+      "solves": 4,
+      "build_s": 0.00041545601561665535
+    }
+  },
+  {
+    "case": "r9_4_1_5",
+    "N": 4,
+    "index": 5,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 25,
+    "permanent": true,
+    "windows": [
+      [
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        9,
+        10,
+        11,
+        12
+      ],
+      [
+        16,
+        17,
+        18,
+        19
+      ],
+      [
+        22,
+        23,
+        24,
+        25
+      ]
+    ],
+    "draws": 59,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      5,
+      9,
+      18,
+      22
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        5,
+        9,
+        18,
+        22
+      ],
+      "accepted": [
+        3,
+        4,
+        16,
+        17
+      ],
+      "elapsed_s": 0.006436946336179972,
+      "variables": 144,
+      "constraints": 548,
+      "nonzeros": 1427,
+      "matrix_storage_bytes": 17704,
+      "solves": 4,
+      "build_s": 0.00047208601608872414
+    }
+  },
+  {
+    "case": "r9_4_1_6",
+    "N": 4,
+    "index": 6,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 31,
+    "permanent": true,
+    "windows": [
+      [
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ],
+      [
+        23,
+        24,
+        25,
+        26
+      ],
+      [
+        28,
+        29,
+        30,
+        31
+      ]
+    ],
+    "draws": 59,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      7,
+      11,
+      24,
+      28
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        7,
+        11,
+        24,
+        28
+      ],
+      "accepted": [
+        5,
+        22
+      ],
+      "elapsed_s": 0.007245318964123726,
+      "variables": 168,
+      "constraints": 656,
+      "nonzeros": 1703,
+      "matrix_storage_bytes": 21112,
+      "solves": 4,
+      "build_s": 0.0005367249250411987
+    }
+  },
+  {
+    "case": "r9_4_1_7",
+    "N": 4,
+    "index": 7,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 27,
+    "permanent": true,
+    "windows": [
+      [
+        6,
+        7,
+        8,
+        9
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ],
+      [
+        18,
+        19,
+        20,
+        21
+      ],
+      [
+        24,
+        25,
+        26,
+        27
+      ]
+    ],
+    "draws": 59,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      7,
+      11,
+      20,
+      24
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        7,
+        11,
+        20,
+        24
+      ],
+      "accepted": [
+        5,
+        6,
+        18,
+        19
+      ],
+      "elapsed_s": 0.0065127150155603886,
+      "variables": 152,
+      "constraints": 584,
+      "nonzeros": 1519,
+      "matrix_storage_bytes": 18840,
+      "solves": 4,
+      "build_s": 0.0004882761277258396
+    }
+  },
+  {
+    "case": "r9_4_1_8",
+    "N": 4,
+    "index": 8,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 27,
+    "permanent": true,
+    "windows": [
+      [
+        5,
+        6,
+        7,
+        8
+      ],
+      [
+        12,
+        13,
+        14,
+        15
+      ],
+      [
+        19,
+        20,
+        21,
+        22
+      ],
+      [
+        24,
+        25,
+        26,
+        27
+      ]
+    ],
+    "draws": 59,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      8,
+      12,
+      20,
+      24
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        8,
+        12,
+        20,
+        24
+      ],
+      "accepted": [
+        6,
+        7,
+        18
+      ],
+      "elapsed_s": 0.007190189324319363,
+      "variables": 152,
+      "constraints": 584,
+      "nonzeros": 1519,
+      "matrix_storage_bytes": 18840,
+      "solves": 4,
+      "build_s": 0.000505395233631134
+    }
+  },
+  {
+    "case": "r9_4_1_9",
+    "N": 4,
+    "index": 9,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 28,
+    "permanent": true,
+    "windows": [
+      [
+        10,
+        11,
+        12,
+        13
+      ],
+      [
+        16,
+        17,
+        18,
+        19
+      ],
+      [
+        21,
+        22,
+        23,
+        24
+      ],
+      [
+        25,
+        26,
+        27,
+        28
+      ]
+    ],
+    "draws": 59,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      12,
+      16,
+      21,
+      25
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        12,
+        16,
+        21,
+        25
+      ],
+      "accepted": [
+        10,
+        19,
+        20
+      ],
+      "elapsed_s": 0.008651017677038908,
+      "variables": 156,
+      "constraints": 602,
+      "nonzeros": 1565,
+      "matrix_storage_bytes": 19408,
+      "solves": 4,
+      "build_s": 0.0004908456467092037
+    }
+  },
+  {
+    "case": "r9_4_0_0",
+    "N": 4,
+    "index": 0,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 40,
+    "permanent": true,
+    "windows": [
+      [
+        7,
+        8,
+        9,
+        10
+      ],
+      [
+        18,
+        19,
+        20,
+        21
+      ],
+      [
+        27,
+        28,
+        29,
+        30
+      ],
+      [
+        37,
+        38,
+        39,
+        40
+      ]
+    ],
+    "draws": 59,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.0018591550178825855,
+      "variables": 204,
+      "constraints": 818,
+      "nonzeros": 2117,
+      "matrix_storage_bytes": 26224,
+      "solves": 1,
+      "build_s": 0.0006612553261220455
+    }
+  },
+  {
+    "case": "r9_4_0_1",
+    "N": 4,
+    "index": 1,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 41,
+    "permanent": true,
+    "windows": [
+      [
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        16,
+        17,
+        18,
+        19
+      ],
+      [
+        26,
+        27,
+        28,
+        29
+      ],
+      [
+        38,
+        39,
+        40,
+        41
+      ]
+    ],
+    "draws": 59,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.0018032649531960487,
+      "variables": 208,
+      "constraints": 836,
+      "nonzeros": 2163,
+      "matrix_storage_bytes": 26792,
+      "solves": 1,
+      "build_s": 0.0006500552408397198
+    }
+  },
+  {
+    "case": "r9_4_0_2",
+    "N": 4,
+    "index": 2,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 43,
+    "permanent": true,
+    "windows": [
+      [
+        6,
+        7,
+        8,
+        9
+      ],
+      [
+        18,
+        19,
+        20,
+        21
+      ],
+      [
+        30,
+        31,
+        32,
+        33
+      ],
+      [
+        40,
+        41,
+        42,
+        43
+      ]
+    ],
+    "draws": 59,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.0018636947497725487,
+      "variables": 216,
+      "constraints": 872,
+      "nonzeros": 2255,
+      "matrix_storage_bytes": 27928,
+      "solves": 1,
+      "build_s": 0.0006731050089001656
+    }
+  },
+  {
+    "case": "r9_4_0_3",
+    "N": 4,
+    "index": 3,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 37,
+    "permanent": true,
+    "windows": [
+      [
+        10,
+        11,
+        12,
+        13
+      ],
+      [
+        16,
+        17,
+        18,
+        19
+      ],
+      [
+        23,
+        24,
+        25,
+        26
+      ],
+      [
+        34,
+        35,
+        36,
+        37
+      ]
+    ],
+    "draws": 59,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.0017428849823772907,
+      "variables": 192,
+      "constraints": 764,
+      "nonzeros": 1979,
+      "matrix_storage_bytes": 24520,
+      "solves": 1,
+      "build_s": 0.0006034639663994312
+    }
+  },
+  {
+    "case": "r9_4_0_4",
+    "N": 4,
+    "index": 4,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 40,
+    "permanent": true,
+    "windows": [
+      [
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        14,
+        15,
+        16,
+        17
+      ],
+      [
+        25,
+        26,
+        27,
+        28
+      ],
+      [
+        37,
+        38,
+        39,
+        40
+      ]
+    ],
+    "draws": 59,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.0017667659558355808,
+      "variables": 204,
+      "constraints": 818,
+      "nonzeros": 2117,
+      "matrix_storage_bytes": 26224,
+      "solves": 1,
+      "build_s": 0.0006376649253070354
+    }
+  },
+  {
+    "case": "r9_4_0_5",
+    "N": 4,
+    "index": 5,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 30,
+    "permanent": true,
+    "windows": [
+      [
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        14,
+        15,
+        16,
+        17
+      ],
+      [
+        19,
+        20,
+        21,
+        22
+      ],
+      [
+        27,
+        28,
+        29,
+        30
+      ]
+    ],
+    "draws": 59,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.001542526762932539,
+      "variables": 164,
+      "constraints": 638,
+      "nonzeros": 1657,
+      "matrix_storage_bytes": 20544,
+      "solves": 1,
+      "build_s": 0.0005141561850905418
+    }
+  },
+  {
+    "case": "r9_4_0_6",
+    "N": 4,
+    "index": 6,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 40,
+    "permanent": true,
+    "windows": [
+      [
+        2,
+        3,
+        4,
+        5
+      ],
+      [
+        13,
+        14,
+        15,
+        16
+      ],
+      [
+        25,
+        26,
+        27,
+        28
+      ],
+      [
+        37,
+        38,
+        39,
+        40
+      ]
+    ],
+    "draws": 59,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.001802185084670782,
+      "variables": 204,
+      "constraints": 818,
+      "nonzeros": 2117,
+      "matrix_storage_bytes": 26224,
+      "solves": 1,
+      "build_s": 0.0006491239182651043
+    }
+  },
+  {
+    "case": "r9_4_0_7",
+    "N": 4,
+    "index": 7,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 41,
+    "permanent": true,
+    "windows": [
+      [
+        2,
+        3,
+        4,
+        5
+      ],
+      [
+        14,
+        15,
+        16,
+        17
+      ],
+      [
+        26,
+        27,
+        28,
+        29
+      ],
+      [
+        38,
+        39,
+        40,
+        41
+      ]
+    ],
+    "draws": 59,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.001738575752824545,
+      "variables": 208,
+      "constraints": 836,
+      "nonzeros": 2163,
+      "matrix_storage_bytes": 26792,
+      "solves": 1,
+      "build_s": 0.0006471849046647549
+    }
+  },
+  {
+    "case": "r9_4_0_8",
+    "N": 4,
+    "index": 8,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 35,
+    "permanent": true,
+    "windows": [
+      [
+        5,
+        6,
+        7,
+        8
+      ],
+      [
+        12,
+        13,
+        14,
+        15
+      ],
+      [
+        20,
+        21,
+        22,
+        23
+      ],
+      [
+        32,
+        33,
+        34,
+        35
+      ]
+    ],
+    "draws": 59,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.0016665663570165634,
+      "variables": 184,
+      "constraints": 728,
+      "nonzeros": 1887,
+      "matrix_storage_bytes": 23384,
+      "solves": 1,
+      "build_s": 0.0005742250941693783
+    }
+  },
+  {
+    "case": "r9_4_0_9",
+    "N": 4,
+    "index": 9,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 26,
+    "permanent": true,
+    "windows": [
+      [
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        12,
+        13,
+        14,
+        15
+      ],
+      [
+        19,
+        20,
+        21,
+        22
+      ],
+      [
+        23,
+        24,
+        25,
+        26
+      ]
+    ],
+    "draws": 59,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.0015000570565462112,
+      "variables": 148,
+      "constraints": 566,
+      "nonzeros": 1473,
+      "matrix_storage_bytes": 18272,
+      "solves": 1,
+      "build_s": 0.00048707611858844757
+    }
+  },
+  {
+    "case": "r9_8_1_0",
+    "N": 8,
+    "index": 0,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 67,
+    "permanent": true,
+    "windows": [
+      [
+        9,
+        10,
+        11,
+        12
+      ],
+      [
+        14,
+        15,
+        16,
+        17
+      ],
+      [
+        26,
+        27,
+        28,
+        29
+      ],
+      [
+        33,
+        34,
+        35,
+        36
+      ],
+      [
+        44,
+        45,
+        46,
+        47
+      ],
+      [
+        48,
+        49,
+        50,
+        51
+      ],
+      [
+        59,
+        60,
+        61,
+        62
+      ],
+      [
+        64,
+        65,
+        66,
+        67
+      ]
+    ],
+    "draws": 229,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      10,
+      14,
+      29,
+      33,
+      44,
+      48,
+      60,
+      64
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        10,
+        14,
+        29,
+        33,
+        44,
+        48,
+        60,
+        64
+      ],
+      "accepted": [
+        8,
+        9,
+        27,
+        28,
+        42,
+        43,
+        58,
+        59
+      ],
+      "elapsed_s": 0.02679451508447528,
+      "variables": 328,
+      "constraints": 1312,
+      "nonzeros": 3423,
+      "matrix_storage_bytes": 42392,
+      "solves": 8,
+      "build_s": 0.0009498619474470615
+    }
+  },
+  {
+    "case": "r9_8_1_1",
+    "N": 8,
+    "index": 1,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 52,
+    "permanent": true,
+    "windows": [
+      [
+        10,
+        11,
+        12,
+        13
+      ],
+      [
+        16,
+        17,
+        18,
+        19
+      ],
+      [
+        24,
+        25,
+        26,
+        27
+      ],
+      [
+        28,
+        29,
+        30,
+        31
+      ],
+      [
+        32,
+        33,
+        34,
+        35
+      ],
+      [
+        38,
+        39,
+        40,
+        41
+      ],
+      [
+        42,
+        43,
+        44,
+        45
+      ],
+      [
+        49,
+        50,
+        51,
+        52
+      ]
+    ],
+    "draws": 229,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      12,
+      16,
+      24,
+      28,
+      32,
+      41,
+      45,
+      49
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        12,
+        16,
+        24,
+        28,
+        32,
+        41,
+        45,
+        49
+      ],
+      "accepted": [
+        10,
+        11,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "elapsed_s": 0.03253165679052472,
+      "variables": 268,
+      "constraints": 1042,
+      "nonzeros": 2733,
+      "matrix_storage_bytes": 33872,
+      "solves": 8,
+      "build_s": 0.0007922938093543053
+    }
+  },
+  {
+    "case": "r9_8_1_2",
+    "N": 8,
+    "index": 2,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 52,
+    "permanent": true,
+    "windows": [
+      [
+        8,
+        9,
+        10,
+        11
+      ],
+      [
+        15,
+        16,
+        17,
+        18
+      ],
+      [
+        19,
+        20,
+        21,
+        22
+      ],
+      [
+        25,
+        26,
+        27,
+        28
+      ],
+      [
+        30,
+        31,
+        32,
+        33
+      ],
+      [
+        40,
+        41,
+        42,
+        43
+      ],
+      [
+        44,
+        45,
+        46,
+        47
+      ],
+      [
+        49,
+        50,
+        51,
+        52
+      ]
+    ],
+    "draws": 229,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      11,
+      15,
+      19,
+      26,
+      30,
+      41,
+      45,
+      49
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        11,
+        15,
+        19,
+        26,
+        30,
+        41,
+        45,
+        49
+      ],
+      "accepted": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        24,
+        25,
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "elapsed_s": 0.026744955219328403,
+      "variables": 268,
+      "constraints": 1042,
+      "nonzeros": 2733,
+      "matrix_storage_bytes": 33872,
+      "solves": 8,
+      "build_s": 0.0007778331637382507
+    }
+  },
+  {
+    "case": "r9_8_1_3",
+    "N": 8,
+    "index": 3,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 58,
+    "permanent": true,
+    "windows": [
+      [
+        8,
+        9,
+        10,
+        11
+      ],
+      [
+        13,
+        14,
+        15,
+        16
+      ],
+      [
+        19,
+        20,
+        21,
+        22
+      ],
+      [
+        28,
+        29,
+        30,
+        31
+      ],
+      [
+        33,
+        34,
+        35,
+        36
+      ],
+      [
+        38,
+        39,
+        40,
+        41
+      ],
+      [
+        49,
+        50,
+        51,
+        52
+      ],
+      [
+        55,
+        56,
+        57,
+        58
+      ]
+    ],
+    "draws": 229,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      11,
+      15,
+      19,
+      30,
+      34,
+      38,
+      51,
+      55
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        11,
+        15,
+        19,
+        30,
+        34,
+        38,
+        51,
+        55
+      ],
+      "accepted": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        49
+      ],
+      "elapsed_s": 0.02118318108841777,
+      "variables": 292,
+      "constraints": 1150,
+      "nonzeros": 3009,
+      "matrix_storage_bytes": 37280,
+      "solves": 8,
+      "build_s": 0.0008574719540774822
+    }
+  },
+  {
+    "case": "r9_8_1_4",
+    "N": 8,
+    "index": 4,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 55,
+    "permanent": true,
+    "windows": [
+      [
+        8,
+        9,
+        10,
+        11
+      ],
+      [
+        12,
+        13,
+        14,
+        15
+      ],
+      [
+        20,
+        21,
+        22,
+        23
+      ],
+      [
+        24,
+        25,
+        26,
+        27
+      ],
+      [
+        36,
+        37,
+        38,
+        39
+      ],
+      [
+        41,
+        42,
+        43,
+        44
+      ],
+      [
+        46,
+        47,
+        48,
+        49
+      ],
+      [
+        52,
+        53,
+        54,
+        55
+      ]
+    ],
+    "draws": 229,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      8,
+      12,
+      20,
+      24,
+      37,
+      41,
+      48,
+      52
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        8,
+        12,
+        20,
+        24,
+        37,
+        41,
+        48,
+        52
+      ],
+      "accepted": [
+        6,
+        7,
+        18,
+        35,
+        36,
+        46,
+        47
+      ],
+      "elapsed_s": 0.025091749150305986,
+      "variables": 280,
+      "constraints": 1096,
+      "nonzeros": 2871,
+      "matrix_storage_bytes": 35576,
+      "solves": 8,
+      "build_s": 0.000814512837678194
+    }
+  },
+  {
+    "case": "r9_8_1_5",
+    "N": 8,
+    "index": 5,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 48,
+    "permanent": true,
+    "windows": [
+      [
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        7,
+        8,
+        9,
+        10
+      ],
+      [
+        15,
+        16,
+        17,
+        18
+      ],
+      [
+        22,
+        23,
+        24,
+        25
+      ],
+      [
+        27,
+        28,
+        29,
+        30
+      ],
+      [
+        31,
+        32,
+        33,
+        34
+      ],
+      [
+        39,
+        40,
+        41,
+        42
+      ],
+      [
+        45,
+        46,
+        47,
+        48
+      ]
+    ],
+    "draws": 229,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      3,
+      7,
+      18,
+      22,
+      27,
+      31,
+      41,
+      45
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        3,
+        7,
+        18,
+        22,
+        27,
+        31,
+        41,
+        45
+      ],
+      "accepted": [
+        1,
+        2,
+        16,
+        25,
+        26,
+        39,
+        40
+      ],
+      "elapsed_s": 0.022850368171930313,
+      "variables": 252,
+      "constraints": 970,
+      "nonzeros": 2549,
+      "matrix_storage_bytes": 31600,
+      "solves": 8,
+      "build_s": 0.0007353243418037891
+    }
+  },
+  {
+    "case": "r9_8_1_6",
+    "N": 8,
+    "index": 6,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 54,
+    "permanent": true,
+    "windows": [
+      [
+        8,
+        9,
+        10,
+        11
+      ],
+      [
+        12,
+        13,
+        14,
+        15
+      ],
+      [
+        16,
+        17,
+        18,
+        19
+      ],
+      [
+        26,
+        27,
+        28,
+        29
+      ],
+      [
+        30,
+        31,
+        32,
+        33
+      ],
+      [
+        42,
+        43,
+        44,
+        45
+      ],
+      [
+        47,
+        48,
+        49,
+        50
+      ],
+      [
+        51,
+        52,
+        53,
+        54
+      ]
+    ],
+    "draws": 229,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      8,
+      12,
+      16,
+      26,
+      30,
+      43,
+      47,
+      51
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        8,
+        12,
+        16,
+        26,
+        30,
+        43,
+        47,
+        51
+      ],
+      "accepted": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        24,
+        41,
+        42,
+        43,
+        44,
+        45
+      ],
+      "elapsed_s": 0.02570627396926284,
+      "variables": 276,
+      "constraints": 1078,
+      "nonzeros": 2825,
+      "matrix_storage_bytes": 35008,
+      "solves": 8,
+      "build_s": 0.0008091730996966362
+    }
+  },
+  {
+    "case": "r9_8_1_7",
+    "N": 8,
+    "index": 7,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 51,
+    "permanent": true,
+    "windows": [
+      [
+        8,
+        9,
+        10,
+        11
+      ],
+      [
+        14,
+        15,
+        16,
+        17
+      ],
+      [
+        21,
+        22,
+        23,
+        24
+      ],
+      [
+        25,
+        26,
+        27,
+        28
+      ],
+      [
+        33,
+        34,
+        35,
+        36
+      ],
+      [
+        39,
+        40,
+        41,
+        42
+      ],
+      [
+        43,
+        44,
+        45,
+        46
+      ],
+      [
+        48,
+        49,
+        50,
+        51
+      ]
+    ],
+    "draws": 229,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      10,
+      14,
+      21,
+      25,
+      35,
+      39,
+      44,
+      48
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        10,
+        14,
+        21,
+        25,
+        35,
+        39,
+        44,
+        48
+      ],
+      "accepted": [
+        8,
+        9,
+        19,
+        20,
+        33,
+        42
+      ],
+      "elapsed_s": 0.02469212282449007,
+      "variables": 264,
+      "constraints": 1024,
+      "nonzeros": 2687,
+      "matrix_storage_bytes": 33304,
+      "solves": 8,
+      "build_s": 0.000764193944633007
+    }
+  },
+  {
+    "case": "r9_8_1_8",
+    "N": 8,
+    "index": 8,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 47,
+    "permanent": true,
+    "windows": [
+      [
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        9,
+        10,
+        11,
+        12
+      ],
+      [
+        13,
+        14,
+        15,
+        16
+      ],
+      [
+        18,
+        19,
+        20,
+        21
+      ],
+      [
+        24,
+        25,
+        26,
+        27
+      ],
+      [
+        31,
+        32,
+        33,
+        34
+      ],
+      [
+        40,
+        41,
+        42,
+        43
+      ],
+      [
+        44,
+        45,
+        46,
+        47
+      ]
+    ],
+    "draws": 229,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      5,
+      9,
+      14,
+      18,
+      27,
+      31,
+      40,
+      44
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        5,
+        9,
+        14,
+        18,
+        27,
+        31,
+        40,
+        44
+      ],
+      "accepted": [
+        3,
+        12,
+        13,
+        25,
+        26,
+        38,
+        39
+      ],
+      "elapsed_s": 0.023322863969951868,
+      "variables": 248,
+      "constraints": 952,
+      "nonzeros": 2503,
+      "matrix_storage_bytes": 31032,
+      "solves": 8,
+      "build_s": 0.0007258038967847824
+    }
+  },
+  {
+    "case": "r9_8_1_9",
+    "N": 8,
+    "index": 9,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 43,
+    "permanent": true,
+    "windows": [
+      [
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        8,
+        9,
+        10,
+        11
+      ],
+      [
+        12,
+        13,
+        14,
+        15
+      ],
+      [
+        18,
+        19,
+        20,
+        21
+      ],
+      [
+        26,
+        27,
+        28,
+        29
+      ],
+      [
+        30,
+        31,
+        32,
+        33
+      ],
+      [
+        35,
+        36,
+        37,
+        38
+      ],
+      [
+        40,
+        41,
+        42,
+        43
+      ]
+    ],
+    "draws": 229,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      4,
+      8,
+      14,
+      18,
+      26,
+      30,
+      36,
+      40
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        4,
+        8,
+        14,
+        18,
+        26,
+        30,
+        36,
+        40
+      ],
+      "accepted": [
+        2,
+        3,
+        4,
+        12,
+        13,
+        24,
+        25,
+        26,
+        34
+      ],
+      "elapsed_s": 0.024271865841001272,
+      "variables": 232,
+      "constraints": 880,
+      "nonzeros": 2319,
+      "matrix_storage_bytes": 28760,
+      "solves": 8,
+      "build_s": 0.0006812750361859798
+    }
+  },
+  {
+    "case": "r9_8_0_0",
+    "N": 8,
+    "index": 0,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 79,
+    "permanent": true,
+    "windows": [
+      [
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        15,
+        16,
+        17,
+        18
+      ],
+      [
+        25,
+        26,
+        27,
+        28
+      ],
+      [
+        33,
+        34,
+        35,
+        36
+      ],
+      [
+        43,
+        44,
+        45,
+        46
+      ],
+      [
+        53,
+        54,
+        55,
+        56
+      ],
+      [
+        64,
+        65,
+        66,
+        67
+      ],
+      [
+        76,
+        77,
+        78,
+        79
+      ]
+    ],
+    "draws": 229,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.0031013041734695435,
+      "variables": 376,
+      "constraints": 1528,
+      "nonzeros": 3975,
+      "matrix_storage_bytes": 49208,
+      "solves": 1,
+      "build_s": 0.001089941244572401
+    }
+  },
+  {
+    "case": "r9_8_0_1",
+    "N": 8,
+    "index": 1,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 65,
+    "permanent": true,
+    "windows": [
+      [
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        16,
+        17,
+        18,
+        19
+      ],
+      [
+        27,
+        28,
+        29,
+        30
+      ],
+      [
+        34,
+        35,
+        36,
+        37
+      ],
+      [
+        43,
+        44,
+        45,
+        46
+      ],
+      [
+        50,
+        51,
+        52,
+        53
+      ],
+      [
+        58,
+        59,
+        60,
+        61
+      ],
+      [
+        62,
+        63,
+        64,
+        65
+      ]
+    ],
+    "draws": 229,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.002808856312185526,
+      "variables": 320,
+      "constraints": 1276,
+      "nonzeros": 3331,
+      "matrix_storage_bytes": 41256,
+      "solves": 1,
+      "build_s": 0.0009378320537507534
+    }
+  },
+  {
+    "case": "r9_8_0_2",
+    "N": 8,
+    "index": 2,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 70,
+    "permanent": true,
+    "windows": [
+      [
+        8,
+        9,
+        10,
+        11
+      ],
+      [
+        13,
+        14,
+        15,
+        16
+      ],
+      [
+        20,
+        21,
+        22,
+        23
+      ],
+      [
+        32,
+        33,
+        34,
+        35
+      ],
+      [
+        39,
+        40,
+        41,
+        42
+      ],
+      [
+        44,
+        45,
+        46,
+        47
+      ],
+      [
+        55,
+        56,
+        57,
+        58
+      ],
+      [
+        67,
+        68,
+        69,
+        70
+      ]
+    ],
+    "draws": 229,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.0029989141039550304,
+      "variables": 340,
+      "constraints": 1366,
+      "nonzeros": 3561,
+      "matrix_storage_bytes": 44096,
+      "solves": 1,
+      "build_s": 0.0009812009520828724
+    }
+  },
+  {
+    "case": "r9_8_0_3",
+    "N": 8,
+    "index": 3,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 75,
+    "permanent": true,
+    "windows": [
+      [
+        10,
+        11,
+        12,
+        13
+      ],
+      [
+        16,
+        17,
+        18,
+        19
+      ],
+      [
+        28,
+        29,
+        30,
+        31
+      ],
+      [
+        38,
+        39,
+        40,
+        41
+      ],
+      [
+        45,
+        46,
+        47,
+        48
+      ],
+      [
+        52,
+        53,
+        54,
+        55
+      ],
+      [
+        64,
+        65,
+        66,
+        67
+      ],
+      [
+        72,
+        73,
+        74,
+        75
+      ]
+    ],
+    "draws": 229,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.003047374077141285,
+      "variables": 360,
+      "constraints": 1456,
+      "nonzeros": 3791,
+      "matrix_storage_bytes": 46936,
+      "solves": 1,
+      "build_s": 0.0010606511496007442
+    }
+  },
+  {
+    "case": "r9_8_0_4",
+    "N": 8,
+    "index": 4,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 71,
+    "permanent": true,
+    "windows": [
+      [
+        6,
+        7,
+        8,
+        9
+      ],
+      [
+        14,
+        15,
+        16,
+        17
+      ],
+      [
+        24,
+        25,
+        26,
+        27
+      ],
+      [
+        33,
+        34,
+        35,
+        36
+      ],
+      [
+        39,
+        40,
+        41,
+        42
+      ],
+      [
+        48,
+        49,
+        50,
+        51
+      ],
+      [
+        59,
+        60,
+        61,
+        62
+      ],
+      [
+        68,
+        69,
+        70,
+        71
+      ]
+    ],
+    "draws": 229,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.002867184579372406,
+      "variables": 344,
+      "constraints": 1384,
+      "nonzeros": 3607,
+      "matrix_storage_bytes": 44664,
+      "solves": 1,
+      "build_s": 0.00099638057872653
+    }
+  },
+  {
+    "case": "r9_8_0_5",
+    "N": 8,
+    "index": 5,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 64,
+    "permanent": true,
+    "windows": [
+      [
+        6,
+        7,
+        8,
+        9
+      ],
+      [
+        12,
+        13,
+        14,
+        15
+      ],
+      [
+        16,
+        17,
+        18,
+        19
+      ],
+      [
+        24,
+        25,
+        26,
+        27
+      ],
+      [
+        31,
+        32,
+        33,
+        34
+      ],
+      [
+        40,
+        41,
+        42,
+        43
+      ],
+      [
+        52,
+        53,
+        54,
+        55
+      ],
+      [
+        61,
+        62,
+        63,
+        64
+      ]
+    ],
+    "draws": 229,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.002871375996619463,
+      "variables": 316,
+      "constraints": 1258,
+      "nonzeros": 3285,
+      "matrix_storage_bytes": 40688,
+      "solves": 1,
+      "build_s": 0.0009344420395791531
+    }
+  },
+  {
+    "case": "r9_8_0_6",
+    "N": 8,
+    "index": 6,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 80,
+    "permanent": true,
+    "windows": [
+      [
+        9,
+        10,
+        11,
+        12
+      ],
+      [
+        21,
+        22,
+        23,
+        24
+      ],
+      [
+        32,
+        33,
+        34,
+        35
+      ],
+      [
+        38,
+        39,
+        40,
+        41
+      ],
+      [
+        50,
+        51,
+        52,
+        53
+      ],
+      [
+        61,
+        62,
+        63,
+        64
+      ],
+      [
+        65,
+        66,
+        67,
+        68
+      ],
+      [
+        77,
+        78,
+        79,
+        80
+      ]
+    ],
+    "draws": 229,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.003176243044435978,
+      "variables": 380,
+      "constraints": 1546,
+      "nonzeros": 4021,
+      "matrix_storage_bytes": 49776,
+      "solves": 1,
+      "build_s": 0.0010943510569632053
+    }
+  },
+  {
+    "case": "r9_8_0_7",
+    "N": 8,
+    "index": 7,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 76,
+    "permanent": true,
+    "windows": [
+      [
+        10,
+        11,
+        12,
+        13
+      ],
+      [
+        21,
+        22,
+        23,
+        24
+      ],
+      [
+        30,
+        31,
+        32,
+        33
+      ],
+      [
+        34,
+        35,
+        36,
+        37
+      ],
+      [
+        44,
+        45,
+        46,
+        47
+      ],
+      [
+        56,
+        57,
+        58,
+        59
+      ],
+      [
+        67,
+        68,
+        69,
+        70
+      ],
+      [
+        73,
+        74,
+        75,
+        76
+      ]
+    ],
+    "draws": 229,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.003054423723369837,
+      "variables": 364,
+      "constraints": 1474,
+      "nonzeros": 3837,
+      "matrix_storage_bytes": 47504,
+      "solves": 1,
+      "build_s": 0.0010551507584750652
+    }
+  },
+  {
+    "case": "r9_8_0_8",
+    "N": 8,
+    "index": 8,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 75,
+    "permanent": true,
+    "windows": [
+      [
+        10,
+        11,
+        12,
+        13
+      ],
+      [
+        19,
+        20,
+        21,
+        22
+      ],
+      [
+        30,
+        31,
+        32,
+        33
+      ],
+      [
+        40,
+        41,
+        42,
+        43
+      ],
+      [
+        45,
+        46,
+        47,
+        48
+      ],
+      [
+        57,
+        58,
+        59,
+        60
+      ],
+      [
+        64,
+        65,
+        66,
+        67
+      ],
+      [
+        72,
+        73,
+        74,
+        75
+      ]
+    ],
+    "draws": 229,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.0030052349902689457,
+      "variables": 360,
+      "constraints": 1456,
+      "nonzeros": 3791,
+      "matrix_storage_bytes": 46936,
+      "solves": 1,
+      "build_s": 0.001038511749356985
+    }
+  },
+  {
+    "case": "r9_8_0_9",
+    "N": 8,
+    "index": 9,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 70,
+    "permanent": true,
+    "windows": [
+      [
+        9,
+        10,
+        11,
+        12
+      ],
+      [
+        21,
+        22,
+        23,
+        24
+      ],
+      [
+        26,
+        27,
+        28,
+        29
+      ],
+      [
+        35,
+        36,
+        37,
+        38
+      ],
+      [
+        39,
+        40,
+        41,
+        42
+      ],
+      [
+        51,
+        52,
+        53,
+        54
+      ],
+      [
+        59,
+        60,
+        61,
+        62
+      ],
+      [
+        67,
+        68,
+        69,
+        70
+      ]
+    ],
+    "draws": 229,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.002924086060374975,
+      "variables": 340,
+      "constraints": 1366,
+      "nonzeros": 3561,
+      "matrix_storage_bytes": 44096,
+      "solves": 1,
+      "build_s": 0.000985821709036827
+    }
+  },
+  {
+    "case": "r9_16_1_0",
+    "N": 16,
+    "index": 0,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 101,
+    "permanent": true,
+    "windows": [
+      [
+        6,
+        7,
+        8,
+        9
+      ],
+      [
+        10,
+        11,
+        12,
+        13
+      ],
+      [
+        15,
+        16,
+        17,
+        18
+      ],
+      [
+        20,
+        21,
+        22,
+        23
+      ],
+      [
+        27,
+        28,
+        29,
+        30
+      ],
+      [
+        39,
+        40,
+        41,
+        42
+      ],
+      [
+        45,
+        46,
+        47,
+        48
+      ],
+      [
+        49,
+        50,
+        51,
+        52
+      ],
+      [
+        54,
+        55,
+        56,
+        57
+      ],
+      [
+        59,
+        60,
+        61,
+        62
+      ],
+      [
+        65,
+        66,
+        67,
+        68
+      ],
+      [
+        72,
+        73,
+        74,
+        75
+      ],
+      [
+        79,
+        80,
+        81,
+        82
+      ],
+      [
+        87,
+        88,
+        89,
+        90
+      ],
+      [
+        92,
+        93,
+        94,
+        95
+      ],
+      [
+        98,
+        99,
+        100,
+        101
+      ]
+    ],
+    "draws": 1870,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      7,
+      11,
+      15,
+      23,
+      27,
+      41,
+      45,
+      49,
+      57,
+      61,
+      65,
+      75,
+      79,
+      90,
+      94,
+      98
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        7,
+        11,
+        15,
+        23,
+        27,
+        41,
+        45,
+        49,
+        57,
+        61,
+        65,
+        75,
+        79,
+        90,
+        94,
+        98
+      ],
+      "accepted": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        21,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        73,
+        74,
+        88,
+        89,
+        90,
+        91,
+        92
+      ],
+      "elapsed_s": 0.08517002407461405,
+      "variables": 496,
+      "constraints": 1940,
+      "nonzeros": 5115,
+      "matrix_storage_bytes": 63368,
+      "solves": 16,
+      "build_s": 0.001377807930111885
+    }
+  },
+  {
+    "case": "r9_16_1_1",
+    "N": 16,
+    "index": 1,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 114,
+    "permanent": true,
+    "windows": [
+      [
+        10,
+        11,
+        12,
+        13
+      ],
+      [
+        17,
+        18,
+        19,
+        20
+      ],
+      [
+        23,
+        24,
+        25,
+        26
+      ],
+      [
+        27,
+        28,
+        29,
+        30
+      ],
+      [
+        32,
+        33,
+        34,
+        35
+      ],
+      [
+        36,
+        37,
+        38,
+        39
+      ],
+      [
+        42,
+        43,
+        44,
+        45
+      ],
+      [
+        48,
+        49,
+        50,
+        51
+      ],
+      [
+        57,
+        58,
+        59,
+        60
+      ],
+      [
+        64,
+        65,
+        66,
+        67
+      ],
+      [
+        74,
+        75,
+        76,
+        77
+      ],
+      [
+        81,
+        82,
+        83,
+        84
+      ],
+      [
+        92,
+        93,
+        94,
+        95
+      ],
+      [
+        99,
+        100,
+        101,
+        102
+      ],
+      [
+        105,
+        106,
+        107,
+        108
+      ],
+      [
+        111,
+        112,
+        113,
+        114
+      ]
+    ],
+    "draws": 1870,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      13,
+      17,
+      23,
+      27,
+      32,
+      36,
+      44,
+      48,
+      60,
+      64,
+      77,
+      81,
+      95,
+      99,
+      107,
+      111
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        13,
+        17,
+        23,
+        27,
+        32,
+        36,
+        44,
+        48,
+        60,
+        64,
+        77,
+        81,
+        95,
+        99,
+        107,
+        111
+      ],
+      "accepted": [
+        11,
+        12,
+        13,
+        21,
+        30,
+        42,
+        43,
+        58,
+        59,
+        75,
+        76,
+        93,
+        94,
+        105,
+        106
+      ],
+      "elapsed_s": 0.07833490101620555,
+      "variables": 548,
+      "constraints": 2174,
+      "nonzeros": 5713,
+      "matrix_storage_bytes": 70752,
+      "solves": 16,
+      "build_s": 0.0015363669954240322
+    }
+  },
+  {
+    "case": "r9_16_1_2",
+    "N": 16,
+    "index": 2,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 103,
+    "permanent": true,
+    "windows": [
+      [
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        8,
+        9,
+        10,
+        11
+      ],
+      [
+        18,
+        19,
+        20,
+        21
+      ],
+      [
+        25,
+        26,
+        27,
+        28
+      ],
+      [
+        29,
+        30,
+        31,
+        32
+      ],
+      [
+        36,
+        37,
+        38,
+        39
+      ],
+      [
+        41,
+        42,
+        43,
+        44
+      ],
+      [
+        48,
+        49,
+        50,
+        51
+      ],
+      [
+        60,
+        61,
+        62,
+        63
+      ],
+      [
+        64,
+        65,
+        66,
+        67
+      ],
+      [
+        68,
+        69,
+        70,
+        71
+      ],
+      [
+        77,
+        78,
+        79,
+        80
+      ],
+      [
+        82,
+        83,
+        84,
+        85
+      ],
+      [
+        90,
+        91,
+        92,
+        93
+      ],
+      [
+        95,
+        96,
+        97,
+        98
+      ],
+      [
+        100,
+        101,
+        102,
+        103
+      ]
+    ],
+    "draws": 1870,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      4,
+      8,
+      21,
+      25,
+      32,
+      36,
+      44,
+      48,
+      60,
+      64,
+      68,
+      78,
+      82,
+      92,
+      96,
+      100
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        4,
+        8,
+        21,
+        25,
+        32,
+        36,
+        44,
+        48,
+        60,
+        64,
+        68,
+        78,
+        82,
+        92,
+        96,
+        100
+      ],
+      "accepted": [
+        2,
+        19,
+        20,
+        30,
+        31,
+        42,
+        43,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        76,
+        77,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95
+      ],
+      "elapsed_s": 0.08595107775181532,
+      "variables": 504,
+      "constraints": 1976,
+      "nonzeros": 5207,
+      "matrix_storage_bytes": 64504,
+      "solves": 16,
+      "build_s": 0.0013922378420829773
+    }
+  },
+  {
+    "case": "r9_16_1_3",
+    "N": 16,
+    "index": 3,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 97,
+    "permanent": true,
+    "windows": [
+      [
+        2,
+        3,
+        4,
+        5
+      ],
+      [
+        6,
+        7,
+        8,
+        9
+      ],
+      [
+        13,
+        14,
+        15,
+        16
+      ],
+      [
+        25,
+        26,
+        27,
+        28
+      ],
+      [
+        32,
+        33,
+        34,
+        35
+      ],
+      [
+        38,
+        39,
+        40,
+        41
+      ],
+      [
+        44,
+        45,
+        46,
+        47
+      ],
+      [
+        49,
+        50,
+        51,
+        52
+      ],
+      [
+        53,
+        54,
+        55,
+        56
+      ],
+      [
+        63,
+        64,
+        65,
+        66
+      ],
+      [
+        69,
+        70,
+        71,
+        72
+      ],
+      [
+        76,
+        77,
+        78,
+        79
+      ],
+      [
+        82,
+        83,
+        84,
+        85
+      ],
+      [
+        86,
+        87,
+        88,
+        89
+      ],
+      [
+        90,
+        91,
+        92,
+        93
+      ],
+      [
+        94,
+        95,
+        96,
+        97
+      ]
+    ],
+    "draws": 1870,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      5,
+      9,
+      13,
+      28,
+      32,
+      40,
+      44,
+      49,
+      53,
+      65,
+      69,
+      78,
+      82,
+      86,
+      90,
+      94
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        5,
+        9,
+        13,
+        28,
+        32,
+        40,
+        44,
+        49,
+        53,
+        65,
+        69,
+        78,
+        82,
+        86,
+        90,
+        94
+      ],
+      "accepted": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        26,
+        27,
+        38,
+        47,
+        48,
+        63,
+        64,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88
+      ],
+      "elapsed_s": 0.11093750828877091,
+      "variables": 480,
+      "constraints": 1868,
+      "nonzeros": 4931,
+      "matrix_storage_bytes": 61096,
+      "solves": 16,
+      "build_s": 0.0013323691673576832
+    }
+  },
+  {
+    "case": "r9_16_1_4",
+    "N": 16,
+    "index": 4,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 114,
+    "permanent": true,
+    "windows": [
+      [
+        7,
+        8,
+        9,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ],
+      [
+        19,
+        20,
+        21,
+        22
+      ],
+      [
+        25,
+        26,
+        27,
+        28
+      ],
+      [
+        30,
+        31,
+        32,
+        33
+      ],
+      [
+        36,
+        37,
+        38,
+        39
+      ],
+      [
+        45,
+        46,
+        47,
+        48
+      ],
+      [
+        50,
+        51,
+        52,
+        53
+      ],
+      [
+        56,
+        57,
+        58,
+        59
+      ],
+      [
+        67,
+        68,
+        69,
+        70
+      ],
+      [
+        74,
+        75,
+        76,
+        77
+      ],
+      [
+        78,
+        79,
+        80,
+        81
+      ],
+      [
+        89,
+        90,
+        91,
+        92
+      ],
+      [
+        94,
+        95,
+        96,
+        97
+      ],
+      [
+        105,
+        106,
+        107,
+        108
+      ],
+      [
+        111,
+        112,
+        113,
+        114
+      ]
+    ],
+    "draws": 1870,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      7,
+      11,
+      21,
+      25,
+      32,
+      36,
+      48,
+      52,
+      56,
+      70,
+      74,
+      78,
+      90,
+      94,
+      107,
+      111
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        7,
+        11,
+        21,
+        25,
+        32,
+        36,
+        48,
+        52,
+        56,
+        70,
+        74,
+        78,
+        90,
+        94,
+        107,
+        111
+      ],
+      "accepted": [
+        5,
+        6,
+        19,
+        20,
+        30,
+        31,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        88,
+        89,
+        105
+      ],
+      "elapsed_s": 0.11836090497672558,
+      "variables": 548,
+      "constraints": 2174,
+      "nonzeros": 5713,
+      "matrix_storage_bytes": 70752,
+      "solves": 16,
+      "build_s": 0.0015434268862009048
+    }
+  },
+  {
+    "case": "r9_16_1_5",
+    "N": 16,
+    "index": 5,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 121,
+    "permanent": true,
+    "windows": [
+      [
+        7,
+        8,
+        9,
+        10
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ],
+      [
+        18,
+        19,
+        20,
+        21
+      ],
+      [
+        30,
+        31,
+        32,
+        33
+      ],
+      [
+        37,
+        38,
+        39,
+        40
+      ],
+      [
+        47,
+        48,
+        49,
+        50
+      ],
+      [
+        52,
+        53,
+        54,
+        55
+      ],
+      [
+        62,
+        63,
+        64,
+        65
+      ],
+      [
+        68,
+        69,
+        70,
+        71
+      ],
+      [
+        73,
+        74,
+        75,
+        76
+      ],
+      [
+        80,
+        81,
+        82,
+        83
+      ],
+      [
+        84,
+        85,
+        86,
+        87
+      ],
+      [
+        96,
+        97,
+        98,
+        99
+      ],
+      [
+        100,
+        101,
+        102,
+        103
+      ],
+      [
+        111,
+        112,
+        113,
+        114
+      ],
+      [
+        118,
+        119,
+        120,
+        121
+      ]
+    ],
+    "draws": 1870,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      10,
+      14,
+      18,
+      33,
+      37,
+      48,
+      52,
+      64,
+      68,
+      76,
+      80,
+      84,
+      96,
+      100,
+      114,
+      118
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        10,
+        14,
+        18,
+        33,
+        37,
+        48,
+        52,
+        64,
+        68,
+        76,
+        80,
+        84,
+        96,
+        100,
+        114,
+        118
+      ],
+      "accepted": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        31,
+        32,
+        46,
+        47,
+        62,
+        63,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        94,
+        112
+      ],
+      "elapsed_s": 0.10333135072141886,
+      "variables": 576,
+      "constraints": 2300,
+      "nonzeros": 6035,
+      "matrix_storage_bytes": 74728,
+      "solves": 16,
+      "build_s": 0.0016154157929122448
+    }
+  },
+  {
+    "case": "r9_16_1_6",
+    "N": 16,
+    "index": 6,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 107,
+    "permanent": true,
+    "windows": [
+      [
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        8,
+        9,
+        10,
+        11
+      ],
+      [
+        14,
+        15,
+        16,
+        17
+      ],
+      [
+        23,
+        24,
+        25,
+        26
+      ],
+      [
+        27,
+        28,
+        29,
+        30
+      ],
+      [
+        38,
+        39,
+        40,
+        41
+      ],
+      [
+        45,
+        46,
+        47,
+        48
+      ],
+      [
+        49,
+        50,
+        51,
+        52
+      ],
+      [
+        56,
+        57,
+        58,
+        59
+      ],
+      [
+        65,
+        66,
+        67,
+        68
+      ],
+      [
+        71,
+        72,
+        73,
+        74
+      ],
+      [
+        77,
+        78,
+        79,
+        80
+      ],
+      [
+        84,
+        85,
+        86,
+        87
+      ],
+      [
+        95,
+        96,
+        97,
+        98
+      ],
+      [
+        100,
+        101,
+        102,
+        103
+      ],
+      [
+        104,
+        105,
+        106,
+        107
+      ]
+    ],
+    "draws": 1870,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      6,
+      10,
+      14,
+      23,
+      27,
+      41,
+      45,
+      52,
+      56,
+      67,
+      71,
+      80,
+      84,
+      96,
+      100,
+      104
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        6,
+        10,
+        14,
+        23,
+        27,
+        41,
+        45,
+        52,
+        56,
+        67,
+        71,
+        80,
+        84,
+        96,
+        100,
+        104
+      ],
+      "accepted": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        21,
+        39,
+        40,
+        50,
+        51,
+        65,
+        66,
+        78,
+        79,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99
+      ],
+      "elapsed_s": 0.08755413442850113,
+      "variables": 520,
+      "constraints": 2048,
+      "nonzeros": 5391,
+      "matrix_storage_bytes": 66776,
+      "solves": 16,
+      "build_s": 0.0014421883970499039
+    }
+  },
+  {
+    "case": "r9_16_1_7",
+    "N": 16,
+    "index": 7,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 123,
+    "permanent": true,
+    "windows": [
+      [
+        8,
+        9,
+        10,
+        11
+      ],
+      [
+        14,
+        15,
+        16,
+        17
+      ],
+      [
+        24,
+        25,
+        26,
+        27
+      ],
+      [
+        28,
+        29,
+        30,
+        31
+      ],
+      [
+        34,
+        35,
+        36,
+        37
+      ],
+      [
+        45,
+        46,
+        47,
+        48
+      ],
+      [
+        49,
+        50,
+        51,
+        52
+      ],
+      [
+        55,
+        56,
+        57,
+        58
+      ],
+      [
+        67,
+        68,
+        69,
+        70
+      ],
+      [
+        74,
+        75,
+        76,
+        77
+      ],
+      [
+        80,
+        81,
+        82,
+        83
+      ],
+      [
+        87,
+        88,
+        89,
+        90
+      ],
+      [
+        98,
+        99,
+        100,
+        101
+      ],
+      [
+        104,
+        105,
+        106,
+        107
+      ],
+      [
+        115,
+        116,
+        117,
+        118
+      ],
+      [
+        120,
+        121,
+        122,
+        123
+      ]
+    ],
+    "draws": 1870,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      10,
+      14,
+      26,
+      30,
+      34,
+      47,
+      51,
+      55,
+      70,
+      74,
+      83,
+      87,
+      100,
+      104,
+      116,
+      120
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        10,
+        14,
+        26,
+        30,
+        34,
+        47,
+        51,
+        55,
+        70,
+        74,
+        83,
+        87,
+        100,
+        104,
+        116,
+        120
+      ],
+      "accepted": [
+        8,
+        9,
+        24,
+        25,
+        26,
+        27,
+        28,
+        45,
+        46,
+        47,
+        48,
+        49,
+        68,
+        69,
+        81,
+        82,
+        98,
+        99,
+        114
+      ],
+      "elapsed_s": 0.08836896810680628,
+      "variables": 584,
+      "constraints": 2336,
+      "nonzeros": 6127,
+      "matrix_storage_bytes": 75864,
+      "solves": 16,
+      "build_s": 0.001718986313790083
+    }
+  },
+  {
+    "case": "r9_16_1_8",
+    "N": 16,
+    "index": 8,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 108,
+    "permanent": true,
+    "windows": [
+      [
+        5,
+        6,
+        7,
+        8
+      ],
+      [
+        10,
+        11,
+        12,
+        13
+      ],
+      [
+        20,
+        21,
+        22,
+        23
+      ],
+      [
+        26,
+        27,
+        28,
+        29
+      ],
+      [
+        32,
+        33,
+        34,
+        35
+      ],
+      [
+        37,
+        38,
+        39,
+        40
+      ],
+      [
+        42,
+        43,
+        44,
+        45
+      ],
+      [
+        46,
+        47,
+        48,
+        49
+      ],
+      [
+        52,
+        53,
+        54,
+        55
+      ],
+      [
+        63,
+        64,
+        65,
+        66
+      ],
+      [
+        68,
+        69,
+        70,
+        71
+      ],
+      [
+        80,
+        81,
+        82,
+        83
+      ],
+      [
+        84,
+        85,
+        86,
+        87
+      ],
+      [
+        91,
+        92,
+        93,
+        94
+      ],
+      [
+        100,
+        101,
+        102,
+        103
+      ],
+      [
+        105,
+        106,
+        107,
+        108
+      ]
+    ],
+    "draws": 1870,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      6,
+      10,
+      22,
+      26,
+      33,
+      37,
+      44,
+      48,
+      52,
+      64,
+      68,
+      83,
+      87,
+      91,
+      101,
+      105
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        6,
+        10,
+        22,
+        26,
+        33,
+        37,
+        44,
+        48,
+        52,
+        64,
+        68,
+        83,
+        87,
+        91,
+        101,
+        105
+      ],
+      "accepted": [
+        4,
+        5,
+        20,
+        21,
+        31,
+        32,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        62,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        99
+      ],
+      "elapsed_s": 0.10404603509232402,
+      "variables": 524,
+      "constraints": 2066,
+      "nonzeros": 5437,
+      "matrix_storage_bytes": 67344,
+      "solves": 16,
+      "build_s": 0.0014862571842968464
+    }
+  },
+  {
+    "case": "r9_16_1_9",
+    "N": 16,
+    "index": 9,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 95,
+    "permanent": true,
+    "windows": [
+      [
+        2,
+        3,
+        4,
+        5
+      ],
+      [
+        6,
+        7,
+        8,
+        9
+      ],
+      [
+        12,
+        13,
+        14,
+        15
+      ],
+      [
+        19,
+        20,
+        21,
+        22
+      ],
+      [
+        24,
+        25,
+        26,
+        27
+      ],
+      [
+        36,
+        37,
+        38,
+        39
+      ],
+      [
+        41,
+        42,
+        43,
+        44
+      ],
+      [
+        45,
+        46,
+        47,
+        48
+      ],
+      [
+        52,
+        53,
+        54,
+        55
+      ],
+      [
+        58,
+        59,
+        60,
+        61
+      ],
+      [
+        63,
+        64,
+        65,
+        66
+      ],
+      [
+        74,
+        75,
+        76,
+        77
+      ],
+      [
+        79,
+        80,
+        81,
+        82
+      ],
+      [
+        83,
+        84,
+        85,
+        86
+      ],
+      [
+        88,
+        89,
+        90,
+        91
+      ],
+      [
+        92,
+        93,
+        94,
+        95
+      ]
+    ],
+    "draws": 1870,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      4,
+      8,
+      12,
+      20,
+      24,
+      37,
+      41,
+      45,
+      55,
+      59,
+      63,
+      75,
+      79,
+      83,
+      88,
+      92
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        4,
+        8,
+        12,
+        20,
+        24,
+        37,
+        41,
+        45,
+        55,
+        59,
+        63,
+        75,
+        79,
+        83,
+        88,
+        92
+      ],
+      "accepted": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        18,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        73,
+        75,
+        76,
+        77,
+        86
+      ],
+      "elapsed_s": 0.2150563718751073,
+      "variables": 472,
+      "constraints": 1832,
+      "nonzeros": 4839,
+      "matrix_storage_bytes": 59960,
+      "solves": 16,
+      "build_s": 0.001349488738924265
+    }
+  },
+  {
+    "case": "r9_16_0_0",
+    "N": 16,
+    "index": 0,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 136,
+    "permanent": true,
+    "windows": [
+      [
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ],
+      [
+        23,
+        24,
+        25,
+        26
+      ],
+      [
+        35,
+        36,
+        37,
+        38
+      ],
+      [
+        41,
+        42,
+        43,
+        44
+      ],
+      [
+        51,
+        52,
+        53,
+        54
+      ],
+      [
+        61,
+        62,
+        63,
+        64
+      ],
+      [
+        66,
+        67,
+        68,
+        69
+      ],
+      [
+        70,
+        71,
+        72,
+        73
+      ],
+      [
+        79,
+        80,
+        81,
+        82
+      ],
+      [
+        90,
+        91,
+        92,
+        93
+      ],
+      [
+        100,
+        101,
+        102,
+        103
+      ],
+      [
+        109,
+        110,
+        111,
+        112
+      ],
+      [
+        118,
+        119,
+        120,
+        121
+      ],
+      [
+        122,
+        123,
+        124,
+        125
+      ],
+      [
+        133,
+        134,
+        135,
+        136
+      ]
+    ],
+    "draws": 1870,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.005505334120243788,
+      "variables": 636,
+      "constraints": 2570,
+      "nonzeros": 6725,
+      "matrix_storage_bytes": 83248,
+      "solves": 1,
+      "build_s": 0.0017965054139494896
+    }
+  },
+  {
+    "case": "r9_16_0_1",
+    "N": 16,
+    "index": 1,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 125,
+    "permanent": true,
+    "windows": [
+      [
+        10,
+        11,
+        12,
+        13
+      ],
+      [
+        17,
+        18,
+        19,
+        20
+      ],
+      [
+        26,
+        27,
+        28,
+        29
+      ],
+      [
+        31,
+        32,
+        33,
+        34
+      ],
+      [
+        42,
+        43,
+        44,
+        45
+      ],
+      [
+        52,
+        53,
+        54,
+        55
+      ],
+      [
+        64,
+        65,
+        66,
+        67
+      ],
+      [
+        69,
+        70,
+        71,
+        72
+      ],
+      [
+        80,
+        81,
+        82,
+        83
+      ],
+      [
+        85,
+        86,
+        87,
+        88
+      ],
+      [
+        93,
+        94,
+        95,
+        96
+      ],
+      [
+        98,
+        99,
+        100,
+        101
+      ],
+      [
+        103,
+        104,
+        105,
+        106
+      ],
+      [
+        108,
+        109,
+        110,
+        111
+      ],
+      [
+        114,
+        115,
+        116,
+        117
+      ],
+      [
+        122,
+        123,
+        124,
+        125
+      ]
+    ],
+    "draws": 1870,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.010666139889508486,
+      "variables": 592,
+      "constraints": 2372,
+      "nonzeros": 6219,
+      "matrix_storage_bytes": 77000,
+      "solves": 1,
+      "build_s": 0.0016633160412311554
+    }
+  },
+  {
+    "case": "r9_16_0_2",
+    "N": 16,
+    "index": 2,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 125,
+    "permanent": true,
+    "windows": [
+      [
+        2,
+        3,
+        4,
+        5
+      ],
+      [
+        6,
+        7,
+        8,
+        9
+      ],
+      [
+        11,
+        12,
+        13,
+        14
+      ],
+      [
+        23,
+        24,
+        25,
+        26
+      ],
+      [
+        35,
+        36,
+        37,
+        38
+      ],
+      [
+        42,
+        43,
+        44,
+        45
+      ],
+      [
+        50,
+        51,
+        52,
+        53
+      ],
+      [
+        57,
+        58,
+        59,
+        60
+      ],
+      [
+        67,
+        68,
+        69,
+        70
+      ],
+      [
+        77,
+        78,
+        79,
+        80
+      ],
+      [
+        84,
+        85,
+        86,
+        87
+      ],
+      [
+        93,
+        94,
+        95,
+        96
+      ],
+      [
+        100,
+        101,
+        102,
+        103
+      ],
+      [
+        106,
+        107,
+        108,
+        109
+      ],
+      [
+        113,
+        114,
+        115,
+        116
+      ],
+      [
+        122,
+        123,
+        124,
+        125
+      ]
+    ],
+    "draws": 1870,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.005405234172940254,
+      "variables": 592,
+      "constraints": 2372,
+      "nonzeros": 6219,
+      "matrix_storage_bytes": 77000,
+      "solves": 1,
+      "build_s": 0.0016740658320486546
+    }
+  },
+  {
+    "case": "r9_16_0_3",
+    "N": 16,
+    "index": 3,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 123,
+    "permanent": true,
+    "windows": [
+      [
+        2,
+        3,
+        4,
+        5
+      ],
+      [
+        14,
+        15,
+        16,
+        17
+      ],
+      [
+        21,
+        22,
+        23,
+        24
+      ],
+      [
+        31,
+        32,
+        33,
+        34
+      ],
+      [
+        38,
+        39,
+        40,
+        41
+      ],
+      [
+        43,
+        44,
+        45,
+        46
+      ],
+      [
+        49,
+        50,
+        51,
+        52
+      ],
+      [
+        58,
+        59,
+        60,
+        61
+      ],
+      [
+        68,
+        69,
+        70,
+        71
+      ],
+      [
+        72,
+        73,
+        74,
+        75
+      ],
+      [
+        82,
+        83,
+        84,
+        85
+      ],
+      [
+        91,
+        92,
+        93,
+        94
+      ],
+      [
+        99,
+        100,
+        101,
+        102
+      ],
+      [
+        104,
+        105,
+        106,
+        107
+      ],
+      [
+        114,
+        115,
+        116,
+        117
+      ],
+      [
+        120,
+        121,
+        122,
+        123
+      ]
+    ],
+    "draws": 1870,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.0053647952154278755,
+      "variables": 584,
+      "constraints": 2336,
+      "nonzeros": 6127,
+      "matrix_storage_bytes": 75864,
+      "solves": 1,
+      "build_s": 0.0016264370642602444
+    }
+  },
+  {
+    "case": "r9_16_0_4",
+    "N": 16,
+    "index": 4,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 119,
+    "permanent": true,
+    "windows": [
+      [
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        9,
+        10,
+        11,
+        12
+      ],
+      [
+        19,
+        20,
+        21,
+        22
+      ],
+      [
+        31,
+        32,
+        33,
+        34
+      ],
+      [
+        37,
+        38,
+        39,
+        40
+      ],
+      [
+        42,
+        43,
+        44,
+        45
+      ],
+      [
+        50,
+        51,
+        52,
+        53
+      ],
+      [
+        62,
+        63,
+        64,
+        65
+      ],
+      [
+        69,
+        70,
+        71,
+        72
+      ],
+      [
+        73,
+        74,
+        75,
+        76
+      ],
+      [
+        77,
+        78,
+        79,
+        80
+      ],
+      [
+        83,
+        84,
+        85,
+        86
+      ],
+      [
+        87,
+        88,
+        89,
+        90
+      ],
+      [
+        96,
+        97,
+        98,
+        99
+      ],
+      [
+        105,
+        106,
+        107,
+        108
+      ],
+      [
+        116,
+        117,
+        118,
+        119
+      ]
+    ],
+    "draws": 1870,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.005051407963037491,
+      "variables": 568,
+      "constraints": 2264,
+      "nonzeros": 5943,
+      "matrix_storage_bytes": 73592,
+      "solves": 1,
+      "build_s": 0.0015719369985163212
+    }
+  },
+  {
+    "case": "r9_16_0_5",
+    "N": 16,
+    "index": 5,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 119,
+    "permanent": true,
+    "windows": [
+      [
+        9,
+        10,
+        11,
+        12
+      ],
+      [
+        13,
+        14,
+        15,
+        16
+      ],
+      [
+        18,
+        19,
+        20,
+        21
+      ],
+      [
+        28,
+        29,
+        30,
+        31
+      ],
+      [
+        40,
+        41,
+        42,
+        43
+      ],
+      [
+        45,
+        46,
+        47,
+        48
+      ],
+      [
+        54,
+        55,
+        56,
+        57
+      ],
+      [
+        65,
+        66,
+        67,
+        68
+      ],
+      [
+        72,
+        73,
+        74,
+        75
+      ],
+      [
+        81,
+        82,
+        83,
+        84
+      ],
+      [
+        87,
+        88,
+        89,
+        90
+      ],
+      [
+        91,
+        92,
+        93,
+        94
+      ],
+      [
+        95,
+        96,
+        97,
+        98
+      ],
+      [
+        99,
+        100,
+        101,
+        102
+      ],
+      [
+        108,
+        109,
+        110,
+        111
+      ],
+      [
+        116,
+        117,
+        118,
+        119
+      ]
+    ],
+    "draws": 1870,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.005065687000751495,
+      "variables": 568,
+      "constraints": 2264,
+      "nonzeros": 5943,
+      "matrix_storage_bytes": 73592,
+      "solves": 1,
+      "build_s": 0.0015791356563568115
+    }
+  },
+  {
+    "case": "r9_16_0_6",
+    "N": 16,
+    "index": 6,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 129,
+    "permanent": true,
+    "windows": [
+      [
+        6,
+        7,
+        8,
+        9
+      ],
+      [
+        15,
+        16,
+        17,
+        18
+      ],
+      [
+        23,
+        24,
+        25,
+        26
+      ],
+      [
+        33,
+        34,
+        35,
+        36
+      ],
+      [
+        43,
+        44,
+        45,
+        46
+      ],
+      [
+        52,
+        53,
+        54,
+        55
+      ],
+      [
+        57,
+        58,
+        59,
+        60
+      ],
+      [
+        62,
+        63,
+        64,
+        65
+      ],
+      [
+        70,
+        71,
+        72,
+        73
+      ],
+      [
+        78,
+        79,
+        80,
+        81
+      ],
+      [
+        84,
+        85,
+        86,
+        87
+      ],
+      [
+        91,
+        92,
+        93,
+        94
+      ],
+      [
+        100,
+        101,
+        102,
+        103
+      ],
+      [
+        108,
+        109,
+        110,
+        111
+      ],
+      [
+        116,
+        117,
+        118,
+        119
+      ],
+      [
+        126,
+        127,
+        128,
+        129
+      ]
+    ],
+    "draws": 1870,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.005100737325847149,
+      "variables": 608,
+      "constraints": 2444,
+      "nonzeros": 6403,
+      "matrix_storage_bytes": 79272,
+      "solves": 1,
+      "build_s": 0.0016728960908949375
+    }
+  },
+  {
+    "case": "r9_16_0_7",
+    "N": 16,
+    "index": 7,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 122,
+    "permanent": true,
+    "windows": [
+      [
+        2,
+        3,
+        4,
+        5
+      ],
+      [
+        13,
+        14,
+        15,
+        16
+      ],
+      [
+        18,
+        19,
+        20,
+        21
+      ],
+      [
+        24,
+        25,
+        26,
+        27
+      ],
+      [
+        35,
+        36,
+        37,
+        38
+      ],
+      [
+        47,
+        48,
+        49,
+        50
+      ],
+      [
+        55,
+        56,
+        57,
+        58
+      ],
+      [
+        62,
+        63,
+        64,
+        65
+      ],
+      [
+        69,
+        70,
+        71,
+        72
+      ],
+      [
+        73,
+        74,
+        75,
+        76
+      ],
+      [
+        82,
+        83,
+        84,
+        85
+      ],
+      [
+        86,
+        87,
+        88,
+        89
+      ],
+      [
+        96,
+        97,
+        98,
+        99
+      ],
+      [
+        103,
+        104,
+        105,
+        106
+      ],
+      [
+        115,
+        116,
+        117,
+        118
+      ],
+      [
+        119,
+        120,
+        121,
+        122
+      ]
+    ],
+    "draws": 1870,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.0053379652090370655,
+      "variables": 580,
+      "constraints": 2318,
+      "nonzeros": 6081,
+      "matrix_storage_bytes": 75296,
+      "solves": 1,
+      "build_s": 0.0016243369318544865
+    }
+  },
+  {
+    "case": "r9_16_0_8",
+    "N": 16,
+    "index": 8,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 128,
+    "permanent": true,
+    "windows": [
+      [
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        8,
+        9,
+        10,
+        11
+      ],
+      [
+        19,
+        20,
+        21,
+        22
+      ],
+      [
+        29,
+        30,
+        31,
+        32
+      ],
+      [
+        35,
+        36,
+        37,
+        38
+      ],
+      [
+        46,
+        47,
+        48,
+        49
+      ],
+      [
+        52,
+        53,
+        54,
+        55
+      ],
+      [
+        59,
+        60,
+        61,
+        62
+      ],
+      [
+        70,
+        71,
+        72,
+        73
+      ],
+      [
+        81,
+        82,
+        83,
+        84
+      ],
+      [
+        89,
+        90,
+        91,
+        92
+      ],
+      [
+        95,
+        96,
+        97,
+        98
+      ],
+      [
+        100,
+        101,
+        102,
+        103
+      ],
+      [
+        106,
+        107,
+        108,
+        109
+      ],
+      [
+        114,
+        115,
+        116,
+        117
+      ],
+      [
+        125,
+        126,
+        127,
+        128
+      ]
+    ],
+    "draws": 1870,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.005237696226686239,
+      "variables": 604,
+      "constraints": 2426,
+      "nonzeros": 6357,
+      "matrix_storage_bytes": 78704,
+      "solves": 1,
+      "build_s": 0.0016900161281228065
+    }
+  },
+  {
+    "case": "r9_16_0_9",
+    "N": 16,
+    "index": 9,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 135,
+    "permanent": true,
+    "windows": [
+      [
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        15,
+        16,
+        17,
+        18
+      ],
+      [
+        19,
+        20,
+        21,
+        22
+      ],
+      [
+        24,
+        25,
+        26,
+        27
+      ],
+      [
+        35,
+        36,
+        37,
+        38
+      ],
+      [
+        39,
+        40,
+        41,
+        42
+      ],
+      [
+        49,
+        50,
+        51,
+        52
+      ],
+      [
+        61,
+        62,
+        63,
+        64
+      ],
+      [
+        65,
+        66,
+        67,
+        68
+      ],
+      [
+        76,
+        77,
+        78,
+        79
+      ],
+      [
+        85,
+        86,
+        87,
+        88
+      ],
+      [
+        90,
+        91,
+        92,
+        93
+      ],
+      [
+        102,
+        103,
+        104,
+        105
+      ],
+      [
+        113,
+        114,
+        115,
+        116
+      ],
+      [
+        122,
+        123,
+        124,
+        125
+      ],
+      [
+        132,
+        133,
+        134,
+        135
+      ]
+    ],
+    "draws": 1870,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.005330295767635107,
+      "variables": 632,
+      "constraints": 2552,
+      "nonzeros": 6679,
+      "matrix_storage_bytes": 82680,
+      "solves": 1,
+      "build_s": 0.0017325859516859055
+    }
+  },
+  {
+    "case": "r9_32_1_0",
+    "N": 32,
+    "index": 0,
+    "feasible": true,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 199,
+    "permanent": true,
+    "windows": [
+      [
+        5,
+        6,
+        7,
+        8
+      ],
+      [
+        12,
+        13,
+        14,
+        15
+      ],
+      [
+        18,
+        19,
+        20,
+        21
+      ],
+      [
+        24,
+        25,
+        26,
+        27
+      ],
+      [
+        29,
+        30,
+        31,
+        32
+      ],
+      [
+        34,
+        35,
+        36,
+        37
+      ],
+      [
+        43,
+        44,
+        45,
+        46
+      ],
+      [
+        47,
+        48,
+        49,
+        50
+      ],
+      [
+        54,
+        55,
+        56,
+        57
+      ],
+      [
+        63,
+        64,
+        65,
+        66
+      ],
+      [
+        69,
+        70,
+        71,
+        72
+      ],
+      [
+        76,
+        77,
+        78,
+        79
+      ],
+      [
+        82,
+        83,
+        84,
+        85
+      ],
+      [
+        89,
+        90,
+        91,
+        92
+      ],
+      [
+        93,
+        94,
+        95,
+        96
+      ],
+      [
+        105,
+        106,
+        107,
+        108
+      ],
+      [
+        110,
+        111,
+        112,
+        113
+      ],
+      [
+        118,
+        119,
+        120,
+        121
+      ],
+      [
+        122,
+        123,
+        124,
+        125
+      ],
+      [
+        130,
+        131,
+        132,
+        133
+      ],
+      [
+        136,
+        137,
+        138,
+        139
+      ],
+      [
+        140,
+        141,
+        142,
+        143
+      ],
+      [
+        144,
+        145,
+        146,
+        147
+      ],
+      [
+        148,
+        149,
+        150,
+        151
+      ],
+      [
+        152,
+        153,
+        154,
+        155
+      ],
+      [
+        159,
+        160,
+        161,
+        162
+      ],
+      [
+        168,
+        169,
+        170,
+        171
+      ],
+      [
+        174,
+        175,
+        176,
+        177
+      ],
+      [
+        182,
+        183,
+        184,
+        185
+      ],
+      [
+        187,
+        188,
+        189,
+        190
+      ],
+      [
+        192,
+        193,
+        194,
+        195
+      ],
+      [
+        196,
+        197,
+        198,
+        199
+      ]
+    ],
+    "draws": 20000,
+    "status": "optimal",
+    "resolved": true,
+    "linear_requests": [
+      8,
+      12,
+      20,
+      24,
+      30,
+      34,
+      46,
+      50,
+      54,
+      65,
+      69,
+      78,
+      82,
+      89,
+      93,
+      106,
+      110,
+      118,
+      122,
+      132,
+      136,
+      140,
+      144,
+      148,
+      155,
+      159,
+      170,
+      174,
+      183,
+      187,
+      192,
+      196
+    ],
+    "milp": {
+      "status": "optimal",
+      "requests": [
+        8,
+        12,
+        20,
+        24,
+        30,
+        34,
+        46,
+        50,
+        54,
+        65,
+        69,
+        78,
+        82,
+        89,
+        93,
+        106,
+        110,
+        118,
+        122,
+        132,
+        136,
+        140,
+        144,
+        148,
+        155,
+        159,
+        170,
+        174,
+        183,
+        187,
+        192,
+        196
+      ],
+      "accepted": [
+        6,
+        7,
+        18,
+        19,
+        20,
+        28,
+        29,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        63,
+        64,
+        76,
+        77,
+        87,
+        88,
+        104,
+        105,
+        116,
+        117,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        153,
+        154,
+        168,
+        169,
+        181,
+        190,
+        191
+      ],
+      "elapsed_s": 0.5743136913515627,
+      "variables": 952,
+      "constraints": 3736,
+      "nonzeros": 9879,
+      "matrix_storage_bytes": 122360,
+      "solves": 32,
+      "build_s": 0.0025536781176924706
+    }
+  },
+  {
+    "case": "r9_32_0_0",
+    "N": 32,
+    "index": 0,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 262,
+    "permanent": true,
+    "windows": [
+      [
+        10,
+        11,
+        12,
+        13
+      ],
+      [
+        19,
+        20,
+        21,
+        22
+      ],
+      [
+        28,
+        29,
+        30,
+        31
+      ],
+      [
+        34,
+        35,
+        36,
+        37
+      ],
+      [
+        44,
+        45,
+        46,
+        47
+      ],
+      [
+        55,
+        56,
+        57,
+        58
+      ],
+      [
+        65,
+        66,
+        67,
+        68
+      ],
+      [
+        75,
+        76,
+        77,
+        78
+      ],
+      [
+        82,
+        83,
+        84,
+        85
+      ],
+      [
+        86,
+        87,
+        88,
+        89
+      ],
+      [
+        91,
+        92,
+        93,
+        94
+      ],
+      [
+        100,
+        101,
+        102,
+        103
+      ],
+      [
+        112,
+        113,
+        114,
+        115
+      ],
+      [
+        121,
+        122,
+        123,
+        124
+      ],
+      [
+        129,
+        130,
+        131,
+        132
+      ],
+      [
+        137,
+        138,
+        139,
+        140
+      ],
+      [
+        142,
+        143,
+        144,
+        145
+      ],
+      [
+        146,
+        147,
+        148,
+        149
+      ],
+      [
+        157,
+        158,
+        159,
+        160
+      ],
+      [
+        163,
+        164,
+        165,
+        166
+      ],
+      [
+        175,
+        176,
+        177,
+        178
+      ],
+      [
+        187,
+        188,
+        189,
+        190
+      ],
+      [
+        192,
+        193,
+        194,
+        195
+      ],
+      [
+        196,
+        197,
+        198,
+        199
+      ],
+      [
+        208,
+        209,
+        210,
+        211
+      ],
+      [
+        218,
+        219,
+        220,
+        221
+      ],
+      [
+        222,
+        223,
+        224,
+        225
+      ],
+      [
+        231,
+        232,
+        233,
+        234
+      ],
+      [
+        235,
+        236,
+        237,
+        238
+      ],
+      [
+        243,
+        244,
+        245,
+        246
+      ],
+      [
+        254,
+        255,
+        256,
+        257
+      ],
+      [
+        259,
+        260,
+        261,
+        262
+      ]
+    ],
+    "draws": 20000,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.022198582999408245,
+      "variables": 1204,
+      "constraints": 4870,
+      "nonzeros": 12777,
+      "matrix_storage_bytes": 158144,
+      "solves": 1,
+      "build_s": 0.0033047921024262905
+    }
+  },
+  {
+    "case": "r9_32_0_1",
+    "N": 32,
+    "index": 1,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 264,
+    "permanent": true,
+    "windows": [
+      [
+        5,
+        6,
+        7,
+        8
+      ],
+      [
+        16,
+        17,
+        18,
+        19
+      ],
+      [
+        22,
+        23,
+        24,
+        25
+      ],
+      [
+        32,
+        33,
+        34,
+        35
+      ],
+      [
+        37,
+        38,
+        39,
+        40
+      ],
+      [
+        44,
+        45,
+        46,
+        47
+      ],
+      [
+        54,
+        55,
+        56,
+        57
+      ],
+      [
+        63,
+        64,
+        65,
+        66
+      ],
+      [
+        71,
+        72,
+        73,
+        74
+      ],
+      [
+        77,
+        78,
+        79,
+        80
+      ],
+      [
+        85,
+        86,
+        87,
+        88
+      ],
+      [
+        93,
+        94,
+        95,
+        96
+      ],
+      [
+        97,
+        98,
+        99,
+        100
+      ],
+      [
+        106,
+        107,
+        108,
+        109
+      ],
+      [
+        110,
+        111,
+        112,
+        113
+      ],
+      [
+        115,
+        116,
+        117,
+        118
+      ],
+      [
+        125,
+        126,
+        127,
+        128
+      ],
+      [
+        136,
+        137,
+        138,
+        139
+      ],
+      [
+        143,
+        144,
+        145,
+        146
+      ],
+      [
+        152,
+        153,
+        154,
+        155
+      ],
+      [
+        160,
+        161,
+        162,
+        163
+      ],
+      [
+        172,
+        173,
+        174,
+        175
+      ],
+      [
+        184,
+        185,
+        186,
+        187
+      ],
+      [
+        195,
+        196,
+        197,
+        198
+      ],
+      [
+        207,
+        208,
+        209,
+        210
+      ],
+      [
+        213,
+        214,
+        215,
+        216
+      ],
+      [
+        220,
+        221,
+        222,
+        223
+      ],
+      [
+        230,
+        231,
+        232,
+        233
+      ],
+      [
+        236,
+        237,
+        238,
+        239
+      ],
+      [
+        246,
+        247,
+        248,
+        249
+      ],
+      [
+        250,
+        251,
+        252,
+        253
+      ],
+      [
+        261,
+        262,
+        263,
+        264
+      ]
+    ],
+    "draws": 20000,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.024007537867873907,
+      "variables": 1212,
+      "constraints": 4906,
+      "nonzeros": 12869,
+      "matrix_storage_bytes": 159280,
+      "solves": 1,
+      "build_s": 0.003269821871072054
+    }
+  },
+  {
+    "case": "r9_32_0_2",
+    "N": 32,
+    "index": 2,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 244,
+    "permanent": true,
+    "windows": [
+      [
+        8,
+        9,
+        10,
+        11
+      ],
+      [
+        17,
+        18,
+        19,
+        20
+      ],
+      [
+        23,
+        24,
+        25,
+        26
+      ],
+      [
+        34,
+        35,
+        36,
+        37
+      ],
+      [
+        38,
+        39,
+        40,
+        41
+      ],
+      [
+        43,
+        44,
+        45,
+        46
+      ],
+      [
+        47,
+        48,
+        49,
+        50
+      ],
+      [
+        51,
+        52,
+        53,
+        54
+      ],
+      [
+        63,
+        64,
+        65,
+        66
+      ],
+      [
+        69,
+        70,
+        71,
+        72
+      ],
+      [
+        81,
+        82,
+        83,
+        84
+      ],
+      [
+        92,
+        93,
+        94,
+        95
+      ],
+      [
+        99,
+        100,
+        101,
+        102
+      ],
+      [
+        108,
+        109,
+        110,
+        111
+      ],
+      [
+        118,
+        119,
+        120,
+        121
+      ],
+      [
+        124,
+        125,
+        126,
+        127
+      ],
+      [
+        130,
+        131,
+        132,
+        133
+      ],
+      [
+        139,
+        140,
+        141,
+        142
+      ],
+      [
+        146,
+        147,
+        148,
+        149
+      ],
+      [
+        151,
+        152,
+        153,
+        154
+      ],
+      [
+        162,
+        163,
+        164,
+        165
+      ],
+      [
+        166,
+        167,
+        168,
+        169
+      ],
+      [
+        174,
+        175,
+        176,
+        177
+      ],
+      [
+        183,
+        184,
+        185,
+        186
+      ],
+      [
+        189,
+        190,
+        191,
+        192
+      ],
+      [
+        195,
+        196,
+        197,
+        198
+      ],
+      [
+        202,
+        203,
+        204,
+        205
+      ],
+      [
+        211,
+        212,
+        213,
+        214
+      ],
+      [
+        215,
+        216,
+        217,
+        218
+      ],
+      [
+        225,
+        226,
+        227,
+        228
+      ],
+      [
+        233,
+        234,
+        235,
+        236
+      ],
+      [
+        241,
+        242,
+        243,
+        244
+      ]
+    ],
+    "draws": 20000,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.022928896825760603,
+      "variables": 1132,
+      "constraints": 4546,
+      "nonzeros": 11949,
+      "matrix_storage_bytes": 147920,
+      "solves": 1,
+      "build_s": 0.003062903881072998
+    }
+  },
+  {
+    "case": "r9_32_0_3",
+    "N": 32,
+    "index": 3,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 256,
+    "permanent": true,
+    "windows": [
+      [
+        2,
+        3,
+        4,
+        5
+      ],
+      [
+        8,
+        9,
+        10,
+        11
+      ],
+      [
+        12,
+        13,
+        14,
+        15
+      ],
+      [
+        22,
+        23,
+        24,
+        25
+      ],
+      [
+        28,
+        29,
+        30,
+        31
+      ],
+      [
+        39,
+        40,
+        41,
+        42
+      ],
+      [
+        51,
+        52,
+        53,
+        54
+      ],
+      [
+        60,
+        61,
+        62,
+        63
+      ],
+      [
+        65,
+        66,
+        67,
+        68
+      ],
+      [
+        69,
+        70,
+        71,
+        72
+      ],
+      [
+        78,
+        79,
+        80,
+        81
+      ],
+      [
+        89,
+        90,
+        91,
+        92
+      ],
+      [
+        97,
+        98,
+        99,
+        100
+      ],
+      [
+        104,
+        105,
+        106,
+        107
+      ],
+      [
+        115,
+        116,
+        117,
+        118
+      ],
+      [
+        126,
+        127,
+        128,
+        129
+      ],
+      [
+        134,
+        135,
+        136,
+        137
+      ],
+      [
+        141,
+        142,
+        143,
+        144
+      ],
+      [
+        150,
+        151,
+        152,
+        153
+      ],
+      [
+        160,
+        161,
+        162,
+        163
+      ],
+      [
+        169,
+        170,
+        171,
+        172
+      ],
+      [
+        175,
+        176,
+        177,
+        178
+      ],
+      [
+        184,
+        185,
+        186,
+        187
+      ],
+      [
+        194,
+        195,
+        196,
+        197
+      ],
+      [
+        199,
+        200,
+        201,
+        202
+      ],
+      [
+        208,
+        209,
+        210,
+        211
+      ],
+      [
+        215,
+        216,
+        217,
+        218
+      ],
+      [
+        223,
+        224,
+        225,
+        226
+      ],
+      [
+        231,
+        232,
+        233,
+        234
+      ],
+      [
+        235,
+        236,
+        237,
+        238
+      ],
+      [
+        245,
+        246,
+        247,
+        248
+      ],
+      [
+        253,
+        254,
+        255,
+        256
+      ]
+    ],
+    "draws": 20000,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.01050734193995595,
+      "variables": 1180,
+      "constraints": 4762,
+      "nonzeros": 12501,
+      "matrix_storage_bytes": 154736,
+      "solves": 1,
+      "build_s": 0.003197283949702978
+    }
+  },
+  {
+    "case": "r9_32_0_4",
+    "N": 32,
+    "index": 4,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 238,
+    "permanent": true,
+    "windows": [
+      [
+        9,
+        10,
+        11,
+        12
+      ],
+      [
+        17,
+        18,
+        19,
+        20
+      ],
+      [
+        22,
+        23,
+        24,
+        25
+      ],
+      [
+        28,
+        29,
+        30,
+        31
+      ],
+      [
+        39,
+        40,
+        41,
+        42
+      ],
+      [
+        43,
+        44,
+        45,
+        46
+      ],
+      [
+        52,
+        53,
+        54,
+        55
+      ],
+      [
+        61,
+        62,
+        63,
+        64
+      ],
+      [
+        66,
+        67,
+        68,
+        69
+      ],
+      [
+        72,
+        73,
+        74,
+        75
+      ],
+      [
+        79,
+        80,
+        81,
+        82
+      ],
+      [
+        85,
+        86,
+        87,
+        88
+      ],
+      [
+        94,
+        95,
+        96,
+        97
+      ],
+      [
+        101,
+        102,
+        103,
+        104
+      ],
+      [
+        109,
+        110,
+        111,
+        112
+      ],
+      [
+        119,
+        120,
+        121,
+        122
+      ],
+      [
+        127,
+        128,
+        129,
+        130
+      ],
+      [
+        137,
+        138,
+        139,
+        140
+      ],
+      [
+        149,
+        150,
+        151,
+        152
+      ],
+      [
+        153,
+        154,
+        155,
+        156
+      ],
+      [
+        157,
+        158,
+        159,
+        160
+      ],
+      [
+        163,
+        164,
+        165,
+        166
+      ],
+      [
+        173,
+        174,
+        175,
+        176
+      ],
+      [
+        178,
+        179,
+        180,
+        181
+      ],
+      [
+        182,
+        183,
+        184,
+        185
+      ],
+      [
+        193,
+        194,
+        195,
+        196
+      ],
+      [
+        204,
+        205,
+        206,
+        207
+      ],
+      [
+        211,
+        212,
+        213,
+        214
+      ],
+      [
+        222,
+        223,
+        224,
+        225
+      ],
+      [
+        226,
+        227,
+        228,
+        229
+      ],
+      [
+        230,
+        231,
+        232,
+        233
+      ],
+      [
+        235,
+        236,
+        237,
+        238
+      ]
+    ],
+    "draws": 20000,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.021831957157701254,
+      "variables": 1108,
+      "constraints": 4438,
+      "nonzeros": 11673,
+      "matrix_storage_bytes": 144512,
+      "solves": 1,
+      "build_s": 0.0029649347998201847
+    }
+  },
+  {
+    "case": "r9_32_0_5",
+    "N": 32,
+    "index": 5,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 250,
+    "permanent": true,
+    "windows": [
+      [
+        2,
+        3,
+        4,
+        5
+      ],
+      [
+        13,
+        14,
+        15,
+        16
+      ],
+      [
+        19,
+        20,
+        21,
+        22
+      ],
+      [
+        31,
+        32,
+        33,
+        34
+      ],
+      [
+        42,
+        43,
+        44,
+        45
+      ],
+      [
+        48,
+        49,
+        50,
+        51
+      ],
+      [
+        60,
+        61,
+        62,
+        63
+      ],
+      [
+        64,
+        65,
+        66,
+        67
+      ],
+      [
+        72,
+        73,
+        74,
+        75
+      ],
+      [
+        76,
+        77,
+        78,
+        79
+      ],
+      [
+        81,
+        82,
+        83,
+        84
+      ],
+      [
+        89,
+        90,
+        91,
+        92
+      ],
+      [
+        101,
+        102,
+        103,
+        104
+      ],
+      [
+        108,
+        109,
+        110,
+        111
+      ],
+      [
+        114,
+        115,
+        116,
+        117
+      ],
+      [
+        122,
+        123,
+        124,
+        125
+      ],
+      [
+        130,
+        131,
+        132,
+        133
+      ],
+      [
+        137,
+        138,
+        139,
+        140
+      ],
+      [
+        144,
+        145,
+        146,
+        147
+      ],
+      [
+        151,
+        152,
+        153,
+        154
+      ],
+      [
+        157,
+        158,
+        159,
+        160
+      ],
+      [
+        169,
+        170,
+        171,
+        172
+      ],
+      [
+        175,
+        176,
+        177,
+        178
+      ],
+      [
+        186,
+        187,
+        188,
+        189
+      ],
+      [
+        193,
+        194,
+        195,
+        196
+      ],
+      [
+        202,
+        203,
+        204,
+        205
+      ],
+      [
+        206,
+        207,
+        208,
+        209
+      ],
+      [
+        213,
+        214,
+        215,
+        216
+      ],
+      [
+        219,
+        220,
+        221,
+        222
+      ],
+      [
+        231,
+        232,
+        233,
+        234
+      ],
+      [
+        236,
+        237,
+        238,
+        239
+      ],
+      [
+        247,
+        248,
+        249,
+        250
+      ]
+    ],
+    "draws": 20000,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.022597889881581068,
+      "variables": 1156,
+      "constraints": 4654,
+      "nonzeros": 12225,
+      "matrix_storage_bytes": 151328,
+      "solves": 1,
+      "build_s": 0.003107903990894556
+    }
+  },
+  {
+    "case": "r9_32_0_6",
+    "N": 32,
+    "index": 6,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 265,
+    "permanent": true,
+    "windows": [
+      [
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        16,
+        17,
+        18,
+        19
+      ],
+      [
+        23,
+        24,
+        25,
+        26
+      ],
+      [
+        34,
+        35,
+        36,
+        37
+      ],
+      [
+        45,
+        46,
+        47,
+        48
+      ],
+      [
+        50,
+        51,
+        52,
+        53
+      ],
+      [
+        58,
+        59,
+        60,
+        61
+      ],
+      [
+        66,
+        67,
+        68,
+        69
+      ],
+      [
+        74,
+        75,
+        76,
+        77
+      ],
+      [
+        82,
+        83,
+        84,
+        85
+      ],
+      [
+        89,
+        90,
+        91,
+        92
+      ],
+      [
+        94,
+        95,
+        96,
+        97
+      ],
+      [
+        100,
+        101,
+        102,
+        103
+      ],
+      [
+        108,
+        109,
+        110,
+        111
+      ],
+      [
+        114,
+        115,
+        116,
+        117
+      ],
+      [
+        126,
+        127,
+        128,
+        129
+      ],
+      [
+        138,
+        139,
+        140,
+        141
+      ],
+      [
+        147,
+        148,
+        149,
+        150
+      ],
+      [
+        154,
+        155,
+        156,
+        157
+      ],
+      [
+        161,
+        162,
+        163,
+        164
+      ],
+      [
+        170,
+        171,
+        172,
+        173
+      ],
+      [
+        177,
+        178,
+        179,
+        180
+      ],
+      [
+        188,
+        189,
+        190,
+        191
+      ],
+      [
+        197,
+        198,
+        199,
+        200
+      ],
+      [
+        208,
+        209,
+        210,
+        211
+      ],
+      [
+        213,
+        214,
+        215,
+        216
+      ],
+      [
+        225,
+        226,
+        227,
+        228
+      ],
+      [
+        232,
+        233,
+        234,
+        235
+      ],
+      [
+        242,
+        243,
+        244,
+        245
+      ],
+      [
+        249,
+        250,
+        251,
+        252
+      ],
+      [
+        253,
+        254,
+        255,
+        256
+      ],
+      [
+        262,
+        263,
+        264,
+        265
+      ]
+    ],
+    "draws": 20000,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.023744090925902128,
+      "variables": 1216,
+      "constraints": 4924,
+      "nonzeros": 12915,
+      "matrix_storage_bytes": 159848,
+      "solves": 1,
+      "build_s": 0.003310352098196745
+    }
+  },
+  {
+    "case": "r9_32_0_7",
+    "N": 32,
+    "index": 7,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 269,
+    "permanent": true,
+    "windows": [
+      [
+        9,
+        10,
+        11,
+        12
+      ],
+      [
+        21,
+        22,
+        23,
+        24
+      ],
+      [
+        26,
+        27,
+        28,
+        29
+      ],
+      [
+        36,
+        37,
+        38,
+        39
+      ],
+      [
+        47,
+        48,
+        49,
+        50
+      ],
+      [
+        55,
+        56,
+        57,
+        58
+      ],
+      [
+        63,
+        64,
+        65,
+        66
+      ],
+      [
+        69,
+        70,
+        71,
+        72
+      ],
+      [
+        79,
+        80,
+        81,
+        82
+      ],
+      [
+        84,
+        85,
+        86,
+        87
+      ],
+      [
+        96,
+        97,
+        98,
+        99
+      ],
+      [
+        108,
+        109,
+        110,
+        111
+      ],
+      [
+        113,
+        114,
+        115,
+        116
+      ],
+      [
+        122,
+        123,
+        124,
+        125
+      ],
+      [
+        131,
+        132,
+        133,
+        134
+      ],
+      [
+        143,
+        144,
+        145,
+        146
+      ],
+      [
+        150,
+        151,
+        152,
+        153
+      ],
+      [
+        156,
+        157,
+        158,
+        159
+      ],
+      [
+        161,
+        162,
+        163,
+        164
+      ],
+      [
+        169,
+        170,
+        171,
+        172
+      ],
+      [
+        177,
+        178,
+        179,
+        180
+      ],
+      [
+        187,
+        188,
+        189,
+        190
+      ],
+      [
+        193,
+        194,
+        195,
+        196
+      ],
+      [
+        198,
+        199,
+        200,
+        201
+      ],
+      [
+        204,
+        205,
+        206,
+        207
+      ],
+      [
+        216,
+        217,
+        218,
+        219
+      ],
+      [
+        226,
+        227,
+        228,
+        229
+      ],
+      [
+        233,
+        234,
+        235,
+        236
+      ],
+      [
+        242,
+        243,
+        244,
+        245
+      ],
+      [
+        252,
+        253,
+        254,
+        255
+      ],
+      [
+        259,
+        260,
+        261,
+        262
+      ],
+      [
+        266,
+        267,
+        268,
+        269
+      ]
+    ],
+    "draws": 20000,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.02387746935710311,
+      "variables": 1232,
+      "constraints": 4996,
+      "nonzeros": 13099,
+      "matrix_storage_bytes": 162120,
+      "solves": 1,
+      "build_s": 0.0033307024277746677
+    }
+  },
+  {
+    "case": "r9_32_0_8",
+    "N": 32,
+    "index": 8,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 255,
+    "permanent": true,
+    "windows": [
+      [
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        15,
+        16,
+        17,
+        18
+      ],
+      [
+        20,
+        21,
+        22,
+        23
+      ],
+      [
+        28,
+        29,
+        30,
+        31
+      ],
+      [
+        40,
+        41,
+        42,
+        43
+      ],
+      [
+        49,
+        50,
+        51,
+        52
+      ],
+      [
+        59,
+        60,
+        61,
+        62
+      ],
+      [
+        71,
+        72,
+        73,
+        74
+      ],
+      [
+        82,
+        83,
+        84,
+        85
+      ],
+      [
+        93,
+        94,
+        95,
+        96
+      ],
+      [
+        99,
+        100,
+        101,
+        102
+      ],
+      [
+        108,
+        109,
+        110,
+        111
+      ],
+      [
+        119,
+        120,
+        121,
+        122
+      ],
+      [
+        129,
+        130,
+        131,
+        132
+      ],
+      [
+        133,
+        134,
+        135,
+        136
+      ],
+      [
+        139,
+        140,
+        141,
+        142
+      ],
+      [
+        144,
+        145,
+        146,
+        147
+      ],
+      [
+        148,
+        149,
+        150,
+        151
+      ],
+      [
+        157,
+        158,
+        159,
+        160
+      ],
+      [
+        163,
+        164,
+        165,
+        166
+      ],
+      [
+        169,
+        170,
+        171,
+        172
+      ],
+      [
+        174,
+        175,
+        176,
+        177
+      ],
+      [
+        185,
+        186,
+        187,
+        188
+      ],
+      [
+        195,
+        196,
+        197,
+        198
+      ],
+      [
+        202,
+        203,
+        204,
+        205
+      ],
+      [
+        209,
+        210,
+        211,
+        212
+      ],
+      [
+        219,
+        220,
+        221,
+        222
+      ],
+      [
+        223,
+        224,
+        225,
+        226
+      ],
+      [
+        230,
+        231,
+        232,
+        233
+      ],
+      [
+        237,
+        238,
+        239,
+        240
+      ],
+      [
+        242,
+        243,
+        244,
+        245
+      ],
+      [
+        252,
+        253,
+        254,
+        255
+      ]
+    ],
+    "draws": 20000,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.021708087995648384,
+      "variables": 1176,
+      "constraints": 4744,
+      "nonzeros": 12455,
+      "matrix_storage_bytes": 154168,
+      "solves": 1,
+      "build_s": 0.0031808740459382534
+    }
+  },
+  {
+    "case": "r9_32_0_9",
+    "N": 32,
+    "index": 9,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 264,
+    "permanent": true,
+    "windows": [
+      [
+        2,
+        3,
+        4,
+        5
+      ],
+      [
+        13,
+        14,
+        15,
+        16
+      ],
+      [
+        23,
+        24,
+        25,
+        26
+      ],
+      [
+        35,
+        36,
+        37,
+        38
+      ],
+      [
+        41,
+        42,
+        43,
+        44
+      ],
+      [
+        45,
+        46,
+        47,
+        48
+      ],
+      [
+        57,
+        58,
+        59,
+        60
+      ],
+      [
+        64,
+        65,
+        66,
+        67
+      ],
+      [
+        72,
+        73,
+        74,
+        75
+      ],
+      [
+        82,
+        83,
+        84,
+        85
+      ],
+      [
+        91,
+        92,
+        93,
+        94
+      ],
+      [
+        99,
+        100,
+        101,
+        102
+      ],
+      [
+        108,
+        109,
+        110,
+        111
+      ],
+      [
+        113,
+        114,
+        115,
+        116
+      ],
+      [
+        118,
+        119,
+        120,
+        121
+      ],
+      [
+        123,
+        124,
+        125,
+        126
+      ],
+      [
+        132,
+        133,
+        134,
+        135
+      ],
+      [
+        138,
+        139,
+        140,
+        141
+      ],
+      [
+        149,
+        150,
+        151,
+        152
+      ],
+      [
+        154,
+        155,
+        156,
+        157
+      ],
+      [
+        163,
+        164,
+        165,
+        166
+      ],
+      [
+        175,
+        176,
+        177,
+        178
+      ],
+      [
+        182,
+        183,
+        184,
+        185
+      ],
+      [
+        190,
+        191,
+        192,
+        193
+      ],
+      [
+        197,
+        198,
+        199,
+        200
+      ],
+      [
+        201,
+        202,
+        203,
+        204
+      ],
+      [
+        212,
+        213,
+        214,
+        215
+      ],
+      [
+        222,
+        223,
+        224,
+        225
+      ],
+      [
+        233,
+        234,
+        235,
+        236
+      ],
+      [
+        244,
+        245,
+        246,
+        247
+      ],
+      [
+        251,
+        252,
+        253,
+        254
+      ],
+      [
+        261,
+        262,
+        263,
+        264
+      ]
+    ],
+    "draws": 20000,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.009934036992490292,
+      "variables": 1212,
+      "constraints": 4906,
+      "nonzeros": 12869,
+      "matrix_storage_bytes": 159280,
+      "solves": 1,
+      "build_s": 0.0033087823539972305
+    }
+  },
+  {
+    "case": "r9_64_0_0",
+    "N": 64,
+    "index": 0,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 521,
+    "permanent": true,
+    "windows": [
+      [
+        6,
+        7,
+        8,
+        9
+      ],
+      [
+        10,
+        11,
+        12,
+        13
+      ],
+      [
+        14,
+        15,
+        16,
+        17
+      ],
+      [
+        24,
+        25,
+        26,
+        27
+      ],
+      [
+        31,
+        32,
+        33,
+        34
+      ],
+      [
+        41,
+        42,
+        43,
+        44
+      ],
+      [
+        46,
+        47,
+        48,
+        49
+      ],
+      [
+        58,
+        59,
+        60,
+        61
+      ],
+      [
+        70,
+        71,
+        72,
+        73
+      ],
+      [
+        82,
+        83,
+        84,
+        85
+      ],
+      [
+        88,
+        89,
+        90,
+        91
+      ],
+      [
+        95,
+        96,
+        97,
+        98
+      ],
+      [
+        107,
+        108,
+        109,
+        110
+      ],
+      [
+        118,
+        119,
+        120,
+        121
+      ],
+      [
+        127,
+        128,
+        129,
+        130
+      ],
+      [
+        138,
+        139,
+        140,
+        141
+      ],
+      [
+        149,
+        150,
+        151,
+        152
+      ],
+      [
+        154,
+        155,
+        156,
+        157
+      ],
+      [
+        162,
+        163,
+        164,
+        165
+      ],
+      [
+        168,
+        169,
+        170,
+        171
+      ],
+      [
+        176,
+        177,
+        178,
+        179
+      ],
+      [
+        185,
+        186,
+        187,
+        188
+      ],
+      [
+        197,
+        198,
+        199,
+        200
+      ],
+      [
+        205,
+        206,
+        207,
+        208
+      ],
+      [
+        217,
+        218,
+        219,
+        220
+      ],
+      [
+        227,
+        228,
+        229,
+        230
+      ],
+      [
+        236,
+        237,
+        238,
+        239
+      ],
+      [
+        240,
+        241,
+        242,
+        243
+      ],
+      [
+        250,
+        251,
+        252,
+        253
+      ],
+      [
+        255,
+        256,
+        257,
+        258
+      ],
+      [
+        259,
+        260,
+        261,
+        262
+      ],
+      [
+        267,
+        268,
+        269,
+        270
+      ],
+      [
+        279,
+        280,
+        281,
+        282
+      ],
+      [
+        285,
+        286,
+        287,
+        288
+      ],
+      [
+        291,
+        292,
+        293,
+        294
+      ],
+      [
+        303,
+        304,
+        305,
+        306
+      ],
+      [
+        315,
+        316,
+        317,
+        318
+      ],
+      [
+        324,
+        325,
+        326,
+        327
+      ],
+      [
+        335,
+        336,
+        337,
+        338
+      ],
+      [
+        346,
+        347,
+        348,
+        349
+      ],
+      [
+        358,
+        359,
+        360,
+        361
+      ],
+      [
+        364,
+        365,
+        366,
+        367
+      ],
+      [
+        373,
+        374,
+        375,
+        376
+      ],
+      [
+        377,
+        378,
+        379,
+        380
+      ],
+      [
+        385,
+        386,
+        387,
+        388
+      ],
+      [
+        392,
+        393,
+        394,
+        395
+      ],
+      [
+        397,
+        398,
+        399,
+        400
+      ],
+      [
+        404,
+        405,
+        406,
+        407
+      ],
+      [
+        408,
+        409,
+        410,
+        411
+      ],
+      [
+        418,
+        419,
+        420,
+        421
+      ],
+      [
+        423,
+        424,
+        425,
+        426
+      ],
+      [
+        430,
+        431,
+        432,
+        433
+      ],
+      [
+        441,
+        442,
+        443,
+        444
+      ],
+      [
+        451,
+        452,
+        453,
+        454
+      ],
+      [
+        455,
+        456,
+        457,
+        458
+      ],
+      [
+        460,
+        461,
+        462,
+        463
+      ],
+      [
+        468,
+        469,
+        470,
+        471
+      ],
+      [
+        473,
+        474,
+        475,
+        476
+      ],
+      [
+        477,
+        478,
+        479,
+        480
+      ],
+      [
+        487,
+        488,
+        489,
+        490
+      ],
+      [
+        495,
+        496,
+        497,
+        498
+      ],
+      [
+        507,
+        508,
+        509,
+        510
+      ],
+      [
+        512,
+        513,
+        514,
+        515
+      ],
+      [
+        518,
+        519,
+        520,
+        521
+      ]
+    ],
+    "draws": 20000,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.04583664424717426,
+      "variables": 2368,
+      "constraints": 9596,
+      "nonzeros": 25203,
+      "matrix_storage_bytes": 311912,
+      "solves": 1,
+      "build_s": 0.006232877261936665
+    }
+  },
+  {
+    "case": "r9_64_0_1",
+    "N": 64,
+    "index": 1,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 533,
+    "permanent": true,
+    "windows": [
+      [
+        6,
+        7,
+        8,
+        9
+      ],
+      [
+        18,
+        19,
+        20,
+        21
+      ],
+      [
+        24,
+        25,
+        26,
+        27
+      ],
+      [
+        36,
+        37,
+        38,
+        39
+      ],
+      [
+        48,
+        49,
+        50,
+        51
+      ],
+      [
+        60,
+        61,
+        62,
+        63
+      ],
+      [
+        65,
+        66,
+        67,
+        68
+      ],
+      [
+        75,
+        76,
+        77,
+        78
+      ],
+      [
+        79,
+        80,
+        81,
+        82
+      ],
+      [
+        91,
+        92,
+        93,
+        94
+      ],
+      [
+        98,
+        99,
+        100,
+        101
+      ],
+      [
+        104,
+        105,
+        106,
+        107
+      ],
+      [
+        115,
+        116,
+        117,
+        118
+      ],
+      [
+        123,
+        124,
+        125,
+        126
+      ],
+      [
+        129,
+        130,
+        131,
+        132
+      ],
+      [
+        138,
+        139,
+        140,
+        141
+      ],
+      [
+        146,
+        147,
+        148,
+        149
+      ],
+      [
+        158,
+        159,
+        160,
+        161
+      ],
+      [
+        170,
+        171,
+        172,
+        173
+      ],
+      [
+        174,
+        175,
+        176,
+        177
+      ],
+      [
+        182,
+        183,
+        184,
+        185
+      ],
+      [
+        194,
+        195,
+        196,
+        197
+      ],
+      [
+        198,
+        199,
+        200,
+        201
+      ],
+      [
+        206,
+        207,
+        208,
+        209
+      ],
+      [
+        217,
+        218,
+        219,
+        220
+      ],
+      [
+        225,
+        226,
+        227,
+        228
+      ],
+      [
+        232,
+        233,
+        234,
+        235
+      ],
+      [
+        242,
+        243,
+        244,
+        245
+      ],
+      [
+        248,
+        249,
+        250,
+        251
+      ],
+      [
+        256,
+        257,
+        258,
+        259
+      ],
+      [
+        266,
+        267,
+        268,
+        269
+      ],
+      [
+        277,
+        278,
+        279,
+        280
+      ],
+      [
+        283,
+        284,
+        285,
+        286
+      ],
+      [
+        293,
+        294,
+        295,
+        296
+      ],
+      [
+        304,
+        305,
+        306,
+        307
+      ],
+      [
+        309,
+        310,
+        311,
+        312
+      ],
+      [
+        315,
+        316,
+        317,
+        318
+      ],
+      [
+        320,
+        321,
+        322,
+        323
+      ],
+      [
+        330,
+        331,
+        332,
+        333
+      ],
+      [
+        335,
+        336,
+        337,
+        338
+      ],
+      [
+        344,
+        345,
+        346,
+        347
+      ],
+      [
+        354,
+        355,
+        356,
+        357
+      ],
+      [
+        364,
+        365,
+        366,
+        367
+      ],
+      [
+        372,
+        373,
+        374,
+        375
+      ],
+      [
+        381,
+        382,
+        383,
+        384
+      ],
+      [
+        385,
+        386,
+        387,
+        388
+      ],
+      [
+        392,
+        393,
+        394,
+        395
+      ],
+      [
+        399,
+        400,
+        401,
+        402
+      ],
+      [
+        407,
+        408,
+        409,
+        410
+      ],
+      [
+        411,
+        412,
+        413,
+        414
+      ],
+      [
+        419,
+        420,
+        421,
+        422
+      ],
+      [
+        424,
+        425,
+        426,
+        427
+      ],
+      [
+        434,
+        435,
+        436,
+        437
+      ],
+      [
+        446,
+        447,
+        448,
+        449
+      ],
+      [
+        453,
+        454,
+        455,
+        456
+      ],
+      [
+        462,
+        463,
+        464,
+        465
+      ],
+      [
+        474,
+        475,
+        476,
+        477
+      ],
+      [
+        480,
+        481,
+        482,
+        483
+      ],
+      [
+        491,
+        492,
+        493,
+        494
+      ],
+      [
+        497,
+        498,
+        499,
+        500
+      ],
+      [
+        503,
+        504,
+        505,
+        506
+      ],
+      [
+        513,
+        514,
+        515,
+        516
+      ],
+      [
+        524,
+        525,
+        526,
+        527
+      ],
+      [
+        530,
+        531,
+        532,
+        533
+      ]
+    ],
+    "draws": 20000,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.04636136954650283,
+      "variables": 2416,
+      "constraints": 9812,
+      "nonzeros": 25755,
+      "matrix_storage_bytes": 318728,
+      "solves": 1,
+      "build_s": 0.006664803717285395
+    }
+  },
+  {
+    "case": "r9_64_0_2",
+    "N": 64,
+    "index": 2,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 560,
+    "permanent": true,
+    "windows": [
+      [
+        5,
+        6,
+        7,
+        8
+      ],
+      [
+        13,
+        14,
+        15,
+        16
+      ],
+      [
+        23,
+        24,
+        25,
+        26
+      ],
+      [
+        30,
+        31,
+        32,
+        33
+      ],
+      [
+        36,
+        37,
+        38,
+        39
+      ],
+      [
+        43,
+        44,
+        45,
+        46
+      ],
+      [
+        51,
+        52,
+        53,
+        54
+      ],
+      [
+        57,
+        58,
+        59,
+        60
+      ],
+      [
+        65,
+        66,
+        67,
+        68
+      ],
+      [
+        77,
+        78,
+        79,
+        80
+      ],
+      [
+        89,
+        90,
+        91,
+        92
+      ],
+      [
+        101,
+        102,
+        103,
+        104
+      ],
+      [
+        112,
+        113,
+        114,
+        115
+      ],
+      [
+        116,
+        117,
+        118,
+        119
+      ],
+      [
+        126,
+        127,
+        128,
+        129
+      ],
+      [
+        135,
+        136,
+        137,
+        138
+      ],
+      [
+        147,
+        148,
+        149,
+        150
+      ],
+      [
+        156,
+        157,
+        158,
+        159
+      ],
+      [
+        168,
+        169,
+        170,
+        171
+      ],
+      [
+        177,
+        178,
+        179,
+        180
+      ],
+      [
+        189,
+        190,
+        191,
+        192
+      ],
+      [
+        201,
+        202,
+        203,
+        204
+      ],
+      [
+        209,
+        210,
+        211,
+        212
+      ],
+      [
+        218,
+        219,
+        220,
+        221
+      ],
+      [
+        226,
+        227,
+        228,
+        229
+      ],
+      [
+        234,
+        235,
+        236,
+        237
+      ],
+      [
+        239,
+        240,
+        241,
+        242
+      ],
+      [
+        245,
+        246,
+        247,
+        248
+      ],
+      [
+        256,
+        257,
+        258,
+        259
+      ],
+      [
+        266,
+        267,
+        268,
+        269
+      ],
+      [
+        270,
+        271,
+        272,
+        273
+      ],
+      [
+        277,
+        278,
+        279,
+        280
+      ],
+      [
+        287,
+        288,
+        289,
+        290
+      ],
+      [
+        299,
+        300,
+        301,
+        302
+      ],
+      [
+        306,
+        307,
+        308,
+        309
+      ],
+      [
+        316,
+        317,
+        318,
+        319
+      ],
+      [
+        328,
+        329,
+        330,
+        331
+      ],
+      [
+        335,
+        336,
+        337,
+        338
+      ],
+      [
+        344,
+        345,
+        346,
+        347
+      ],
+      [
+        355,
+        356,
+        357,
+        358
+      ],
+      [
+        365,
+        366,
+        367,
+        368
+      ],
+      [
+        371,
+        372,
+        373,
+        374
+      ],
+      [
+        380,
+        381,
+        382,
+        383
+      ],
+      [
+        386,
+        387,
+        388,
+        389
+      ],
+      [
+        391,
+        392,
+        393,
+        394
+      ],
+      [
+        403,
+        404,
+        405,
+        406
+      ],
+      [
+        407,
+        408,
+        409,
+        410
+      ],
+      [
+        416,
+        417,
+        418,
+        419
+      ],
+      [
+        420,
+        421,
+        422,
+        423
+      ],
+      [
+        429,
+        430,
+        431,
+        432
+      ],
+      [
+        437,
+        438,
+        439,
+        440
+      ],
+      [
+        446,
+        447,
+        448,
+        449
+      ],
+      [
+        455,
+        456,
+        457,
+        458
+      ],
+      [
+        466,
+        467,
+        468,
+        469
+      ],
+      [
+        475,
+        476,
+        477,
+        478
+      ],
+      [
+        487,
+        488,
+        489,
+        490
+      ],
+      [
+        497,
+        498,
+        499,
+        500
+      ],
+      [
+        505,
+        506,
+        507,
+        508
+      ],
+      [
+        512,
+        513,
+        514,
+        515
+      ],
+      [
+        523,
+        524,
+        525,
+        526
+      ],
+      [
+        535,
+        536,
+        537,
+        538
+      ],
+      [
+        541,
+        542,
+        543,
+        544
+      ],
+      [
+        552,
+        553,
+        554,
+        555
+      ],
+      [
+        557,
+        558,
+        559,
+        560
+      ]
+    ],
+    "draws": 20000,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.04978919168934226,
+      "variables": 2524,
+      "constraints": 10298,
+      "nonzeros": 26997,
+      "matrix_storage_bytes": 334064,
+      "solves": 1,
+      "build_s": 0.006792342755943537
+    }
+  },
+  {
+    "case": "r9_64_0_3",
+    "N": 64,
+    "index": 3,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 528,
+    "permanent": true,
+    "windows": [
+      [
+        2,
+        3,
+        4,
+        5
+      ],
+      [
+        10,
+        11,
+        12,
+        13
+      ],
+      [
+        22,
+        23,
+        24,
+        25
+      ],
+      [
+        27,
+        28,
+        29,
+        30
+      ],
+      [
+        39,
+        40,
+        41,
+        42
+      ],
+      [
+        45,
+        46,
+        47,
+        48
+      ],
+      [
+        53,
+        54,
+        55,
+        56
+      ],
+      [
+        65,
+        66,
+        67,
+        68
+      ],
+      [
+        71,
+        72,
+        73,
+        74
+      ],
+      [
+        82,
+        83,
+        84,
+        85
+      ],
+      [
+        88,
+        89,
+        90,
+        91
+      ],
+      [
+        99,
+        100,
+        101,
+        102
+      ],
+      [
+        104,
+        105,
+        106,
+        107
+      ],
+      [
+        111,
+        112,
+        113,
+        114
+      ],
+      [
+        120,
+        121,
+        122,
+        123
+      ],
+      [
+        124,
+        125,
+        126,
+        127
+      ],
+      [
+        129,
+        130,
+        131,
+        132
+      ],
+      [
+        137,
+        138,
+        139,
+        140
+      ],
+      [
+        145,
+        146,
+        147,
+        148
+      ],
+      [
+        149,
+        150,
+        151,
+        152
+      ],
+      [
+        154,
+        155,
+        156,
+        157
+      ],
+      [
+        158,
+        159,
+        160,
+        161
+      ],
+      [
+        166,
+        167,
+        168,
+        169
+      ],
+      [
+        175,
+        176,
+        177,
+        178
+      ],
+      [
+        187,
+        188,
+        189,
+        190
+      ],
+      [
+        196,
+        197,
+        198,
+        199
+      ],
+      [
+        201,
+        202,
+        203,
+        204
+      ],
+      [
+        211,
+        212,
+        213,
+        214
+      ],
+      [
+        221,
+        222,
+        223,
+        224
+      ],
+      [
+        233,
+        234,
+        235,
+        236
+      ],
+      [
+        242,
+        243,
+        244,
+        245
+      ],
+      [
+        253,
+        254,
+        255,
+        256
+      ],
+      [
+        258,
+        259,
+        260,
+        261
+      ],
+      [
+        264,
+        265,
+        266,
+        267
+      ],
+      [
+        273,
+        274,
+        275,
+        276
+      ],
+      [
+        283,
+        284,
+        285,
+        286
+      ],
+      [
+        290,
+        291,
+        292,
+        293
+      ],
+      [
+        298,
+        299,
+        300,
+        301
+      ],
+      [
+        306,
+        307,
+        308,
+        309
+      ],
+      [
+        313,
+        314,
+        315,
+        316
+      ],
+      [
+        324,
+        325,
+        326,
+        327
+      ],
+      [
+        332,
+        333,
+        334,
+        335
+      ],
+      [
+        342,
+        343,
+        344,
+        345
+      ],
+      [
+        352,
+        353,
+        354,
+        355
+      ],
+      [
+        361,
+        362,
+        363,
+        364
+      ],
+      [
+        368,
+        369,
+        370,
+        371
+      ],
+      [
+        379,
+        380,
+        381,
+        382
+      ],
+      [
+        385,
+        386,
+        387,
+        388
+      ],
+      [
+        392,
+        393,
+        394,
+        395
+      ],
+      [
+        403,
+        404,
+        405,
+        406
+      ],
+      [
+        414,
+        415,
+        416,
+        417
+      ],
+      [
+        426,
+        427,
+        428,
+        429
+      ],
+      [
+        433,
+        434,
+        435,
+        436
+      ],
+      [
+        438,
+        439,
+        440,
+        441
+      ],
+      [
+        449,
+        450,
+        451,
+        452
+      ],
+      [
+        457,
+        458,
+        459,
+        460
+      ],
+      [
+        466,
+        467,
+        468,
+        469
+      ],
+      [
+        475,
+        476,
+        477,
+        478
+      ],
+      [
+        484,
+        485,
+        486,
+        487
+      ],
+      [
+        496,
+        497,
+        498,
+        499
+      ],
+      [
+        502,
+        503,
+        504,
+        505
+      ],
+      [
+        513,
+        514,
+        515,
+        516
+      ],
+      [
+        519,
+        520,
+        521,
+        522
+      ],
+      [
+        525,
+        526,
+        527,
+        528
+      ]
+    ],
+    "draws": 20000,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.04924784600734711,
+      "variables": 2396,
+      "constraints": 9722,
+      "nonzeros": 25525,
+      "matrix_storage_bytes": 315888,
+      "solves": 1,
+      "build_s": 0.006697213742882013
+    }
+  },
+  {
+    "case": "r9_64_0_4",
+    "N": 64,
+    "index": 4,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 500,
+    "permanent": true,
+    "windows": [
+      [
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        15,
+        16,
+        17,
+        18
+      ],
+      [
+        25,
+        26,
+        27,
+        28
+      ],
+      [
+        31,
+        32,
+        33,
+        34
+      ],
+      [
+        42,
+        43,
+        44,
+        45
+      ],
+      [
+        51,
+        52,
+        53,
+        54
+      ],
+      [
+        62,
+        63,
+        64,
+        65
+      ],
+      [
+        74,
+        75,
+        76,
+        77
+      ],
+      [
+        79,
+        80,
+        81,
+        82
+      ],
+      [
+        83,
+        84,
+        85,
+        86
+      ],
+      [
+        94,
+        95,
+        96,
+        97
+      ],
+      [
+        105,
+        106,
+        107,
+        108
+      ],
+      [
+        109,
+        110,
+        111,
+        112
+      ],
+      [
+        115,
+        116,
+        117,
+        118
+      ],
+      [
+        121,
+        122,
+        123,
+        124
+      ],
+      [
+        131,
+        132,
+        133,
+        134
+      ],
+      [
+        142,
+        143,
+        144,
+        145
+      ],
+      [
+        152,
+        153,
+        154,
+        155
+      ],
+      [
+        158,
+        159,
+        160,
+        161
+      ],
+      [
+        167,
+        168,
+        169,
+        170
+      ],
+      [
+        177,
+        178,
+        179,
+        180
+      ],
+      [
+        181,
+        182,
+        183,
+        184
+      ],
+      [
+        191,
+        192,
+        193,
+        194
+      ],
+      [
+        198,
+        199,
+        200,
+        201
+      ],
+      [
+        209,
+        210,
+        211,
+        212
+      ],
+      [
+        221,
+        222,
+        223,
+        224
+      ],
+      [
+        231,
+        232,
+        233,
+        234
+      ],
+      [
+        236,
+        237,
+        238,
+        239
+      ],
+      [
+        243,
+        244,
+        245,
+        246
+      ],
+      [
+        252,
+        253,
+        254,
+        255
+      ],
+      [
+        257,
+        258,
+        259,
+        260
+      ],
+      [
+        267,
+        268,
+        269,
+        270
+      ],
+      [
+        273,
+        274,
+        275,
+        276
+      ],
+      [
+        280,
+        281,
+        282,
+        283
+      ],
+      [
+        285,
+        286,
+        287,
+        288
+      ],
+      [
+        290,
+        291,
+        292,
+        293
+      ],
+      [
+        300,
+        301,
+        302,
+        303
+      ],
+      [
+        304,
+        305,
+        306,
+        307
+      ],
+      [
+        314,
+        315,
+        316,
+        317
+      ],
+      [
+        318,
+        319,
+        320,
+        321
+      ],
+      [
+        323,
+        324,
+        325,
+        326
+      ],
+      [
+        330,
+        331,
+        332,
+        333
+      ],
+      [
+        335,
+        336,
+        337,
+        338
+      ],
+      [
+        344,
+        345,
+        346,
+        347
+      ],
+      [
+        349,
+        350,
+        351,
+        352
+      ],
+      [
+        361,
+        362,
+        363,
+        364
+      ],
+      [
+        367,
+        368,
+        369,
+        370
+      ],
+      [
+        374,
+        375,
+        376,
+        377
+      ],
+      [
+        384,
+        385,
+        386,
+        387
+      ],
+      [
+        396,
+        397,
+        398,
+        399
+      ],
+      [
+        400,
+        401,
+        402,
+        403
+      ],
+      [
+        405,
+        406,
+        407,
+        408
+      ],
+      [
+        410,
+        411,
+        412,
+        413
+      ],
+      [
+        417,
+        418,
+        419,
+        420
+      ],
+      [
+        428,
+        429,
+        430,
+        431
+      ],
+      [
+        433,
+        434,
+        435,
+        436
+      ],
+      [
+        443,
+        444,
+        445,
+        446
+      ],
+      [
+        451,
+        452,
+        453,
+        454
+      ],
+      [
+        455,
+        456,
+        457,
+        458
+      ],
+      [
+        462,
+        463,
+        464,
+        465
+      ],
+      [
+        472,
+        473,
+        474,
+        475
+      ],
+      [
+        478,
+        479,
+        480,
+        481
+      ],
+      [
+        485,
+        486,
+        487,
+        488
+      ],
+      [
+        497,
+        498,
+        499,
+        500
+      ]
+    ],
+    "draws": 20000,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.044324366841465235,
+      "variables": 2284,
+      "constraints": 9218,
+      "nonzeros": 24237,
+      "matrix_storage_bytes": 299984,
+      "solves": 1,
+      "build_s": 0.006208627950400114
+    }
+  },
+  {
+    "case": "r9_64_0_5",
+    "N": 64,
+    "index": 5,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 498,
+    "permanent": true,
+    "windows": [
+      [
+        3,
+        4,
+        5,
+        6
+      ],
+      [
+        8,
+        9,
+        10,
+        11
+      ],
+      [
+        19,
+        20,
+        21,
+        22
+      ],
+      [
+        27,
+        28,
+        29,
+        30
+      ],
+      [
+        38,
+        39,
+        40,
+        41
+      ],
+      [
+        46,
+        47,
+        48,
+        49
+      ],
+      [
+        54,
+        55,
+        56,
+        57
+      ],
+      [
+        59,
+        60,
+        61,
+        62
+      ],
+      [
+        66,
+        67,
+        68,
+        69
+      ],
+      [
+        76,
+        77,
+        78,
+        79
+      ],
+      [
+        80,
+        81,
+        82,
+        83
+      ],
+      [
+        85,
+        86,
+        87,
+        88
+      ],
+      [
+        89,
+        90,
+        91,
+        92
+      ],
+      [
+        94,
+        95,
+        96,
+        97
+      ],
+      [
+        104,
+        105,
+        106,
+        107
+      ],
+      [
+        115,
+        116,
+        117,
+        118
+      ],
+      [
+        121,
+        122,
+        123,
+        124
+      ],
+      [
+        131,
+        132,
+        133,
+        134
+      ],
+      [
+        142,
+        143,
+        144,
+        145
+      ],
+      [
+        154,
+        155,
+        156,
+        157
+      ],
+      [
+        163,
+        164,
+        165,
+        166
+      ],
+      [
+        167,
+        168,
+        169,
+        170
+      ],
+      [
+        175,
+        176,
+        177,
+        178
+      ],
+      [
+        185,
+        186,
+        187,
+        188
+      ],
+      [
+        195,
+        196,
+        197,
+        198
+      ],
+      [
+        200,
+        201,
+        202,
+        203
+      ],
+      [
+        204,
+        205,
+        206,
+        207
+      ],
+      [
+        209,
+        210,
+        211,
+        212
+      ],
+      [
+        215,
+        216,
+        217,
+        218
+      ],
+      [
+        223,
+        224,
+        225,
+        226
+      ],
+      [
+        233,
+        234,
+        235,
+        236
+      ],
+      [
+        238,
+        239,
+        240,
+        241
+      ],
+      [
+        243,
+        244,
+        245,
+        246
+      ],
+      [
+        253,
+        254,
+        255,
+        256
+      ],
+      [
+        264,
+        265,
+        266,
+        267
+      ],
+      [
+        268,
+        269,
+        270,
+        271
+      ],
+      [
+        278,
+        279,
+        280,
+        281
+      ],
+      [
+        282,
+        283,
+        284,
+        285
+      ],
+      [
+        290,
+        291,
+        292,
+        293
+      ],
+      [
+        298,
+        299,
+        300,
+        301
+      ],
+      [
+        309,
+        310,
+        311,
+        312
+      ],
+      [
+        320,
+        321,
+        322,
+        323
+      ],
+      [
+        326,
+        327,
+        328,
+        329
+      ],
+      [
+        331,
+        332,
+        333,
+        334
+      ],
+      [
+        339,
+        340,
+        341,
+        342
+      ],
+      [
+        351,
+        352,
+        353,
+        354
+      ],
+      [
+        361,
+        362,
+        363,
+        364
+      ],
+      [
+        372,
+        373,
+        374,
+        375
+      ],
+      [
+        377,
+        378,
+        379,
+        380
+      ],
+      [
+        381,
+        382,
+        383,
+        384
+      ],
+      [
+        390,
+        391,
+        392,
+        393
+      ],
+      [
+        401,
+        402,
+        403,
+        404
+      ],
+      [
+        413,
+        414,
+        415,
+        416
+      ],
+      [
+        425,
+        426,
+        427,
+        428
+      ],
+      [
+        432,
+        433,
+        434,
+        435
+      ],
+      [
+        436,
+        437,
+        438,
+        439
+      ],
+      [
+        441,
+        442,
+        443,
+        444
+      ],
+      [
+        450,
+        451,
+        452,
+        453
+      ],
+      [
+        454,
+        455,
+        456,
+        457
+      ],
+      [
+        461,
+        462,
+        463,
+        464
+      ],
+      [
+        467,
+        468,
+        469,
+        470
+      ],
+      [
+        477,
+        478,
+        479,
+        480
+      ],
+      [
+        487,
+        488,
+        489,
+        490
+      ],
+      [
+        495,
+        496,
+        497,
+        498
+      ]
+    ],
+    "draws": 20000,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.04550966713577509,
+      "variables": 2276,
+      "constraints": 9182,
+      "nonzeros": 24145,
+      "matrix_storage_bytes": 298848,
+      "solves": 1,
+      "build_s": 0.006106157787144184
+    }
+  },
+  {
+    "case": "r9_64_0_6",
+    "N": 64,
+    "index": 6,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 505,
+    "permanent": true,
+    "windows": [
+      [
+        7,
+        8,
+        9,
+        10
+      ],
+      [
+        16,
+        17,
+        18,
+        19
+      ],
+      [
+        23,
+        24,
+        25,
+        26
+      ],
+      [
+        33,
+        34,
+        35,
+        36
+      ],
+      [
+        42,
+        43,
+        44,
+        45
+      ],
+      [
+        48,
+        49,
+        50,
+        51
+      ],
+      [
+        60,
+        61,
+        62,
+        63
+      ],
+      [
+        69,
+        70,
+        71,
+        72
+      ],
+      [
+        74,
+        75,
+        76,
+        77
+      ],
+      [
+        81,
+        82,
+        83,
+        84
+      ],
+      [
+        88,
+        89,
+        90,
+        91
+      ],
+      [
+        96,
+        97,
+        98,
+        99
+      ],
+      [
+        104,
+        105,
+        106,
+        107
+      ],
+      [
+        114,
+        115,
+        116,
+        117
+      ],
+      [
+        120,
+        121,
+        122,
+        123
+      ],
+      [
+        132,
+        133,
+        134,
+        135
+      ],
+      [
+        137,
+        138,
+        139,
+        140
+      ],
+      [
+        143,
+        144,
+        145,
+        146
+      ],
+      [
+        151,
+        152,
+        153,
+        154
+      ],
+      [
+        162,
+        163,
+        164,
+        165
+      ],
+      [
+        170,
+        171,
+        172,
+        173
+      ],
+      [
+        177,
+        178,
+        179,
+        180
+      ],
+      [
+        181,
+        182,
+        183,
+        184
+      ],
+      [
+        189,
+        190,
+        191,
+        192
+      ],
+      [
+        197,
+        198,
+        199,
+        200
+      ],
+      [
+        203,
+        204,
+        205,
+        206
+      ],
+      [
+        215,
+        216,
+        217,
+        218
+      ],
+      [
+        227,
+        228,
+        229,
+        230
+      ],
+      [
+        239,
+        240,
+        241,
+        242
+      ],
+      [
+        245,
+        246,
+        247,
+        248
+      ],
+      [
+        249,
+        250,
+        251,
+        252
+      ],
+      [
+        260,
+        261,
+        262,
+        263
+      ],
+      [
+        270,
+        271,
+        272,
+        273
+      ],
+      [
+        276,
+        277,
+        278,
+        279
+      ],
+      [
+        284,
+        285,
+        286,
+        287
+      ],
+      [
+        289,
+        290,
+        291,
+        292
+      ],
+      [
+        294,
+        295,
+        296,
+        297
+      ],
+      [
+        304,
+        305,
+        306,
+        307
+      ],
+      [
+        309,
+        310,
+        311,
+        312
+      ],
+      [
+        315,
+        316,
+        317,
+        318
+      ],
+      [
+        325,
+        326,
+        327,
+        328
+      ],
+      [
+        333,
+        334,
+        335,
+        336
+      ],
+      [
+        339,
+        340,
+        341,
+        342
+      ],
+      [
+        348,
+        349,
+        350,
+        351
+      ],
+      [
+        358,
+        359,
+        360,
+        361
+      ],
+      [
+        366,
+        367,
+        368,
+        369
+      ],
+      [
+        371,
+        372,
+        373,
+        374
+      ],
+      [
+        380,
+        381,
+        382,
+        383
+      ],
+      [
+        388,
+        389,
+        390,
+        391
+      ],
+      [
+        400,
+        401,
+        402,
+        403
+      ],
+      [
+        409,
+        410,
+        411,
+        412
+      ],
+      [
+        414,
+        415,
+        416,
+        417
+      ],
+      [
+        419,
+        420,
+        421,
+        422
+      ],
+      [
+        429,
+        430,
+        431,
+        432
+      ],
+      [
+        438,
+        439,
+        440,
+        441
+      ],
+      [
+        443,
+        444,
+        445,
+        446
+      ],
+      [
+        453,
+        454,
+        455,
+        456
+      ],
+      [
+        457,
+        458,
+        459,
+        460
+      ],
+      [
+        466,
+        467,
+        468,
+        469
+      ],
+      [
+        474,
+        475,
+        476,
+        477
+      ],
+      [
+        480,
+        481,
+        482,
+        483
+      ],
+      [
+        487,
+        488,
+        489,
+        490
+      ],
+      [
+        496,
+        497,
+        498,
+        499
+      ],
+      [
+        502,
+        503,
+        504,
+        505
+      ]
+    ],
+    "draws": 20000,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.04854628210887313,
+      "variables": 2304,
+      "constraints": 9308,
+      "nonzeros": 24467,
+      "matrix_storage_bytes": 302824,
+      "solves": 1,
+      "build_s": 0.006446616258472204
+    }
+  },
+  {
+    "case": "r9_64_0_7",
+    "N": 64,
+    "index": 7,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 495,
+    "permanent": true,
+    "windows": [
+      [
+        6,
+        7,
+        8,
+        9
+      ],
+      [
+        18,
+        19,
+        20,
+        21
+      ],
+      [
+        30,
+        31,
+        32,
+        33
+      ],
+      [
+        35,
+        36,
+        37,
+        38
+      ],
+      [
+        41,
+        42,
+        43,
+        44
+      ],
+      [
+        45,
+        46,
+        47,
+        48
+      ],
+      [
+        51,
+        52,
+        53,
+        54
+      ],
+      [
+        62,
+        63,
+        64,
+        65
+      ],
+      [
+        68,
+        69,
+        70,
+        71
+      ],
+      [
+        72,
+        73,
+        74,
+        75
+      ],
+      [
+        79,
+        80,
+        81,
+        82
+      ],
+      [
+        84,
+        85,
+        86,
+        87
+      ],
+      [
+        91,
+        92,
+        93,
+        94
+      ],
+      [
+        97,
+        98,
+        99,
+        100
+      ],
+      [
+        102,
+        103,
+        104,
+        105
+      ],
+      [
+        114,
+        115,
+        116,
+        117
+      ],
+      [
+        122,
+        123,
+        124,
+        125
+      ],
+      [
+        132,
+        133,
+        134,
+        135
+      ],
+      [
+        138,
+        139,
+        140,
+        141
+      ],
+      [
+        143,
+        144,
+        145,
+        146
+      ],
+      [
+        149,
+        150,
+        151,
+        152
+      ],
+      [
+        161,
+        162,
+        163,
+        164
+      ],
+      [
+        170,
+        171,
+        172,
+        173
+      ],
+      [
+        181,
+        182,
+        183,
+        184
+      ],
+      [
+        185,
+        186,
+        187,
+        188
+      ],
+      [
+        191,
+        192,
+        193,
+        194
+      ],
+      [
+        202,
+        203,
+        204,
+        205
+      ],
+      [
+        211,
+        212,
+        213,
+        214
+      ],
+      [
+        215,
+        216,
+        217,
+        218
+      ],
+      [
+        220,
+        221,
+        222,
+        223
+      ],
+      [
+        230,
+        231,
+        232,
+        233
+      ],
+      [
+        239,
+        240,
+        241,
+        242
+      ],
+      [
+        249,
+        250,
+        251,
+        252
+      ],
+      [
+        261,
+        262,
+        263,
+        264
+      ],
+      [
+        267,
+        268,
+        269,
+        270
+      ],
+      [
+        272,
+        273,
+        274,
+        275
+      ],
+      [
+        283,
+        284,
+        285,
+        286
+      ],
+      [
+        289,
+        290,
+        291,
+        292
+      ],
+      [
+        294,
+        295,
+        296,
+        297
+      ],
+      [
+        305,
+        306,
+        307,
+        308
+      ],
+      [
+        312,
+        313,
+        314,
+        315
+      ],
+      [
+        316,
+        317,
+        318,
+        319
+      ],
+      [
+        324,
+        325,
+        326,
+        327
+      ],
+      [
+        335,
+        336,
+        337,
+        338
+      ],
+      [
+        344,
+        345,
+        346,
+        347
+      ],
+      [
+        353,
+        354,
+        355,
+        356
+      ],
+      [
+        358,
+        359,
+        360,
+        361
+      ],
+      [
+        367,
+        368,
+        369,
+        370
+      ],
+      [
+        379,
+        380,
+        381,
+        382
+      ],
+      [
+        387,
+        388,
+        389,
+        390
+      ],
+      [
+        392,
+        393,
+        394,
+        395
+      ],
+      [
+        396,
+        397,
+        398,
+        399
+      ],
+      [
+        401,
+        402,
+        403,
+        404
+      ],
+      [
+        413,
+        414,
+        415,
+        416
+      ],
+      [
+        421,
+        422,
+        423,
+        424
+      ],
+      [
+        432,
+        433,
+        434,
+        435
+      ],
+      [
+        438,
+        439,
+        440,
+        441
+      ],
+      [
+        450,
+        451,
+        452,
+        453
+      ],
+      [
+        459,
+        460,
+        461,
+        462
+      ],
+      [
+        464,
+        465,
+        466,
+        467
+      ],
+      [
+        474,
+        475,
+        476,
+        477
+      ],
+      [
+        479,
+        480,
+        481,
+        482
+      ],
+      [
+        483,
+        484,
+        485,
+        486
+      ],
+      [
+        492,
+        493,
+        494,
+        495
+      ]
+    ],
+    "draws": 20000,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.04458306496962905,
+      "variables": 2264,
+      "constraints": 9128,
+      "nonzeros": 24007,
+      "matrix_storage_bytes": 297144,
+      "solves": 1,
+      "build_s": 0.006102068815380335
+    }
+  },
+  {
+    "case": "r9_64_0_8",
+    "N": 64,
+    "index": 8,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 503,
+    "permanent": true,
+    "windows": [
+      [
+        4,
+        5,
+        6,
+        7
+      ],
+      [
+        13,
+        14,
+        15,
+        16
+      ],
+      [
+        25,
+        26,
+        27,
+        28
+      ],
+      [
+        32,
+        33,
+        34,
+        35
+      ],
+      [
+        42,
+        43,
+        44,
+        45
+      ],
+      [
+        53,
+        54,
+        55,
+        56
+      ],
+      [
+        59,
+        60,
+        61,
+        62
+      ],
+      [
+        69,
+        70,
+        71,
+        72
+      ],
+      [
+        75,
+        76,
+        77,
+        78
+      ],
+      [
+        79,
+        80,
+        81,
+        82
+      ],
+      [
+        87,
+        88,
+        89,
+        90
+      ],
+      [
+        95,
+        96,
+        97,
+        98
+      ],
+      [
+        105,
+        106,
+        107,
+        108
+      ],
+      [
+        116,
+        117,
+        118,
+        119
+      ],
+      [
+        127,
+        128,
+        129,
+        130
+      ],
+      [
+        136,
+        137,
+        138,
+        139
+      ],
+      [
+        141,
+        142,
+        143,
+        144
+      ],
+      [
+        145,
+        146,
+        147,
+        148
+      ],
+      [
+        155,
+        156,
+        157,
+        158
+      ],
+      [
+        163,
+        164,
+        165,
+        166
+      ],
+      [
+        174,
+        175,
+        176,
+        177
+      ],
+      [
+        178,
+        179,
+        180,
+        181
+      ],
+      [
+        185,
+        186,
+        187,
+        188
+      ],
+      [
+        192,
+        193,
+        194,
+        195
+      ],
+      [
+        203,
+        204,
+        205,
+        206
+      ],
+      [
+        210,
+        211,
+        212,
+        213
+      ],
+      [
+        217,
+        218,
+        219,
+        220
+      ],
+      [
+        227,
+        228,
+        229,
+        230
+      ],
+      [
+        234,
+        235,
+        236,
+        237
+      ],
+      [
+        243,
+        244,
+        245,
+        246
+      ],
+      [
+        253,
+        254,
+        255,
+        256
+      ],
+      [
+        265,
+        266,
+        267,
+        268
+      ],
+      [
+        276,
+        277,
+        278,
+        279
+      ],
+      [
+        286,
+        287,
+        288,
+        289
+      ],
+      [
+        290,
+        291,
+        292,
+        293
+      ],
+      [
+        296,
+        297,
+        298,
+        299
+      ],
+      [
+        303,
+        304,
+        305,
+        306
+      ],
+      [
+        315,
+        316,
+        317,
+        318
+      ],
+      [
+        321,
+        322,
+        323,
+        324
+      ],
+      [
+        333,
+        334,
+        335,
+        336
+      ],
+      [
+        341,
+        342,
+        343,
+        344
+      ],
+      [
+        352,
+        353,
+        354,
+        355
+      ],
+      [
+        356,
+        357,
+        358,
+        359
+      ],
+      [
+        362,
+        363,
+        364,
+        365
+      ],
+      [
+        371,
+        372,
+        373,
+        374
+      ],
+      [
+        378,
+        379,
+        380,
+        381
+      ],
+      [
+        384,
+        385,
+        386,
+        387
+      ],
+      [
+        393,
+        394,
+        395,
+        396
+      ],
+      [
+        399,
+        400,
+        401,
+        402
+      ],
+      [
+        411,
+        412,
+        413,
+        414
+      ],
+      [
+        417,
+        418,
+        419,
+        420
+      ],
+      [
+        422,
+        423,
+        424,
+        425
+      ],
+      [
+        428,
+        429,
+        430,
+        431
+      ],
+      [
+        433,
+        434,
+        435,
+        436
+      ],
+      [
+        438,
+        439,
+        440,
+        441
+      ],
+      [
+        449,
+        450,
+        451,
+        452
+      ],
+      [
+        459,
+        460,
+        461,
+        462
+      ],
+      [
+        467,
+        468,
+        469,
+        470
+      ],
+      [
+        472,
+        473,
+        474,
+        475
+      ],
+      [
+        476,
+        477,
+        478,
+        479
+      ],
+      [
+        480,
+        481,
+        482,
+        483
+      ],
+      [
+        487,
+        488,
+        489,
+        490
+      ],
+      [
+        496,
+        497,
+        498,
+        499
+      ],
+      [
+        500,
+        501,
+        502,
+        503
+      ]
+    ],
+    "draws": 20000,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.04881945997476578,
+      "variables": 2296,
+      "constraints": 9272,
+      "nonzeros": 24375,
+      "matrix_storage_bytes": 301688,
+      "solves": 1,
+      "build_s": 0.006173007655888796
+    }
+  },
+  {
+    "case": "r9_64_0_9",
+    "N": 64,
+    "index": 9,
+    "feasible": false,
+    "p": 2,
+    "q": 4,
+    "age": 6,
+    "T": 499,
+    "permanent": true,
+    "windows": [
+      [
+        2,
+        3,
+        4,
+        5
+      ],
+      [
+        14,
+        15,
+        16,
+        17
+      ],
+      [
+        22,
+        23,
+        24,
+        25
+      ],
+      [
+        27,
+        28,
+        29,
+        30
+      ],
+      [
+        33,
+        34,
+        35,
+        36
+      ],
+      [
+        44,
+        45,
+        46,
+        47
+      ],
+      [
+        53,
+        54,
+        55,
+        56
+      ],
+      [
+        59,
+        60,
+        61,
+        62
+      ],
+      [
+        71,
+        72,
+        73,
+        74
+      ],
+      [
+        80,
+        81,
+        82,
+        83
+      ],
+      [
+        88,
+        89,
+        90,
+        91
+      ],
+      [
+        98,
+        99,
+        100,
+        101
+      ],
+      [
+        104,
+        105,
+        106,
+        107
+      ],
+      [
+        109,
+        110,
+        111,
+        112
+      ],
+      [
+        121,
+        122,
+        123,
+        124
+      ],
+      [
+        133,
+        134,
+        135,
+        136
+      ],
+      [
+        138,
+        139,
+        140,
+        141
+      ],
+      [
+        148,
+        149,
+        150,
+        151
+      ],
+      [
+        159,
+        160,
+        161,
+        162
+      ],
+      [
+        165,
+        166,
+        167,
+        168
+      ],
+      [
+        169,
+        170,
+        171,
+        172
+      ],
+      [
+        177,
+        178,
+        179,
+        180
+      ],
+      [
+        185,
+        186,
+        187,
+        188
+      ],
+      [
+        194,
+        195,
+        196,
+        197
+      ],
+      [
+        199,
+        200,
+        201,
+        202
+      ],
+      [
+        204,
+        205,
+        206,
+        207
+      ],
+      [
+        212,
+        213,
+        214,
+        215
+      ],
+      [
+        217,
+        218,
+        219,
+        220
+      ],
+      [
+        222,
+        223,
+        224,
+        225
+      ],
+      [
+        228,
+        229,
+        230,
+        231
+      ],
+      [
+        235,
+        236,
+        237,
+        238
+      ],
+      [
+        244,
+        245,
+        246,
+        247
+      ],
+      [
+        251,
+        252,
+        253,
+        254
+      ],
+      [
+        263,
+        264,
+        265,
+        266
+      ],
+      [
+        270,
+        271,
+        272,
+        273
+      ],
+      [
+        281,
+        282,
+        283,
+        284
+      ],
+      [
+        292,
+        293,
+        294,
+        295
+      ],
+      [
+        300,
+        301,
+        302,
+        303
+      ],
+      [
+        307,
+        308,
+        309,
+        310
+      ],
+      [
+        318,
+        319,
+        320,
+        321
+      ],
+      [
+        326,
+        327,
+        328,
+        329
+      ],
+      [
+        333,
+        334,
+        335,
+        336
+      ],
+      [
+        342,
+        343,
+        344,
+        345
+      ],
+      [
+        352,
+        353,
+        354,
+        355
+      ],
+      [
+        363,
+        364,
+        365,
+        366
+      ],
+      [
+        367,
+        368,
+        369,
+        370
+      ],
+      [
+        373,
+        374,
+        375,
+        376
+      ],
+      [
+        381,
+        382,
+        383,
+        384
+      ],
+      [
+        386,
+        387,
+        388,
+        389
+      ],
+      [
+        398,
+        399,
+        400,
+        401
+      ],
+      [
+        408,
+        409,
+        410,
+        411
+      ],
+      [
+        412,
+        413,
+        414,
+        415
+      ],
+      [
+        423,
+        424,
+        425,
+        426
+      ],
+      [
+        427,
+        428,
+        429,
+        430
+      ],
+      [
+        431,
+        432,
+        433,
+        434
+      ],
+      [
+        435,
+        436,
+        437,
+        438
+      ],
+      [
+        443,
+        444,
+        445,
+        446
+      ],
+      [
+        448,
+        449,
+        450,
+        451
+      ],
+      [
+        454,
+        455,
+        456,
+        457
+      ],
+      [
+        459,
+        460,
+        461,
+        462
+      ],
+      [
+        463,
+        464,
+        465,
+        466
+      ],
+      [
+        473,
+        474,
+        475,
+        476
+      ],
+      [
+        485,
+        486,
+        487,
+        488
+      ],
+      [
+        496,
+        497,
+        498,
+        499
+      ]
+    ],
+    "draws": 20000,
+    "status": "infeasible",
+    "resolved": true,
+    "linear_requests": null,
+    "milp": {
+      "status": "infeasible",
+      "solver_status": 2,
+      "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is At lower/fixed bound)",
+      "requests": null,
+      "accepted": null,
+      "elapsed_s": 0.0474538910202682,
+      "variables": 2280,
+      "constraints": 9200,
+      "nonzeros": 24191,
+      "matrix_storage_bytes": 299416,
+      "solves": 1,
+      "build_s": 0.006298036780208349
+    }
+  }
+]

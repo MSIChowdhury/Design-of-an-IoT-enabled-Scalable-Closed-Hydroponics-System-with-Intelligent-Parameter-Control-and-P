@@ -153,3 +153,112 @@ failure manifests. Full runs wait for a committed source/protocol freeze.
 Human proof approval, physical dosing benefit and real-time deployment remain
 unestablished. This note will receive a separately labelled results addendum
 after the frozen full run; its prospective domain will be preserved.
+
+## Results addendum — completed after source freeze
+
+The full run used frozen commit `0466a52874970f3a5cdaa36c97d3576ac64ff0cd`
+and completed in 9.19 s after the separate algorithm timing run had finished.
+Its command/output is retained in
+`results/isa_review_r13/fixed_windows_stdout.txt`. No implementation correction
+or changed-source rerun was needed. The prospective text above is unchanged.
+The manifest records its pre-addendum hash; that original protocol remains
+recoverable from the frozen commit. All nine source/input hashes were checked
+before appending these results.
+
+### Bounded verification
+
+The 57,600 enumerated and 3,000 seeded cases completed with **zero mismatches**
+against the independent supervisor and the stated conditional conclusions.
+Of the 60,600 cases, 17,306 satisfy the global safeguards, and all have equal
+request sequences, unique target ownership and the stated request envelope.
+There are 42,139 local certificates across these cases; all satisfy their
+conclusions. Outside the global safeguards, 18,667 cases still have equal
+sequences while 24,627 differ. These negatives and successes outside the
+region establish that failed certification is not a necessary failure test.
+All nine explicit boundary/counterexample cases agree with their recorded
+expectations. Development smoke counts remain separate from these totals.
+
+### Existing clocks: reset coverage is not service coverage
+
+All **24 complete fixed/elapsed request sequences** (two policies, two clocks,
+six allowances) reproduce the saved R10 request indices exactly. The new
+extraction contains 29,508 target rows and 51,347 request-event rows. Every
+target's possible request envelope ends within its respective observed clock;
+no synthetic continuation was added to the records.
+
+On the nominal 16 s clock, all 2,127 reset transitions have samples and all
+2,128 targets receive identical timely requests at every allowance. On the
+recorded clock, the strict timer safeguard holds at every tested allowance,
+but no allowance satisfies the reset condition over the complete plan:
+
+| Allowance (s) | Reset covered / 2,789 | Reset absent | Locally certified targets, including first | Certified transitions only | Same-sample requests | Fixed-only / elapsed-only request samples |
+|---:|---:|---:|---:|---:|---:|---:|
+| 16 | 2,263 | 526 | 2,263 | 2,262 | 2,140 | 1 / 0 |
+| 32 | 2,261 | 528 | 2,261 | 2,260 | 2,144 | 1 / 1 |
+| 48 | 2,261 | 528 | 2,261 | 2,260 | 2,147 | 1 / 1 |
+| 64 | 2,259 | 530 | 2,259 | 2,258 | 2,148 | 1 / 1 |
+| 96 | 2,251 | 538 | 2,249 | 2,248 | 2,151 | 6 / 5 |
+| 128 | 2,246 | 543 | 2,242 | 2,241 | 2,154 | 13 / 12 |
+
+The local certificate requires more than a reset sample, so its transition
+count can be smaller. Its target count includes the separately initialized
+first target. Do not equate either count with the 1,918 service certificates
+from the different R10 lateness theorem.
+
+The certificate's actual request outcomes make its limited meaning explicit:
+
+| Allowance (s) | Certified targets | One timely request | One late request | No request |
+|---:|---:|---:|---:|---:|
+| 16 | 2,263 | 938 | 1,196 | 129 |
+| 32 | 2,261 | 2,063 | 74 | 124 |
+| 48 | 2,261 | 2,129 | 9 | 123 |
+| 64 | 2,259 | 2,129 | 10 | 120 |
+| 96 | 2,249 | 2,137 | 1 | 111 |
+| 128 | 2,242 | 2,136 | 5 | 101 |
+
+Both policies have the same listed outcomes inside each certified target
+envelope. The 10 late and 120 empty certified outcomes at 64 s directly show
+why this is an equality/uniqueness result, **not** a target-service guarantee.
+`certificate_outcomes.csv` saves this split for both clocks and all allowances.
+
+### The primary policies differ by one request time
+
+At 64 s, both policies produce 2,149 requests, serve the same 2,136 targets
+and have 13 extras. Of those requests, 2,148 occur at identical samples. For
+zero-based target **1918**, at time **1,749,248 s**, the fixed gate requests at
+**1,749,251 s** (sample 93979, lateness 3 s), while the elapsed gate requests
+at **1,749,302 s** (sample 93982, lateness 54 s): a **51 s difference**.
+Both are successful services, so aggregate counts conceal this difference.
+
+The preceding open reset interval is `(1,748,160, 1,749,216)` s and contains
+no sample. The recorded gap immediately before the fixed request runs from
+1,745,600 to 1,749,251 s, lasting 3,651 s. This is the missing-reset setting
+identified by the proof: acceptance before the sample-level expiry test can
+preserve a fixed gate's prior demand episode. No global equivalence claim is
+supported by this record.
+
+The next target, 1919, has 22 reset samples, starting at 1,749,381 s, but its
+incoming request times differ. Their cooldowns end at 1,749,851 and
+1,749,902 s, both after the next opening at 1,749,824 s. Its empty request
+subsequences happen to agree, but the conservative local certificate correctly
+does not certify them. This illustrates why reset coverage alone cannot
+establish local equivalence after earlier divergence.
+
+`primary_sequence_difference.json` preserves the two request rows, nearby
+requests/samples and target/reset/cooldown context. Target identifiers there
+are zero-based; figures or prose must declare any conversion to one-based IDs.
+
+### Saved-artifact audit and remaining limits
+
+`postrun_audit.json` independently reaggregates all reset intervals against
+the original timestamps, all sequence-summary reset/certificate counts and
+the equality labels from saved request rows. It passes with no failures;
+it is an artifact check, not an additional experiment. The full runner's
+`synthetic_failures.json` and `recorded_failures.json` are empty. The source
+and proof passed 23 focused tests and lint before the freeze.
+
+These results support the two scoped analytical arguments and the need to
+qualify the fixed-window recommendation. They do not make either condition
+necessary, prove a physical benefit, establish causal superiority for feedback
+or supply human author approval. No manuscript, figure, plot, old numerical
+result or raw observation was changed.

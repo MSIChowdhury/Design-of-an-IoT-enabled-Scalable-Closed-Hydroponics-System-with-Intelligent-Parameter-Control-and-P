@@ -1,0 +1,758 @@
+[
+  {
+    "name": "review_multiple",
+    "P": 1,
+    "L": 2,
+    "A": 1,
+    "allowance": 3,
+    "times": [
+      0.0,
+      4.0,
+      5.0,
+      6.5,
+      7.0,
+      8.0,
+      9.0
+    ],
+    "targets": [
+      5.0
+    ],
+    "fixed_requests": [
+      5.0,
+      7.0,
+      9.0
+    ],
+    "elapsed_requests": [
+      5.0
+    ],
+    "global_hypotheses": false,
+    "sequences_equal": false,
+    "rows": [
+      {
+        "target_id": 0,
+        "target_s": 5.0,
+        "opening_s": 4.0,
+        "deadline_s": 8.0,
+        "envelope_end_s": 9.0,
+        "reset_lower_open_s": null,
+        "reset_upper_open_s": null,
+        "reset_samples": 0,
+        "first_reset_sample": null,
+        "first_reset_s": null,
+        "reset_interval_bracketed": false,
+        "both_demands_cleared": true,
+        "fixed_previous_request_s": null,
+        "elapsed_previous_request_s": null,
+        "incoming_cooldowns_equal": true,
+        "both_cooldowns_inactive_by_opening": true,
+        "prefix_reset_coverage": true,
+        "strict_timer_condition": false,
+        "next_window_after_envelope": true,
+        "envelope_fully_observed": true,
+        "local_certificate": false,
+        "fixed_segment_requests": "[5.0, 7.0, 9.0]",
+        "elapsed_segment_requests": "[5.0]",
+        "segment_sequences_equal": false,
+        "local_conclusion_holds": false
+      }
+    ],
+    "checks": {
+      "elapsed_trace_matches": true,
+      "elapsed_independent_matches": true,
+      "fixed_old_supervisor_matches": true,
+      "elapsed_old_supervisor_matches": true,
+      "independent_fixed_mask": true,
+      "global_conclusion": true,
+      "local_conclusion": true
+    },
+    "expected_fixed": [
+      5,
+      7,
+      9
+    ],
+    "expected_elapsed": [
+      5
+    ],
+    "example_agrees": true
+  },
+  {
+    "name": "strict_timer_equality",
+    "P": 1,
+    "L": 2,
+    "A": 1,
+    "allowance": 1,
+    "times": [
+      0.0,
+      1.0,
+      2.0,
+      3.0
+    ],
+    "targets": [
+      1.0
+    ],
+    "fixed_requests": [
+      1.0,
+      3.0
+    ],
+    "elapsed_requests": [
+      1.0
+    ],
+    "global_hypotheses": false,
+    "sequences_equal": false,
+    "rows": [
+      {
+        "target_id": 0,
+        "target_s": 1.0,
+        "opening_s": 0.0,
+        "deadline_s": 2.0,
+        "envelope_end_s": 3.0,
+        "reset_lower_open_s": null,
+        "reset_upper_open_s": null,
+        "reset_samples": 0,
+        "first_reset_sample": null,
+        "first_reset_s": null,
+        "reset_interval_bracketed": false,
+        "both_demands_cleared": true,
+        "fixed_previous_request_s": null,
+        "elapsed_previous_request_s": null,
+        "incoming_cooldowns_equal": true,
+        "both_cooldowns_inactive_by_opening": true,
+        "prefix_reset_coverage": true,
+        "strict_timer_condition": false,
+        "next_window_after_envelope": true,
+        "envelope_fully_observed": true,
+        "local_certificate": false,
+        "fixed_segment_requests": "[1.0, 3.0]",
+        "elapsed_segment_requests": "[1.0]",
+        "segment_sequences_equal": false,
+        "local_conclusion_holds": false
+      }
+    ],
+    "checks": {
+      "elapsed_trace_matches": true,
+      "elapsed_independent_matches": true,
+      "fixed_old_supervisor_matches": true,
+      "elapsed_old_supervisor_matches": true,
+      "independent_fixed_mask": true,
+      "global_conclusion": true,
+      "local_conclusion": true
+    },
+    "expected_fixed": [
+      1,
+      3
+    ],
+    "expected_elapsed": [
+      1
+    ],
+    "example_agrees": true
+  },
+  {
+    "name": "reset_endpoints_not_interior",
+    "P": 1,
+    "L": 3,
+    "A": 1,
+    "allowance": 0,
+    "times": [
+      0.0,
+      1.0,
+      2.0,
+      4.0,
+      5.0,
+      6.0
+    ],
+    "targets": [
+      1.0,
+      5.0
+    ],
+    "fixed_requests": [
+      1.0,
+      4.0
+    ],
+    "elapsed_requests": [
+      1.0,
+      6.0
+    ],
+    "global_hypotheses": false,
+    "sequences_equal": false,
+    "rows": [
+      {
+        "target_id": 0,
+        "target_s": 1.0,
+        "opening_s": 0.0,
+        "deadline_s": 1.0,
+        "envelope_end_s": 2.0,
+        "reset_lower_open_s": null,
+        "reset_upper_open_s": null,
+        "reset_samples": 0,
+        "first_reset_sample": null,
+        "first_reset_s": null,
+        "reset_interval_bracketed": false,
+        "both_demands_cleared": true,
+        "fixed_previous_request_s": null,
+        "elapsed_previous_request_s": null,
+        "incoming_cooldowns_equal": true,
+        "both_cooldowns_inactive_by_opening": true,
+        "prefix_reset_coverage": true,
+        "strict_timer_condition": true,
+        "next_window_after_envelope": true,
+        "envelope_fully_observed": true,
+        "local_certificate": true,
+        "fixed_segment_requests": "[1.0]",
+        "elapsed_segment_requests": "[1.0]",
+        "segment_sequences_equal": true,
+        "local_conclusion_holds": true
+      },
+      {
+        "target_id": 1,
+        "target_s": 5.0,
+        "opening_s": 4.0,
+        "deadline_s": 5.0,
+        "envelope_end_s": 6.0,
+        "reset_lower_open_s": 2.0,
+        "reset_upper_open_s": 4.0,
+        "reset_samples": 0,
+        "first_reset_sample": null,
+        "first_reset_s": null,
+        "reset_interval_bracketed": true,
+        "both_demands_cleared": false,
+        "fixed_previous_request_s": null,
+        "elapsed_previous_request_s": null,
+        "incoming_cooldowns_equal": false,
+        "both_cooldowns_inactive_by_opening": false,
+        "prefix_reset_coverage": false,
+        "strict_timer_condition": true,
+        "next_window_after_envelope": true,
+        "envelope_fully_observed": true,
+        "local_certificate": false,
+        "fixed_segment_requests": "[4.0]",
+        "elapsed_segment_requests": "[6.0]",
+        "segment_sequences_equal": false,
+        "local_conclusion_holds": false
+      }
+    ],
+    "checks": {
+      "elapsed_trace_matches": true,
+      "elapsed_independent_matches": true,
+      "fixed_old_supervisor_matches": true,
+      "elapsed_old_supervisor_matches": true,
+      "independent_fixed_mask": true,
+      "global_conclusion": true,
+      "local_conclusion": true
+    },
+    "expected_fixed": [
+      1,
+      4
+    ],
+    "expected_elapsed": [
+      1,
+      6
+    ],
+    "example_agrees": true
+  },
+  {
+    "name": "reset_interior",
+    "P": 1,
+    "L": 3,
+    "A": 1,
+    "allowance": 0,
+    "times": [
+      0.0,
+      1.0,
+      2.0,
+      2.5,
+      4.0,
+      5.0,
+      6.0
+    ],
+    "targets": [
+      1.0,
+      5.0
+    ],
+    "fixed_requests": [
+      1.0,
+      5.0
+    ],
+    "elapsed_requests": [
+      1.0,
+      5.0
+    ],
+    "global_hypotheses": true,
+    "sequences_equal": true,
+    "rows": [
+      {
+        "target_id": 0,
+        "target_s": 1.0,
+        "opening_s": 0.0,
+        "deadline_s": 1.0,
+        "envelope_end_s": 2.0,
+        "reset_lower_open_s": null,
+        "reset_upper_open_s": null,
+        "reset_samples": 0,
+        "first_reset_sample": null,
+        "first_reset_s": null,
+        "reset_interval_bracketed": false,
+        "both_demands_cleared": true,
+        "fixed_previous_request_s": null,
+        "elapsed_previous_request_s": null,
+        "incoming_cooldowns_equal": true,
+        "both_cooldowns_inactive_by_opening": true,
+        "prefix_reset_coverage": true,
+        "strict_timer_condition": true,
+        "next_window_after_envelope": true,
+        "envelope_fully_observed": true,
+        "local_certificate": true,
+        "fixed_segment_requests": "[1.0]",
+        "elapsed_segment_requests": "[1.0]",
+        "segment_sequences_equal": true,
+        "local_conclusion_holds": true
+      },
+      {
+        "target_id": 1,
+        "target_s": 5.0,
+        "opening_s": 4.0,
+        "deadline_s": 5.0,
+        "envelope_end_s": 6.0,
+        "reset_lower_open_s": 2.0,
+        "reset_upper_open_s": 4.0,
+        "reset_samples": 1,
+        "first_reset_sample": 3,
+        "first_reset_s": 2.5,
+        "reset_interval_bracketed": true,
+        "both_demands_cleared": true,
+        "fixed_previous_request_s": 1.0,
+        "elapsed_previous_request_s": 1.0,
+        "incoming_cooldowns_equal": true,
+        "both_cooldowns_inactive_by_opening": true,
+        "prefix_reset_coverage": true,
+        "strict_timer_condition": true,
+        "next_window_after_envelope": true,
+        "envelope_fully_observed": true,
+        "local_certificate": true,
+        "fixed_segment_requests": "[5.0]",
+        "elapsed_segment_requests": "[5.0]",
+        "segment_sequences_equal": true,
+        "local_conclusion_holds": true
+      }
+    ],
+    "checks": {
+      "elapsed_trace_matches": true,
+      "elapsed_independent_matches": true,
+      "fixed_old_supervisor_matches": true,
+      "elapsed_old_supervisor_matches": true,
+      "independent_fixed_mask": true,
+      "global_conclusion": true,
+      "local_conclusion": true
+    },
+    "expected_fixed": [
+      1,
+      5
+    ],
+    "expected_elapsed": [
+      1,
+      5
+    ],
+    "example_agrees": true
+  },
+  {
+    "name": "safe_but_late",
+    "P": 1,
+    "L": 5,
+    "A": 2,
+    "allowance": 0,
+    "times": [
+      0.0,
+      2.0,
+      4.0
+    ],
+    "targets": [
+      1.0
+    ],
+    "fixed_requests": [
+      2.0
+    ],
+    "elapsed_requests": [
+      2.0
+    ],
+    "global_hypotheses": true,
+    "sequences_equal": true,
+    "rows": [
+      {
+        "target_id": 0,
+        "target_s": 1.0,
+        "opening_s": 0.0,
+        "deadline_s": 1.0,
+        "envelope_end_s": 3.0,
+        "reset_lower_open_s": null,
+        "reset_upper_open_s": null,
+        "reset_samples": 0,
+        "first_reset_sample": null,
+        "first_reset_s": null,
+        "reset_interval_bracketed": false,
+        "both_demands_cleared": true,
+        "fixed_previous_request_s": null,
+        "elapsed_previous_request_s": null,
+        "incoming_cooldowns_equal": true,
+        "both_cooldowns_inactive_by_opening": true,
+        "prefix_reset_coverage": true,
+        "strict_timer_condition": true,
+        "next_window_after_envelope": true,
+        "envelope_fully_observed": true,
+        "local_certificate": true,
+        "fixed_segment_requests": "[2.0]",
+        "elapsed_segment_requests": "[2.0]",
+        "segment_sequences_equal": true,
+        "local_conclusion_holds": true
+      }
+    ],
+    "checks": {
+      "elapsed_trace_matches": true,
+      "elapsed_independent_matches": true,
+      "fixed_old_supervisor_matches": true,
+      "elapsed_old_supervisor_matches": true,
+      "independent_fixed_mask": true,
+      "global_conclusion": true,
+      "local_conclusion": true
+    },
+    "expected_fixed": [
+      2
+    ],
+    "expected_elapsed": [
+      2
+    ],
+    "example_agrees": true
+  },
+  {
+    "name": "safe_but_unserved",
+    "P": 1,
+    "L": 5,
+    "A": 1,
+    "allowance": 0,
+    "times": [
+      0.0,
+      5.0
+    ],
+    "targets": [
+      2.0
+    ],
+    "fixed_requests": [],
+    "elapsed_requests": [],
+    "global_hypotheses": true,
+    "sequences_equal": true,
+    "rows": [
+      {
+        "target_id": 0,
+        "target_s": 2.0,
+        "opening_s": 1.0,
+        "deadline_s": 2.0,
+        "envelope_end_s": 3.0,
+        "reset_lower_open_s": null,
+        "reset_upper_open_s": null,
+        "reset_samples": 0,
+        "first_reset_sample": null,
+        "first_reset_s": null,
+        "reset_interval_bracketed": false,
+        "both_demands_cleared": true,
+        "fixed_previous_request_s": null,
+        "elapsed_previous_request_s": null,
+        "incoming_cooldowns_equal": true,
+        "both_cooldowns_inactive_by_opening": true,
+        "prefix_reset_coverage": true,
+        "strict_timer_condition": true,
+        "next_window_after_envelope": true,
+        "envelope_fully_observed": true,
+        "local_certificate": true,
+        "fixed_segment_requests": "[]",
+        "elapsed_segment_requests": "[]",
+        "segment_sequences_equal": true,
+        "local_conclusion_holds": true
+      }
+    ],
+    "checks": {
+      "elapsed_trace_matches": true,
+      "elapsed_independent_matches": true,
+      "fixed_old_supervisor_matches": true,
+      "elapsed_old_supervisor_matches": true,
+      "independent_fixed_mask": true,
+      "global_conclusion": true,
+      "local_conclusion": true
+    },
+    "expected_fixed": [],
+    "expected_elapsed": [],
+    "example_agrees": true
+  },
+  {
+    "name": "reset_does_not_clear_cooldown",
+    "P": 1,
+    "L": 3,
+    "A": 1,
+    "allowance": 0,
+    "times": [
+      0.0,
+      1.0,
+      2.0,
+      4.0,
+      5.0,
+      6.0,
+      6.5,
+      7.0,
+      8.0,
+      9.0,
+      10.0
+    ],
+    "targets": [
+      1.0,
+      5.0,
+      8.0
+    ],
+    "fixed_requests": [
+      1.0,
+      4.0,
+      8.0
+    ],
+    "elapsed_requests": [
+      1.0,
+      6.0,
+      9.0
+    ],
+    "global_hypotheses": false,
+    "sequences_equal": false,
+    "rows": [
+      {
+        "target_id": 0,
+        "target_s": 1.0,
+        "opening_s": 0.0,
+        "deadline_s": 1.0,
+        "envelope_end_s": 2.0,
+        "reset_lower_open_s": null,
+        "reset_upper_open_s": null,
+        "reset_samples": 0,
+        "first_reset_sample": null,
+        "first_reset_s": null,
+        "reset_interval_bracketed": false,
+        "both_demands_cleared": true,
+        "fixed_previous_request_s": null,
+        "elapsed_previous_request_s": null,
+        "incoming_cooldowns_equal": true,
+        "both_cooldowns_inactive_by_opening": true,
+        "prefix_reset_coverage": true,
+        "strict_timer_condition": true,
+        "next_window_after_envelope": true,
+        "envelope_fully_observed": true,
+        "local_certificate": true,
+        "fixed_segment_requests": "[1.0]",
+        "elapsed_segment_requests": "[1.0]",
+        "segment_sequences_equal": true,
+        "local_conclusion_holds": true
+      },
+      {
+        "target_id": 1,
+        "target_s": 5.0,
+        "opening_s": 4.0,
+        "deadline_s": 5.0,
+        "envelope_end_s": 6.0,
+        "reset_lower_open_s": 2.0,
+        "reset_upper_open_s": 4.0,
+        "reset_samples": 0,
+        "first_reset_sample": null,
+        "first_reset_s": null,
+        "reset_interval_bracketed": true,
+        "both_demands_cleared": false,
+        "fixed_previous_request_s": null,
+        "elapsed_previous_request_s": null,
+        "incoming_cooldowns_equal": false,
+        "both_cooldowns_inactive_by_opening": false,
+        "prefix_reset_coverage": false,
+        "strict_timer_condition": true,
+        "next_window_after_envelope": true,
+        "envelope_fully_observed": true,
+        "local_certificate": false,
+        "fixed_segment_requests": "[4.0]",
+        "elapsed_segment_requests": "[6.0]",
+        "segment_sequences_equal": false,
+        "local_conclusion_holds": false
+      },
+      {
+        "target_id": 2,
+        "target_s": 8.0,
+        "opening_s": 7.0,
+        "deadline_s": 8.0,
+        "envelope_end_s": 9.0,
+        "reset_lower_open_s": 6.0,
+        "reset_upper_open_s": 7.0,
+        "reset_samples": 1,
+        "first_reset_sample": 6,
+        "first_reset_s": 6.5,
+        "reset_interval_bracketed": true,
+        "both_demands_cleared": true,
+        "fixed_previous_request_s": 4.0,
+        "elapsed_previous_request_s": 6.0,
+        "incoming_cooldowns_equal": false,
+        "both_cooldowns_inactive_by_opening": false,
+        "prefix_reset_coverage": false,
+        "strict_timer_condition": true,
+        "next_window_after_envelope": true,
+        "envelope_fully_observed": true,
+        "local_certificate": false,
+        "fixed_segment_requests": "[8.0]",
+        "elapsed_segment_requests": "[9.0]",
+        "segment_sequences_equal": false,
+        "local_conclusion_holds": false
+      }
+    ],
+    "checks": {
+      "elapsed_trace_matches": true,
+      "elapsed_independent_matches": true,
+      "fixed_old_supervisor_matches": true,
+      "elapsed_old_supervisor_matches": true,
+      "independent_fixed_mask": true,
+      "global_conclusion": true,
+      "local_conclusion": true
+    },
+    "expected_fixed": [
+      1,
+      4,
+      8
+    ],
+    "expected_elapsed": [
+      1,
+      6,
+      9
+    ],
+    "example_agrees": true
+  },
+  {
+    "name": "outside_condition_still_equal",
+    "P": 1,
+    "L": 2,
+    "A": 1,
+    "allowance": 1,
+    "times": [
+      0.0,
+      1.0,
+      5.0
+    ],
+    "targets": [
+      1.0
+    ],
+    "fixed_requests": [
+      1.0
+    ],
+    "elapsed_requests": [
+      1.0
+    ],
+    "global_hypotheses": false,
+    "sequences_equal": true,
+    "rows": [
+      {
+        "target_id": 0,
+        "target_s": 1.0,
+        "opening_s": 0.0,
+        "deadline_s": 2.0,
+        "envelope_end_s": 3.0,
+        "reset_lower_open_s": null,
+        "reset_upper_open_s": null,
+        "reset_samples": 0,
+        "first_reset_sample": null,
+        "first_reset_s": null,
+        "reset_interval_bracketed": false,
+        "both_demands_cleared": true,
+        "fixed_previous_request_s": null,
+        "elapsed_previous_request_s": null,
+        "incoming_cooldowns_equal": true,
+        "both_cooldowns_inactive_by_opening": true,
+        "prefix_reset_coverage": true,
+        "strict_timer_condition": false,
+        "next_window_after_envelope": true,
+        "envelope_fully_observed": true,
+        "local_certificate": false,
+        "fixed_segment_requests": "[1.0]",
+        "elapsed_segment_requests": "[1.0]",
+        "segment_sequences_equal": true,
+        "local_conclusion_holds": true
+      }
+    ],
+    "checks": {
+      "elapsed_trace_matches": true,
+      "elapsed_independent_matches": true,
+      "fixed_old_supervisor_matches": true,
+      "elapsed_old_supervisor_matches": true,
+      "independent_fixed_mask": true,
+      "global_conclusion": true,
+      "local_conclusion": true
+    },
+    "expected_fixed": [
+      1
+    ],
+    "expected_elapsed": [
+      1
+    ],
+    "example_agrees": true
+  },
+  {
+    "name": "finite_tail_unobserved",
+    "P": 1,
+    "L": 5,
+    "A": 2,
+    "allowance": 0,
+    "times": [
+      0.0,
+      1.0
+    ],
+    "targets": [
+      1.0
+    ],
+    "fixed_requests": [
+      1.0
+    ],
+    "elapsed_requests": [
+      1.0
+    ],
+    "global_hypotheses": true,
+    "sequences_equal": true,
+    "rows": [
+      {
+        "target_id": 0,
+        "target_s": 1.0,
+        "opening_s": 0.0,
+        "deadline_s": 1.0,
+        "envelope_end_s": 3.0,
+        "reset_lower_open_s": null,
+        "reset_upper_open_s": null,
+        "reset_samples": 0,
+        "first_reset_sample": null,
+        "first_reset_s": null,
+        "reset_interval_bracketed": false,
+        "both_demands_cleared": true,
+        "fixed_previous_request_s": null,
+        "elapsed_previous_request_s": null,
+        "incoming_cooldowns_equal": true,
+        "both_cooldowns_inactive_by_opening": true,
+        "prefix_reset_coverage": true,
+        "strict_timer_condition": true,
+        "next_window_after_envelope": true,
+        "envelope_fully_observed": false,
+        "local_certificate": false,
+        "fixed_segment_requests": "[1.0]",
+        "elapsed_segment_requests": "[1.0]",
+        "segment_sequences_equal": true,
+        "local_conclusion_holds": true
+      }
+    ],
+    "checks": {
+      "elapsed_trace_matches": true,
+      "elapsed_independent_matches": true,
+      "fixed_old_supervisor_matches": true,
+      "elapsed_old_supervisor_matches": true,
+      "independent_fixed_mask": true,
+      "global_conclusion": true,
+      "local_conclusion": true
+    },
+    "expected_fixed": [
+      1
+    ],
+    "expected_elapsed": [
+      1
+    ],
+    "example_agrees": true
+  }
+]

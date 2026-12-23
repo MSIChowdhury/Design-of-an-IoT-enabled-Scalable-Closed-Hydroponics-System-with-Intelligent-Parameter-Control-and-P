@@ -1,0 +1,22 @@
+{
+  "started_utc": "2026-12-23T22:21:48.347593+00:00",
+  "commit": "0466a52874970f3a5cdaa36c97d3576ac64ff0cd",
+  "python": "3.11.17",
+  "smoke": false,
+  "source_and_input_sha256": {
+    "scripts/110_isa_r13_evidence.py": "df25bba268a3bcb5248d23717acfb1b643328847242c89a18b38191936280d1b",
+    "tests/test_isa_r13_evidence.py": "6eef857a101974876433a445c566d20f222d675fcc87429ec142ea99629646ef",
+    "scripts/98_isa_r9_evaluation.py": "87846d9fb2b60eb5d6478b3bd7f52c095be015097f1fd12af3bc89afdc5cd3de",
+    "scripts/104_mycodo_study.py": "dc487f5aa4ac4a57ab58c3b181b17599491255aa2d0341ba5195517eaf6f27f4",
+    "src/aasvr/mycodo_harness.py": "4275bd2fc8372d040c70e815ca04c7067ea3b53ebd9b0150ef4b5d40d734869c",
+    "results/isa_eval_r9/feasible_share.csv": "c4e8f26d276e65ea7e5915f2cbf67c95d9d81a63237fba48089b329cb06e603f",
+    "results/mycodo_study/controller/recorded_clock.csv": "1a247c2a4d57b09c3200d297fa966abae77ef9b7f24674d08cc8fb80457f01fb",
+    "results/mycodo_study/controller/schedule_cases.csv": "1080a49e79fe9522650f0064bf7146013ae6e2ccbebb697041cbd934ef9e7966",
+    "results/mycodo_study/controller/requests.csv.gz": "ec6712f12a2cc099adb8dbc71c9fc8838e2f843ca2ba43cc1be06bd45f68d5b4",
+    "results/mycodo_study/controller/queries.csv.gz": "11acb5f50df2350f5161c0536571abd936afeb8bafe58fccbfc22d07b1c6a97a",
+    "results/mycodo_study/controller/controller_errors.csv.gz": "ce0a0cba91d054080d9b7362eb9b8afadbf87f7e1858bc257c615e2535bd4480",
+    "results/mycodo_study/controller/manifest.json": "59ecea963b7ae1b4c04ae16ebc2d82715e42952ee8f949d5e4cc5cd32e0862c1"
+  },
+  "method_prefix_sha256": "90b0e5af88ee87ab73504d6380b7d95e799225fe7644d35f95759a46af1ff560",
+  "scope": "Saved-trace extraction and exact finite probability calculation; no controller rerun"
+}

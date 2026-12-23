@@ -1,0 +1,115 @@
+{
+  "status": "passed",
+  "scope": "read-only reaggregation and reset lookup, not experiment rerun",
+  "source_hashes_checked": 9,
+  "frozen_commit": "0466a52874970f3a5cdaa36c97d3576ac64ff0cd",
+  "protocol_hash_checked_before_result_addendum": true,
+  "target_rows": 29508,
+  "request_rows": 51347,
+  "primary_local_certificate_outcomes": {
+    "timely": 2129,
+    "late": 10,
+    "empty": 120
+  },
+  "failures": [],
+  "certificate_outcomes": [
+    {
+      "clock": "regular_16s",
+      "allowance_s": 16,
+      "certified_targets": 2128,
+      "timely_requests": 2128,
+      "late_requests": 0,
+      "no_request": 0
+    },
+    {
+      "clock": "regular_16s",
+      "allowance_s": 32,
+      "certified_targets": 2128,
+      "timely_requests": 2128,
+      "late_requests": 0,
+      "no_request": 0
+    },
+    {
+      "clock": "regular_16s",
+      "allowance_s": 48,
+      "certified_targets": 2128,
+      "timely_requests": 2128,
+      "late_requests": 0,
+      "no_request": 0
+    },
+    {
+      "clock": "regular_16s",
+      "allowance_s": 64,
+      "certified_targets": 2128,
+      "timely_requests": 2128,
+      "late_requests": 0,
+      "no_request": 0
+    },
+    {
+      "clock": "regular_16s",
+      "allowance_s": 96,
+      "certified_targets": 2128,
+      "timely_requests": 2128,
+      "late_requests": 0,
+      "no_request": 0
+    },
+    {
+      "clock": "regular_16s",
+      "allowance_s": 128,
+      "certified_targets": 2128,
+      "timely_requests": 2128,
+      "late_requests": 0,
+      "no_request": 0
+    },
+    {
+      "clock": "recorded",
+      "allowance_s": 16,
+      "certified_targets": 2263,
+      "timely_requests": 938,
+      "late_requests": 1196,
+      "no_request": 129
+    },
+    {
+      "clock": "recorded",
+      "allowance_s": 32,
+      "certified_targets": 2261,
+      "timely_requests": 2063,
+      "late_requests": 74,
+      "no_request": 124
+    },
+    {
+      "clock": "recorded",
+      "allowance_s": 48,
+      "certified_targets": 2261,
+      "timely_requests": 2129,
+      "late_requests": 9,
+      "no_request": 123
+    },
+    {
+      "clock": "recorded",
+      "allowance_s": 64,
+      "certified_targets": 2259,
+      "timely_requests": 2129,
+      "late_requests": 10,
+      "no_request": 120
+    },
+    {
+      "clock": "recorded",
+      "allowance_s": 96,
+      "certified_targets": 2249,
+      "timely_requests": 2137,
+      "late_requests": 1,
+      "no_request": 111
+    },
+    {
+      "clock": "recorded",
+      "allowance_s": 128,
+      "certified_targets": 2242,
+      "timely_requests": 2136,
+      "late_requests": 5,
+      "no_request": 101
+    }
+  ],
+  "primary_difference_target_id": 1918,
+  "primary_request_time_difference_s": 51
+}

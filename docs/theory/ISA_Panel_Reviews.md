@@ -265,6 +265,7 @@ Answering these in the text, even with "not computed", closes several rows. Full
 | 2026-12-22 | Codex Mycodo software study | R10-10; Sections 22–24 | Executed pinned unmodified pH/Verification functions with explicit adapters, real InfluxDB query fixtures and fixed-opportunity checks. Saved all values, negative cases and figure instructions; no paper or image edits. | 1,050 grid cases; seven recorded-clock arms; 48/48 feasible schedules executed exactly; 20/20 DB checks; 541 tests. Human proof review and physical benefit remain open. | d981bd5 protocol; 30356c7 support; 664d78f controller/database; isa-mycodo-software-study |
 | 2026-12-22 | Codex revision preparation | R10-10–R10-13; Section 25 | Prepared proposed text, tables/CSV extracts, design decisions, claim audit, simulated-review response, optional captions and blank author-verification/disclosure worksheets from completed evidence. | Documentation/value/hash checks only; no experiments, paper/graphic edits or new test-suite claim. | Follow-up to isa-mycodo-software-study |
 | 2026-12-23 | Codex R12 review assessment | R12-01–R12-10; Section 27 | Saved a focused response plan, distinguishing essential fixed-window/reporting corrections from optional equivalence and linear-algorithm research. | Selected source/result review, analytical proposal checks and PDF/primary-reference checks; no reruns or paper/graphic changes. | Assessed isa-finite-age-r12 / 98804f9 |
+| 2026-12-23 | Codex R13 computation follow-up | R12-01–R12-10; Section 28 | Completed authorized proofs, verification, existing-trace extraction, exact probabilities and optional separate linear compiler; saved proposed edits and numerical figure instructions without paper/graphic changes. | Zero mismatches in declared domains; 585 optimization case instances; 640 tests; all 950 protected files unchanged. Human signoffs blank. | dab35b9 protocol; 0466a52 methods; isa-review-r13-results |
 
 ---
 
@@ -1915,3 +1916,34 @@ generated bibliography and PDF. The local PDF has 29 pages; the build record
 documents a 30-page Literati preview, which was not inspected here. Author
 verification and declarations remain pending. No manuscript, image, numerical
 result, physical data or old research record was changed by this assessment.
+
+## 28. Completed R13 results-only follow-up (2026-12-23)
+
+The author authorized all work in Section 27, including the optional algorithm
+investigation, while retaining the prohibition on paper and graphics changes.
+[R13_RESULTS.md](R13_RESULTS.md) consolidates the completed results;
+[R13_REVISION_NOTES.md](R13_REVISION_NOTES.md) supplies proposed prose and
+numerical figure/table instructions. This is not a new manuscript revision.
+
+| R12 item | Supporting work status | Remaining action |
+|---|---|---|
+| R12-01, R12-06 | Proofs and bounded checks complete; 60,600 synthetic cases, zero mismatches; all 24 saved request sequences reproduce | Human review and later integration of precisely scoped safeguards |
+| R12-02 | Recounted 48/48 versus 36/48, with 26 baseline extras | Promote existing comparison into the main text when authorized |
+| R12-03 | Seven-arm source/row-age and reuse extraction complete; short Verification has 129 original ages >299 s versus 99 >360 s, with zero stored-row violations | Use distinct timestamp/threshold labels in later paper/figure edits |
+| R12-04, R12-08 | Replacement scope, backward-pass and abstract wording; title suggestion saved | Author choice and later manuscript integration |
+| R12-05 | Exact base selector proof, eight fractions, phase DP and 67,890 direct checks complete | Human review and later exact-curve integration |
+| R12-07 | Separate expected O(N+K) implementation/proof checked against exhaustive/seeded/larger domains and 585 optimization cases; faster in 264/288 runtime cases | Human proof/code approval; integrate new algorithm with its bound, not a bound-only edit |
+| R12-09 | Local bibliography was already correct; artifact/version guidance saved | Final exported layout check after an authorized manuscript revision |
+| R12-10 | Verification/disclosure addendum prepared | Human signoffs and author-only declarations remain blank |
+
+At 64 s, 2,259/2,789 recorded reset intervals have samples, while the stronger
+local state conditions certify 2,259 targets including the first. Those include
+10 late and 120 empty outcomes; this is not a service guarantee. Both primary
+policies have 2,149 requests, sharing 2,148 sample times; the other differs by 51 s.
+The empirical feedback-superiority claim remains unsupported.
+
+Source freeze 0466a52 precedes all full runs. All 640 tests and focused lint
+pass. The 950-file integrity check confirms no change to the R12 paper,
+graphics, old results, old source or raw observations. No new physical data,
+installed controller validation or human approval is implied. Full commands,
+hashes, negative outcomes and limitations are retained in the R13 run records.

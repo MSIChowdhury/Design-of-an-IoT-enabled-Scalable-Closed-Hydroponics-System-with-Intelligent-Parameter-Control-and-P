@@ -176,5 +176,107 @@ Human source/trace verification: ______
 
 ## Results
 
-Full execution pending the committed source freeze. No full extraction or
-verification result is claimed here yet.
+The full run completed on 2026-12-23 from committed source
+`0466a52874970f3a5cdaa36c97d3576ac64ff0cd`, with **zero mismatches**. The
+35 focused tests and lint passed before the freeze. The run took 1.221456 s;
+this is extraction/checking time, not an algorithm performance benchmark.
+No controller, database, old experiment or Monte Carlo sampler was rerun.
+
+### Recorded-clock ages: the two thresholds answer different questions
+
+All rows use the same 121,244 existing timestamps and horizon 2,544,419 s.
+Counts below include admitted calls through that horizon only. The imposed
+source values and unchanged real-code/mocked-framework scope are inherited
+from the frozen study; these are not physical dosing observations.
+
+| Arm | Query limit (s) | Admitted calls | Original age >360 s | Original age >query limit | Stored age >query limit | Original repeats | Row repeats |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Direct | 360 | 6,721 | 0 | 0 | 0 | 30 | 30 |
+| Withhold after first | 360 | 2 | 0 | 0 | 0 | 1 | 1 |
+| Verification | 360 | 6,835 | 121 | 121 | 0 | 141 | 22 |
+| Verification, shorter row age | 299 | 6,813 | 99 | **129** | 0 | 119 | 0 |
+| Origin preserved | 360 | 6,714 | 0 | 0 | 0 | 20 | 20 |
+| Origin preserved, shorter age | 299 | 6,684 | 0 | 0 | 0 | 0 | 0 |
+| Once per original, output rule | 360 | 6,694 | 0 | 0 | 0 | 0 | 0 |
+
+The newly extracted number is **129 original-age exceedances at 299 s** for
+shorter-age Verification. The old **99** remains correct for the shared
+360 s original-age threshold. Comparing 129 directly with 121 as though their
+thresholds were equal would be misleading. With a common 360 s threshold,
+the observed count changes from 121 to 99. Under its actual stored-row
+semantics the shorter-age policy has **zero** expiry violations.
+
+Default Verification reaches maximum original age **665.001 s** while its
+maximum stored-row age is **310 s**. Shorter-age Verification reaches
+**609.001 s** original age and **250 s** stored-row age. Origin-preserving
+age 299 reaches **296.001 s** on both clocks. These are observed maxima, not
+universal timing bounds. Preserving an original timestamp makes the configured
+expiry act on that timestamp; this does not establish physical safety or
+prevent all repeated use under delayed execution.
+
+The extraction joined **40,613 saved output attempts** to unique nonempty
+dosing queries and reproduced all specified old summary counts. There are
+28 admission/region strata. In policy order, admitted tail counts are
+**1, 0, 2, 2, 1, 1, 1**. Only the output-rule arm blocks calls: **141 within
+the horizon and one in the tail**, totaling the previous 142. Blocked calls
+are not admitted requests. The seven arms retain **18,789 expected source
+exceptions** across their full runs; these are distinct from blocked output
+calls and include deliberately missing/expired inputs.
+
+See `recorded_age_comparison.csv`, `recorded_strata.csv` and
+`recorded_age_flags.csv.gz`. The flags preserve both threshold definitions,
+identities, admission status and horizon/tail status for each output attempt.
+
+### Schedule comparison reproduced without executing the controller
+
+All **144 policy rows / 72 timing instances** match their saved request traces.
+
+| Common subset | Method | Instances executed | Exact | Served | Missed | Extras | Tail |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 48 feasible instances | Support compiler | 48 | 48 | 168 | 0 | 0 | 0 |
+| Same 48 feasible instances | Fixed latest source | 48 | 36 | 168 | 0 | 26 | 0 |
+| 24 infeasible instances | Support compiler | 0 | — | — | — | — | — |
+| Same 24 infeasible instances | Fixed latest source | 24 | 0 | 68 | 16 | 52 | 0 |
+
+Overall exact counts are therefore **48/72 versus 36/72**. The compiler's
+24 infeasible instances have no executed witness; their placeholder empty
+lists are not successful empty schedules. The common feasible-subset contrast
+is **48/48 versus 36/48**, with 26 extra calls under the fixed policy. Both
+methods are predetermined and know the full target plan. This comparison
+does not show a benefit from adaptive feedback or physical dosing.
+
+See `schedule_comparison.csv` and `schedule_trace_checks.csv`.
+
+### Exact selector probabilities and independent finite checks
+
+The phase DP matches the prospective formula in all eight widths. Each
+numerator counts the full **282,429,536,481 = 9^12** slack vectors, including
+the random initial phase.
+
+| Width (ticks) | Exact numerator over 9^12 | Exact probability (%) | Saved Monte Carlo count |
+|---|---:|---:|---:|
+| 1 | 531,441 | 0.0001881676 | 0/1,000 |
+| 2 | 244,140,625 | 0.0864430215 | 0/1,000 |
+| 3 | 13,841,287,201 | 4.9007930875 | 42/1,000 |
+| 4–8, each | 282,429,536,481 | 100 | 1,000/1,000 |
+
+Zero observed successes at widths one and two do not mean zero probability.
+The initial phase is essential to these numbers; the translation reduction
+used for the existing gate probabilities cannot be applied to the selector.
+
+| Independent check against the phase DP | Cells | Direct slack-vector/window evaluations | Mismatches |
+|---|---:|---:|---:|
+| Base generator, N=1–4 | 32 | 59,040 | 0 |
+| Generic q/G/N/width grid | 450 | 8,850 | 0 |
+| Total direct checks | **482** | **67,890** | **0** |
+
+The full result also saves 96 DP layer records and exact rational values for
+all eight widths. Counts agree with the direct absolute-time oracle in every
+declared cell. The checks support the stated generator-specific proof;
+they do not establish human author approval or generalize the formula to
+other window generators.
+
+See `selector_exact.csv`, `selector_layers.csv` and
+`selector_direct_checks.csv`. All original-source/input hashes were unchanged
+at completion. `manifest.json`, `summary.json`, `methods_at_run.md` and the
+separate `evidence_stdout.txt` preserve the freeze and execution record.

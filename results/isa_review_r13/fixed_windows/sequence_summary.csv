@@ -1,0 +1,13 @@
+clock,allowance_s,samples,horizon_s,targets,transitions,reset_covered,reset_uncovered,strict_timer_condition,global_hypotheses,local_certified_targets,local_certified_transitions,envelopes_not_fully_observed,exact_request_sequences_equal,common_request_samples,only_fixed_request_samples,only_elapsed_request_samples,fixed_requests,elapsed_requests,fixed_served,elapsed_served,fixed_extras,elapsed_extras,matched_target_sets_equal,r10_fixed_sequence_reproduced,r10_elapsed_sequence_reproduced
+regular_16s,16,121244,1939888.0,2128,2127,2127,0,True,True,2128,2127,0,True,2128,0,0,2128,2128,2128,2128,0,0,True,True,True
+regular_16s,32,121244,1939888.0,2128,2127,2127,0,True,True,2128,2127,0,True,2128,0,0,2128,2128,2128,2128,0,0,True,True,True
+regular_16s,48,121244,1939888.0,2128,2127,2127,0,True,True,2128,2127,0,True,2128,0,0,2128,2128,2128,2128,0,0,True,True,True
+regular_16s,64,121244,1939888.0,2128,2127,2127,0,True,True,2128,2127,0,True,2128,0,0,2128,2128,2128,2128,0,0,True,True,True
+regular_16s,96,121244,1939888.0,2128,2127,2127,0,True,True,2128,2127,0,True,2128,0,0,2128,2128,2128,2128,0,0,True,True,True
+regular_16s,128,121244,1939888.0,2128,2127,2127,0,True,True,2128,2127,0,True,2128,0,0,2128,2128,2128,2128,0,0,True,True,True
+recorded,16,121244,2544419.0,2790,2789,2263,526,True,False,2263,2262,0,False,2140,1,0,2141,2140,940,939,1201,1201,False,True,True
+recorded,32,121244,2544419.0,2790,2789,2261,528,True,False,2261,2260,0,False,2144,1,1,2145,2145,2067,2066,78,79,False,True,True
+recorded,48,121244,2544419.0,2790,2789,2261,528,True,False,2261,2260,0,False,2147,1,1,2148,2148,2134,2133,14,15,False,True,True
+recorded,64,121244,2544419.0,2790,2789,2259,530,True,False,2259,2258,0,False,2148,1,1,2149,2149,2136,2136,13,13,True,True,True
+recorded,96,121244,2544419.0,2790,2789,2251,538,True,False,2249,2248,0,False,2151,6,5,2157,2156,2152,2150,5,6,False,True,True
+recorded,128,121244,2544419.0,2790,2789,2246,543,True,False,2242,2241,0,False,2154,13,12,2167,2166,2159,2154,8,12,False,True,True

@@ -1,0 +1,38 @@
+{
+  "selector": {
+    "exact_cells": 8,
+    "phase_layers": 96,
+    "direct_cells": 482,
+    "direct_sequences": 67890,
+    "by_family": {
+      "base": {
+        "cells": 32,
+        "sequences": 59040
+      },
+      "generic": {
+        "cells": 450,
+        "sequences": 8850
+      }
+    },
+    "mismatches": 0
+  },
+  "recorded": {
+    "arms": 7,
+    "request_calls": 40613,
+    "strata": 28,
+    "original_summaries_reproduced": true,
+    "mismatches": 0
+  },
+  "schedules": {
+    "instances": 72,
+    "policy_rows": 144,
+    "compiler_exact": 48,
+    "fixed_exact": 36,
+    "fixed_extras_on_48_feasible": 26,
+    "mismatches": 0
+  },
+  "elapsed_s": 1.2214559009298682,
+  "mismatches": 0,
+  "input_hashes_unchanged": true,
+  "controller_or_database_reruns": 0
+}

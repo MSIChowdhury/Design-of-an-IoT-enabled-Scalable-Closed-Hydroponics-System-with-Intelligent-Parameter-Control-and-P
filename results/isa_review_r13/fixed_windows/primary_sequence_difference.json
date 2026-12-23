@@ -1,0 +1,297 @@
+{
+  "clock": "recorded",
+  "allowance_s": 64,
+  "unique_requests": [
+    {
+      "clock": "recorded",
+      "arm": "predetermined_lateness_gate",
+      "allowance_s": "64",
+      "request_id": "1666",
+      "request_sample": "93979",
+      "request_s": "1749251.0",
+      "matched_target_id": "1918",
+      "extra": "False"
+    },
+    {
+      "clock": "recorded",
+      "arm": "elapsed_time_gate",
+      "allowance_s": "64",
+      "request_id": "1666",
+      "request_sample": "93982",
+      "request_s": "1749302.0",
+      "matched_target_id": "1918",
+      "extra": "False"
+    }
+  ],
+  "nearby_requests": [
+    {
+      "clock": "recorded",
+      "arm": "predetermined_lateness_gate",
+      "allowance_s": "64",
+      "request_id": "1664",
+      "request_sample": "93938",
+      "request_s": "1738318.0",
+      "matched_target_id": "1906",
+      "extra": "False"
+    },
+    {
+      "clock": "recorded",
+      "arm": "predetermined_lateness_gate",
+      "allowance_s": "64",
+      "request_id": "1665",
+      "request_sample": "93952",
+      "request_s": "1742020.0",
+      "matched_target_id": "",
+      "extra": "True"
+    },
+    {
+      "clock": "recorded",
+      "arm": "predetermined_lateness_gate",
+      "allowance_s": "64",
+      "request_id": "1666",
+      "request_sample": "93979",
+      "request_s": "1749251.0",
+      "matched_target_id": "1918",
+      "extra": "False"
+    },
+    {
+      "clock": "recorded",
+      "arm": "predetermined_lateness_gate",
+      "allowance_s": "64",
+      "request_id": "1667",
+      "request_sample": "94011",
+      "request_s": "1751097.0",
+      "matched_target_id": "1920",
+      "extra": "False"
+    },
+    {
+      "clock": "recorded",
+      "arm": "elapsed_time_gate",
+      "allowance_s": "64",
+      "request_id": "1664",
+      "request_sample": "93938",
+      "request_s": "1738318.0",
+      "matched_target_id": "1906",
+      "extra": "False"
+    },
+    {
+      "clock": "recorded",
+      "arm": "elapsed_time_gate",
+      "allowance_s": "64",
+      "request_id": "1665",
+      "request_sample": "93952",
+      "request_s": "1742020.0",
+      "matched_target_id": "",
+      "extra": "True"
+    },
+    {
+      "clock": "recorded",
+      "arm": "elapsed_time_gate",
+      "allowance_s": "64",
+      "request_id": "1666",
+      "request_sample": "93982",
+      "request_s": "1749302.0",
+      "matched_target_id": "1918",
+      "extra": "False"
+    },
+    {
+      "clock": "recorded",
+      "arm": "elapsed_time_gate",
+      "allowance_s": "64",
+      "request_id": "1667",
+      "request_sample": "94011",
+      "request_s": "1751097.0",
+      "matched_target_id": "1920",
+      "extra": "False"
+    }
+  ],
+  "target_context": [
+    {
+      "clock": "recorded",
+      "allowance_s": "64",
+      "target_id": "1917",
+      "target_s": "1748032.0",
+      "opening_s": "1748000.0",
+      "deadline_s": "1748096.0",
+      "envelope_end_s": "1748160.0",
+      "reset_lower_open_s": "1747552.0",
+      "reset_upper_open_s": "1748000.0",
+      "reset_samples": "0",
+      "first_reset_sample": "",
+      "first_reset_s": "",
+      "reset_interval_bracketed": "True",
+      "both_demands_cleared": "False",
+      "fixed_previous_request_s": "",
+      "elapsed_previous_request_s": "",
+      "incoming_cooldowns_equal": "False",
+      "both_cooldowns_inactive_by_opening": "False",
+      "prefix_reset_coverage": "False",
+      "strict_timer_condition": "True",
+      "next_window_after_envelope": "True",
+      "envelope_fully_observed": "True",
+      "local_certificate": "False",
+      "fixed_segment_requests": "[]",
+      "elapsed_segment_requests": "[]",
+      "segment_sequences_equal": "True",
+      "local_conclusion_holds": "True"
+    },
+    {
+      "clock": "recorded",
+      "allowance_s": "64",
+      "target_id": "1918",
+      "target_s": "1749248.0",
+      "opening_s": "1749216.0",
+      "deadline_s": "1749312.0",
+      "envelope_end_s": "1749376.0",
+      "reset_lower_open_s": "1748160.0",
+      "reset_upper_open_s": "1749216.0",
+      "reset_samples": "0",
+      "first_reset_sample": "",
+      "first_reset_s": "",
+      "reset_interval_bracketed": "True",
+      "both_demands_cleared": "False",
+      "fixed_previous_request_s": "",
+      "elapsed_previous_request_s": "",
+      "incoming_cooldowns_equal": "False",
+      "both_cooldowns_inactive_by_opening": "False",
+      "prefix_reset_coverage": "False",
+      "strict_timer_condition": "True",
+      "next_window_after_envelope": "True",
+      "envelope_fully_observed": "True",
+      "local_certificate": "False",
+      "fixed_segment_requests": "[1749251.0]",
+      "elapsed_segment_requests": "[1749302.0]",
+      "segment_sequences_equal": "False",
+      "local_conclusion_holds": "False"
+    },
+    {
+      "clock": "recorded",
+      "allowance_s": "64",
+      "target_id": "1919",
+      "target_s": "1749856.0",
+      "opening_s": "1749824.0",
+      "deadline_s": "1749920.0",
+      "envelope_end_s": "1749984.0",
+      "reset_lower_open_s": "1749376.0",
+      "reset_upper_open_s": "1749824.0",
+      "reset_samples": "22",
+      "first_reset_sample": "93987",
+      "first_reset_s": "1749381.0",
+      "reset_interval_bracketed": "True",
+      "both_demands_cleared": "True",
+      "fixed_previous_request_s": "1749251.0",
+      "elapsed_previous_request_s": "1749302.0",
+      "incoming_cooldowns_equal": "False",
+      "both_cooldowns_inactive_by_opening": "False",
+      "prefix_reset_coverage": "False",
+      "strict_timer_condition": "True",
+      "next_window_after_envelope": "True",
+      "envelope_fully_observed": "True",
+      "local_certificate": "False",
+      "fixed_segment_requests": "[]",
+      "elapsed_segment_requests": "[]",
+      "segment_sequences_equal": "True",
+      "local_conclusion_holds": "True"
+    },
+    {
+      "clock": "recorded",
+      "allowance_s": "64",
+      "target_id": "1920",
+      "target_s": "1751072.0",
+      "opening_s": "1751040.0",
+      "deadline_s": "1751136.0",
+      "envelope_end_s": "1751200.0",
+      "reset_lower_open_s": "1749984.0",
+      "reset_upper_open_s": "1751040.0",
+      "reset_samples": "0",
+      "first_reset_sample": "",
+      "first_reset_s": "",
+      "reset_interval_bracketed": "True",
+      "both_demands_cleared": "False",
+      "fixed_previous_request_s": "",
+      "elapsed_previous_request_s": "",
+      "incoming_cooldowns_equal": "False",
+      "both_cooldowns_inactive_by_opening": "False",
+      "prefix_reset_coverage": "False",
+      "strict_timer_condition": "True",
+      "next_window_after_envelope": "True",
+      "envelope_fully_observed": "True",
+      "local_certificate": "False",
+      "fixed_segment_requests": "[1751097.0]",
+      "elapsed_segment_requests": "[1751097.0]",
+      "segment_sequences_equal": "True",
+      "local_conclusion_holds": "True"
+    }
+  ],
+  "nearby_samples": [
+    {
+      "sample": 93973,
+      "time_s": 1745517.0
+    },
+    {
+      "sample": 93974,
+      "time_s": 1745533.0
+    },
+    {
+      "sample": 93975,
+      "time_s": 1745548.0
+    },
+    {
+      "sample": 93976,
+      "time_s": 1745564.0
+    },
+    {
+      "sample": 93977,
+      "time_s": 1745585.0
+    },
+    {
+      "sample": 93978,
+      "time_s": 1745600.0
+    },
+    {
+      "sample": 93979,
+      "time_s": 1749251.0
+    },
+    {
+      "sample": 93980,
+      "time_s": 1749270.0
+    },
+    {
+      "sample": 93981,
+      "time_s": 1749287.0
+    },
+    {
+      "sample": 93982,
+      "time_s": 1749302.0
+    },
+    {
+      "sample": 93983,
+      "time_s": 1749318.0
+    },
+    {
+      "sample": 93984,
+      "time_s": 1749334.0
+    },
+    {
+      "sample": 93985,
+      "time_s": 1749350.0
+    },
+    {
+      "sample": 93986,
+      "time_s": 1749365.0
+    },
+    {
+      "sample": 93987,
+      "time_s": 1749381.0
+    },
+    {
+      "sample": 93988,
+      "time_s": 1749397.0
+    },
+    {
+      "sample": 93989,
+      "time_s": 1749412.0
+    }
+  ],
+  "interpretation": "Target1918 has no reset sample; the requests differ by51s. Target1919 has reset samples but incoming cooldowns differ and are not both inactive at opening; its equal empty subsequences remain uncertified."
+}

@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "scope": "Saved-output aggregation and hash checks; no experiment rerun",
+  "source_and_input_hashes_checked": 12,
+  "prospective_method_unchanged": true,
+  "recorded_calls_checked": 40613,
+  "recorded_summary_rows": 7,
+  "selector_exact_rows": 8,
+  "selector_layers": 96,
+  "expected_recorded_source_errors": 18789
+}
