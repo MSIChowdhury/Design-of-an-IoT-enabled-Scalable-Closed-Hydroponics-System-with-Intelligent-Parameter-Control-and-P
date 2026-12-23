@@ -1,4 +1,4 @@
-\begin{figure}[!tbp]
+\begin{figure}[!htbp]
 \centering
 \resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
 \sffamily\definecolor{figpurple}{HTML}{483E8C}\definecolor{figblue}{HTML}{1B76D2}\definecolor{figorange}{HTML}{DC8969}%
@@ -93,6 +93,6 @@
 \node[rectangle,inner sep=1.7pt,draw=figorange,fill=figorange] at (9.70,4.40) {};
 \node[font=\footnotesize,anchor=west] at (10.02,4.40) {Integer program};
 \end{tikzpicture}}
-\caption{Running time of \textsc{WindowGate}, of the depth-first search without stored states and of the integer program for $(p,q,a)=(2,4,6)$ and windows of eight ticks. (a) Without an obstruction, the depth-first search is the fastest method. (b) With an obstruction in a middle block, it tries every combination of the earlier targets, whereas \textsc{WindowGate} stays below 1~ms.}
+\caption{Running time of \textsc{WindowGate}, of the depth-first search without stored states and of the integer program for $(p,q,a)=(2,4,6)$ and windows of eight ticks. (a) Without an obstruction, the depth-first search is the fastest method. (b) With an obstruction in a middle block, it tries every combination of the earlier targets, whereas \textsc{WindowGate} stays below 1~ms. The times of the integer program are medians of an earlier run (Sec.~S10).}
 \label{fig:runtime}
 \end{figure}

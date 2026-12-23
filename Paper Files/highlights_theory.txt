@@ -1,4 +1,4 @@
-- A held sensor reading limits what refusing later readings can stop
+- In real dosing code, one held reading causes two requests despite refusals
 - An exact block criterion decides which request schedules are realizable
 - Cooldown above persistence and source age removes every restriction
 - WindowGate returns the earliest feasible schedule within request windows

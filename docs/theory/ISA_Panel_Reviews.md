@@ -1863,3 +1863,27 @@ physical benefit remain unestablished. R10-11/R10-12 remain author decisions.
 The numerical studies and the earlier 541-test result were not rerun. The new
 checks concern document references, table extraction/accounting and preservation
 of 751 protected files. No submission or remote manuscript action occurred.
+
+## 26. Integration of the Mycodo study into revision `isa-finite-age-r12` (2026-12-22)
+
+The authors approved the plan. The prepared text of Section 25 was rewritten in the
+style of the article instead of being pasted. No experiment was run or rerun.
+
+| Block | Status | Where |
+|---|---|---|
+| E1 | done | Introduction: Mycodo as the example, gateway kept as a proposed application |
+| E2 | done, shortened | Last contribution bullet |
+| E3 | done | Sec. 9 setup and "Results on the code of a dosing controller", new Fig. 9 |
+| E4, E5, E11 | done | Sec. 9: no benefit of tracking shown; no "two sampling intervals" rule; selector and running-time wording |
+| E6 | done, kept short | Design steps 1, 5 and 6 |
+| E7, E8 | done | Discussion, conclusions, data availability |
+| E9, E10 | done | Supplement Sec. S11 |
+| E12 | done | New supplement Sec. S12 with the seven policies, unfavorable cases and Proposition S7 |
+| E13 | done | Mycodo cited by a footnote with the pinned commit; no bibliography change |
+
+To stay within 30 pages, the running-time figure moved to supplement Sec. S11 (Fig. S16)
+and several paragraphs were condensed. The two schedules that separate the interfaces are
+now only in Table S21. The photograph, Table 1, all proofs and both failed criteria remain.
+
+Still open: R10-10 (no installed acceptance-only gate, no measured dose), R10-11 (author check
+of the AI-assisted proofs, now including Proposition S7) and R10-12 (declarations).

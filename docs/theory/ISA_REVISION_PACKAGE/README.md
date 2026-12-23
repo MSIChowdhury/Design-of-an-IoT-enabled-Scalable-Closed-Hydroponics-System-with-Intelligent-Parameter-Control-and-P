@@ -3,6 +3,9 @@
 Prepared 2026-12-22 against `89433c9` and the unchanged R11 manuscript,
 *Which Dosing Schedules Can a Measurement Gate Realize?*
 
+**Status 2026-12-22: integrated in shortened form as revision `isa-finite-age-r12`
+(tracker Section 26). The files below are kept as prepared.**
+
 **This package contains the proposed revision, not an edited manuscript.**
 No new hardware, data collection, numerical experiment, model run, LaTeX build,
 plot, figure or remote manuscript change was performed. The numerical tables

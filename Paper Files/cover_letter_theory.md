@@ -1,6 +1,6 @@
 # ISA Transactions cover letter — author-review draft
 
-This draft matches the R11 revision (`isa-finite-age-r11`) of `main_theory.tex`. It has not been sent.
+This draft matches the R12 revision (`isa-finite-age-r12`) of `main_theory.tex`. It has not been sent.
 Author-only contributions, funding, acknowledgement and submission declarations
 are intentionally left blank for later author completion. All-author approval,
 originality/exclusive-submission declarations and complete contact details must
@@ -58,7 +58,16 @@ that also tracks the state of the controller serves the same targets, so the tes
 shows no advantage of the tracking; that gate has a proven lateness bound under
 stated conditions. The demand in this test was declared and not measured. A
 bounded search of vendor documentation found no deployed controller on which the
-restriction binds. Under the NFT replay settings, cooldown is long
+restriction binds.
+
+The held-reading mechanism does occur in existing software. We executed the
+unmodified pH dosing code of the open-source controller Mycodo in simulated time.
+One reading causes two requests although every later reading is withheld. When
+the software stores a reading again with a new time, an age limit does not exclude
+old readings: 121 of 6,835 requests on our recorded timestamps use a reading older
+than 360 s, 99 remain with a shorter limit, and none remain when the original time
+is kept. Mycodo doses at fixed times and is open to modification, so this case
+supports the motivation and is not a test of the central result. Under the NFT replay settings, cooldown is long
 enough to remove any additional upstream restriction at the tested source ages;
 the chamber settings illustrate a forced burst after one accepted source.
 These are conditional design calculations, not demonstrated deployment
@@ -68,7 +77,8 @@ Both failed predictions remain explicit. The EC identification model met the
 predefined improvement criterion in zero of eight cells, although one cell
 slightly improved over Hold. No new data collection, plant simulation or
 physical experiment was performed for this revision; the new computations are
-software verification and a timing audit of the existing logs.
+software verification, the Mycodo code execution and a timing audit of the
+existing logs.
 
 The accompanying supplement preserves the full retrospective protocol, results,
 supporting bounds and deployment provenance. The code, the authors' measured

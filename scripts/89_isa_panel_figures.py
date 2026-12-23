@@ -3,11 +3,13 @@
 Reads only results/isa_panel_r6/analytical/*.csv|json (formula evaluations and
 worked examples saved by script 87) and, for the retention staircase and the
 solver figures, results/isa_review_r7/ and r8/ (scripts 90, 95). The runtime, share and
-clock figures read results/isa_eval_r9*/ and isa_review_r10/ (scripts 98-102). Runs no
+clock figures read results/isa_eval_r9*/ and isa_review_r10/ (scripts 98-102). The Mycodo figure
+reads results/mycodo_study/controller/ (script 104). Runs no
 replay, fit or simulation and creates no measured-looking trace.
 Output: Paper Files/figures/fig-*.tex.
 """
 import csv
+import gzip
 import json
 import math
 from pathlib import Path
@@ -18,6 +20,7 @@ R7 = ROOT / "results" / "isa_review_r7"
 R8 = ROOT / "results" / "isa_review_r8"
 R9 = ROOT / "results" / "isa_eval_r9"
 R10 = ROOT / "results" / "isa_review_r10"
+MYCODO = ROOT / "results" / "mycodo_study" / "controller"
 OUT = ROOT / "Paper Files" / "figures"
 
 
@@ -358,7 +361,7 @@ def runtime():
     s += legend([("\\textsc{WindowGate}", "figpurple", "c", "", 3.6), ("Search without stored states", "figblue", "t", "densely dotted", 5.2),
                  ("Integer program", "figorange", "s", "densely dashed", 3)], 0.6, 4.4)
     return wrap("runtime", "\n".join(s),
-                "Running time of \\textsc{WindowGate}, of the depth-first search without stored states and of the integer program for $(p,q,a)=(2,4,6)$ and windows of eight ticks. (a) Without an obstruction, the depth-first search is the fastest method. (b) With an obstruction in a middle block, it tries every combination of the earlier targets, whereas \\textsc{WindowGate} stays below 1~ms.")
+                "Running time of \\textsc{WindowGate}, of the depth-first search without stored states and of the integer program for $(p,q,a)=(2,4,6)$ and windows of eight ticks. (a) Without an obstruction, the depth-first search is the fastest method. (b) With an obstruction in a middle block, it tries every combination of the earlier targets, whereas \\textsc{WindowGate} stays below 1~ms. The times of the integer program are medians of an earlier run (Sec.~S10).").replace("[!tbp]", "[!htbp]")
 
 
 def share():
@@ -407,6 +410,75 @@ def clock():
     s += legend(entries[:3], 0.2, 4.85) + legend(entries[3:], 0.2, 4.4)
     return wrap("clock", "\n".join(s),
                 "Five interfaces on the 121,244 recorded timestamps of our NFT log with a declared sustained demand and 2,790 targets in elapsed time. (a) Share of all targets with a request within the allowed lateness. The gray line is the share of the targets with a sample in time, which no method can exceed. (b) Requests that match no target. The curves of the fixed window gate (rings) and the elapsed-time gate nearly coincide. The counts are software outputs and not delivered doses.")
+
+
+def mycodo():
+    """Requests of the Mycodo dosing function in the primary cases and on the recorded clock (script 104)."""
+    cases = {(r["scenario"], r["arm"]): r["case_id"] for r in rows("cases.csv", MYCODO)
+             if (r["phase"], r["verification_phase"], r["invocation_pattern"]) == ("10", "0", "nominal")}
+    recorded = {r["arm"]: r for r in rows("recorded_clock.csv", MYCODO)}
+
+    def events(name, case):
+        with gzip.open(MYCODO / name, "rt", newline="") as handle:
+            return [r for r in csv.DictReader(handle) if r["case_id"] == case]
+
+    looks = [("healthy15", "direct", "Healthy sensor"), ("stopped", "withhold", "Later readings withheld"),
+             ("stopped", "verification", "Verification, 360~s"), ("stopped", "verification_short", "Verification, 299~s"),
+             ("stopped", "origin", "Original time, 360~s"), ("stopped", "origin_short", "Original time, 299~s")]
+    end, W, x1, W1, step = 700, 6.4, 7.6, 3.2, 0.52
+
+    def X(v):
+        return W * v / end
+
+    def B(v):
+        return x1 + W1 * v / 125
+
+    y0, bottom = 0, -step * 5 - 0.3
+    s = ["% results/mycodo_study/controller/{cases,requests,publications,recorded_clock}"]
+    s.append("\\node[font=\\footnotesize,anchor=south west] at (-0.1,0.3) {(a) Requests after the first reading};")
+    s.append(f"\\node[font=\\footnotesize,anchor=south west] at ({x1 - 0.1:.2f},0.3) {{(b) Requests with an old reading}};")
+    s.append(f"\\draw[gray,densely dashed] ({X(360):.3f},0.3)--({X(360):.3f},{bottom:.2f});")
+    s.append(f"\\draw ({x1:.2f},0.25)--({x1:.2f},{bottom:.2f});")
+    for i, (scenario, arm, label) in enumerate(looks):
+        y = y0 - step * i
+        case = cases[scenario, arm]
+        s.append(f"\\node[font=\\footnotesize,anchor=east] at (-0.2,{y:.2f}) {{{label}}};")
+        s.append(f"\\draw[gray!45] (0,{y:.2f})--({W:.2f},{y:.2f});")
+        if scenario == "healthy15":
+            stored = range(0, end + 1, 15)
+        elif arm == "withhold":
+            stored = [0]
+        else:
+            stored = sorted({float(r["timestamp"]) for r in events("publications.csv.gz", case)})
+        s += [f"\\draw[figblue,thick] ({X(v):.3f},{y - 0.09:.2f})--({X(v):.3f},{y + 0.09:.2f});" for v in stored]
+        seen = set()
+        for r in events("requests.csv.gz", case):
+            if r["allowed"] != "True" or float(r["time"]) > end:
+                continue
+            if float(r["source_age"]) > 360:
+                mark = "cross out,draw=figorange,very thick,inner sep=2.1pt"
+            elif r["raw_id"] in seen:
+                mark = "circle,draw=figpurple,fill=white,thick,inner sep=1.9pt"
+            else:
+                mark = "circle,draw=figpurple,fill=figpurple,inner sep=1.9pt"
+            seen.add(r["raw_id"])
+            s.append(f"\\node[{mark}] at ({X(float(r['time'])):.3f},{y:.2f}) {{}};")
+        n, total = int(recorded[arm]["source_age_over_360"]), int(recorded[arm]["requests_in_horizon"])
+        if n:
+            s.append(f"\\fill[figorange] ({x1:.2f},{y - 0.14:.2f}) rectangle ({B(n):.3f},{y + 0.14:.2f});")
+        s.append(f"\\node[font=\\scriptsize,anchor=west] at ({B(n) + 0.05:.3f},{y:.2f}) {{{n} of {num(total)}}};")
+    s.append(f"\\draw (0,{bottom:.2f})--({W:.2f},{bottom:.2f});")
+    for v in range(0, end, 120):
+        s.append(f"\\draw ({X(v):.3f},{bottom:.2f})--++(0,-0.07) node[below,font=\\scriptsize] {{{v}}};")
+    s.append(f"\\node[font=\\footnotesize] at ({W / 2:.2f},{bottom - 0.65:.2f}) {{Time (s)}};")
+    key = bottom - 1.15
+    s.append(f"\\draw[figblue,thick] (-2.9,{key - 0.09:.2f})--(-2.9,{key + 0.09:.2f}) node[midway,anchor=west,font=\\footnotesize,black] {{Stored time}};")
+    for x, mark, text in ((-0.55, "circle,draw=figpurple,fill=figpurple,inner sep=1.9pt", "Request, new reading"),
+                          (3.25, "circle,draw=figpurple,fill=white,thick,inner sep=1.9pt", "Request, reused reading"),
+                          (7.45, "cross out,draw=figorange,very thick,inner sep=2.1pt", "Request, reading older than 360~s")):
+        s.append(f"\\node[{mark}] at ({x:.2f},{key:.2f}) {{}};\\node[font=\\footnotesize,anchor=west] at ({x + 0.1:.2f},{key:.2f}) {{{text}}};")
+    return wrap("mycodo", "\n".join(s),
+                "The dosing function of Mycodo in simulated time with an imposed demand. (a) Requests in the first 700~s. The healthy sensor is read every 15~s, and the other rows use only the reading at time zero. The labels give the age limit, which is 360~s in the first two rows. (b) Requests that use a reading older than 360~s when the same policies run on our 121,244 recorded timestamps. The first row then uses every reading directly.")
 
 
 def solver():
@@ -465,7 +537,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     made = {"fig-timing": timing(), "fig-region": region(), "fig-windows": windows(),
             "fig-staircase": staircase(), "fig-interface": interface(), "fig-clock": clock(),
-            "fig-solver": solver(), "fig-runtime": runtime(), "fig-share": share()}
+            "fig-solver": solver(), "fig-runtime": runtime(), "fig-share": share(), "fig-mycodo": mycodo()}
     for name, text in made.items():
         (OUT / f"{name}.tex").write_text(text)
         print(name, len(text))

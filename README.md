@@ -19,7 +19,10 @@ PDF are historical artifacts and should not be submitted as the current paper.
 
 ## Which Dosing Schedules Can a Measurement Gate Realize? (ISA Transactions manuscript)
 
-Revision `isa-finite-age-r11` is current. It integrates the R10 results into the
+Revision `isa-finite-age-r12` is current. It adds the Mycodo software study to the
+article (introduction, Sec. 9 and Fig. 9, supplement Sec. S12), applies the wording
+corrections of the revision package and moves the running-time figure to the
+supplement. Revision `isa-finite-age-r11` integrated the R10 results into the
 article, the supplement (Secs. S10 and S11) and the figures: the feedback claim is
 removed, a fixed window gate is added, the shares of realizable plans are exact,
 Proposition 5 is repaired and the jitter lemma moved to Sec. S10. The figures are
@@ -34,15 +37,15 @@ clock; reducing row age leaves 99, while origin preservation leaves zero in
 this test. All 48 compiler-feasible schedules execute exactly, all 20 database
 checks pass, and 541 repository tests pass. This is simulated-hardware software
 evidence, not a deployed dosing trial. [Values and future figure ideas](docs/theory/MYCODO_FIGURE_INSTRUCTIONS.md)
-are saved; no paper or image was changed. Release: `isa-mycodo-software-study`.
+are saved. Release: `isa-mycodo-software-study`; integrated in revision r12.
 
 The [separate revision package](docs/theory/ISA_REVISION_PACKAGE/README.md)
 turns that completed evidence into proposed replacement text, an engineering
 decision guide, six numerical tables with eight compact CSV extracts, a
 claim/evidence audit, a reviewer-response draft, three optional figure captions
 and an author-verification worksheet. It also corrects remaining overgeneralized
-lateness, selector and interpretation wording in proposed text only. No new
-experiment, manuscript edit or graphic was made for this package; human
+lateness, selector and interpretation wording. Revision r12 uses it in shorter
+form. No new experiment was made for this package; human
 approval and author declarations remain pending.
 
 The [R10 results-only response](docs/theory/R10_RESULTS.md) underlies revision r11.
