@@ -19,7 +19,8 @@ PDF are historical artifacts and should not be submitted as the current paper.
 
 ## Which Dosing Schedules Can a Measurement Gate Realize? (ISA Transactions manuscript)
 
-Revision `isa-finite-age-r13` is current. It integrates the R13 follow-up: the
+Revision `isa-finite-age-r14` is current. It adds small corrections and a checked
+bibliography to revision r13, which integrated the R13 follow-up: the
 expected O(N+K) WindowGate with its proof, the conditions for the fixed window
 gate, exact selector shares and the separate Mycodo age and schedule counts.
 Revision `isa-finite-age-r12` added the Mycodo software study to the

@@ -1965,3 +1965,17 @@ The authors approved the ten-step plan. No experiment was run; saved results are
 
 Times of WindowGate on the random plans (Table S18) and in Table S15 and Fig. S15 are those of the
 earlier version and are labelled so. Still open: no installed acceptance-only gate, no measured dose.
+
+## 30. Final corrections after the supplied R13 review: revision `isa-finite-age-r14` (2026-12-23)
+
+The review is AI-simulated; its scores and its own test counts were not verified here.
+
+| Item | Action | Status |
+|---|---|---|
+| Algorithm 1 initialization | The set of first candidates is tested before `u_1` and `E` are computed; the code already did this | Done |
+| `A<L` for the elapsed-time gate | Stated in Sec. 8 and design step 6, with the advice for `A>=L`; the gate refuses every reading when no target is left | Done |
+| Mycodo age wording | Each setting is compared with its own limit | Done |
+| "Doubles" | "Nearly doubles" (1,074 to 2,136) in the introduction and the highlights | Done |
+| Bibliography | All 41 cited entries compared with Crossref or DataCite, or (one conference paper without a DOI) with its arXiv record. Repository: lost capitals, abbreviated author names and duplicate addresses corrected. Literati library: wrong years (Renard, Stark, Pompeo), names (Llamosi, La Rosa, Bal dit Sollier, Renard et al., Hemming et al.), titles, journal names and capitals corrected | Done |
+| Threshold proof in the main text, new title | Not adopted (space; title accepted by the review) | Closed |
+| Proof and code sign-off, competing interests, AI statement | Authors only | Open |

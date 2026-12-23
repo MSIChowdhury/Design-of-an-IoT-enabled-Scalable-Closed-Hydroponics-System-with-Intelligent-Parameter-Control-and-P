@@ -74,14 +74,14 @@ This behavior occurs in real dosing code. Mycodo is an open-source controller wh
 
 The difficulty cannot be avoided when a designer can act only on the readings. An example is a gateway between the sensors and a controller whose firmware and outputs are closed. The gateway can withhold a reading, but it can neither cancel a held reading nor command an actuator. We propose this application and did not find it installed. Mycodo is open and doses at fixed times, so it illustrates the problem but is not an instance of our model.
 
-This paper attempts to address this challenge by asking, at the design stage, which dosing plans a gate can carry out. Given the time windows in which the requests are allowed, can a gate that only accepts or refuses readings realize every request through fixed timers, without extra requests? We answer the question exactly for one sustained demand on a regular clock, and we then examine what remains of the answer on an irregular clock.
+This paper addresses this challenge at the design stage. Given the time windows in which the requests are allowed, can a gate that only accepts or refuses readings realize every request through fixed timers, without extra requests? We answer the question exactly for one sustained demand on a regular clock, and we then examine what remains of the answer on an irregular clock.
 
 In summary, the contributions of this paper are:
 \begin{itemize}
 \item We prove which request schedules a gate can realize when the held reading has a finite age. Every schedule that the timers allow is realizable if and only if the cooldown exceeds both the persistence and the source age, in ticks.
 \item We present \textsc{WindowGate}, an algorithm that finds the earliest realizable schedule within given request windows, or reports that none exists, in expected linear time.
 \item We derive the largest number of requests that a gate can guarantee when a sensor freeze may cause only a limited number of requests.
-\item Our experiments show that one more tick of source age can make almost every dosing plan infeasible. On the irregular timestamps of our system, accepting readings through the allowed lateness doubles the number of targets served. In the code of Mycodo, an age limit fails to exclude old readings when they are stored again with a new time.
+\item Our experiments show that one more tick of source age can make almost every dosing plan infeasible. On the irregular timestamps of our system, accepting readings through the allowed lateness nearly doubles the number of targets served. In the code of Mycodo, an age limit fails to exclude old readings when they are stored again with a new time.
 \end{itemize}
 
 This paper is organized as follows. After the related work in Section~\ref{sec:related}, we describe the dosing controllers in Section~\ref{sec:domain} and define two problems in Section~\ref{sec:problem}. Sections~\ref{sec:schedules}, \ref{sec:windows} and~\ref{sec:exact} present the realizable schedules, \textsc{WindowGate} and the guaranteed counts, and Section~\ref{sec:irregular} considers irregular sampling. We evaluate the results in Section~\ref{sec:experiments}, discuss them in Section~\ref{sec:discussion} and conclude in Section~\ref{sec:summary}.
@@ -237,7 +237,7 @@ q\geq\max\{p,a\}+1.
 If $p,a\leq q-1$, then $E_j\leq v_j+q-1$, including the final block. Across blocks, $b_{j+1}\geq v_j+q+1$ implies both bounds in (\ref{eq:resumption}), so Proposition~\ref{prop:held} applies. Conversely, if $\max\{p,a\}\geq q$, take the requests at $p$ and $p+q+1$, with $T=p+q+1$. They satisfy (\ref{eq:startupcooldown}), but the first block has $E_1=\max\{p,a\}\geq q$, whereas (\ref{eq:heldinternal}) requires $E_1\leq q-1$.
 \end{proof}
 
-In seconds, (\ref{eq:timerboundary}) holds when $L\geq\max\{P,A\}+\Delta$, which is a sufficient condition on a regular clock. The left part of Fig.~\ref{fig:region} shows the boundary for $p=2$. The settings of our NFT replay, $p=2$, $q=38$ and $a\leq4$, lie in the region without a restriction. A public chamber~\cite{pompeo2025stability} that we replayed has no cooldown, so $q=1$, and it lies in the restricted region.
+In seconds, (\ref{eq:timerboundary}) holds when $L\geq\max\{P,A\}+\Delta$, which is a sufficient condition on a regular clock. Fig.~\ref{fig:region} (left) shows the boundary for $p=2$. The settings of our NFT replay, $p=2$, $q=38$ and $a\leq4$, lie in the region without a restriction. A public chamber~\cite{pompeo2025stability} that we replayed has no cooldown, so $q=1$, and it lies in the restricted region.
 
 \input{figures/fig-region}
 
@@ -298,8 +298,9 @@ Note that if $q\geq p+1$, then $g_\star=q+1$, and $\Gamma$ contains every intege
 \State \textbf{if} $Z_i(t)<t$ \textbf{then} $Z_i(t):=-\infty$\label{line:backend}
 \EndFor
 \EndFor
-\State $u_1:=\min\{t\in W_1:t\geq p\ \text{and}\ t+\kappa\leq Z_1(t)\}$; $E:=u_1+\kappa$\label{line:selectstart}
-\State \textbf{if} $u_1$ does not exist \textbf{then return} nil\label{line:infeasible}
+\State $C:=\{t\in W_1:t\geq p\ \text{and}\ t+\kappa\leq Z_1(t)\}$\label{line:selectstart}
+\State \textbf{if} $C=\varnothing$ \textbf{then return} nil\label{line:infeasible}
+\State $u_1:=\min C$; $E:=u_1+\kappa$
 \For{$i:=1$ to $N-1$}
 \State $u_{i+1}:=\min\{u\in W_{i+1}:\text{nil}\neq\textsc{Next}((u_i,E),u)\leq Z_{i+1}(u)\}$\label{line:selectstep}
 \State $E:=\textsc{Next}((u_i,E),u_{i+1})$\label{line:selectend}
@@ -333,7 +334,7 @@ The forward pass (Lines~\ref{line:selectstart}--\ref{line:selectend}) takes the 
 \label{prop:windows}
 Let $K=\sum_i|W_i|$. For a request-window problem with $N\geq1$, \textsc{WindowGate} returns nil if and only if the problem has no solution. Otherwise, it returns the lexicographically smallest schedule among all solutions, together with a gate that realizes it. With unit-cost arithmetic on ticks and expected constant-time hashing, it runs in expected $O(N+K)$ time and space.
 \end{proposition}
-The proof is in Sec.~S10. Each window is scanned a constant number of times, and the ticks need not be sorted.
+The proof is in Sec.~S10, and the ticks need not be sorted.
 
 Fig.~\ref{fig:windows} shows a window problem at a positive source age. The source of the first request expires at tick 6. \textsc{WindowGate} selects the tick 6 for the second target, after which the demand may last until $Z_2(6)=8$. The tick 8 would open a new block, which requires the source to expire by tick 4.
 
@@ -344,7 +345,7 @@ The feasibility of the windows does not itself enforce a freeze budget. For a ch
 u_{i+B}-u_i\geq D\qquad\text{for}\ 1\leq i\leq N-B.
 \label{eq:windowbudget}
 \end{equation}
-Indeed, $B+1$ consecutive requests fit in $D$ ticks precisely when their span is at most $D-1$. Since the constructed gate has the same outputs on every history in $\mathcal H$, this test also bounds the exposure during any freeze of at most $D$ ticks. A failed test does not exclude other schedules within the windows.
+Indeed, $B+1$ consecutive requests fit in $D$ ticks precisely when their span is at most $D-1$. Since the constructed gate has the same outputs on every history in $\mathcal H$, this test also bounds the exposure during any freeze of at most $D$ ticks.
 
 \section{Guaranteed Retention under Freeze Exposure}
 \label{sec:exact}
@@ -438,7 +439,7 @@ Let $x_1<x_2<\cdots$ be the target times and $\lambda\geq0$ be an \emph{allowed 
 \end{equation}
 Under the first condition, every source of a window expires before the cooldown that follows its first request ends. Under the second, the demand is cleared between the windows. There is then at most one request for each target, but it can be late or missing.
 
-The \emph{elapsed-time gate} avoids both cases without (\ref{eq:fixedsafe}). It computes the state of the supervisor, which depends only on the sampling times, the timers and its own decisions, and it opens a separate demand for each target. A request is \emph{assigned} to the target for which its demand was opened, and the target is \emph{served} if its assigned request occurs in $[x_i,x_i+\lambda]$. At a sample at time $t$, let $i$ be the first target that is not served and has $x_i+\lambda\geq t$. The gate accepts the reading if and only if $t\geq x_i-P$ and either there was no demand at the previous sample or the current demand was opened for target $i$. A target whose allowed lateness has passed is dropped.
+The \emph{elapsed-time gate} needs only $A<L$ to avoid both cases. It computes the state of the supervisor, which depends only on the sampling times, the timers and its own decisions, and it opens a separate demand for each target. A request is \emph{assigned} to the target for which its demand was opened, and the target is \emph{served} if its assigned request occurs in $[x_i,x_i+\lambda]$. At a sample at time $t$, let $i$ be the first target that is not served and has $x_i+\lambda\geq t$. The gate accepts the reading if and only if $t\geq x_i-P$ and either there was no demand at the previous sample or the current demand was opened for target $i$. A target whose allowed lateness has passed is dropped, and the gate refuses every reading when no target is left.
 
 \begin{proposition}
 \label{prop:elapsed}
@@ -483,7 +484,7 @@ Fig.~\ref{fig:share}(b) compares the gate with the output selector. The selector
 
 \medskip\noindent\textbf{Results on the running time:} A schedule cannot be built by looking only at the next window. The forward-only rule missed all 4,804 feasible problems with $a\geq6$ in the base setting, and 591 of the 46,316 feasible problems with $a\leq5$.
 
-Backtracking repairs these choices, but its cost depends on where the plan fails. The depth-first search took at most 0.11~ms on random plans. On 48 designed plans with an obstruction in a middle block, it tries every combination of the earlier targets, and it did not finish within 30~s on six of them. \textsc{WindowGate} took less than 0.3~ms on every designed plan with up to 48 targets, and the integer program took up to 25~s. Therefore, backtracking suffices for easy plans, whereas \textsc{WindowGate} keeps the bound of Proposition~\ref{prop:windows} for every plan.
+Backtracking repairs these choices. The depth-first search took at most 0.11~ms on random plans. On 48 designed plans with an obstruction in a middle block, it tries every combination of the earlier targets, and it did not finish within 30~s on six of them. \textsc{WindowGate} took less than 0.3~ms on every designed plan with up to 48 targets, and the integer program took up to 25~s. Therefore, backtracking suffices for easy plans, whereas \textsc{WindowGate} keeps the bound of Proposition~\ref{prop:windows} for every plan.
 
 Storing one limit for each tick also matters for long plans. On feasible plans with 192 targets and 3,072 allowed ticks, \textsc{WindowGate} took 1.6 to 1.8~ms, whereas the earlier version took 398 to 619~ms. The earlier version was faster on 24 of 288 problems, all of them infeasible, by at most 11\% (Sec.~S11).
 
@@ -491,7 +492,7 @@ Storing one limit for each tick also matters for long plans. On feasible plans w
 
 Fig.~\ref{fig:clock} compares five interfaces. The first two apply the acceptance intervals of Proposition~\ref{prop:held} without a change. Applied by sample number, they drift away from the elapsed time and serve only 128 targets. Applied by time, they serve 1,074 targets but never the second target of a pair, because a slightly late first request moves the end of the cooldown beyond the expiry of the last source.
 
-Accepting readings through the allowed lateness serves about twice as many targets. The fixed window gate and the elapsed-time gate serve the same 2,136 targets with 13 extra requests each. This is 76.6\% of all targets and 99.1\% of the targets with a sample in time, and the median lateness is 18~s. At the other five values of the allowed lateness, the fixed window gate is slightly better, so tracking the state of the supervisor shows no benefit here. The two gates issue 2,148 of their 2,149 requests at the same samples, and the remaining one differs by 51~s. Here $\lambda+A=128$~s is below the cooldown, but only 2,259 of the 2,789 intervals in (\ref{eq:fixedsafe}) contain a sample. The elapsed-time gate does not need these samples to issue at most one request for each target. The second part of Proposition~\ref{prop:elapsed} covers 1,918 of the 2,789 pairs of consecutive targets, and all of these targets were served.
+Accepting readings through the allowed lateness serves about twice as many targets. The fixed window gate and the elapsed-time gate serve the same 2,136 targets with 13 extra requests each. This is 76.6\% of all targets and 99.1\% of the targets with a sample in time, and the median lateness is 18~s. At the other five values of the allowed lateness, the fixed window gate is slightly better, so tracking the state of the supervisor shows no benefit here. The two gates issue 2,148 of their 2,149 requests at the same samples, and the remaining one differs by 51~s. Here $\lambda+A=128$~s is below the cooldown, but only 2,259 of the 2,789 intervals in (\ref{eq:fixedsafe}) contain a sample. The second part of Proposition~\ref{prop:elapsed} covers 1,918 of the 2,789 pairs of consecutive targets, and all of these targets were served.
 
 Both gates perform poorly when the allowed lateness is one sampling interval. At 16~s, each serves about 940 targets and issues 1,201 extra requests, because a held source causes requests after the allowed lateness. At 32~s, both serve more than 2,000 targets with fewer than 80 extra requests. These values hold for this log only, and the median interval is not a bound $\gamma$ on the sampling gaps.
 
@@ -499,7 +500,7 @@ Both gates perform poorly when the allowed lateness is one sampling interval. At
 
 \medskip\noindent\textbf{Results on the code of a dosing controller:} Fig.~\ref{fig:mycodo}(a) shows the requests that follow a single reading. The dosing function issues requests at 10~s and 310~s, whether the sensor has stopped or a gate withholds every later reading. If the reading passes through Verification, it causes a third request at 610~s, because it was stored again at 300~s with a new time. An age limit below the dosing period removes only this third request. With a healthy sensor that is read every 15~s, all six requests within 30 minutes use a new reading. Hence, a held reading outlives a refusal here as well.
 
-Fig.~\ref{fig:mycodo}(b) shows the same policies on our recorded timestamps. With Verification, 121 of 6,835 requests use a reading that is older than 360~s. The limit of 299~s still leaves 99 such requests, and 129 requests use a reading that is older than 299~s. No stored copy exceeds its limit, since the software measures the time since the last storage and not the age of the reading. Keeping the original time leaves no request above either limit. Hence, an age limit must refer to the time of measurement.
+Fig.~\ref{fig:mycodo}(b) shows the same policies on our recorded timestamps. With Verification, 121 of 6,835 requests use a reading that is older than 360~s. The limit of 299~s still leaves 99 such requests, and 129 requests use a reading that is older than 299~s. No stored copy exceeds its limit, since the software measures the time since the last storage and not the age of the reading. With the original time kept, no request exceeds the limit of its own setting. Hence, an age limit must refer to the time of measurement.
 
 This remedy does not ensure that a reading is used once: when a run of the dosing function is late, two runs can be closer than 299~s. Mycodo doses at fixed times and not after a cooldown, so the experiment supports our motivation but does not test Proposition~\ref{prop:held}. A separate criterion for this case (Sec.~S12) declared 48 of 72 schedules feasible, and the code realized all 48. Accepting only the latest reading before each wanted run realized 36 of them and issued 26 extra requests in the other 12, although both policies know the schedule in advance.
 
@@ -514,10 +515,10 @@ The results give a procedure for a designer who can act only on the readings:
 \item Otherwise, check a schedule with Proposition~\ref{prop:held}, or select a schedule within the request windows with \textsc{WindowGate}.
 \item If no schedule is realizable, reduce the source age to $a_{\max}(U)$ when Corollary~\ref{cor:repair} gives one, or change the windows or the timers. If the outputs are accessible, an output selector is an alternative when every window contains a different reference tick, in order.
 \item If the number of requests during a freeze is limited, read the guaranteed count from Proposition~\ref{prop:service} when the requests are restricted to the reference ticks of a known horizon and $p\geq1$. For a schedule within windows, check (\ref{eq:windowbudget}).
-\item If the sampling is irregular, accept the readings from $P$ before each target through the allowed lateness, provided that (\ref{eq:fixedsafe}) holds. Otherwise, for example if the sampling can pause between two targets, use the elapsed-time gate. A bound on the lateness also needs the conditions of Proposition~\ref{prop:elapsed} with a justified bound on the sampling gaps.
+\item If the sampling is irregular, accept the readings from $P$ before each target through the allowed lateness, provided that (\ref{eq:fixedsafe}) holds. If the sampling can pause between two targets but $A<L$, use the elapsed-time gate. If $A\geq L$, reduce the source age or check for extra requests. A bound on the lateness also needs the other conditions of Proposition~\ref{prop:elapsed} with a justified bound on the sampling gaps.
 \end{enumerate}
 
-The significance of the results for deployed controllers is only partly established. Mycodo shows that a held reading causes requests in real dosing code, but a user can correct the stored time in its open code instead of adding a gate. In a bounded search of the documentation of commercial controllers, we found output holds, lockouts and dose limits, but none that restricts a designer to the readings. The logs contain neither a dosing plan with deadlines nor a delivered volume, so we make no claim about the nutrient solution or the crop.
+The significance of the results for deployed controllers is only partly established. Mycodo shows that a held reading causes requests in real dosing code, but a user can correct the stored time in its open code instead of adding a gate. In a bounded search of the documentation of commercial controllers, we found output holds, lockouts and dose limits, but none that restricts a designer to the readings. The logs contain no dosing deadlines and no delivered volume, so we make no claim about the nutrient solution or the crop.
 
 The results assume one sustained executable demand, an empty initial state and no other inhibitor, and they do not carry over to a changing demand tick by tick (Sec.~S9). The recorded-clock experiment uses one log and one sparse plan, and the elapsed-time gate must know the timers and the sampling times exactly. The gates also refuse healthy readings and are not fault detectors.
 
@@ -527,13 +528,13 @@ Our earlier replays with injected freezes do not test the propositions (Secs.~S7
 \label{sec:summary}
 We presented an exact characterization of the request schedules that a gate can realize by accepting or refusing sensor readings before the persistence and cooldown timers of a dosing controller. Every schedule that the timers allow is realizable if and only if $q\geq\max\{p,a\}+1$. When this condition fails, \textsc{WindowGate} finds the earliest realizable schedule within request windows in expected linear time, and a closed form gives the number of requests that a gate can guarantee under sensor freezes.
 
-The expiry of a held reading is thus a design parameter of the same rank as the two timers. In our experiments, one more tick of source age reduced the share of realizable plans from all to 1.5\%. The expiry must also refer to the time of measurement, since software that stores a reading again can renew its age. A designer can first establish that the plan is feasible and then often keep the gate itself simple, since a fixed gate served nearly every target that had a sample in time. In future work, we plan to extend the analysis in elapsed time to changing demand and to targets inside one block, and to test the gates on a controller with logged requests and delivered doses.
+The expiry of a held reading is thus a design parameter of the same rank as the two timers. In our experiments, one more tick of source age reduced the share of realizable plans from all to 1.5\%. The expiry must also refer to the time of measurement, since software that stores a reading again can renew its age. A designer can first establish that the plan is feasible and then often keep the gate itself simple, since a fixed gate served nearly every target that had a sample in time. In future work, we plan to extend the elapsed-time analysis to changing demand and to targets inside one block, and to test the gates on a controller with measured doses.
 
 \section*{Data and Code Availability}
 \ifdefined\THEORYBLINDED
 The code, the protocols, the source of our controller, our 30-day sensor log and the results are publicly available in the repository disclosed in the submission metadata, at a tagged revision. The source of Mycodo is not redistributed, and a script fetches the version that we used.
 \else
-The code, the protocols, our controller source, our 30-day sensor log and the results are available at \url{https://github.com/MSIChowdhury/Design-of-an-IoT-enabled-Scalable-Closed-Hydroponics-System-with-Intelligent-Parameter-Control-and-P}, revision \texttt{isa-finite-age-r13}. The source of Mycodo is not redistributed, and a script fetches the version that we used.
+The code, the protocols, our controller source, our 30-day sensor log and the results are available at \url{https://github.com/MSIChowdhury/Design-of-an-IoT-enabled-Scalable-Closed-Hydroponics-System-with-Intelligent-Parameter-Control-and-P}, revision \texttt{isa-finite-age-r14}. The source of Mycodo is not redistributed, and a script fetches the version that we used.
 \fi
 
 \section*{Declaration of Competing Interest}

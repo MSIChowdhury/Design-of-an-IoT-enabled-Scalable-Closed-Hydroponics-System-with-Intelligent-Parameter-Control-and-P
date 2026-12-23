@@ -1,6 +1,6 @@
 # ISA Transactions cover letter — author-review draft
 
-This draft matches the R13 revision (`isa-finite-age-r13`) of `main_theory.tex`. It has not been sent.
+This draft matches the R14 revision (`isa-finite-age-r14`) of `main_theory.tex`. It has not been sent.
 Author-only contributions, funding, acknowledgement and submission declarations
 are intentionally left blank for later author completion. All-author approval,
 originality/exclusive-submission declarations and complete contact details must

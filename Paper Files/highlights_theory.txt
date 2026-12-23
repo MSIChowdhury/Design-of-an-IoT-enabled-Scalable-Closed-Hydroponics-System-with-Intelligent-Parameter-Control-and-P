@@ -2,4 +2,4 @@
 - An exact block criterion decides which request schedules are realizable
 - Cooldown above persistence and source age removes every restriction
 - WindowGate finds the earliest feasible schedule in expected linear time
-- Accepting through the allowed lateness doubles targets met on a recorded clock
+- Accepting through the allowed lateness nearly doubles targets met on our log
