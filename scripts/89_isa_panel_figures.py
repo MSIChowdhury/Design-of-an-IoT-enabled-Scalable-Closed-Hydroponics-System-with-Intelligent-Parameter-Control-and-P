@@ -20,6 +20,7 @@ R7 = ROOT / "results" / "isa_review_r7"
 R8 = ROOT / "results" / "isa_review_r8"
 R9 = ROOT / "results" / "isa_eval_r9"
 R10 = ROOT / "results" / "isa_review_r10"
+R13 = ROOT / "results" / "isa_review_r13"
 MYCODO = ROOT / "results" / "mycodo_study" / "controller"
 OUT = ROOT / "Paper Files" / "figures"
 
@@ -338,19 +339,21 @@ PERCENT = [(v / 100, f"{v}\\%") for v in (0, 25, 50, 75, 100)]
 
 
 def runtime():
-    """Times on the saved R8 problems: scripts 95 (integer program) and 99 (the two searches)."""
+    """Times on the saved R8 problems: scripts 95 (integer program), 99 (depth-first search) and 111 (WindowGate)."""
     dfs = [r for r in rows("depth_first.csv", R9.with_name("isa_eval_r9_obstruction"))
            if (r["p"], r["q"], r["age"], r["width"]) == ("2", "4", "6", "8")]
     milp = {(r["family"], int(r["N"])): float(r["milp_s_median"]) for r in rows("controller/restricted_solver_summary.csv", R8)
             if (r["p"], r["q"], r["age"], r["width"], r["permanent"]) == ("2", "4", "6", "8", "True")}
-    assert len(dfs) == 8 and len(milp) == 8
+    gate = {(r["family"], int(r["N"])): float(r["linear_median_s"]) for r in rows("linear/timing_summary.csv", R13)
+            if (r["p"], r["q"], r["age"], r["width"], r["permanent"]) == ("2", "4", "6", "8", "True")}
+    assert len(dfs) == 8 and len(milp) == 8 and len(gate) == 8
     yt = (0.01, 1e5, [(10.0 ** e, f"$10^{{{e}}}$") for e in range(-2, 6)])
-    s = ["% results/isa_eval_r9_obstruction/depth_first.csv and isa_review_r8/controller/restricted_solver_summary.csv"]
+    s = ["% results/isa_eval_r9_obstruction/depth_first.csv, isa_review_r8/controller/restricted_solver_summary.csv and isa_review_r13/linear/timing_summary.csv"]
     for x0, family, tag in ((0, "multiblock_feasible", "(a) Feasible problems"),
                             (7.9, "pinned_obstruction", "(b) Obstruction in the middle")):
         o, X, Y = panel(x0, 5.6, 3.5, (0, 50, (6, 12, 24, 48)), yt, "Number of targets $N$", "Running time (ms)", tag, log=True)
         s += o
-        data = sorted((int(r["N"]), float(r["windowgate_s"]) * 1e3, float(r["depth_first_s"]) * 1e3, r["depth_first_status"])
+        data = sorted((int(r["N"]), gate[family, int(r["N"])] * 1e3, float(r["depth_first_s"]) * 1e3, r["depth_first_status"])
                       for r in dfs if r["family"] == family)
         s += curve([(n, milp[family, n] * 1e3) for n, *_ in data], "figorange", "s", X, Y, "densely dashed")
         s += curve([(n, d) for n, _, d, _ in data], "figblue", "t", X, Y, "densely dotted")
@@ -361,14 +364,43 @@ def runtime():
     s += legend([("\\textsc{WindowGate}", "figpurple", "c", "", 3.6), ("Search without stored states", "figblue", "t", "densely dotted", 5.2),
                  ("Integer program", "figorange", "s", "densely dashed", 3)], 0.6, 4.4)
     return wrap("runtime", "\n".join(s),
-                "Running time of \\textsc{WindowGate}, of the depth-first search without stored states and of the integer program for $(p,q,a)=(2,4,6)$ and windows of eight ticks. (a) Without an obstruction, the depth-first search is the fastest method. (b) With an obstruction in a middle block, it tries every combination of the earlier targets, whereas \\textsc{WindowGate} stays below 1~ms. The times of the integer program are medians of an earlier run (Sec.~S10).").replace("[!tbp]", "[!htbp]")
+                "Running time of \\textsc{WindowGate}, of the depth-first search without stored states and of the integer program for $(p,q,a)=(2,4,6)$ and windows of eight ticks. (a) Without an obstruction, the depth-first search is the fastest method. (b) With an obstruction in a middle block, it tries every combination of the earlier targets, whereas \\textsc{WindowGate} stays below 0.3~ms. The three methods were timed in separate runs on the same problems and the same computer. The times of \\textsc{WindowGate} and of the integer program are medians, and those of the depth-first search are single runs.").replace("[!tbp]", "[!htbp]")
+
+
+def scaling():
+    """Both WindowGate versions on all 288 paired timing problems (script 111); supplement only."""
+    data = rows("linear/timing_summary.csv", R13)
+    assert len(data) == 288 and all(r["status"] == "complete" for r in data)
+    xs = (0.9, 3.6, ())
+    s = ["% results/isa_review_r13/linear/timing_summary.csv: medians of five paired repetitions"]
+    looks = {"True": ("figblue", "c"), "False": ("figorange", "s")}
+    for x0, tag, ylabel, ys in (
+            (0, "(a) Running time", "Running time (ms)", (0.005, 1e3, [(10.0 ** e, f"$10^{{{e}}}$") for e in range(-2, 4)])),
+            (7.9, "(b) Speedup of the article version", "Earlier / article version", (0.7, 700, [(v, str(v)) for v in (1, 10, 100)]))):
+        o, X, Y = panel(x0, 5.6, 3.5, xs, ys, "Allowed ticks $K$", ylabel, tag, log=True)
+        s += o
+        s += [f"\\draw ({X(e):.3f},0)--({X(e):.3f},-0.07) node[below,font=\\scriptsize] {{$10^{{{e}}}$}};" for e in (1, 2, 3)]
+        for r in data:
+            x, (color, mark) = X(math.log10(int(r["K"]))), looks[r["feasible"]]
+            new, old = float(r["linear_median_s"]) * 1e3, float(r["quadratic_median_s"]) * 1e3
+            points = [(old, "none"), (new, color)] if x0 == 0 else [(old / new, color)]
+            s += [f"\\node[{MARKS[mark]},scale=0.7,draw={color},fill={fill}] at ({x:.3f},{Y(v):.3f}) {{}};" for v, fill in points]
+        if x0:
+            s.append(f"\\draw[thick] ({x0:.2f},{Y(1):.3f})--({x0 + 5.6:.2f},{Y(1):.3f});")
+    y = 4.45
+    for x, mark, color, fill, label in ((0, "c", "figblue", "figblue", "Article, feasible"), (3.2, "s", "figorange", "figorange", "Article, infeasible"),
+                                        (6.7, "c", "figblue", "none", "Earlier, feasible"), (9.9, "s", "figorange", "none", "Earlier, infeasible")):
+        s.append(f"\\node[{MARKS[mark]},scale=0.7,draw={color},fill={fill}] at ({x:.2f},{y}) {{}};\\node[font=\\footnotesize,anchor=west] at ({x + 0.1:.2f},{y}) {{{label}}};")
+    return wrap("scaling", "\n".join(s),
+                "The version of \\textsc{WindowGate} in the article and the earlier version, which stores all reachable states, on the same 288 problems. Each mark is the median of five repetitions. (a) Running time against the number of allowed ticks. (b) Time of the earlier version divided by that of the article version. Marks below the line at 1 are the 24 problems on which the earlier version was faster. The problems are designed instances.").replace("[!tbp]", "[!htbp]")
 
 
 def share():
     data = {(int(r["age"]), int(r["width"])): r for r in rows("exact_share/exact_probabilities.csv", R10)}
-    selector = {int(r["width"]): float(r["selector_share"]) for r in rows("feasible_share.csv", R9) if r["family"] == "base"}
+    selector = {int(r["width"]): float(r["probability"]) for r in rows("evidence/selector_exact.csv", R13)}
+    assert len(selector) == 8
     assert len(data) == 104 and all(r["status"] == "exact" for r in data.values())
-    s = ["% results/isa_review_r10/exact_share/exact_probabilities.csv; selector from results/isa_eval_r9/feasible_share.csv"]
+    s = ["% results/isa_review_r10/exact_share/exact_probabilities.csv; selector from results/isa_review_r13/evidence/selector_exact.csv"]
     o, X, Y = panel(0, 5.6, 3.5, (0, 12, range(0, 13, 2)), (0, 1, PERCENT), "Source age $a$ (ticks)", "Feasible plans", "(a)")
     s += o
     looks = [(1, "black", "d", "densely dotted"), (2, "figorange", "s", "densely dashed"), (4, "figblue", "t", ""), (8, "figpurple", "c", "")]
@@ -384,7 +416,7 @@ def share():
     s += legend([("$a=5$", "figorange", "s", "densely dashed", 1.75), ("$a=6$", "figblue", "t", "", 1.75), ("$a=10$", "figpurple", "c", "", 1.95),
                  ("Selector", "black", "d", "densely dotted", 2)], 6.75, 4.35)
     return wrap("share", "\n".join(s),
-                "Share of the random plans with $p=2$, $q=4$ and $N=12$ targets that can be realized. (a) The acceptance gate, against the source age, for four window widths $w$. (b) The acceptance gate at three source ages and the output selector, against the window width. The shares of the gate are exact over all $9^{11}$ gap sequences of the generator, and those of the selector are from 1,000 plans. The plans are synthetic.")
+                "Share of the random plans with $p=2$, $q=4$ and $N=12$ targets that can be realized. (a) The acceptance gate, against the source age, for four window widths $w$. (b) The acceptance gate at three source ages and the output selector, against the window width. The shares are exact, over all $9^{11}$ gap sequences of the generator for the gate and over $9^{12}$ for the selector, which also depends on the first offset. The plans are synthetic.")
 
 
 def clock():
@@ -516,10 +548,10 @@ def solver():
             s.append("\\draw[" + ("dashed" if col == "milp_s" else "") + "] " + " -- ".join(f"({a:.2f},{b:.3f})" for a, b in med) + ";")
         s.append(f"\\node[font=\\footnotesize] at ({x0 + PW / 2:.2f},-0.55) {{targets $N$}};")
     s.append(f"\\node[font=\\footnotesize,rotate=90] at (-1.05,{PH / 2}) {{Time (s)}};")
-    s.append(f"\\draw[fill=black] (0.3,{PH + 0.75:.2f}) circle (1.4pt) node[font=\\footnotesize,anchor=west] {{\\ \\textsc{{WindowGate}}}};")
-    s.append(f"\\draw[fill=white] (3.3,{PH + 0.75:.2f}) circle (1.4pt) node[font=\\footnotesize,anchor=west] {{\\ integer program (model construction and all solves)}};")
+    s.append(f"\\draw[fill=black] (0.3,{PH + 0.75:.2f}) circle (1.4pt) node[font=\\footnotesize,anchor=west] {{\\ \\textsc{{WindowGate}}, earlier version}};")
+    s.append(f"\\draw[fill=white] (5.3,{PH + 0.75:.2f}) circle (1.4pt) node[font=\\footnotesize,anchor=west] {{\\ integer program (model construction and all solves)}};")
     return wrap("solver", "\n".join(s),
-                "Times of \\textsc{WindowGate} and of the integer program on the feasible problems with several request blocks, for windows of eight ticks under the finite-horizon contract. Each mark is one of three repetitions and the lines join the medians. The horizon grows with $N$ and differs between the settings, so the panels are not comparisons at equal size. The problems are designed instances and the integer program is one encoding in one solver.").replace("[!tbp]", "[!htbp]")
+                "Times of the earlier version of \\textsc{WindowGate} and of the integer program on the feasible problems with several request blocks, for windows of eight ticks under the finite-horizon contract. Each mark is one of three repetitions and the lines join the medians. The horizon grows with $N$ and differs between the settings, so the panels are not comparisons at equal size. The problems are designed instances and the integer program is one encoding in one solver.").replace("[!tbp]", "[!htbp]")
 
 
 COLORS = ("\\definecolor{figpurple}{HTML}{483E8C}\\definecolor{figblue}{HTML}{1B76D2}"
@@ -537,7 +569,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     made = {"fig-timing": timing(), "fig-region": region(), "fig-windows": windows(),
             "fig-staircase": staircase(), "fig-interface": interface(), "fig-clock": clock(),
-            "fig-solver": solver(), "fig-runtime": runtime(), "fig-share": share(), "fig-mycodo": mycodo()}
+            "fig-solver": solver(), "fig-runtime": runtime(), "fig-scaling": scaling(), "fig-share": share(), "fig-mycodo": mycodo()}
     for name, text in made.items():
         (OUT / f"{name}.tex").write_text(text)
         print(name, len(text))

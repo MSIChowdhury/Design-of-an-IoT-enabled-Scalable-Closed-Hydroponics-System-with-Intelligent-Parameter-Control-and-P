@@ -1,5 +1,7 @@
 # R13 proposed manuscript corrections and figure instructions
 
+**Status 2026-12-23: integrated as manuscript revision `isa-finite-age-r13` (panel tracker, Section 29). The text below describes the state before that step.**
+
 These are saved proposals, not edits to the R12 manuscript or graphics.
 The numerical streams are complete and linked in [R13_RESULTS.md](R13_RESULTS.md).
 Human verification and author-only declarations remain outstanding.

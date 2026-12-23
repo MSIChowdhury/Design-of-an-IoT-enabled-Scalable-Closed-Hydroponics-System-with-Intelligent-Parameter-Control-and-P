@@ -1,6 +1,6 @@
 # ISA Transactions cover letter — author-review draft
 
-This draft matches the R12 revision (`isa-finite-age-r12`) of `main_theory.tex`. It has not been sent.
+This draft matches the R13 revision (`isa-finite-age-r13`) of `main_theory.tex`. It has not been sent.
 Author-only contributions, funding, acknowledgement and submission declarations
 are intentionally left blank for later author completion. All-author approval,
 originality/exclusive-submission declarations and complete contact details must
@@ -26,7 +26,7 @@ replaced by the earlier adjacent-gap rule.
 The same criterion gives the largest source age that admits a given schedule.
 WindowGate decides, at any finite source age, whether every ordered request
 window can be met without extra requests, and returns the lexicographically
-earliest feasible schedule in expected O(N+K^2) time. A closed form gives the
+earliest feasible schedule in expected O(N+K) time for N windows with K allowed ticks. A closed form gives the
 largest request count that a gate can guarantee under bounded-duration freezes
 at any finite source age, over a finite horizon. The reference implementation
 was compared with a separately written tick-by-tick simulator on bounded domains
@@ -37,8 +37,9 @@ These checks verify software behavior and are not empirical plant validation.
 The evaluation asks when the restriction matters. Over all gap sequences of a
 synthetic plan generator with windows of four ticks, every plan is realizable up
 to a source age of five ticks and 1.5% at six ticks. A depth-first search that
-stores no states is faster than WindowGate on easy plans, but it did not finish
-within 30 s on six of 48 plans with an obstruction in the middle.
+stores no states suffices on easy plans, but it did not finish within 30 s on six
+of 48 plans with an obstruction in the middle, on which WindowGate took less than
+0.3 ms.
 
 The contribution is a restricted interface characterization. Timed enforcement,
 temporal constraint networks, measurement-interface enforcement, sliding-window
@@ -55,8 +56,8 @@ acceptance intervals for exact times lose most targets. A fixed gate that accept
 readings through an allowed lateness of 64 s serves 2,136 of all 2,790 targets, or
 of the 2,155 targets that have a sample in time, with 13 extra requests. A gate
 that also tracks the state of the controller serves the same targets, so the test
-shows no advantage of the tracking; that gate has a proven lateness bound under
-stated conditions. The demand in this test was declared and not measured. A
+shows no advantage of the tracking. We state when the two gates issue the same
+requests, and a lateness bound that holds under further conditions. The demand in this test was declared and not measured. A
 bounded search of vendor documentation found no deployed controller on which the
 restriction binds.
 
@@ -66,7 +67,9 @@ One reading causes two requests although every later reading is withheld. When
 the software stores a reading again with a new time, an age limit does not exclude
 old readings: 121 of 6,835 requests on our recorded timestamps use a reading older
 than 360 s, 99 remain with a shorter limit, and none remain when the original time
-is kept. Mycodo doses at fixed times and is open to modification, so this case
+is kept. A separate criterion for its fixed dosing times identified 48 of 72
+schedules as feasible, and the code realized all 48, against 36 for a policy that
+accepts the latest reading. Mycodo doses at fixed times and is open to modification, so this case
 supports the motivation and is not a test of the central result. Under the NFT replay settings, cooldown is long
 enough to remove any additional upstream restriction at the tested source ages;
 the chamber settings illustrate a forced burst after one accepted source.

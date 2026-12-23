@@ -3,7 +3,7 @@
 \resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
 \sffamily\definecolor{figpurple}{HTML}{483E8C}\definecolor{figblue}{HTML}{1B76D2}\definecolor{figorange}{HTML}{DC8969}%
 \begin{tikzpicture}[>=Stealth]
-% results/isa_review_r10/exact_share/exact_probabilities.csv; selector from results/isa_eval_r9/feasible_share.csv
+% results/isa_review_r10/exact_share/exact_probabilities.csv; selector from results/isa_review_r13/evidence/selector_exact.csv
 \draw[gray!45,densely dashed,very thin] (0.00,0.000)--(5.60,0.000);
 \node[font=\scriptsize,anchor=east] at (-0.04,0.000) {0\%};
 \draw[gray!45,densely dashed,very thin] (0.00,0.875)--(5.60,0.875);
@@ -142,10 +142,10 @@
 \node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (11.900,0.020) {};
 \node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (12.700,0.062) {};
 \node[circle,inner sep=1.25pt,draw=figpurple,fill=figpurple] at (13.500,0.164) {};
-\draw[black,thick,densely dotted] (7.900,0.000)--(8.700,0.000)--(9.500,0.147)--(10.300,3.500)--(11.100,3.500)--(11.900,3.500)--(12.700,3.500)--(13.500,3.500);
+\draw[black,thick,densely dotted] (7.900,0.000)--(8.700,0.003)--(9.500,0.172)--(10.300,3.500)--(11.100,3.500)--(11.900,3.500)--(12.700,3.500)--(13.500,3.500);
 \node[diamond,inner sep=1.15pt,draw=black,fill=black] at (7.900,0.000) {};
-\node[diamond,inner sep=1.15pt,draw=black,fill=black] at (8.700,0.000) {};
-\node[diamond,inner sep=1.15pt,draw=black,fill=black] at (9.500,0.147) {};
+\node[diamond,inner sep=1.15pt,draw=black,fill=black] at (8.700,0.003) {};
+\node[diamond,inner sep=1.15pt,draw=black,fill=black] at (9.500,0.172) {};
 \node[diamond,inner sep=1.15pt,draw=black,fill=black] at (10.300,3.500) {};
 \node[diamond,inner sep=1.15pt,draw=black,fill=black] at (11.100,3.500) {};
 \node[diamond,inner sep=1.15pt,draw=black,fill=black] at (11.900,3.500) {};
@@ -164,6 +164,6 @@
 \node[diamond,inner sep=1.15pt,draw=black,fill=black] at (12.50,4.35) {};
 \node[font=\footnotesize,anchor=west] at (12.82,4.35) {Selector};
 \end{tikzpicture}}
-\caption{Share of the random plans with $p=2$, $q=4$ and $N=12$ targets that can be realized. (a) The acceptance gate, against the source age, for four window widths $w$. (b) The acceptance gate at three source ages and the output selector, against the window width. The shares of the gate are exact over all $9^{11}$ gap sequences of the generator, and those of the selector are from 1,000 plans. The plans are synthetic.}
+\caption{Share of the random plans with $p=2$, $q=4$ and $N=12$ targets that can be realized. (a) The acceptance gate, against the source age, for four window widths $w$. (b) The acceptance gate at three source ages and the output selector, against the window width. The shares are exact, over all $9^{11}$ gap sequences of the generator for the gate and over $9^{12}$ for the selector, which also depends on the first offset. The plans are synthetic.}
 \label{fig:share}
 \end{figure}

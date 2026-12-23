@@ -1947,3 +1947,21 @@ pass. The 950-file integrity check confirms no change to the R12 paper,
 graphics, old results, old source or raw observations. No new physical data,
 installed controller validation or human approval is implied. Full commands,
 hashes, negative outcomes and limitations are retained in the R13 run records.
+
+## 29. Integration of R13 into revision `isa-finite-age-r13` (2026-12-23)
+
+The authors approved the ten-step plan. No experiment was run; saved results are unchanged.
+
+| Item | Change in the manuscript | Status |
+|---|---|---|
+| R12-01, R12-06 | Sec. 8 states two conditions for the fixed window gate; design step 6 requires them; Sec. S11 proves equal requests of the two gates under them and gives the log coverage, including late and missing requests | Done; author proof check open |
+| R12-02 | 48/48 versus 36/48 schedules and 26 extras moved into Sec. 9 | Done |
+| R12-03 | 129 requests older than 299 s added; measurement age separated from the age of the stored copy | Done |
+| R12-04 | Backward-pass sentence replaced; interface containment limited to schedules outside the reference ticks | Done |
+| R12-05 | Exact selector shares in Fig. 7(b), Sec. 9 and Sec. S11 with proof | Done; author proof check open |
+| R12-07 | Algorithm 1, its explanation, Proposition 3 and its proof (Sec. S10) replaced by the expected O(N+K) version; the earlier version is kept as a comparison, with its 24 faster cases (Fig. S17) | Done; author proof check open |
+| R12-08 | Abstract opening conditional, Mycodo named as simulated execution; title kept by the authors | Done |
+| R12-10 | Declarations and human sign-off | Open, authors only |
+
+Times of WindowGate on the random plans (Table S18) and in Table S15 and Fig. S15 are those of the
+earlier version and are labelled so. Still open: no installed acceptance-only gate, no measured dose.

@@ -1,6 +1,6 @@
 \begin{table}[!tbp]
 \centering
-\caption{Comparison of the implementation with a separately written tick-by-tick simulator, an integer program and, for the sampling jitter, an elapsed-time simulator. The schedule checks were run under each terminal contract, and the checks overlap.}
+\caption{Comparison of the implementation with a separately written tick-by-tick simulator and, where stated, with an integer program, an earlier version of \textsc{WindowGate} or, for the sampling jitter, an elapsed-time simulator. The schedule checks and the first three window checks were run under each terminal contract, and the checks overlap.}
 \label{tab:verification}
 \small\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}llrr@{}}
@@ -11,11 +11,10 @@ Schedules, largest source age & $p\leq4$, $q\leq5$, $a\leq7$, $T\leq11$ & 1,638,
 Timer boundary (Cor.~\ref{cor:timerboundary}) & Triples $(p,q,a)$ & 200 & 0 \\
 Windows, exhaustive & $p\leq2$, $q\leq3$, $a\leq3$, $T\leq3$, $N\leq3$ & 181,944 & 0 \\
 Windows, seeded & $p\leq4$, $q\leq5$, $a\leq7$, $T\leq11$, $N\leq5$ & 20,000 & 0 \\
+Windows, earlier version & $p\leq8$, $q\leq9$, $a\leq19$, $T\leq150$ & 4,000 & 0 \\
 Largest source age, extended & $p\leq4$, $q\leq5$, $a\leq16$, $T\leq11$ & 3,480,750 & 0 \\
-Windows, integer program & Fixed, seeded and scaling cases & 312 & 0 \\
+Windows, integer program & Designed, seeded and random, $N\leq64$ & 585 & 0 \\
 Guaranteed counts (Prop.~\ref{prop:service}) & $p,q\leq5$, $a\leq9$, $T\leq14$, $D,B\leq13$ & 682,500 & 0 \\
-Windows, restricted region & Four $(p,q,a)$, $N\leq48$ & 192 & 0 \\
-Windows, random plans & $(p,q,a)=(2,4,6)$, $N\leq64$ & 81 & 0 \\
 Sampling jitter (Sec.~S10) & $p,a\leq3$, $q\leq4$, $T\leq6$ & 1,767,840 & 0 \\
 \bottomrule
 \end{tabular}

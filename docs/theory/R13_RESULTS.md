@@ -1,5 +1,7 @@
 # R13 results-only response to the R12 review
 
+**Status 2026-12-23: integrated as manuscript revision `isa-finite-age-r13` (panel tracker, Section 29). The text below describes the state before that step.**
+
 Completed 2026-12-23. The manuscript remains **R12**. No manuscript, figure,
 plot, old numerical result or raw observation was changed. New work was
 specified in [the protocol](R13_RUN_PROTOCOL.md), frozen at `0466a52`, and
