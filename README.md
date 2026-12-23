@@ -28,6 +28,11 @@ removed, a fixed window gate is added, the shares of realizable plans are exact,
 Proposition 5 is repaired and the jitter lemma moved to Sec. S10. The figures are
 written by `scripts/89_isa_panel_figures.py`.
 
+The [R12 review assessment and next-step plan](docs/theory/R12_REVIEW_ASSESSMENT.md)
+separates remaining fixed-window and reporting corrections from optional
+equivalence and linear-algorithm research. It changes no manuscript, figure or
+numerical result; human verification and author declarations remain pending.
+
 The latest computations are the [Mycodo software study](docs/theory/MYCODO_RESULTS.md):
 1,050 controller cases, seven arms using the existing 121,244 timestamps,
 72 required-schedule instances and 20 real InfluxDB fixtures. The actual pinned

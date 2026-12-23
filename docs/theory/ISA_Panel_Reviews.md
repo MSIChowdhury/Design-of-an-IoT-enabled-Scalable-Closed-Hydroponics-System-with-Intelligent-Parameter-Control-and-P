@@ -264,6 +264,7 @@ Answering these in the text, even with "not computed", closes several rows. Full
 | 2026-12-22 | Codex source investigation | R10-10; Mycodo candidate | Checked the saved Mycodo finding and similar systems; saved a source-faithful software plan and qualified timing/provenance claims in MYCODO_ASSESSMENT_AND_PLAN.md. | Pinned source/docs and hashes inspected; no third-party execution, new experiment, paper or image change. | Follow-up after 7fe041f |
 | 2026-12-22 | Codex Mycodo software study | R10-10; Sections 22–24 | Executed pinned unmodified pH/Verification functions with explicit adapters, real InfluxDB query fixtures and fixed-opportunity checks. Saved all values, negative cases and figure instructions; no paper or image edits. | 1,050 grid cases; seven recorded-clock arms; 48/48 feasible schedules executed exactly; 20/20 DB checks; 541 tests. Human proof review and physical benefit remain open. | d981bd5 protocol; 30356c7 support; 664d78f controller/database; isa-mycodo-software-study |
 | 2026-12-22 | Codex revision preparation | R10-10–R10-13; Section 25 | Prepared proposed text, tables/CSV extracts, design decisions, claim audit, simulated-review response, optional captions and blank author-verification/disclosure worksheets from completed evidence. | Documentation/value/hash checks only; no experiments, paper/graphic edits or new test-suite claim. | Follow-up to isa-mycodo-software-study |
+| 2026-12-23 | Codex R12 review assessment | R12-01–R12-10; Section 27 | Saved a focused response plan, distinguishing essential fixed-window/reporting corrections from optional equivalence and linear-algorithm research. | Selected source/result review, analytical proposal checks and PDF/primary-reference checks; no reruns or paper/graphic changes. | Assessed isa-finite-age-r12 / 98804f9 |
 
 ---
 
@@ -1887,3 +1888,30 @@ now only in Table S21. The photograph, Table 1, all proofs and both failed crite
 
 Still open: R10-10 (no installed acceptance-only gate, no measured dose), R10-11 (author check
 of the AI-assisted proofs, now including Proposition S7) and R10-12 (declarations).
+
+## 27. Assessment of the supplied R12 review (2026-12-23)
+
+[R12_REVIEW_ASSESSMENT.md](R12_REVIEW_ASSESSMENT.md) maps the review to ten
+action items. This is assessment and planning only. The simulated minor-revision
+recommendation supports a focused revision, not a new paper structure or an
+acceptance prediction.
+
+The essential scientific qualification is the fixed-window recommendation:
+wide acceptance can create multiple requests; the proposed timer/reset
+safeguards need precise scope and saved-clock coverage checks. They must not
+be confused with a service guarantee. Equal primary service/extras do not
+establish identical request sequences; saved p95 latenesses differ. Interface
+containment also needs the exact-reference versus unrestricted distinction.
+
+The stronger Mycodo 48/48 versus 36/48 comparison and 26 comparator extras
+already exist in S12 and can be promoted without another experiment. New age
+summaries should distinguish original-acquisition thresholds from the actual
+stored-row expiry rule. Exact selector probabilities are a bounded addition;
+the base selector depends on all 12 random slacks. Gate equivalence and the
+suggested linear compiler remain candidate research, not verified results.
+
+References [10], [21] and [27] are already correct in the local source,
+generated bibliography and PDF. The local PDF has 29 pages; the build record
+documents a 30-page Literati preview, which was not inspected here. Author
+verification and declarations remain pending. No manuscript, image, numerical
+result, physical data or old research record was changed by this assessment.
