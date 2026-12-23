@@ -263,6 +263,7 @@ Answering these in the text, even with "not computed", closes several rows. Full
 | 2026-12-21 | Codex documentation follow-up | R10-01, R10-10, R10-11 | Saved the author's requested plain-language explanation in R10_INTERPRETATION.md: empirical feedback superiority is unsupported; core mathematics remains supported; engineering significance is the remaining publication risk. | Checked against existing R10 results; documentation only, no reruns or paper/image changes. | Follow-up commit after isa-review-r10-results |
 | 2026-12-22 | Codex source investigation | R10-10; Mycodo candidate | Checked the saved Mycodo finding and similar systems; saved a source-faithful software plan and qualified timing/provenance claims in MYCODO_ASSESSMENT_AND_PLAN.md. | Pinned source/docs and hashes inspected; no third-party execution, new experiment, paper or image change. | Follow-up after 7fe041f |
 | 2026-12-22 | Codex Mycodo software study | R10-10; Sections 22–24 | Executed pinned unmodified pH/Verification functions with explicit adapters, real InfluxDB query fixtures and fixed-opportunity checks. Saved all values, negative cases and figure instructions; no paper or image edits. | 1,050 grid cases; seven recorded-clock arms; 48/48 feasible schedules executed exactly; 20/20 DB checks; 541 tests. Human proof review and physical benefit remain open. | d981bd5 protocol; 30356c7 support; 664d78f controller/database; isa-mycodo-software-study |
+| 2026-12-22 | Codex revision preparation | R10-10–R10-13; Section 25 | Prepared proposed text, tables/CSV extracts, design decisions, claim audit, simulated-review response, optional captions and blank author-verification/disclosure worksheets from completed evidence. | Documentation/value/hash checks only; no experiments, paper/graphic edits or new test-suite claim. | Follow-up to isa-mycodo-software-study |
 
 ---
 
@@ -1831,3 +1832,34 @@ the unsupported feedback-superiority claim or replace the central paper with a
 new Mycodo theorem. The next editorial step, when authorized, is a compact case
 and supplementary values, not another wholesale restructuring. Declarations
 remain blank under the author's standing instruction.
+
+## 25. Documentation-only revision package (2026-12-22)
+
+The author authorized all preparation steps while prohibiting manuscript,
+figure and plot changes. [ISA_REVISION_PACKAGE/README.md](ISA_REVISION_PACKAGE/README.md)
+now provides the complete package. This is a proposed revision, not a paper
+edit or a journal response already sent.
+
+| Requested step | Completed preparation | Still requires the authors / later authorization |
+|---|---|---|
+| Connect theory to an engineering decision | Interface mapping, decision table and three worked cases | Verify applicability to the intended architecture |
+| Integrate Mycodo as the practical example | Anchored proposed introduction/results/discussion prose and precise numerical tables | Approve and insert the selected text into a later manuscript revision |
+| Keep novelty focused | Exact model-specific characterization, constructive search and retention emphasized; timestamp preservation/support union not claimed as new | Human literature/priority judgment; no unquestionable novelty assertion |
+| Audit all headline claims | Current R11 assumptions, denominators, terminal contracts, evidence limits and negative results mapped to artifacts | Human proof/code verification and remaining proposed wording corrections |
+| Prepare revision materials separately | Six table proposals, eight CSV extracts, three optional captions, reviewer-response draft and source provenance | Any actual manuscript/graphic change or final render |
+| Author verification and declarations | Detailed proof/code checkpoints, current-policy factual disclosure drafts and blank signoff fields | Actual human review, CRediT, funding, conflicts and submission approval |
+
+The current R11 wording still overgeneralizes “two sampling intervals” as a
+lateness prescription, omits retention-domain qualifications in its design
+checklist and says no single gap bound covers the finite log. Proposed text
+requires Proposition 5's full conditions and states the observed maximum gap
+correctly. Other proposed refinements narrow causal attribution and overlapping-
+window selector failure and clarify the different nominal/recorded horizons.
+These are saved corrections only; the original text remains untouched.
+
+R10-10 remains partly done: Mycodo supplies a concrete software mechanism and
+checked boundaries, while mandatory installed acceptance-only authority and
+physical benefit remain unestablished. R10-11/R10-12 remain author decisions.
+The numerical studies and the earlier 541-test result were not rerun. The new
+checks concern document references, table extraction/accounting and preservation
+of 751 protected files. No submission or remote manuscript action occurred.

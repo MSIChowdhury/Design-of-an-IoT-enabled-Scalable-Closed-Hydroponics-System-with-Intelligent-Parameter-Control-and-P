@@ -1,0 +1,220 @@
+{
+  "package_kind": "Existing-evidence extraction and reaggregation only; no experiment rerun",
+  "prepared_date": "2026-12-22",
+  "baseline_repository_commit": "89433c9d615a4fd73554e12b90aa08ea9493b58c",
+  "upstream": {
+    "repository": "https://github.com/kizniche/Mycodo",
+    "tag": "v8.20.3",
+    "commit": "f243e649c0a846fe83fe94907c7f2c23bdc2c473"
+  },
+  "original_run_freezes": {
+    "controller": "664d78f0da02c98da7dba2153e4e43bb207687c8",
+    "database": "664d78f0da02c98da7dba2153e4e43bb207687c8",
+    "support": "30356c7011da23e29a34bdc951d51bc56bcf71be"
+  },
+  "source_files": {
+    "results/mycodo_study/controller/cases.csv": {
+      "sha256": "83d3334c41a6dd1bb4ea5370bdb2d23e9b768baf628bbc99e754a6a11f111a53",
+      "bytes": 104208
+    },
+    "results/mycodo_study/controller/recorded_clock.csv": {
+      "sha256": "1a247c2a4d57b09c3200d297fa966abae77ef9b7f24674d08cc8fb80457f01fb",
+      "bytes": 1158
+    },
+    "results/mycodo_study/controller/schedule_cases.csv": {
+      "sha256": "1080a49e79fe9522650f0064bf7146013ae6e2ccbebb697041cbd934ef9e7966",
+      "bytes": 18107
+    },
+    "results/mycodo_study/controller/precision.json": {
+      "sha256": "491987be042fbe104cc404ce325795c52ad5799e3b2042195906e3feaee20b6f",
+      "bytes": 1431
+    },
+    "results/mycodo_study/support/summary.json": {
+      "sha256": "c24576ed7899a691231cf3fcf8e11d4d9d34b79b1f9b2bf66704936192545d09",
+      "bytes": 929
+    },
+    "results/mycodo_study/controller/summary.json": {
+      "sha256": "095f213bb356de4e9a7224fc76fffe4b7cdbc1723c2e2af33162fe8bdfbd4e19",
+      "bytes": 281
+    },
+    "results/mycodo_study/database/summary.json": {
+      "sha256": "1eca3dab5f77ec6cd63bbeae8b09f96ff9445e0f8553d5f6181d3014936911f6",
+      "bytes": 198
+    },
+    "results/mycodo_study/controller/postrun_audit.json": {
+      "sha256": "fdffe3a580dbb59c1b7295e8964926e1d7ea166140675adaf013b5b9bf447746",
+      "bytes": 668
+    },
+    "results/mycodo_study/support/postrun_audit.json": {
+      "sha256": "bc6cae2a139247824e54191a17e75f276e7b790f687acc8489cdb42b726834b4",
+      "bytes": 279
+    },
+    "results/mycodo_study/validation_summary.json": {
+      "sha256": "787cdca020fb2744de79f9ccf00c93988c15dc0586c447f19e06481a1a79ebb9",
+      "bytes": 325
+    },
+    "results/mycodo_study/controller/manifest.json": {
+      "sha256": "59ecea963b7ae1b4c04ae16ebc2d82715e42952ee8f949d5e4cc5cd32e0862c1",
+      "bytes": 1639
+    },
+    "results/mycodo_study/support/manifest.json": {
+      "sha256": "d56900e2267d81cfc4025b4b0e44f8a70e8c8d8af0b380493d440cfda6f0c7c0",
+      "bytes": 603
+    },
+    "results/mycodo_study/database/manifest.json": {
+      "sha256": "73345e8ac77169c43336b4fc21b89dc40b249247a8f55f84f6e5234ba072a8de",
+      "bytes": 778
+    },
+    "results/mycodo_study/source_manifest_v2.json": {
+      "sha256": "0ed34f7b312f7972cf2e096df4e1bc17f45eda041ae6119c5b6e4df16d447416",
+      "bytes": 1559
+    },
+    "scripts/104_mycodo_study.py": {
+      "sha256": "dc487f5aa4ac4a57ab58c3b181b17599491255aa2d0341ba5195517eaf6f27f4",
+      "bytes": 10508
+    },
+    "docs/theory/MYCODO_STUDY_METHODS.md": {
+      "sha256": "b9681e42eca6fabb00c5bc76afe329dbf427ce4e501d68934933cb5312bbe343",
+      "bytes": 9667
+    },
+    "docs/theory/MYCODO_FIXED_OPPORTUNITY.md": {
+      "sha256": "6a9c876f898e52194e428caccd4c16ba141b593cb10ca658fc00e36d9a3c6835",
+      "bytes": 9154
+    }
+  },
+  "derived_tables": [
+    {
+      "path": "docs/theory/ISA_REVISION_PACKAGE/tables/primary_controls.csv",
+      "sha256": "a5ee4eb7ee7f377e245d3b6b5b13d0487bd5bae83f2ce8d976101c10c4c4a4a1",
+      "rows": 35,
+      "source_paths": [
+        "results/mycodo_study/controller/cases.csv"
+      ],
+      "selection": "phase == 10 and verification_phase == 0 and invocation_pattern == nominal; all five scenarios and seven arms",
+      "formulas": "All numerical fields copied without recalculation; human-readable labels added.",
+      "notes": "Horizon 1800 s; invocation slots continue through 3000 s; no raw acquisition after horizon. Counts with and without tail are distinguished in NUMERICAL_TABLES.md."
+    },
+    {
+      "path": "docs/theory/ISA_REVISION_PACKAGE/tables/recorded_clock.csv",
+      "sha256": "df52aaaf0f94ee6f466261f2d67ba25e6cb75a9818155fac7caef292a91a7fcf",
+      "rows": 7,
+      "source_paths": [
+        "results/mycodo_study/controller/recorded_clock.csv"
+      ],
+      "selection": "All seven rows, reordered to the common arm order",
+      "formulas": "All numerical fields copied without recalculation; arm_label added.",
+      "notes": "All arms use the same 121244 existing timestamps and imposed pH 5. Source values are not observed chemistry. Full-run metrics include invocation slots through horizon + 1200 s."
+    },
+    {
+      "path": "docs/theory/ISA_REVISION_PACKAGE/tables/schedule_comparison.csv",
+      "sha256": "2843560106998aafe82ad19a40761d2c692823aabb620af4d6b7f988d39d6c59",
+      "rows": 4,
+      "source_paths": [
+        "results/mycodo_study/controller/schedule_cases.csv"
+      ],
+      "selection": "Group by feasible and policy; outcome sums use executed == True only.",
+      "formulas": {
+        "exact": "executed == True and missed == extras == pending_after_horizon == 0",
+        "targets_in_executed_instances": "sum(len(json.loads(targets))) over executed rows",
+        "other_counts": "Row counts or sums of the correspondingly named source column over executed rows; unexecuted outcomes are blank."
+      },
+      "notes": "Compiler-infeasible empty request lists are placeholders, not executed empty schedules. Both policies know the full plan. Feasibility uses the same support criterion for both policies."
+    },
+    {
+      "path": "docs/theory/ISA_REVISION_PACKAGE/tables/schedule_by_period.csv",
+      "sha256": "bbabc0c0f07eb56885a7c1fec6b28a81d8ab250f64ad15bc3469696386c291b6",
+      "rows": 3,
+      "source_paths": [
+        "results/mycodo_study/controller/schedule_cases.csv"
+      ],
+      "selection": "Group by acquisition period and policy; 24 distinct timing instances per period",
+      "formulas": "feasible = count(feasible == True) among compiler rows; exact = executed and missed == extras == pending_after_horizon == 0.",
+      "notes": "The four 15 s infeasible instances are empty-history startup cases: isolated pattern, phases 0 or 10, ages 360 or 361."
+    },
+    {
+      "path": "docs/theory/ISA_REVISION_PACKAGE/tables/matrix_cautions.csv",
+      "sha256": "d31009edf028c8dc226ec19b7184e9d28b2ab746cdee9f8640cd4ee4cc2154f3",
+      "rows": 7,
+      "source_paths": [
+        "results/mycodo_study/controller/cases.csv"
+      ],
+      "selection": "All 1050 constructed cases, grouped by arm (150 cases each).",
+      "formulas": {
+        "max_fields": "Maximum across cases, not sum.",
+        "requests_repeats_age_errors": "Sum of source columns across the 150 cases."
+      },
+      "notes": "Overlapping constructed cases; totals are not independent observations or deployment frequencies. In-horizon raw/row metrics exclude tails; exception totals include tails."
+    },
+    {
+      "path": "docs/theory/ISA_REVISION_PACKAGE/tables/support_verification_domains.csv",
+      "sha256": "155aad508a12c8316bb7c9fc6911fdcdc70a72ed3c2134591f4015ce29fb9bf4",
+      "rows": 4,
+      "source_paths": [
+        "results/mycodo_study/support/summary.json"
+      ],
+      "selection": "Both full-run domains and both terminal contracts",
+      "formulas": "Direct JSON field extraction; no added total across contracts.",
+      "notes": "Support summary reports zero mismatches globally. These checks overlap, are bounded, and are not Mycodo function executions. A=0 has empty ideal support; actual Mycodo age setting zero has a fallback."
+    },
+    {
+      "path": "docs/theory/ISA_REVISION_PACKAGE/tables/precision_cases.csv",
+      "sha256": "9e340acf4144f9f59e6ec1835292f7fc41a3021a21eedab861dc5e16308d22c7",
+      "rows": 7,
+      "source_paths": [
+        "results/mycodo_study/controller/precision.json"
+      ],
+      "selection": "All seven full-run precision cases",
+      "formulas": "Direct JSON-to-CSV conversion; list columns retained as JSON arrays.",
+      "notes": "Requests are function output calls, not measured physical doses; zero setting is a long-history query fallback."
+    },
+    {
+      "path": "docs/theory/ISA_REVISION_PACKAGE/tables/evidence_inventory.csv",
+      "sha256": "b73e814dda74d0a9d56b2bd6d6940cd6f38925bd7bc1ccb1abc0aad2b23b7d72",
+      "rows": 8,
+      "source_paths": [
+        "results/mycodo_study/controller/summary.json",
+        "results/mycodo_study/support/summary.json",
+        "results/mycodo_study/support/postrun_audit.json",
+        "results/mycodo_study/database/summary.json",
+        "results/mycodo_study/controller/postrun_audit.json",
+        "results/mycodo_study/controller/schedule_cases.csv"
+      ],
+      "selection": "Named full-run counts and existing audit records only",
+      "formulas": "Direct extraction; 72 schedule instances = number of distinct (period, phase, age, pattern).",
+      "notes": "Counts have different units and overlapping domains; no grand total is defined. The saved-artifact audit is not another experiment."
+    }
+  ],
+  "markdown": {
+    "path": "docs/theory/ISA_REVISION_PACKAGE/NUMERICAL_TABLES.md",
+    "sha256": "9feab1d60627237855bdf882f95bd0d308c7c76ff9c220489d637180502dc227",
+    "table_labels": "M1-M6 proposed only; not manuscript numbering. M4 is verification; M5 is negative controls.",
+    "display_rounding": "Integer counts; source ages rounded to 3 decimals. Full saved float precision retained in CSV."
+  },
+  "metric_definitions": {
+    "requests_in_horizon": "Allowed output calls at time <= horizon.",
+    "pending_after_horizon": "Allowed output calls at time > horizon; no new original acquisitions beyond horizon.",
+    "repeated_raw_requests": "Sum max(n_identity - 1, 0) over raw A identities among allowed in-horizon calls.",
+    "repeated_stored_requests": "Analogous sum over stored-row identities among allowed in-horizon calls.",
+    "source_age_over_360": "Number of allowed in-horizon calls whose time minus original A acquisition time is strictly greater than 360.",
+    "attempts_allowed_blocked_controller_exceptions": "Full run including expiry tail. allowed = requests_in_horizon + pending_after_horizon; attempts = allowed + blocked.",
+    "zero_missing_values": "Blank aggregate outcome for compiler-infeasible cases means not executed, not measured zero."
+  },
+  "checks": {
+    "original_sources_unchanged": true,
+    "source_file_count": 17,
+    "derived_table_count": 8,
+    "csv_rows_roundtrip_checked": true,
+    "primary_row_count": 35,
+    "schedule_instance_count": 72,
+    "all_expected_accounting_assertions_passed": true,
+    "new_experiments": 0,
+    "manuscript_or_graphic_edits": 0
+  },
+  "limits": [
+    "Function-level mocks; no full-stack or hardware validation",
+    "Recorded timestamps with imposed sustained values; no measured chemistry replay",
+    "Constructed overlapping domains; not field incidence",
+    "No feedback-superiority or physical-benefit conclusion",
+    "Human mathematical verification remains outstanding"
+  ]
+}

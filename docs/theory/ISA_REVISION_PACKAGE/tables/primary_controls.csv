@@ -1,0 +1,36 @@
+case_id,scenario,arm,phase,verification_phase,invocation_pattern,horizon,raw_samples,attempts,allowed,requests_in_horizon,controller_exceptions,pending_after_horizon,blocked,publications,stored_derived_rows,max_requests_per_raw,max_requests_per_stored_row,repeated_raw_requests,repeated_stored_requests,source_age_over_360,max_source_age,last_request,arm_label,scenario_label
+grid_0042,healthy15,direct,10,0,nominal,1800,121,8,8,6,2,2,0,0,0,1,1,0,0,0,10.001,2110.001,"Direct, age 360",New equal values every 15 s
+grid_0043,healthy15,withhold,10,0,nominal,1800,121,2,2,2,8,0,0,0,0,2,2,1,1,0,310.001,310.001,Withhold after first,New equal values every 15 s
+grid_0044,healthy15,verification,10,0,nominal,1800,121,9,9,6,1,3,0,36,36,1,1,0,0,0,10.001,2410.001,"Verification, age 360",New equal values every 15 s
+grid_0045,healthy15,verification_short,10,0,nominal,1800,121,8,8,6,2,2,0,36,36,1,1,0,0,0,10.001,2110.001,"Verification, age 299",New equal values every 15 s
+grid_0046,healthy15,origin,10,0,nominal,1800,121,8,8,6,2,2,0,36,31,1,1,0,0,0,10.001,2110.001,"Origin preserved, age 360",New equal values every 15 s
+grid_0047,healthy15,origin_short,10,0,nominal,1800,121,7,7,6,3,1,0,36,31,1,1,0,0,0,10.001,1810.001,"Origin preserved, age 299",New equal values every 15 s
+grid_0048,healthy15,once_per_raw,10,0,nominal,1800,121,9,7,6,1,1,2,36,36,1,1,0,0,0,10.001,1810.001,Once per original (output),New equal values every 15 s
+grid_0252,sparse300,direct,10,0,nominal,1800,7,8,8,6,2,2,0,0,0,1,1,0,0,0,10.001,2110.001,"Direct, age 360",New equal values every 300 s
+grid_0253,sparse300,withhold,10,0,nominal,1800,7,2,2,2,8,0,0,0,0,2,2,1,1,0,310.001,310.001,Withhold after first,New equal values every 300 s
+grid_0254,sparse300,verification,10,0,nominal,1800,7,9,9,6,1,3,0,36,36,1,1,0,0,0,10.001,2410.001,"Verification, age 360",New equal values every 300 s
+grid_0255,sparse300,verification_short,10,0,nominal,1800,7,8,8,6,2,2,0,36,36,1,1,0,0,0,10.001,2110.001,"Verification, age 299",New equal values every 300 s
+grid_0256,sparse300,origin,10,0,nominal,1800,7,8,8,6,2,2,0,36,7,1,1,0,0,0,10.001,2110.001,"Origin preserved, age 360",New equal values every 300 s
+grid_0257,sparse300,origin_short,10,0,nominal,1800,7,7,7,6,3,1,0,36,7,1,1,0,0,0,10.001,1810.001,"Origin preserved, age 299",New equal values every 300 s
+grid_0258,sparse300,once_per_raw,10,0,nominal,1800,7,9,7,6,1,1,2,36,36,1,1,0,0,0,10.001,1810.001,Once per original (output),New equal values every 300 s
+grid_0462,sparse600,direct,10,0,nominal,1800,4,8,8,6,2,2,0,0,0,2,2,3,3,0,310.001,2110.001,"Direct, age 360",New equal values every 600 s
+grid_0463,sparse600,withhold,10,0,nominal,1800,4,2,2,2,8,0,0,0,0,2,2,1,1,0,310.001,310.001,Withhold after first,New equal values every 600 s
+grid_0464,sparse600,verification,10,0,nominal,1800,4,9,9,6,1,3,0,24,24,2,1,3,0,0,310.001,2410.001,"Verification, age 360",New equal values every 600 s
+grid_0465,sparse600,verification_short,10,0,nominal,1800,4,8,8,6,2,2,0,24,24,2,1,3,0,0,310.001,2110.001,"Verification, age 299",New equal values every 600 s
+grid_0466,sparse600,origin,10,0,nominal,1800,4,8,8,6,2,2,0,24,4,2,2,3,3,0,310.001,2110.001,"Origin preserved, age 360",New equal values every 600 s
+grid_0467,sparse600,origin_short,10,0,nominal,1800,4,4,4,3,6,1,0,24,4,1,1,0,0,0,10.001,1810.001,"Origin preserved, age 299",New equal values every 600 s
+grid_0468,sparse600,once_per_raw,10,0,nominal,1800,4,9,4,3,1,1,5,24,24,1,1,0,0,0,10.001,1810.001,Once per original (output),New equal values every 600 s
+grid_0672,stopped,direct,10,0,nominal,1800,1,2,2,2,8,0,0,0,0,2,2,1,1,0,310.001,310.001,"Direct, age 360",Stop after first acquisition
+grid_0673,stopped,withhold,10,0,nominal,1800,1,2,2,2,8,0,0,0,0,2,2,1,1,0,310.001,310.001,Withhold after first,Stop after first acquisition
+grid_0674,stopped,verification,10,0,nominal,1800,1,3,3,3,7,0,0,6,6,3,2,2,1,1,610.001,610.001,"Verification, age 360",Stop after first acquisition
+grid_0675,stopped,verification_short,10,0,nominal,1800,1,2,2,2,8,0,0,6,6,2,1,1,0,0,310.001,310.001,"Verification, age 299",Stop after first acquisition
+grid_0676,stopped,origin,10,0,nominal,1800,1,2,2,2,8,0,0,6,1,2,2,1,1,0,310.001,310.001,"Origin preserved, age 360",Stop after first acquisition
+grid_0677,stopped,origin_short,10,0,nominal,1800,1,1,1,1,9,0,0,6,1,1,1,0,0,0,10.001,10.001,"Origin preserved, age 299",Stop after first acquisition
+grid_0678,stopped,once_per_raw,10,0,nominal,1800,1,3,1,1,7,0,2,6,6,1,1,0,0,0,10.001,10.001,Once per original (output),Stop after first acquisition
+grid_0882,disagreement,direct,10,0,nominal,1800,121,8,8,6,2,2,0,0,0,1,1,0,0,0,10.001,2110.001,"Direct, age 360",B disagrees after first acquisition
+grid_0883,disagreement,withhold,10,0,nominal,1800,121,2,2,2,8,0,0,0,0,2,2,1,1,0,310.001,310.001,Withhold after first,B disagrees after first acquisition
+grid_0884,disagreement,verification,10,0,nominal,1800,121,2,2,2,8,0,0,1,1,2,2,1,1,0,310.001,310.001,"Verification, age 360",B disagrees after first acquisition
+grid_0885,disagreement,verification_short,10,0,nominal,1800,121,1,1,1,9,0,0,1,1,1,1,0,0,0,10.001,10.001,"Verification, age 299",B disagrees after first acquisition
+grid_0886,disagreement,origin,10,0,nominal,1800,121,2,2,2,8,0,0,1,1,2,2,1,1,0,310.001,310.001,"Origin preserved, age 360",B disagrees after first acquisition
+grid_0887,disagreement,origin_short,10,0,nominal,1800,121,1,1,1,9,0,0,1,1,1,1,0,0,0,10.001,10.001,"Origin preserved, age 299",B disagrees after first acquisition
+grid_0888,disagreement,once_per_raw,10,0,nominal,1800,121,2,1,1,8,0,1,1,1,1,1,0,0,0,10.001,10.001,Once per original (output),B disagrees after first acquisition

@@ -36,6 +36,15 @@ checks pass, and 541 repository tests pass. This is simulated-hardware software
 evidence, not a deployed dosing trial. [Values and future figure ideas](docs/theory/MYCODO_FIGURE_INSTRUCTIONS.md)
 are saved; no paper or image was changed. Release: `isa-mycodo-software-study`.
 
+The [separate revision package](docs/theory/ISA_REVISION_PACKAGE/README.md)
+turns that completed evidence into proposed replacement text, an engineering
+decision guide, six numerical tables with eight compact CSV extracts, a
+claim/evidence audit, a reviewer-response draft, three optional figure captions
+and an author-verification worksheet. It also corrects remaining overgeneralized
+lateness, selector and interpretation wording in proposed text only. No new
+experiment, manuscript edit or graphic was made for this package; human
+approval and author declarations remain pending.
+
 The [R10 results-only response](docs/theory/R10_RESULTS.md) underlies revision r11.
 Those computations changed no paper or image; revision r11 did that.
 The fair comparison changes the interpretation: a predetermined gate with the

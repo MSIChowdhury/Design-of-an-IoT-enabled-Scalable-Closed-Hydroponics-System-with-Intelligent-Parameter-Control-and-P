@@ -1,0 +1,8 @@
+arm,arm_label,cases,requests_in_horizon,max_requests_per_raw,max_requests_per_stored_row,repeated_raw_requests,repeated_stored_requests,source_age_over_360,controller_exceptions_full_run
+direct,"Direct, age 360",150,696,2,2,72,72,0,636
+withhold,Withhold after first,150,180,2,2,60,60,0,1320
+verification,"Verification, age 360",150,615,3,3,164,69,128,639
+verification_short,"Verification, age 299",150,589,3,2,141,52,108,709
+origin,"Origin preserved, age 360",150,496,2,2,53,53,0,886
+origin_short,"Origin preserved, age 299",150,326,2,2,18,18,0,1118
+once_per_raw,Once per original (output),150,451,1,1,0,0,12,639

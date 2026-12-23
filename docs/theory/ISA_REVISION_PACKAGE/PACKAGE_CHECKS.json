@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "scope": "Documentation, extracted values and preservation only; no experiments, test-suite rerun or rendering",
+  "baseline_commit": "89433c9d615a4fd73554e12b90aa08ea9493b58c",
+  "protected_files_checked": 751,
+  "changed_protected_files": [],
+  "original_table_sources_hash_checked": 17,
+  "derived_csvs": {
+    "primary_controls.csv": 35,
+    "recorded_clock.csv": 7,
+    "schedule_comparison.csv": 4,
+    "schedule_by_period.csv": 3,
+    "matrix_cautions.csv": 7,
+    "support_verification_domains.csv": 4,
+    "precision_cases.csv": 7,
+    "evidence_inventory.csv": 8
+  },
+  "direct_source_values_verified": [
+    "all35primary_rows_original_columns",
+    "all7recorded_rows_original_columns",
+    "all4schedule_comparison_rows_and_denominators",
+    "recorded_output_accounting"
+  ],
+  "local_markdown_links_checked": 68,
+  "missing_links": [],
+  "forbidden_graphical_or_manuscript_outputs": [],
+  "historical_test_suite": "541 passed in prior completed Mycodo study; not rerun for this documentation task",
+  "new_experiments": 0,
+  "human_verification": "pending, not supplied by AI-agent audits",
+  "check_notes": [
+    "The initial document check incorrectly expected an empty executed-target count to be blank. The extraction correctly records zero targets in zero executed instances; outcome fields remain blank. The checker was corrected and the exported values were unchanged."
+  ],
+  "new_package_sha256": {
+    "AUTHOR_VERIFICATION.md": "587574622852cdba3acf37f43957cc303595b41b2857ee25174a28e22ba3089a",
+    "CLAIM_EVIDENCE_AUDIT.md": "a4b5061983c434f59551cee288391a459c7da5dd64d8d2549797df7357e959fd",
+    "ENGINEERING_DECISIONS.md": "d7006e0856df39aeb695597bb050955b5d1f28277faf4e27a9c3aa2ad25cce11",
+    "FIGURE_CAPTIONS.md": "9cf12875c60dd379a74c39bfffd94cfc2720e2b0c5fd694a58edcec9b64125ca",
+    "NUMERICAL_TABLES.md": "9feab1d60627237855bdf882f95bd0d308c7c76ff9c220489d637180502dc227",
+    "PRESERVATION_BASELINE.json": "e52fb34fa5adf3d2cc9e260929e4316ce70728e44a1122c2a8245f080b806378",
+    "PROPOSED_TEXT.md": "5db3fb61a88e207b776a532c70ba218c69ad925dd77e697ccdad0875c6f34673",
+    "README.md": "31098dd5e66dca27543de39d01310cfd5eb7d025df103a59fd3634537722543a",
+    "REVIEWER_RESPONSE_DRAFT.md": "6359093b6fb7e202f75764884a49befc21b331318510fbcdb43efca581dc4ee6",
+    "TABLES_PROVENANCE.json": "0ab83e7e7455eaa5e37370eef768004f7553da09c59f79271924c8e02a1ca8e2",
+    "tables/evidence_inventory.csv": "b73e814dda74d0a9d56b2bd6d6940cd6f38925bd7bc1ccb1abc0aad2b23b7d72",
+    "tables/matrix_cautions.csv": "d31009edf028c8dc226ec19b7184e9d28b2ab746cdee9f8640cd4ee4cc2154f3",
+    "tables/precision_cases.csv": "9e340acf4144f9f59e6ec1835292f7fc41a3021a21eedab861dc5e16308d22c7",
+    "tables/primary_controls.csv": "a5ee4eb7ee7f377e245d3b6b5b13d0487bd5bae83f2ce8d976101c10c4c4a4a1",
+    "tables/recorded_clock.csv": "df52aaaf0f94ee6f466261f2d67ba25e6cb75a9818155fac7caef292a91a7fcf",
+    "tables/schedule_by_period.csv": "bbabc0c0f07eb56885a7c1fec6b28a81d8ab250f64ad15bc3469696386c291b6",
+    "tables/schedule_comparison.csv": "2843560106998aafe82ad19a40761d2c692823aabb620af4d6b7f988d39d6c59",
+    "tables/support_verification_domains.csv": "155aad508a12c8316bb7c9fc6911fdcdc70a72ed3c2134591f4015ce29fb9bf4"
+  }
+}

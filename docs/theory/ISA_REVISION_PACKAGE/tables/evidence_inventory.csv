@@ -1,0 +1,9 @@
+domain,count,unit,result
+Controller matrix,1050,constructed cases,Source-function execution; exceptions retained
+Recorded clock,7,arms on the same 121244 timestamps,Existing clock only; imposed sustained demand
+Schedule comparison,72,distinct timing instances; 144 policy rows,48 feasible compiler witnesses; 0 execution mismatches
+Precision,7,boundary cases,Saved outcomes in precision_cases.csv
+Phase/freshness map,288,constructed cells,159 feasible; support summary reports 0 mismatches
+Actual InfluxDB,20,synthetic query fixtures,20 passed; 0 mismatches
+Saved-artifact controller audit,15855,scalar summary values checked,Passed; no experiment rerun
+"Expected source errors, all runs",25456,logged TypeError events across full controller study,All expected; no unexpected exception suppressed

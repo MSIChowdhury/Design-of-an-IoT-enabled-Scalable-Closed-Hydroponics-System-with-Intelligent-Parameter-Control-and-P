@@ -1,0 +1,5 @@
+domain,contract,settings,acceptance_words,desired_schedules,feasible_schedules,universal_settings,scope
+exhaustive,finite,28672,326592,326592,75240,2696,Ideal source-preserving fixed-opportunity model
+exhaustive,quiescent,28672,326592,326592,56812,1966,Ideal source-preserving fixed-opportunity model
+irregular,finite,200,11273,9404,414,29,Ideal source-preserving fixed-opportunity model
+irregular,quiescent,200,11273,9404,365,25,Ideal source-preserving fixed-opportunity model
