@@ -1,0 +1,154 @@
+{
+  "profile": "development_smoke",
+  "timings": {
+    "cases": 40,
+    "timed_calls": 160,
+    "planned_calls": 160,
+    "elapsed_s": 0.07611013809219003,
+    "note": "Both public APIs include validation, normalization and compact witness output."
+  },
+  "small": {
+    "exhaustive_per_contract": 808,
+    "seeded_per_contract": 200
+  },
+  "larger_per_contract": 80,
+  "archived_solver_cases": 32,
+  "r9_fresh_solver": {
+    "cases": 4,
+    "resolved": 4,
+    "unresolved": 0,
+    "elapsed_s": 0.03608760982751846
+  },
+  "categories": {
+    "timing_warmup_exact": {
+      "checks": 40,
+      "mismatches": 0
+    },
+    "timing_exact_output": {
+      "checks": 160,
+      "mismatches": 0
+    },
+    "exhaustive_finite_quadratic": {
+      "checks": 808,
+      "mismatches": 0
+    },
+    "exhaustive_finite_acceptance_oracle": {
+      "checks": 808,
+      "mismatches": 0
+    },
+    "exhaustive_finite_scalar_witness": {
+      "checks": 228,
+      "mismatches": 0
+    },
+    "exhaustive_permanent_quadratic": {
+      "checks": 808,
+      "mismatches": 0
+    },
+    "exhaustive_permanent_acceptance_oracle": {
+      "checks": 808,
+      "mismatches": 0
+    },
+    "exhaustive_permanent_scalar_witness": {
+      "checks": 221,
+      "mismatches": 0
+    },
+    "seeded_finite_quadratic": {
+      "checks": 200,
+      "mismatches": 0
+    },
+    "seeded_finite_acceptance_oracle": {
+      "checks": 200,
+      "mismatches": 0
+    },
+    "seeded_finite_scalar_witness": {
+      "checks": 132,
+      "mismatches": 0
+    },
+    "seeded_permanent_quadratic": {
+      "checks": 200,
+      "mismatches": 0
+    },
+    "seeded_permanent_acceptance_oracle": {
+      "checks": 200,
+      "mismatches": 0
+    },
+    "seeded_permanent_scalar_witness": {
+      "checks": 113,
+      "mismatches": 0
+    },
+    "larger_finite_quadratic": {
+      "checks": 80,
+      "mismatches": 0
+    },
+    "larger_finite_scalar_witness": {
+      "checks": 41,
+      "mismatches": 0
+    },
+    "larger_permanent_quadratic": {
+      "checks": 80,
+      "mismatches": 0
+    },
+    "larger_permanent_scalar_witness": {
+      "checks": 41,
+      "mismatches": 0
+    },
+    "archived_r7_finite_quadratic": {
+      "checks": 12,
+      "mismatches": 0
+    },
+    "archived_r7_finite_scalar_witness": {
+      "checks": 7,
+      "mismatches": 0
+    },
+    "archived_solver_status": {
+      "checks": 32,
+      "mismatches": 0
+    },
+    "archived_solver_lexicographic": {
+      "checks": 32,
+      "mismatches": 0
+    },
+    "archived_r7_permanent_quadratic": {
+      "checks": 12,
+      "mismatches": 0
+    },
+    "archived_r7_permanent_scalar_witness": {
+      "checks": 6,
+      "mismatches": 0
+    },
+    "archived_r8_permanent_quadratic": {
+      "checks": 4,
+      "mismatches": 0
+    },
+    "archived_r8_permanent_scalar_witness": {
+      "checks": 1,
+      "mismatches": 0
+    },
+    "archived_r8_finite_quadratic": {
+      "checks": 4,
+      "mismatches": 0
+    },
+    "archived_r8_finite_scalar_witness": {
+      "checks": 2,
+      "mismatches": 0
+    },
+    "r9_reconstructed_case": {
+      "checks": 4,
+      "mismatches": 0
+    },
+    "r9_rebuilt_permanent_quadratic": {
+      "checks": 4,
+      "mismatches": 0
+    },
+    "r9_rebuilt_permanent_scalar_witness": {
+      "checks": 4,
+      "mismatches": 0
+    },
+    "r9_fresh_solver_lexicographic": {
+      "checks": 4,
+      "mismatches": 0
+    }
+  },
+  "mismatches": 0,
+  "elapsed_s": 0.3081325008533895
+}

@@ -1,0 +1,39 @@
+{
+  "counterexamples": 9,
+  "counterexample_mismatches": 0,
+  "synthetic": {
+    "exhaustive": {
+      "cases": 768,
+      "global_hypotheses": 117,
+      "equal_sequences": 461,
+      "local_certificates": 405,
+      "outside_global_equal": 344,
+      "outside_global_different": 307,
+      "elapsed_trace_matches_checks": 768,
+      "elapsed_independent_matches_checks": 768,
+      "fixed_old_supervisor_matches_checks": 768,
+      "elapsed_old_supervisor_matches_checks": 768,
+      "independent_fixed_mask_checks": 768,
+      "global_conclusion_checks": 768,
+      "local_conclusion_checks": 768
+    },
+    "total": {
+      "cases": 818,
+      "global_hypotheses": 122,
+      "equal_sequences": 476,
+      "local_certificates": 433,
+      "outside_global_equal": 354,
+      "outside_global_different": 342,
+      "elapsed_trace_matches_checks": 818,
+      "elapsed_independent_matches_checks": 818,
+      "fixed_old_supervisor_matches_checks": 818,
+      "elapsed_old_supervisor_matches_checks": 818,
+      "independent_fixed_mask_checks": 818,
+      "global_conclusion_checks": 818,
+      "local_conclusion_checks": 818
+    },
+    "mismatches": 0
+  },
+  "mismatches": 0,
+  "elapsed_s": 0.08155647339299321
+}

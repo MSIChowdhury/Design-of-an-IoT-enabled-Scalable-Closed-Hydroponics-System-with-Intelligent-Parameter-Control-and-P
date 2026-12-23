@@ -1,0 +1,26 @@
+{
+  "started_utc": "2026-12-23T22:20:06.947177+00:00",
+  "command": [
+    "scripts/109_isa_r13_fixed_windows.py",
+    "--smoke",
+    "--out",
+    "results/isa_review_r13/development/fixed_windows_smoke"
+  ],
+  "commit": "dab35b908ce1f6f1e01cc316fdd53ca8ef605bdf",
+  "python": "3.11.17",
+  "profile": "smoke",
+  "seed": 20261223,
+  "status": "completed",
+  "source_sha256": {
+    "scripts/109_isa_r13_fixed_windows.py": "b9467770b47697e349d5bf04c0886946891ac840ec60d5fc0569b3e44f1b70f7",
+    "docs/theory/R13_FIXED_WINDOWS.md": "407a9c8f365b6c48df47e0542824c9e7481a1c7f1188aa91b2a7365987da6702",
+    "tests/test_isa_r13_fixed_windows.py": "88a14491364fb8486f62eeb6f98fcf81693a05216011d9d279d9c6cb26b07ace",
+    "scripts/100_isa_r10_elapsed_checks.py": "303b2e175eac31dd856b940ef2d38d1cb798466121b3ae320022aefdb4faa4b7",
+    "scripts/101_isa_r10_comparator.py": "e207f61a4da05c2b59d92499de6eb296d097fe8b09e6f7bb1344fcf004cee5b5",
+    "scripts/92_isa_r7_controller_demo.py": "626671696aef745998852a7d5f84452ad670152425513bf3d0bca09170aaa5de",
+    "src/aasvr/elapsed_gate.py": "a6f435f610ae2e69daa1dab5d893a3fb7fc15a4e207149bbaa4553a13a659869",
+    "data/raw/hydroponic/Hydroponics Data First Trial.csv": "b294c8349f8688608187db3a8d8832c762aaa309162712e141292b52d5dfc8db",
+    "results/isa_review_r10/comparison/request_events.csv.gz": "14c13fe2bbe82289ac735845fe9c516760135828c294ea1029e8723176c8d576"
+  },
+  "elapsed_s": 0.08155647339299321
+}
