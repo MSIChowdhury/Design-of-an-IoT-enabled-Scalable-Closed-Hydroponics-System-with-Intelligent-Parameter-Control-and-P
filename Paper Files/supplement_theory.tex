@@ -24,7 +24,7 @@
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thealgorithm}{S\arabic{algorithm}}
 \renewcommand{\theequation}{S\arabic{equation}}
-\title{Supplementary material\\[4pt]\large Which Dosing Schedules Can a Measurement Gate Realize?}
+\title{Supplementary material\\[4pt]\large When Refusing a Sensor Reading Does Not Stop Dosing Requests: Timer Design for Hydroponic Controllers}
 \author{}
 \date{}
 \begin{document}
@@ -758,7 +758,7 @@ $w$ & $a=3$ & $a=4$ & $a=5$ & $a=6$ & $a=9$ & $a=10$ & Selector \\
 
 \input{figures/fig-runtime}
 
-\paragraph{The two versions of \textsc{WindowGate}} We timed both versions on the 192 problems of Sec.~S10 and on 96 longer ones with up to 192 targets and windows of 4 and 16 ticks. The longer problems either form one block of $q$-spaced requests or fail at a late target. Each problem was solved five times by each version, in alternating order (Fig.~\ref{fig:scaling}). The article version was faster on 264 problems. The other 24 are infeasible problems with windows of two ticks and at most 94 allowed ticks, on which the earlier version was faster by at most 11\%. On the feasible problems with $N=192$ and $K=3{,}072$, the medians are 1.60 to 1.82~ms for the article version and 398 to 619~ms for the earlier one. Both versions returned the same result on every problem. They also agreed on all window checks of Table~1 of the article, which comprise 181,944 exhaustive, 20,000 seeded and 4,000 larger problems under each terminal contract, and with the 585 schedules of the integer program. The times hold for one computer, and the bound follows from the proof and not from the times.
+\paragraph{The two versions of \textsc{WindowGate}} We timed both versions on the 192 problems of Sec.~S10 and on 96 longer ones with up to 192 targets and windows of 4 and 16 ticks. The longer problems either form one block of $q$-spaced requests or fail at a late target. Each problem was solved five times by each version, in alternating order (Fig.~\ref{fig:scaling}). The article version was faster on 264 problems. The other 24 are infeasible problems with windows of two ticks and at most 94 allowed ticks, on which the earlier version was faster by at most 11\%. On the feasible problems with $N=192$ and $K=3{,}072$, the medians are 1.60 to 1.82~ms for the article version and 398 to 619~ms for the earlier one. Both versions returned the same result on every problem. They also agreed on all window checks of Table~2 of the article, which comprise 181,944 exhaustive, 20,000 seeded and 4,000 larger problems under each terminal contract, and with the 585 schedules of the integer program. The times hold for one computer, and the bound follows from the proof and not from the times.
 
 \input{figures/fig-scaling}
 
@@ -852,6 +852,8 @@ Allowed (s) & Bound applies & Served & Bound does not apply & Served \\
 The statement does not promise a request for each target, and a request can be late. Both endpoints are excluded, because a source is still valid at the age $A$ and a window accepts at its opening. The first condition is needed even for a single target: with $P=1$, $L=2$, $A=1$, $\lambda=3$, $x_1=5$ and samples at 0, 4, 5, 6.5, 7, 8 and 9, the fixed window gate requests at 5, 7 and 9, whereas the elapsed-time gate requests only at 5. When the conditions hold and the second part of the proposition on the elapsed-time gate applies to a target, that part applies to the fixed window gate as well. A simulation of 60,600 synthetic cases, of which 17,306 satisfy the conditions, found no exception, and in 18,667 of the other cases the requests were equal as well.
 
 On the recorded timestamps with $\lambda=64$~s, 2,259 of the 2,789 open intervals contain a sample, so the conditions do not hold for the whole log. The two gates issue 2,149 requests each and share 2,148 of them. The remaining one serves the same target, 3~s after its time with the fixed window gate and 54~s after it with the elapsed-time gate. It follows a sampling gap of 3,651~s. A local form of the statement, which also requires that the cooldowns of both supervisors agree or have ended when the window opens, applies to 2,259 of the 2,790 targets. Of these, 2,129 have a request in time, 10 have a late one and 120 have none. Equal requests are therefore not a guarantee of service.
+
+\paragraph{Counts of the two interfaces} For $0<B<d$, let the condition of the article on $\rho$, $h$ and $r_{\min}$ for a zero cost fail. The output selector then preserves $B+1$ requests at $n=d+1$, while the acceptance gate preserves at most $B$. For $B\geq r_{\min}$, the asymptotic fractions of retained requests are $B/d$ for the selector and $B/m$ for the gate. For $a\leq p$, the condition reduces to $p+2\leq q(d-B+1)$. The condition compares the counts only.
 
 \paragraph{Schedules that separate the two interfaces} In the exact-time retention problem, every schedule of the gate is a subset of the reference requests, so the selector can issue it as well. Table~\ref{tab:design} lists four schedules without this restriction, which show that neither interface contains the other in general.
 

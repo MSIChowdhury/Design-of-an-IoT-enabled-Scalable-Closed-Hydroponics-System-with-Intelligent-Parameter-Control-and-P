@@ -5,18 +5,18 @@
 \begin{tikzpicture}[font=\normalsize, >=Stealth,
 box/.style={draw,rounded corners=2pt,align=center,minimum height=12mm,text width=31mm},
 flow/.style={->,thick}]
-\node[box] (input) at (0,0) {Sensor\\readings};
+\node[box] (input) at (0,0) {pH or EC\\readings};
 \node[box] (gate) at (4.1,0) {Acceptance gate\\accept or refuse};
 \node[box] (src) at (8.2,0) {Held source\\valid through age $a$};
 \node[box] (timers) at (12.3,0) {Persistence $p$\\cooldown $q$};
-\node[box] (out) at (16.4,0) {Requests};
+\node[box] (out) at (16.4,0) {Dosing\\requests};
 \draw[flow] (input)--(gate);
 \draw[flow] (gate)--(src);
 \draw[flow] (src)--(timers);
 \draw[flow] (timers)--(out);
 \node[box] (ref) at (8.2,-1.9) {Accept-all generator\\same timers};
 \node[box] (select) at (12.3,-1.9) {Output selector\\keep or suppress};
-\node[box] (out2) at (16.4,-1.9) {Requests};
+\node[box] (out2) at (16.4,-1.9) {Dosing\\requests};
 \draw[flow] (input.south) |- (ref.west);
 \draw[flow] (ref)--(select);
 \draw[flow] (select)--(out2);

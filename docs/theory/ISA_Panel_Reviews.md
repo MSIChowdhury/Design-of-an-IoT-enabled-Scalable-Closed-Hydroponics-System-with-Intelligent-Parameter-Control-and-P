@@ -1979,3 +1979,24 @@ The review is AI-simulated; its scores and its own test counts were not verified
 | Bibliography | All 41 cited entries compared with Crossref or DataCite, or (one conference paper without a DOI) with its arXiv record. Repository: lost capitals, abbreviated author names and duplicate addresses corrected. Literati library: wrong years (Renard, Stark, Pompeo), names (Llamosi, La Rosa, Bal dit Sollier, Renard et al., Hemming et al.), titles, journal names and capitals corrected | Done |
 | Threshold proof in the main text, new title | Not adopted (space; title accepted by the review) | Closed |
 | Proof and code sign-off, competing interests, AI statement | Authors only | Open |
+
+## 31. Hydroponics-first framing: revision `isa-hydroponic-r15` (2026-12-24)
+
+The authors chose option A: keep the theorem central and ISA Transactions as the target, and
+build the paper around the hydroponic problem. No experiment was run; saved results, propositions
+and proofs are unchanged.
+
+| Item | Change | Status |
+|---|---|---|
+| Title, abstract, keywords, highlights | Hydroponic dosing first; the abstract ends with the clock result (38.5% to 76.6%) instead of the synthetic share | Done |
+| Introduction | Opens with the closed system and the 5,003 logged requests at an EC of zero | Done |
+| Section 3 | New subsection and Table 1: requests caused by unreliable readings in our system, the chamber and Mycodo, from numbers already in Sec. S8 and Sec. S12 | Done |
+| Results order | Mycodo, clock of our system, plans, running time, verification table (now Table 2) | Done |
+| Examples | Tick examples also given in minutes or seconds | Done |
+| Discussion | Settings for a hydroponic controller, significance, limitations | Done |
+| Space | Selector-count details moved to Sec. S11; prose shortened; six references dropped from the article (Shafer, Kondaveeti, Stark 2023, Qin, Xu 2012, Zhou) and one added (Karimzadeh 2025) | Done |
+
+Limits kept in the text: our own system is not a failing case; the zero readings of the chamber
+were new and not held; no delivered dose or crop effect was measured. The chamber result also
+appears in the companion audit manuscript, so the cover letter discloses the overlap; the authors
+must confirm that paragraph. Author-only declarations and proof checks remain open.

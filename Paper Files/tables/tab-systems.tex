@@ -1,0 +1,16 @@
+\begin{table}[!tbp]
+\centering
+\caption{Dosing requests caused by unreliable readings in three hydroponic systems. The frozen readings were injected into replays of the logs, with a persistence of two samples and a source age of four samples. The flagged requests of the chamber were logged by its firmware. Mycodo was executed in simulated time. A zero reading is not proven to be faulty, and no delivered dose was measured.}
+\label{tab:systems}
+\small\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lllr@{}}
+\toprule
+System & Limit on requests & Unreliable reading & Requests \\
+\midrule
+Our NFT system, 16~s & Cooldown of 600~s & EC frozen for 30~min & 3.0 per freeze \\
+Chamber~\cite{pompeo2025stability}, 10~s & None & EC frozen for 30~min & 179.4 per freeze \\
+Chamber, trial T3 & None & EC of exactly zero & 5,003 of 110,276 \\
+Mycodo & One run every 300~s & One pH reading, held & 2 per reading \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,5 +1,5 @@
-- In real dosing code, one held reading causes two requests despite refusals
-- An exact block criterion decides which request schedules are realizable
-- Cooldown above persistence and source age removes every restriction
-- WindowGate finds the earliest feasible schedule in expected linear time
+- In hydroponic dosing code, one held pH reading causes two requests despite refusals
+- A 30-min EC freeze causes 3 requests with a 10-min cooldown and 179 without one
+- Cooldown above persistence and source age removes every restriction on schedules
+- WindowGate finds the earliest feasible dosing schedule in expected linear time
 - Accepting through the allowed lateness nearly doubles targets met on our log

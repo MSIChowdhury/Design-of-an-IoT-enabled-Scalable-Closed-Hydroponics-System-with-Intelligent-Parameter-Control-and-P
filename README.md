@@ -17,9 +17,12 @@ practical safeguards and the locked LiveGate comparison, including its negative
 overall result. The AASVR-R manuscript (`main_aasvr.tex`) and the original root
 PDF are historical artifacts and should not be submitted as the current paper.
 
-## Which Dosing Schedules Can a Measurement Gate Realize? (ISA Transactions manuscript)
+## When Refusing a Sensor Reading Does Not Stop Dosing Requests: Timer Design for Hydroponic Controllers (ISA Transactions manuscript)
 
-Revision `isa-finite-age-r14` is current. It adds small corrections and a checked
+Revision `isa-hydroponic-r15` is current. It puts the hydroponic dosing problem first: new title,
+abstract and introduction, a table of requests caused by unreliable readings in three hydroponic
+systems, reordered results and settings for a hydroponic controller. Propositions, proofs and
+saved results are unchanged. Revision `isa-finite-age-r14` added small corrections and a checked
 bibliography to revision r13, which integrated the R13 follow-up: the
 expected O(N+K) WindowGate with its proof, the conditions for the fixed window
 gate, exact selector shares and the separate Mycodo age and schedule counts.
@@ -102,7 +105,7 @@ manuscript and its figures; the edits follow the [correction ledger](docs/theory
 are under `results/isa_review_r7/`, with source-frozen commands and limitations
 in [the run log](docs/theory/R7_RUN_LOG.md).
 
-The ISA-targeted manuscript is *Which Dosing Schedules Can a Measurement Gate Realize?* (titled *Request-Schedule Realizability under Measurement Gating, Source Expiry and Dosing Timers* up to r9). Revision `isa-finite-age-r7` adds the r7 results (finite-age guaranteed request count, expected O(N+K^2) WindowGate bound, the gap rule for source ages up to the persistence, the integer-program comparison and the negative recorded-clock result, with a redrawn count figure and a clock-sensitivity figure). Revision `isa-finite-age-r6` integrated the r6 results into the article: zero persistence and two terminal contracts, the largest admissible source age, finite-age WindowGate, exhaustive software verification, the sampling audit of the logs, nine added references and five analytical figures (`scripts/89_isa_panel_figures.py` writes them from `results/isa_panel_r6/analytical/` and `results/isa_review_r7/`). No new physical experiment was run. Earlier revisions remain available: `isa-source-expiry-r5` (finite-age block characterization), `isa-request-windows-r4` (presentation), `isa-request-windows-r3` (zero-age windows), `isa-request-frontier-r2` (reviewed article), `isa-request-frontier-r1` (count derivation), and `isa-theory-r2`.
+The ISA-targeted manuscript is *When Refusing a Sensor Reading Does Not Stop Dosing Requests: Timer Design for Hydroponic Controllers* (titled *Which Dosing Schedules Can a Measurement Gate Realize?* from r11 to r14 and *Request-Schedule Realizability under Measurement Gating, Source Expiry and Dosing Timers* up to r9). Revision `isa-finite-age-r7` adds the r7 results (finite-age guaranteed request count, expected O(N+K^2) WindowGate bound, the gap rule for source ages up to the persistence, the integer-program comparison and the negative recorded-clock result, with a redrawn count figure and a clock-sensitivity figure). Revision `isa-finite-age-r6` integrated the r6 results into the article: zero persistence and two terminal contracts, the largest admissible source age, finite-age WindowGate, exhaustive software verification, the sampling audit of the logs, nine added references and five analytical figures (`scripts/89_isa_panel_figures.py` writes them from `results/isa_panel_r6/analytical/` and `results/isa_review_r7/`). No new physical experiment was run. Earlier revisions remain available: `isa-source-expiry-r5` (finite-age block characterization), `isa-request-windows-r4` (presentation), `isa-request-windows-r3` (zero-age windows), `isa-request-frontier-r2` (reviewed article), `isa-request-frontier-r1` (count derivation), and `isa-theory-r2`.
 
 | Item | Location |
 |---|---|
