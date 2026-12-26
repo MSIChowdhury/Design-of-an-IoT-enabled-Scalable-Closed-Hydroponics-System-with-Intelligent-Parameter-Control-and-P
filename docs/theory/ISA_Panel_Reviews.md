@@ -2017,4 +2017,4 @@ table repeats our own check counts and is not independent evidence. No experimen
 | Held-reading share | 60.4% overall, 59.8% without the simulated pH rule | Done |
 | Propositions 4 and 5 in the design steps, freeze budget, 584 s, requests versus doses, Mycodo 299 s | Qualified as suggested | Done |
 | Competing interests, AI statement, proof and code sign-off | Authors only | Open |
-| Companion audit manuscript | Its abstract states that up to 4.5% of requests occurred at exactly zero, which has the same error | Open, not changed |
+| Companion audit manuscript | Its abstract states that up to 4.5% of requests occurred at exactly zero, which had the same error | Done on 2026-12-26 at the authors' request; both audit PDFs rebuilt |
