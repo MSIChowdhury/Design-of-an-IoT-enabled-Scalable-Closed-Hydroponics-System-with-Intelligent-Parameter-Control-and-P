@@ -1,6 +1,6 @@
 # ISA Transactions cover letter — author-review draft
 
-This draft matches the R15 revision (`isa-hydroponic-r15`) of `main_theory.tex`. It has not been sent.
+This draft matches the R16 revision (`isa-hydroponic-r16`) of `main_theory.tex`. It has not been sent.
 Author-only contributions, funding, acknowledgement and submission declarations
 are intentionally left blank for later author completion. All-author approval,
 originality/exclusive-submission declarations and complete contact details must
@@ -14,8 +14,8 @@ within the journal's Analysis scope.
 
 A hydroponic controller turns pH and EC readings into dosing requests. Refusing an unreliable
 reading is a natural remedy, but the controller can hold an earlier reading and still request a
-dose. The manuscript first documents the problem: in one trial of a public chamber, the firmware
-logged 5,003 of 110,276 nutrient requests while the EC probe read exactly zero, and in replays of
+dose. The manuscript first documents the problem: in one trial of a public chamber,
+5,003 of 110,276 logged nutrient requests coincided with an EC reading that we flag as suspect, mostly zeros, and in replays of
 injected 30-minute EC freezes our system (ten-minute cooldown) issued three requests per freeze
 and the chamber (no cooldown) 179. It then asks which request schedules a gate can realize by
 accepting or refusing readings. The central result is exact: with regular sampling, sustained

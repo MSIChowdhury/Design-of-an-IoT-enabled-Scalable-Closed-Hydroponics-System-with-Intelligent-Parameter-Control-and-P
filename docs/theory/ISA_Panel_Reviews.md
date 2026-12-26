@@ -2000,3 +2000,21 @@ Limits kept in the text: our own system is not a failing case; the zero readings
 were new and not held; no delivered dose or crop effect was measured. The chamber result also
 appears in the companion audit manuscript, so the cover letter discloses the overlap; the authors
 must confirm that paragraph. Author-only declarations and proof checks remain open.
+
+## 32. Corrections after the supplied R15 review: revision `isa-hydroponic-r16` (2026-12-26)
+
+The review is AI-simulated. Its numbers were compared with saved results before use; its verification
+table repeats our own check counts and is not independent evidence. No experiment was run.
+
+| Item | Action | Status |
+|---|---|---|
+| 5,003 requests "at an EC of exactly zero" | Error of r15 confirmed: the count covers all flagged readings, and saved rates give about 4,897 bound readings. Text, Table 1 and cover letter corrected. The exact count at zero needs a recount of the stored log | Done; recount open |
+| Short episodes and persistence | Replaced by the replay result (125 to 0) and what it depends on | Done |
+| Requests after the horizon | Stated in Sec. 7.3 with the request at tick 18 | Done |
+| Missed second targets | Cause corrected: the source accepted by the compiled gate expires at the target at the latest. A late first request is not needed; 41 second targets with a sample in time were missed although the first was not served | Done |
+| Abstract | Both gates, 2,790 targets, 13 versus 83 extra requests; 125 words | Done |
+| T3 with and without a cooldown | 4,953 to 96, reported with the fall of all requests (107,937 to 1,895), so the flagged share did not fall (4.6% and 5.1%). The review omitted this | Done |
+| Held-reading share | 60.4% overall, 59.8% without the simulated pH rule | Done |
+| Propositions 4 and 5 in the design steps, freeze budget, 584 s, requests versus doses, Mycodo 299 s | Qualified as suggested | Done |
+| Competing interests, AI statement, proof and code sign-off | Authors only | Open |
+| Companion audit manuscript | Its abstract states that up to 4.5% of requests occurred at exactly zero, which has the same error | Open, not changed |

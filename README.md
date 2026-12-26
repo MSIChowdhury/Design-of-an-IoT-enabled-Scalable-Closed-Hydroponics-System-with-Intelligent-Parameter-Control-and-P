@@ -19,7 +19,9 @@ PDF are historical artifacts and should not be submitted as the current paper.
 
 ## When Refusing a Sensor Reading Does Not Stop Dosing Requests: Timer Design for Hydroponic Controllers (ISA Transactions manuscript)
 
-Revision `isa-hydroponic-r15` is current. It puts the hydroponic dosing problem first: new title,
+Revision `isa-hydroponic-r16` is current. It corrects the chamber result (5,003 requests coincided
+with flagged EC readings, mostly zeros, and not all with an EC of exactly zero), the explanation of the
+missed second targets and the limits of several statements. Revision `isa-hydroponic-r15` puts the hydroponic dosing problem first: new title,
 abstract and introduction, a table of requests caused by unreliable readings in three hydroponic
 systems, reordered results and settings for a hydroponic controller. Propositions, proofs and
 saved results are unchanged. Revision `isa-finite-age-r14` added small corrections and a checked
