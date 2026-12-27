@@ -11,7 +11,16 @@ S9 to S12 & \textbf{Support for the paper}: extra examples, proofs, full tables 
 It is easiest to understand the first half in the order S6, S5, S7, S8, and then S1 to S4 as additions. This part follows that order.
 
 \subsection{S6: the real system and the earlier controller}
-\fig{../../Paper Files/figure/theory/diagrams/system_overview}{Figure S12. Solid boxes were really installed. Dashed boxes were only simulated later on the recorded log.}
+\figm{../../Paper Files/figure/theory/diagrams/system_overview}{1/.03/.79,2/.337/.80,3/.90/.79,4/.985/.20,5/.03/.295,6/.575/.94}{Figure S12: the whole system as a loop. Solid boxes were really installed. Dashed boxes were only simulated later on the recorded log.}
+
+\begin{steps}[Walk around the loop]
+\item Start at the \textbf{sensors} on the left. Their values go through a small Arduino board to the controller, which is the big green frame.
+\item In the upper row is the \textbf{gate}. It has three guards in a line. The first refuses impossible values, the second refuses values at the end of the scale, and the third refuses a value that has repeated too often.
+\item What passes is stored as the \textbf{memory}, the last accepted reading. It is valid for a limited time.
+\item The lower row runs from right to left. The controller compares the memory with the target band, checks both waiting times, and perhaps applies a limit on the number of doses.
+\item The command goes to the \textbf{pumps}, the water changes, and the loop closes.
+\item On the way, every value is saved in an online \textbf{log}. That log is what the authors replayed later.
+\end{steps}
 
 \textbf{The hardware.} A Raspberry Pi, a credit-card-sized computer, ran the controller. Arduino boards read the sensors and switched the relays. Data were sent to an online log about every 16 seconds.
 
@@ -27,12 +36,27 @@ It is easiest to understand the first half in the order S6, S5, S7, S8, and then
 \item a \term{dose budget}: at most $B$ requests per hour or similar, whatever the readings say.
 \end{itemize}
 
-\fig[0.94\linewidth]{../../Paper Files/figure/theory/diagrams/fault_episodes}{Figure S13. Three ways in which a fault (red) meets a demand (grey). (a) A fault shorter than the persistence causes nothing. (b) A long fault causes a request after the persistence, and then one per cooldown. (c) A fault that arrives while a real demand is already running causes requests without delay.}
+\figm[0.98\linewidth]{../../Paper Files/figure/theory/diagrams/fault_episodes}{1/.20/.45,2/.52/.30,3/.773/.29,4/.86/.30}{Figure S13: three ways in which a fault can meet a demand.}
+
+\begin{steps}
+\item In each panel, the blue line on top is the reading. When it drops out of the green band, the controller wants to dose. The \textbf{red bar} shows how long the fault lasts, and the grey bar how long the demand lasts. In (a), the fault is shorter than the time to be sure (the brace marked $P$). Nothing happens.
+\item In (b), the fault lasts long. The small dark ticks are commands: the first after the time to be sure, and then one after each cooldown (the arrow marked $L$).
+\item In (c), there was already a \emph{real} demand before the fault, and it had caused a command.
+\item When the fault then arrives, the controller is already sure. So the time to be sure gives no protection any more, and a command can come at once.
+\end{steps}
 
 \subsection{S5: stuck, or just calm?}
 \textbf{The puzzle.} A sensor reports 6.2, 6.2, 6.2, 6.2. Is it stuck, or is the water simply not changing?
 
-\fig[0.72\linewidth]{../../Paper Files/figure/theory/diagrams/stuck_or_flat}{Figure S10. A stuck sensor and a healthy sensor in calm water give the same numbers. A filter that sees only the numbers must treat both in the same way.}
+\figm[0.78\linewidth]{../../Paper Files/figure/theory/diagrams/stuck_or_flat}{1/.232/.745,2/.38/.745,3/.532/.93,4/.72/.745,5/.72/.345}{Figure S10: a stuck sensor (top) and a healthy sensor in calm water (bottom).}
+
+\begin{steps}
+\item In the upper story, the sensor gets stuck at the dotted line. From then on, it repeats the same number.
+\item A filter that tolerates some repeats still \textbf{accepts} the first ones (filled dots). In this story, these are faulty readings that slip through.
+\item At the red dashed line, the filter loses its patience.
+\item It \textbf{refuses} the rest (empty circles). In the upper story, that is good.
+\item In the lower story, the numbers are \emph{the same}, but the sensor is healthy. Now the same refusals throw away good readings. The filter cannot know in which story it is.
+\end{steps}
 
 \begin{soup}
 A clock shows 10:15 whenever you look at it. If you look twice within a minute, that is normal. If it still shows 10:15 an hour later, you suspect the clock. How long should you wait before you stop believing it? If you wait too briefly, you distrust good clocks. If you wait too long, you believe broken ones.
@@ -51,19 +75,39 @@ A healthy sensor produced runs of 3, 2 and 1 identical readings, so six readings
 \subsection{S7: limits on the damage}
 This section holds the earlier and simpler versions of the paper's ideas.
 
-\textbf{The command bound.} A fault that lasts from $t_a$ to $t_b$ cannot cause more requests than there are cooldowns in that time, plus one. If it ends before the persistence is over, it causes none.
+\textbf{The command bound.} How much harm can one fault do at most? First the controller must be sure. Then it can request once, and once more after each full cooldown. A fault that ends before the controller is sure causes nothing.
 
 \begin{example}[Command bound]
-With a persistence of 2 minutes and a cooldown of 10 minutes, a fault of 35 minutes can start requesting at minute 2. In the remaining 33 minutes there is room for $\lfloor 33/10\rfloor+1=4$ requests: at the minutes 2, 12, 22 and 32.
+A fault lasts 35 minutes. The controller needs 2 minutes to be sure and waits 10 minutes between doses.
+\begin{enumerate}[leftmargin=*,nosep]
+\item After 2 minutes it is sure: first request. Now $35-2=33$ minutes are left.
+\item Three full cooldowns of 10 minutes fit into 33 minutes: three more requests.
+\end{enumerate}
+Together $1+3=\textbf{4}$ requests, at the minutes 2, 12, 22 and 32.
 \end{example}
 
-\textbf{The hold time.} A run cap $c$ accepts $c$ equal readings, and the last one is trusted for the source age $A$. The frozen value is thus used for $(c-1)\Delta+A$ seconds, where $\Delta$ is the time between two readings. If this hold time is shorter than the persistence, a fresh freeze causes no request at all.
+\textbf{The hold time.} How long does a frozen value live in the controller? First, the filter still accepts some repeats. Then the last accepted one is remembered for a while. Add both times, and you have the \term{hold time}. If the hold time is shorter than the time to be sure, a fresh freeze causes no request at all.
 
-\fig[0.86\linewidth]{../../Paper Files/figure/theory/diagrams/hold_timeline}{Figure S14. (a) The memory (amber) ends before the persistence is over (dashed line), so nothing happens. (b) The memory lasts longer, and a dose is requested although the sensor is frozen.}
+\figm[0.9\linewidth]{../../Paper Files/figure/theory/diagrams/hold_timeline}{1/.268/.70,2/.284/.645,3/.40/.243,4/.327/.195}{Figure S14: the same freeze with a short and with a long memory.}
+
+\begin{steps}
+\item The blue dots are readings, and the sensor freezes at the third one. In (a), only one frozen reading is accepted. The \textbf{memory} (amber) is short.
+\item The green dashed line is the moment at which the controller would be sure. The memory ends before that. \textbf{No dose.}
+\item In (b), two frozen readings are accepted, and they are trusted for longer. The amber bar is long.
+\item It now crosses the dashed line, so a command is given there, although all later readings are refused. \textbf{A dose is requested from a frozen sensor.}
+\end{steps}
 
 \begin{example}[Hold time for the authors' system]
-Readings every 16 s, persistence 32 s. With a source age of zero, a cap of 2 gives a hold time of $1\cdot 16+0=16$ s, which is below 32 s and safe. A cap of 3 gives 32 s, which is no longer below.
+A reading comes every 16 s, and the controller needs 32 s to be sure. Nothing is remembered after a refusal.
+
+\textbf{Two equal readings allowed:} from the first to the second, 16 s pass. The hold time is 16 s, which is less than 32 s. Safe.
+
+\textbf{Three allowed:} from the first to the third, $16+16=32$ s pass. That is no longer less than 32 s. Not safe.
 \end{example}
+
+\begin{formula}[In symbols (you may skip this)]
+Hold time $=(c-1)\,\Delta+A$, where $c$ is the number of equal readings allowed, $\Delta$ the time between two readings and $A$ the time for which the last one is trusted. It is $c-1$ and not $c$, because between three fence posts there are only two gaps.
+\end{formula}
 
 This was the first glimpse of the paper's theme: what counts is how long a reading is \emph{used}, not only whether it is accepted.
 
@@ -104,22 +148,62 @@ A cap of two readings nearly eliminated the requests during a freeze. But outsid
 These are the two failures of Part~10: 67 instead of 68 of 84 cases, and none of eight test units.
 
 \subsection{S1: more pictures of the earlier work}
-\fig[0.6\linewidth]{../../Paper Files/figure/theory/mc_liveness_map}{Figure S1. What a cap of 32 repeats costs a \emph{healthy} sensor in a simulation. Darker means more good readings refused. Coarse sensors (right) with slow signals (bottom) repeat themselves often, so they suffer most, up to 63\%.}
+\figm[0.66\linewidth]{../../Paper Files/figure/theory/mc_liveness_map}{1/.26/.745,2/.765/.43,3/.832/.955}{Figure S1: what a limit of 32 equal readings costs a \emph{healthy} sensor in a simulation.}
 
-\fig[0.95\linewidth]{../../Paper Files/figure/theory/context_gates}{Figure S2. Each dot is a filter that uses more than the run length. Dots on the line are as good as the best run-length filter, and dots above it are worse. No dot lies clearly below, so the extra cleverness did not pay off here.}
+\begin{steps}
+\item Each cell is one kind of healthy sensor. The number is the share of its good readings that the filter throws away. \textbf{0 is perfect.} In most cells, the filter costs nothing.
+\item Go right and the sensor becomes coarser, like a ruler without millimetres. Go down and the water changes more slowly. In the corner where both happen, the healthy sensor repeats itself for a long time, and 63 of 100 good readings are lost.
+\item The colour bar only translates colours into numbers.
+\end{steps}
 
-\fig[0.95\linewidth]{../../Paper Files/figure/theory/frontier_d30}{Figure S3. The trade-off for faults of 30 readings: healthy readings lost (right is worse) against faulty readings accepted (up is worse). The line is the best that is possible. For faults of known length, the run cap (circles) can lie above it.}
+\figm[0.95\linewidth]{../../Paper Files/figure/theory/context_gates}{1/.385/.55,2/.27/.77,3/.80/.48}{Figure S2: can a cleverer filter do better? Left: simulated data. Right: real data.}
 
-\fig[0.5\linewidth]{../../Paper Files/figure/theory/loss_prediction}{Figure S4. The first failed prediction. Each mark compares the predicted loss with the real one. Marks in the grey band are close enough: 67 of 84, where 68 were needed.}
+\begin{steps}
+\item Each dot is one filter setting that uses more than the number of repeats. The \textbf{line} means ``exactly as good as the best simple filter that wastes the same number of good readings''.
+\item A dot \textbf{above} the line lets more faulty readings through than that simple filter. It is worse.
+\item A dot clearly \textbf{below} the line would be better. This area is empty. So the extra cleverness did not pay off in these tests.
+\end{steps}
 
-\fig[0.55\linewidth]{../../Paper Files/figure/theory/dose_budget}{Figure S5. Dose budgets in the chamber: normal requests kept (right is better) against flagged requests let through (down is better). Most marks lie near the diagonal or above it, so a budget cuts good and suspicious requests alike.}
+\figm[0.95\linewidth]{../../Paper Files/figure/theory/frontier_d30}{1/.162/.80,2/.36/.29,3/.785/.71,4/.143/.285}{Figure S3: the price of protection against faults that last 30 readings, for three sensors.}
 
-\fig[0.95\linewidth]{../../Paper Files/figure/theory/run_cap_frontier}{Figure S6. For each real sensor: the length of the run cap (up means more patient) against the good readings lost (right is worse). The EC and \COtwo{} sensors of the authors' system lose very little. The temperature sensors change slowly and lose a lot.}
+\begin{steps}
+\item Every point on the blue line is one possible filter. At the upper left, the filter is \textbf{patient}: it loses no good readings but lets nearly all 30 faulty ones through.
+\item At the lower right, it is \textbf{strict}: hardly any faulty reading passes, but many good ones are lost. You can choose your point on the line, but you cannot get below it with a simple filter.
+\item The orange circles are the plain rule ``refuse after so many repeats''. In the third panel, some of them lie above the line. So this rule is not always the best one when the length of the fault is known.
+\item The dream corner is the lower left: nothing lost and nothing let through. A line that bends close to it, as for the pH, means that good protection is cheap.
+\end{steps}
+
+\figm[0.56\linewidth]{../../Paper Files/figure/theory/loss_prediction}{1/.905/.885,2/.462/.565,3/.578/.333}{Figure S4: the first failed prediction.}
+
+\begin{steps}
+\item Across is what was \emph{predicted}, and up is what really \emph{happened}. If both agree, the mark lies on the line. The grey band means ``close enough''.
+\item A mark above the band: more good readings were lost than predicted.
+\item A mark below the band: fewer were lost than predicted.
+\end{steps}
+\textbf{The count:} 67 of 84 marks lie in the band. At least 68 were needed.
+
+\figm[0.66\linewidth]{../../Paper Files/figure/theory/dose_budget}{1/.87/.79,2/.42/.82,3/.25/.195,4/.72/.25}{Figure S5: a plain limit on the number of doses per hour, in the four trials of the chamber.}
+
+\begin{steps}
+\item Across: how many normal requests survive the limit. Up: how many suspicious ones survive. On the \textbf{dotted diagonal}, both are cut equally, so the limit does not tell good from bad.
+\item Trial 1 (blue) lies far \emph{above} it. Here, the limit removes mostly good requests.
+\item Following a line down to the left means a stricter limit. Both kinds go towards zero together.
+\item A useful filter would lie here, at the lower right: good requests kept and suspicious ones removed. No mark is there.
+\end{steps}
+
+\figm[0.95\linewidth]{../../Paper Files/figure/theory/run_cap_frontier}{1/.26/.325,2/.33/.475,3/.455/.79,4/.90/.72}{Figure S6: how patient must a filter be with each real sensor? Both axes go in steps of ten.}
+
+\begin{steps}
+\item Up: how long a reading may stay unchanged before it is refused. Across: the share of good readings that is lost, from 1 in 100,000 on the left to all on the right. A curve \textbf{at the lower left is good}: even an impatient filter costs little. The \COtwo{} sensor (green) is there.
+\item The EC sensor (blue) is also easy. Its values change all the time.
+\item The two temperatures (purple and black) are at the upper right. They change so slowly that a healthy sensor often looks stuck. An impatient filter would lose most of their readings.
+\item In the public chamber, the pH and EC curves of all four trials run close together, between these extremes.
+\end{steps}
 
 \subsection{S2: testing a sensor by dosing on purpose}
 \textbf{The idea.} If you doubt the sensor, add a little nutrient and see whether the reading moves. If it does not, the sensor is probably stuck.
 
-\textbf{The difficulty.} The nudge must be larger than the natural wobble of the reading. The section calculates how large. Doses given together add up. Doses spread over many periods are much less effective: if a burst of 4 doses is enough, single doses need $4^2=16$ periods.
+\textbf{The difficulty.} The nudge must be larger than the natural wobble of the reading. The section calculates how large. It is like calling across a noisy room: one loud shout is heard better than many whispers. If one burst of 4 doses is enough to be noticed, single doses need not 4 but $4\times4=16$ tries.
 
 \textbf{What came out.} In the chamber, a request changed the EC too little and too unreliably. The model did not pass its test on any of the eight units. The authors had guessed that a weak signal alone explains this, but it fits only six of eight cases, so they reject their own guess.
 
@@ -128,11 +212,14 @@ This section is exploratory. The burst sizes in its table come from a model that
 \end{notshown}
 
 \subsection{S3: the exact number of requests in a freeze}
-On a perfectly regular clock, the bound of S7 becomes an exact count. It compares two numbers: how many ticks the frozen value is used, $k$, and how many are needed to be sure, $j$. If $k<j$, there is no request. Otherwise there are $1+\lfloor (k-j)/h\rfloor$, where $h$ is the cooldown in ticks.
+On a perfectly regular clock, the bound of S7 becomes an exact count. The question is only how many full cooldowns fit into the time after the controller has become sure.
 
 \begin{example}
-The frozen value is used for $k=10$ ticks, the persistence is $j=2$ and the cooldown is $h=4$. The count is $1+\lfloor 8/4\rfloor=3$ requests, at the ticks 2, 6 and 10.
+The frozen value is used for 10 ticks. After 2 ticks, the controller is sure: first request. The remaining 8 ticks hold two full cooldowns of 4: two more. Together \textbf{3} requests, at the ticks 2, 6 and 10.
 \end{example}
+\begin{formula}[In symbols (you may skip this)]
+$1+\lfloor (k-j)/h\rfloor$, where $k$ is the number of ticks for which the value is used, $j$ the ticks to be sure and $h$ the cooldown. If $k<j$, the count is zero.
+\end{formula}
 A comparison with the software agreed in all 1,296 settings.
 
 \subsection{S4: a second look at the replay}
@@ -143,23 +230,44 @@ These checks were added after a review. They ask whether the results depend on t
 \item \textbf{What if the \COtwo{} sensor's official range is used?} A lower limit of 400 instead of 250 ppm changes the number of commands only from 456 to 447.
 \end{itemize}
 
-\fig[0.55\linewidth]{../../Paper Files/figure/theory/episode_lengths}{Figure S7. How long flagged episodes last. A curve that rises early means short glitches, as for the pH of the authors' system. The chamber's EC rises late: its flagged time lies in very long episodes.}
+\figm[0.66\linewidth]{../../Paper Files/figure/theory/episode_lengths}{1/.30/.82,2/.335/.49,3/.62/.215,4/.958/.55}{Figure S7: how long do suspicious episodes last?}
 
-\fig[0.72\linewidth]{../../Paper Files/figure/theory/trace_t3}{Figure S8. The worst episode in the chamber: the EC reads zero for more than three hours (top). The real controller logged 1,305 requests in the plotted time (middle, black). Refusing zeros would have cut that to 86, and a strict cap to 6. The bottom panel shows how old the trusted reading became.}
+\begin{steps}
+\item Go right and the episodes get longer, in steps of ten. The height says which share of the suspicious readings lies in episodes \emph{up to} that length. The pH of the authors' system (orange) is high from the start: 70\% of its suspicious readings stood alone.
+\item Episodes left of the dotted line are too short to make the controller sure. The waiting time removes them.
+\item The EC of the chamber (blue) stays near zero for a long time. Short episodes hardly play a role there.
+\item Then it jumps up at the far right, at more than 1,000 readings. Most of its suspicious readings belong to a very long failure. No short waiting time helps against that.
+\end{steps}
 
-\fig[0.88\linewidth]{../../Paper Files/figure/theory/freeze_tradeoff}{Figure S9. Every filter as one mark: normal requests left unmatched (right is worse) against requests during a freeze (up is worse). The lower left corner would be ideal. Protection generally costs normal service.}
+\figm[0.8\linewidth]{../../Paper Files/figure/theory/trace_t3}{1/.40/.70,2/.35/.925,3/.40/.61,4/.69/.46,5/.40/.265}{Figure S8: the worst episode in the chamber, with three panels above each other. All share the same time axis.}
+
+\begin{steps}
+\item Top panel: the EC reads \textbf{zero for more than three hours} and then jumps back.
+\item The dotted line is the limit. Below it, the controller asks for nutrient. Zero is far below, so it asks all the time.
+\item Middle panel: every request is a tiny tick. They are so dense that they look like a solid line. The black line is what the real controller logged, 1,305 requests in the plotted time.
+\item The blue ticks are what remains if zeros are refused: 86 requests, all after the episode. A strict limit on repeats leaves 6.
+\item Bottom panel: the age of the remembered reading when zeros are refused. It is far above the allowed 40 s during the episode. So the memory is empty, and nothing is requested.
+\end{steps}
+
+\figm[0.95\linewidth]{../../Paper Files/figure/theory/freeze_tradeoff}{1/.775/.845,2/.80/.37,3/.915/.33}{Figure S9: all filters in one picture, for three sensors. Look at the right panel first.}
+
+\begin{steps}
+\item Each mark is one filter. Up: requests during a freeze of 30 minutes. Across: normal requests that go missing. The marks at the \textbf{upper left} do no harm to normal service, but they do not protect either: about 180 requests in one freeze.
+\item Down here, near the \textbf{lower left corner}, a filter would be ideal. A few marks come fairly close.
+\item At the \textbf{lower right}, the freeze causes almost nothing, but more than half of the normal requests are missing too. In general, more protection costs more normal service.
+\end{steps}
 
 \subsection{S9: extra examples for the paper}
 \begin{itemize}[leftmargin=*]
 \item \textbf{A little lateness saves a plan.} With $p=2$, $q=1$ and $a=0$, requests are wished for at 2, 3, 7 and 9. The last gap of 2 is impossible. If the last request may be up to two ticks late, \WG{} finds 2, 3, 7 and 11.
 \item \textbf{Guaranteed is not the same as typical.} One gate in the example can deliver two requests on some days, but it can promise only one.
-\item \textbf{A changing demand breaks the results.} If the demand first appears at tick 3 instead of 0, the requests come at 5 and 9 instead of 2, 6 and 10. A plan made for a sustained demand no longer fits.
+\item \textbf{A changing demand breaks the results.} If the demand first appears at tick 3 instead of 0, the requests come at 5 and 9 instead of 2, 6 and 10. A plan made for a sustained demand no longer fits. It is like setting an alarm for a train that leaves three minutes later than you thought.
 \item \textbf{The integer program.} It gave the same answer as \WG{} on 312 test problems.
 \item \textbf{An early warning.} A table with the first clock test shows how badly tick-based gates did on real timestamps. This negative result led to the gates of Part~7.
 \end{itemize}
 
 \subsection{S10: uneven clocks, more comparisons and a proof}
-\textbf{How uneven may a clock be?} The section proves a safety condition: if every interval is close enough to the nominal one, the tick rules hold exactly. For the authors' settings, the permitted deviation is \emph{zero}, because $32=2\cdot 16$ and $64=4\cdot 16$ lie exactly on tick boundaries.
+\textbf{How uneven may a clock be?} The section proves a safety condition: if every interval is close enough to the nominal one, the tick rules hold exactly. For the authors' settings, the permitted deviation is \emph{zero}. The reason is that 32 s is \emph{exactly} two readings of 16 s, and 64 s exactly four. There is no room on either side.
 
 \begin{example}[Why a boundary leaves no room]
 The persistence is 32 s, which is exactly two intervals of 16 s. If two intervals last only 15.9 s each, 31.8 s have passed. That is less than 32 s, so the controller waits one more reading. The tiniest deviation shifts the request.
@@ -167,27 +275,49 @@ The persistence is 32 s, which is exactly two intervals of 16 s. If two interval
 
 \textbf{A cooldown of 600 or 608 seconds?} Both are 38 ticks on paper. On the real clock, the tick-based gate served 903 and 783 of 2,128 targets. So two settings that look the same in ticks can behave differently in seconds.
 
-\fig[0.95\linewidth]{fig/solver}{Figure S15. Computing time of \WG{} (purple, earlier version) and of the integer program (orange). Each step up the axis is ten times longer. For the largest problems, the gap is about a millisecond against 20 seconds in three of the four settings.}
+\figm[0.97\linewidth]{fig/solver}{1/.045/.82,2/.25/.62,3/.24/.295,4/.165/.47}{Figure S15: computing time of two methods, for four sets of timers.}
 
-\textbf{The proof for \WG.} It formalizes Part~5 in three steps. The past is summarized by two numbers. By working backwards, the limit $Z$ is shown to be exactly right for every tick. And if there were an earlier plan than the returned one, the forward pass would have picked it.
+\begin{steps}
+\item Careful with this axis: each line is \textbf{ten times} more than the one below. $10^{0}$ is one second, and $10^{-3}$ is a thousandth of a second. Go right and the problems get larger.
+\item The orange line is the general solver. For the largest problems, it needs about 20 seconds in three of the four settings.
+\item The purple line is \WG{} (earlier version). It needs about a thousandth of a second.
+\item The \textbf{distance} between the lines matters most. Four steps mean $10\times10\times10\times10=10{,}000$ times faster.
+\end{steps}
+
+\textbf{The proof for \WG.} It turns the train story of Part~5 into mathematics, in three steps. First, nobody needs to know the whole past, only the last request and the end of the memory. Second, the deadlines are right: the last one is clearly right, and each earlier one follows from those after it. Third, the way forward always takes the first tick that works, so no plan can be earlier.
 
 \subsection{S11: random plans, times and gates in full}
 This section holds the complete tables behind Part~8.
 \begin{itemize}[leftmargin=*]
 \item \textbf{More kinds of plans.} The shares are repeated for longer and shorter plans, other gaps and other timers. The cliff at $a=p+q$ returns when $p=2$ and $q=4$. Longer plans are harder, because every block has to work.
 \item \textbf{Exact counting.} The shares over 31 billion gap sequences were computed by grouping sequences that lead to the same situation.
-\item \textbf{A formula for the selector.} For this kind of random plan, its share is $\bigl(\min\{1,(2w+1)/9\}\bigr)^{12}$. For $w=1$, this is $(3/9)^{12}$, or one in 531,441.
+\item \textbf{A formula for the selector.} Each wish fits the selector with a certain chance, and all twelve must fit, so the chance is multiplied by itself twelve times. For exact ticks, it is 3 in 9 for one wish and 1 in 531,441 for all. With $w$ allowed ticks per wish, it is $2w+1$ in 9 for one wish, and from $w=4$ on it is certain.
 \item \textbf{When are the two open gates identical?} If lateness plus source age is below the cooldown, and a reading falls between any two windows, they cause exactly the same requests. On the real log, they shared 2,148 of their 2,149 requests.
 \item \textbf{Is the promise of Proposition~5 useful?} It covered 1,918 of 2,789 pairs of neighbouring wishes, and all of those were served.
 \item \textbf{Spoon and hand are different tools.} Four small plans show that each method can do something that the other cannot.
 \end{itemize}
 
-\fig[0.95\linewidth]{fig/runtime}{Figure S16. (a) On easy problems, all lines grow slowly, and the search (blue) is even the fastest. (b) With a hidden obstacle, the search explodes and is stopped at 30 seconds. \WG{} (purple) hardly notices the difference.}
+\figm[0.97\linewidth]{fig/runtime}{1/.035/.79,2/.36/.77,3/.36/.415,4/.925/.55,5/.89/.295}{Figure S16: three methods on easy problems (a) and on problems with a hidden obstacle (b).}
 
-\fig[0.95\linewidth]{fig/scaling}{Figure S17. The new version of \WG{} against the earlier one on 288 problems. (a) Filled marks are the new version. (b) How many times faster it is. Marks below the line at 1 are the 24 cases in which the earlier version was faster.}
+\begin{steps}
+\item Again, each step up means ten times longer. The unit is now a thousandth of a second (ms).
+\item On easy problems, the general solver (orange) is by far the slowest.
+\item The simple search (blue) and \WG{} (purple) are both very fast. The search is even a little faster.
+\item With an obstacle, the search \textbf{explodes}. The line climbs six steps, which is a million times longer. At 30 seconds it was stopped.
+\item \WG{} stays at the bottom. It works from the end, so the obstacle does not surprise it.
+\end{steps}
+
+\figm[0.97\linewidth]{fig/scaling}{1/.42/.77,2/.42/.505,3/.97/.30,4/.945/.76}{Figure S17: the new version of \WG{} against the earlier one, on 288 problems.}
+
+\begin{steps}
+\item Panel (a) shows computing time in steps of ten. Go right and the problems get larger. The \textbf{empty} marks are the earlier version. For the largest problems, it needs up to about half a second.
+\item The \textbf{filled} marks are the new version. On the same problems, it needs about a thousandth of a second.
+\item Panel (b) divides the old time by the new time. A mark \emph{on} the black line means equally fast. The 24 marks just below it are small problems on which the old version was slightly faster.
+\item Here, on the largest problems, the new version is several hundred times faster.
+\end{steps}
 
 \begin{example}[A window that is too wide]
-Persistence 1, cooldown 2, source age 1, allowed lateness 3, and one wish at time 5. Lateness plus source age is $3+1=4$, which is not below 2. With readings at 0, 4, 5, 6.5, 7, 8 and 9, the fixed window gate requests at 5, 7 and 9, which is three requests for one wish. The elapsed-time gate stops after the first.
+Persistence 1, cooldown 2, source age 1, allowed lateness 3, and one wish at time 5. The safety check of Part~7 says: lateness plus trusted time must be less than the cooldown. Here $3+1=4$ is not less than 2. With readings at 0, 4, 5, 6.5, 7, 8 and 9, the fixed window gate requests at 5, 7 and 9, which is three requests for one wish. The elapsed-time gate stops after the first.
 \end{example}
 
 \subsection{S12: Mycodo in detail}

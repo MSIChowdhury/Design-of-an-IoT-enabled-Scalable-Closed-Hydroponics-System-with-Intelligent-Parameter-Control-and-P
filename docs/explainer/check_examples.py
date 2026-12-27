@@ -58,6 +58,13 @@ assert not schedule_certificate(2, 1, 4, [2, 4], 0)["feasible"] and schedule_cer
 # guaranteed counts, Fig. 6 at n=8 (T=16)
 assert [retention_count(2, 2, 16, 6, 2, a) for a in (4, 5, 6)] == [6, 4, 2]
 assert ticks([(12, 12)], 2, 2, 6, 30) == [14, 16, 18]
+assert ticks([(0, 0), (6, 6)], 2, 2, 4, 12) == [2, 4, 8, 10] and ticks([(0, 0), (8, 8)], 2, 2, 5, 13) == [2, 4, 10, 12]
+# one reading forces 1 + floor((a - p) / q) requests
+for a in range(2, 40):
+    assert len(ticks([(0, 0)], 2, 4, a, 60)) == 1 + (a - 2) // 4
+assert ticks([(0, 0)], 2, 1, 12, 30) == list(range(2, 13))  # 11 requests, corner of Fig. 4
+# the hardest plan: 2 then 7
+assert ticks([(0, 0), (5, 5)], 2, 4, 3, 8) == [2, 7] and ticks([(0, 0), (6, 6)], 2, 4, 4, 9) == [2, 8]
 # our NFT numbers: 584 s and the 608 s limit
 assert math.ceil(600 / 16) == 38 and 600 - 16 == 584 and 38 * 16 == 608
 # irregular clock example: samples every 16 s but shifted by 3 s; targets 32 s and 640 s

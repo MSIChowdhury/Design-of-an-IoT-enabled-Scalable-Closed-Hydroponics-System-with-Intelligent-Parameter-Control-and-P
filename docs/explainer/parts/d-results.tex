@@ -14,19 +14,22 @@ All experiments run in software. For each one, this part explains what was asked
 \end{itemize}
 The pH was always too low, so every run of the dosing function wanted a dose.
 
-\fig{fig/mycodo}{Figure 7 of the paper. (a) Each row is one policy. Small blue ticks show when a reading was stored. A filled dot is a request that uses a new reading, an empty circle one that reuses a reading, and a red cross one whose reading is older than 360 s. (b) How many requests used such an old reading when the authors' real timestamps were used.}
+\figm{fig/mycodo}{1/.64/.855,2/.64/.762,3/.605/.67,4/.42/.808,5/.72/.67,6/.64/.488}{Figure 7 of the paper: the same software under six different rules for the readings.}
 
-\begin{example}[Reading panel (a)]
-\textbf{Second row, ``later readings withheld''.} One reading arrives at time 0. The function runs at 10 s and requests. It runs again at 310 s. The reading is 310 s old, which is below 360, so it requests again. At 610 s the reading is too old. Total: \textbf{two requests from one reading}, although everything later was withheld.
-
-\textbf{Third row, ``Verification, 360 s''.} Verification keeps re-saving the same old reading, the last time at 300 s. At 610 s, the software believes that the reading is 310 s old. In truth it is 610 s old. A third request follows, marked by the red cross.
-\end{example}
+\begin{steps}
+\item Every row is one rule, and time runs to the right. In the top row, the sensor is healthy: many small blue ticks (new readings) and a filled purple dot whenever the function requests a dose, at 10, 310 and 610 s.
+\item \textbf{This row is the main result.} Only the reading at time 0 arrives. The function requests at 10 s. At 310 s it looks again: the reading is 310 s old, the limit is 360 s, so it requests \emph{again} (empty circle = an old reading was used again). One reading, two requests.
+\item Here, Verification keeps saving the same old reading with a new time stamp (blue ticks), the last time at 300 s. At 610 s the software believes that the reading is 310 s old. In truth it is 610 s old. The \textbf{red cross} is a request that should not have been allowed.
+\item The dashed line marks 360 s, the age limit. No request that rests on the reading of time 0 should appear to the right of it.
+\item Panel (b) counts such requests on the authors' real time stamps. Longer red bars are worse: 121 of 6,835 requests with one limit and 99 of 6,813 with a stricter one.
+\item The rows ``Original time'' keep the true time of the measurement. The red cross disappears, and the bars in (b) are zero.
+\end{steps}
 
 \begin{soup}[The leftovers problem]
 You put a box of leftovers into the fridge on Monday and write ``Monday'' on it. On Friday, somebody moves the food to a new box and writes ``Friday'' on it. The rule ``throw away after three days'' now protects nobody. A date label must say when the food was cooked, not when it was last moved.
 \end{soup}
 
-\textbf{What came out on the real timestamps.} With Verification and the limit of 360 s, 121 of 6,835 requests (1.8\%) used a reading older than 360 s. A stricter limit of 299 s still left 99 of 6,813. Keeping the \emph{original} time of the reading brought both to zero.
+\textbf{What this means.} About 2 in 100 requests rested on a reading that was too old, although the software had an age limit. Making the limit stricter helped only a little. Keeping the \emph{original} time of the reading solved it completely.
 
 \begin{plain}
 An age limit protects only if it counts from the moment of measurement, not from the moment of storage.
@@ -45,7 +48,19 @@ This shows what the code does with an imposed pH. It does not show how often thi
 
 \textbf{An unavoidable loss.} The log has gaps. For 635 wishes, no reading at all arrived within 64 seconds. No method can serve those, which leaves 2,155 reachable wishes.
 
-\fig{fig/clock}{Figure 8 of the paper. The horizontal axis is the allowed lateness. (a) Share of all wishes that were served; higher is better. The grey area cannot be reached by any method. (b) Requests that match no wish; lower is better.}
+\figm{fig/clock}{1/.20/.69,2/.36/.575,3/.32/.47,4/.40/.345,5/.93/.665,6/.93/.305,7/.115/.45}{Figure 8 of the paper: five methods on the authors' real clock. Go right and a request may be later.}
+
+\begin{steps}
+\item Panel (a) shows how many wishes were served, so \textbf{higher is better}. The grey area at the top is out of reach: no reading arrived in time there. Its lower edge is the best that anybody could do.
+\item The \textbf{purple} line with amber rings is both open gates at once. It almost touches the grey edge, so these gates get nearly everything that is possible.
+\item The \textbf{blue} line is the earliest-ending gate. It stays flat below 40\%. More patience does not help it, because it closes too early anyway.
+\item The \textbf{green} and \textbf{orange} lines are the output selector and the schedule by sample number. Both serve few wishes.
+\item Panel (b) counts requests that nobody wanted, so \textbf{lower is better}. The orange line is the worst, with about 1,500 of them.
+\item At the bottom right, the open gates make almost no extra requests (13 at 64 s). The blue line lies a little higher (83 at 64 s).
+\item At the far left, only 16 s of lateness are allowed. That is one reading, and it is too strict for every method.
+\end{steps}
+
+The numbers at 64 seconds:
 
 {\small\begin{center}\begin{tabular}{@{}lrrrl@{}}\toprule
 Method (64 s allowed) & Served & Of 2,790 & Extra & In a few words \\ \midrule
@@ -79,25 +94,21 @@ This is one log and one kind of plan. The demand was declared and not measured. 
 \subsection{How often does the restriction bite?}
 \textbf{The question.} When the simple rule is broken, are most plans still possible, or almost none?
 
-\textbf{What was done.} The computer considered plans with 12 requests, $p=2$ and $q=4$. Each gap is the cooldown plus a random 0 to 8 extra ticks. Because every such plan can be counted, the shares are exact and not estimates: there are $9^{11}$, or about 31 billion, equally likely gap sequences.
+\textbf{What was done.} The computer considered plans with 12 requests, $p=2$ and $q=4$. Each gap is the cooldown plus a random 0 to 8 extra ticks. Nine possibilities for each of the eleven gaps make about 31 billion different plans ($9\times 9\times\cdots\times 9$, eleven times). The computer accounted for all of them, so the shares are exact and not estimates.
 
-\fig{fig/share}{Figure 9 of the paper. (a) The share of plans that a gate can produce, against the source age. Each curve is a window width $w$, i.e., how many ticks are allowed for each request. (b) The same share against the window width, for three source ages and for the output selector.}
+\figm{fig/share}{1/.165/.60,2/.232/.54,3/.32/.665,4/.413/.42,5/.665/.69,6/.757/.50,7/.915/.53}{Figure 9 of the paper: how many of these plans are possible. 100\% means every plan, 0\% means none.}
 
-\textbf{Reading panel (a).} Start with the amber curve, $w=1$, where every request must come at an exact tick.
-\begin{itemize}[leftmargin=*]
-\item Up to a source age of 3, every plan works. This is the simple rule: $4\geq\max\{2,3\}+1$.
-\item At 4, only 31.9\% work.
-\item At 6, below 0.001\% work, which is practically none.
-\end{itemize}
-With $w=4$, there is slack. Every plan works up to a source age of 5. Then the share falls off a cliff to 1.5\% at age 6.
+\begin{steps}
+\item In panel (a), go right and a reading is trusted for longer. The \textbf{amber} line is for wishes at one exact tick. Up to a trusted time of 3, all plans work. This is the simple rule. At 4, only 31.9\% work, and at 6 practically none.
+\item The other lines allow some freedom: 2, 4 or 8 ticks per wish. They hold out until 5 and then fall off a \textbf{cliff at 6}. With 4 ticks of freedom, the share drops from 100\% to 1.5\%. Why at 6? Because $6=2+4$, where one reading starts to force \emph{two} requests (Section~4.5).
+\item Only with 8 ticks of freedom (\textbf{purple}) does a good part of the plans survive the cliff, about 62\%.
+\item At a trusted time of 10, the purple line falls again. Here one reading forces \emph{three} requests, because $10=2+4+4$.
+\item In panel (b), go right and each wish gets more freedom. If a reading is trusted for 5 (\textbf{orange}), a little freedom repairs nearly everything.
+\item The \textbf{green} line is the output selector, the hand instead of the spoon. With exact ticks it is almost useless, but from 4 ticks of freedom on it can do every plan.
+\item If a reading is trusted for 6 (\textbf{blue}), even 8 ticks of freedom repair only about 62\% of the plans.
+\end{steps}
 
-\textbf{Why a cliff at 6?} Because $6=p+q$. From there on, one reading forces \emph{two} requests (Part~4). A bit of freedom in time cannot repair that.
-
-\textbf{Reading panel (b).} The gate and the output selector have opposite strengths.
-\begin{itemize}[leftmargin=*]
-\item For exact times ($w=1$), the selector produces only one plan in 531,441. It can keep only requests that already exist, and all twelve would have to match by luck: $1/3$ for each, so $1/3^{12}$. The gate produces all of them if the source age is at most 3.
-\item For wide windows ($w\geq 4$), the selector produces every one of these plans, because every window contains one of its ticks.
-\end{itemize}
+\textbf{Why is the selector so bad at exact ticks?} It can only keep requests that the controller makes anyway, and these come every 4 ticks. A wish fits only by luck, with a chance of 1 in 3 in this experiment. All twelve wishes must fit at once. It is like rolling a one or a two with a die twelve times in a row, and the chance is 1 in 531,441.
 
 \begin{plain}
 A small tolerance in time rescues a slightly too long memory, but nothing rescues a memory that is long enough to force a second request.
@@ -159,8 +170,8 @@ One reading every 60 seconds. Persistence 2 minutes, cooldown 10 minutes. The so
 \end{example}
 
 \begin{enumerate}[leftmargin=*]
-\item \textbf{Check the date label, then count in ticks.} Does the age limit count from the \emph{measurement}? If it counts from the last storage, repair that first. Then $p=2$, $q=10$ and $a=15$.
-\item \textbf{Try the simple rule.} $q\geq\max\{p,a\}+1$ means $10\geq 16$, which is false. If you may change the settings, reduce the trusted age to 9 minutes: $10\geq 10$ holds, and every plan that the timers allow becomes possible. A longer cooldown would also work, but then you must check that your plan still respects it.
+\item \textbf{Check the date label, then count in ticks.} Does the age limit count from the \emph{measurement}? If it counts from the last storage, repair that first. One tick is one minute, so the controller needs 2 ticks to be sure ($p$), waits 10 between doses ($q$) and trusts for 15 ($a$).
+\item \textbf{Try the simple rule.} The longer one of 2 and 15 is 15, plus 1 is 16. The wait between doses is only 10, so the rule is broken. If you may change the settings, reduce the trusted age to 9 minutes: $9+1=10$ is just enough, and every plan that the timers allow becomes possible. A longer cooldown would also work, but then you must check that your plan still respects it.
 \item \textbf{If you cannot change the settings, check the plan.} Test one fixed plan with Proposition~1, or give the windows to \WG.
 \item \textbf{If nothing works,} shorten the trusted age to the plan's own limit $a_{\max}$ if there is one, or widen or move the windows. If you can reach the pump signal after all, an output selector may be the better tool.
 \item \textbf{If you fear a frozen sensor,} count how many requests fall within any period as long as the feared freeze. Proposition~4 tells you how many requests you can still promise.

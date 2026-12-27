@@ -44,6 +44,52 @@ Readings that match one of the first three patterns are called \term{flagged}.
 Nobody had a second, perfect sensor beside the first one. So the authors cannot prove that a flagged reading was wrong, or that an unflagged one was right. The paper therefore says ``flagged'' and ``suspect'', and this document does too.
 \end{notshown}
 
+\subsection{Toolbox 1: how to read the pictures}
+You do not need experience with plots. Nearly every plot in the paper is one of four kinds.
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\footnotesize]
+% timeline
+\node[anchor=west,font=\sffamily\bfseries\small] at (0,2.9) {A timeline};
+\foreach \y in {2.2,1.6,1} \draw[black!25] (0,\y)--(3.3,\y);
+\node[fill=figblue,inner sep=2.4pt] at (0.1,2.2) {};\draw[line width=5pt,figamber] (0,1.6)--(2,1.6);\foreach \x in {0.7,1.9} \node[circle,fill=figpurple,inner sep=2pt] at (\x,1) {};
+\draw[->] (0,0.5)--(3.4,0.5) node[midway,below] {time runs to the right};
+\begin{scope}[xshift=4.1cm]
+\node[anchor=west,font=\sffamily\bfseries\small] at (0,2.9) {A grid};
+\foreach \x/\y/\c in {0/0/20,1/0/45,2/0/75,0/1/8,1/1/20,2/1/45,0/2/0,1/2/8,2/2/20} \fill[figpurple!\c,draw=white] (0.5+\x*0.6,0.7+\y*0.6) rectangle +(0.6,0.6);
+\node at (1.4,0.3) {one setting};\node[rotate=90] at (0.25,1.6) {another};
+\end{scope}
+\begin{scope}[xshift=7.9cm]
+\node[anchor=west,font=\sffamily\bfseries\small] at (0,2.9) {A curve};
+\draw[->] (0.3,0.6)--(3.1,0.6);\draw[->] (0.3,0.6)--(0.3,2.6);
+\draw[thick,figblue] (0.4,0.8)--(1.1,1.7)--(1.9,2.1)--(2.9,2.2);\foreach \x/\y in {0.4/0.8,1.1/1.7,1.9/2.1,2.9/2.2} \fill[figblue] (\x,\y) circle (2pt);
+\node at (1.7,0.3) {what was changed};\node[rotate=90] at (0.05,1.6) {what came out};
+\end{scope}
+\begin{scope}[xshift=12.0cm]
+\node[anchor=west,font=\sffamily\bfseries\small] at (0,2.9) {A cloud of dots};
+\draw[->] (0.3,0.6)--(3.1,0.6);\draw[->] (0.3,0.6)--(0.3,2.6);
+\foreach \x/\y in {0.6/2.3,0.8/1.9,1.1/2.0,1.2/1.4,1.6/1.5,1.8/1.1,2.3/1.2,2.7/0.8} \fill[figorange] (\x,\y) circle (2pt);
+\node at (1.7,0.3) {one cost};\node[rotate=90] at (0.05,1.6) {another cost};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{A timeline} is read like a sentence, from left to right. Things in the same column happen at the same moment.
+\item \textbf{A grid} has one cell for each pair of settings, like a multiplication table. The colour or number in the cell is the result for that pair.
+\item \textbf{A curve} says: ``if I turn this knob (bottom), that happens (side)''. A flat piece means that the knob does nothing there. A steep piece means that a small turn matters.
+\item \textbf{A cloud of dots} has one dot per tested filter. Its place shows two results at once. Always ask first \emph{which corner is the good one}.
+\end{itemize}
+
+\textbf{One special axis.} Some axes do not go 1, 2, 3 but 1, 10, 100. Every step means \emph{ten times more}. This makes room for tiny and huge numbers in one picture. The paper writes such numbers with a small raised number. It counts the steps from 1: $10^{2}$ is two steps up, and $10^{-2}$ is two steps down.
+
+\begin{center}\begin{tikzpicture}[font=\sffamily\small]
+\draw[thick] (0,0)--(12,0);
+\foreach \x/\a/\b in {0/$10^{-2}$/0.01,2.4/$10^{-1}$/0.1,4.8/$10^{0}$/1,7.2/$10^{1}$/10,9.6/$10^{2}$/100,12/$10^{3}$/1000} {\draw[thick] (\x,-0.1)--(\x,0.1);\node[above] at (\x,0.1) {\a};\node[below] at (\x,-0.1) {\b};}
+\foreach \x in {0,2.4,4.8,7.2,9.6} \draw[->,figpurple] (\x+0.35,-0.75) to[bend right=18] node[below,font=\sffamily\scriptsize] {$\times 10$} (\x+2.05,-0.75);
+\end{tikzpicture}\end{center}
+On such an axis, a dot that sits \emph{three steps} higher is not three times but \emph{a thousand times} larger.
+
 \newpart
 \section{The problem: why a refusal does not stop a request}
 \where{Introduction and Section 3, Figures 1 and 2, Table 1}
@@ -111,7 +157,16 @@ A gate that only refuses can fail in two opposite ways:
 \end{enumerate}
 
 \subsection{Two places to put a filter}
-\fig{fig/interface}{Figure 1 of the paper. (a) In the upper path, a gate filters the \emph{readings} before the controller. In the lower path, a selector filters the \emph{requests} after the controller. (b) With a persistence of 2, a cooldown of 1 and a source age of 4, one accepted reading forces three requests, at the ticks 2, 3 and 4.}
+\figm{fig/interface}{1/.035/.87,2/.232/.87,3/.427/.87,4/.622/.87,5/.817/.87,6/.622/.65,7/.515/.265}{Figure 1 of the paper: two places for a filter, and what one reading can do.}
+\begin{steps}
+\item Start at the top left. The sensor sends a reading. Follow the arrows to the right, as in a factory line.
+\item The \textbf{gate} stands \emph{before} the controller. It can only say yes or no to a reading.
+\item The controller keeps the last reading that got through. This is its \textbf{memory}.
+\item Then the two waiting times are checked: sure for long enough, and waited long enough since the last dose?
+\item If both are fine, a request goes out.
+\item The \textbf{lower path} has no gate. The filter stands \emph{after} the controller and can stop a finished request. This is the output selector.
+\item Panel (b) is a timeline. One blue square (one reading) gives a long amber bar (memory from 0 to 4) and \emph{three} purple dots (requests at 2, 3 and 4). Here the wait to be sure is 2, and the wait between doses is only 1.
+\end{steps}
 
 \begin{soup}[Spoon or hand?]
 An \term{acceptance gate} may cover the cook's spoon. An \term{output selector} may hold the cook's hand. Holding the hand is more direct, but sometimes you cannot reach it. For example, the pump may be wired to a closed box whose software you cannot change, while the sensor cable is still accessible.
@@ -162,10 +217,32 @@ a &= 64/16 = 4 && \text{source age}
 
 From now on, remember three letters: \textbf{$p$ = be sure, $q$ = wait between, $a$ = trust for.} Our cook has $p=2$, $q=4$ and $a=6$, with one tick per minute.
 
+\subsection{Toolbox 2: the few signs that the paper uses}
+Every formula in the paper is built from these pieces. None is harder than comparing or dividing.
+
+{\small\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{4.1cm}X@{}}\toprule
+Sign & Say & Example \\ \midrule
+$x\ge 5$, \ $x\le 5$ & ``at least 5'', ``at most 5'' & The gap is at least 4 minutes: gap $\ge 4$. \\
+$\max\{2,6\}$ & ``the larger of the two'' & $\max\{2,6\}=6$. You wait for the slower friend. \\
+$\min\{2,6\}$ & ``the smaller of the two'' & $\min\{2,6\}=2$. The earlier deadline is the one that counts. \\
+$\lfloor 17/5\rfloor$ & ``how many \emph{full} boxes?'' & 17 eggs in boxes of 5 fill 3 boxes, so $\lfloor 17/5\rfloor=3$. \\
+$17 \bmod 5$ & ``what is left over?'' & 2 eggs are left over, so $17\bmod 5=2$. \\
+$\lceil 17/5\rceil$ & ``how many boxes to hold all?'' & You need 4 boxes, so $\lceil 17/5\rceil=4$. \\
+$s=b-p$ & a recipe: ``to get $s$, take $b$ and subtract $p$'' & Dinner is at 7 and cooking takes 2 hours: start at $7-2=5$. \\
+$u_1,u_2,u_3$ & ``first, second, third'' & The small number is only a name tag. \\
+if and only if & ``exactly when'' & It works in both directions: rule kept means possible, rule broken means impossible. \\ \bottomrule
+\end{tabularx}}
+
+\begin{center}\begin{tikzpicture}[font=\sffamily\footnotesize]
+\foreach \b in {0,1,2} {\draw[figpurple,thick,rounded corners=2pt] (\b*2.7,-0.28) rectangle +(2.35,0.56);\foreach \e in {0,...,4} \fill[figamber] (\b*2.7+0.28+\e*0.45,0) circle (4.5pt);}
+\fill[figamber] (8.5,0) circle (4.5pt) (8.95,0) circle (4.5pt);
+\node[below] at (3.9,-0.35) {3 full boxes: $\lfloor 17/5\rfloor=3$};\node[below] at (8.9,-0.35) {2 left over: $17\bmod 5=2$};
+\end{tikzpicture}\end{center}
+
 \subsection{The five definitions in plain words}
 \begin{description}[style=nextline,leftmargin=0.6cm]
-\item[Definition 1: acceptance gate] A rule that looks at the readings so far and says ``accept'' or ``refuse'' for the current one. It cannot look into the future, start a pump, skip a timer or know when a fault began.
-\item[Definition 2: supervisor] The controller with its three timers. At each tick it does five things in a fixed order: store the reading if it was accepted, check whether the stored reading is still young enough, note when the demand started, issue a request if both waiting times allow it, and restart the cooldown if it did. This is exactly what we did by hand for the cook.
+\item[Definition 1: acceptance gate] A rule that looks at the readings so far and says ``accept'' or ``refuse'' for the current one. It cannot look into the future, start a pump, skip a timer or know when a fault began. \emph{In the kitchen: you may cover the spoon or not, and nothing else.}
+\item[Definition 2: supervisor] The controller with its three timers. At each tick it does five things in a fixed order: store the reading if it was accepted, check whether the stored reading is still young enough, note when the demand started, issue a request if both waiting times allow it, and restart the cooldown if it did. This is exactly what we did by hand for the cook, minute by minute.
 \item[Definition 3: request realization problem] You are given $p$, $q$, $a$, a last tick $T$ and a wish list of request times $U$. Find a gate that makes the controller issue \emph{exactly} those requests. If one exists, the wish list is called \term{realizable}.
 \item[Definition 4: request-window problem] The same, but each wish is a set of allowed times, such as ``the second request at tick 6, 7 or 8''. This is how people usually plan.
 \item[Definition 5: exact-time retention problem] A different question for later: how many requests can be guaranteed if a frozen sensor may cause only a few? See Part~6.

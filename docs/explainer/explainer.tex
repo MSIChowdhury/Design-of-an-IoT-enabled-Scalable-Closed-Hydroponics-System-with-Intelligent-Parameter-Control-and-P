@@ -28,7 +28,7 @@
   title={#3},fonttitle=\sffamily\bfseries\small,coltitle=black,attach title to upper=\par\smallskip,parbox=false,#1}
 \newenvironment{soup}[1][In the kitchen]{\begin{mybox}{figamber}{#1}\setlength{\parskip}{5pt plus 1pt}}{\end{mybox}}
 \newenvironment{example}[1][Worked example]{\begin{mybox}{figblue}{#1}\setlength{\parskip}{5pt plus 1pt}}{\end{mybox}}
-\newenvironment{formula}[1][The paper's formula]{\begin{mybox}{figpurple}{#1}\setlength{\parskip}{5pt plus 1pt}}{\end{mybox}}
+\newenvironment{formula}[1][In symbols (you may skip this)]{\begin{mybox}{figpurple}{#1}\setlength{\parskip}{5pt plus 1pt}}{\end{mybox}}
 \newenvironment{notshown}[1][What this does not show]{\begin{mybox}{figred}{#1}\setlength{\parskip}{5pt plus 1pt}}{\end{mybox}}
 \newenvironment{plain}[1][In one sentence]{\begin{mybox}{figteal}{#1}\setlength{\parskip}{5pt plus 1pt}}{\end{mybox}}
 \newcommand{\term}[1]{\textbf{\textcolor{figpurple}{#1}}}
@@ -36,6 +36,27 @@
 \newcommand{\WG}{\textsc{WindowGate}}
 \newcommand{\COtwo}{CO\textsubscript{2}}
 \newcommand{\fig}[3][\linewidth]{\begin{figure}[H]\centering\includegraphics[width=#1]{#2}\caption*{#3}\end{figure}}
+% numbered markers on a figure and the list that walks through them
+\newcommand{\mk}[1]{\tikz[baseline=(n.base)]\node[circle,fill=black!85,text=white,font=\sffamily\bfseries\scriptsize,inner sep=0pt,minimum size=3.7mm](n){#1};}
+% \figm[width]{file}{number/x/y,...}{caption}, with x and y as fractions of the picture
+\newcommand{\figm}[4][\linewidth]{\begin{figure}[H]\centering\begin{tikzpicture}
+\node[inner sep=0] (I) {\includegraphics[width=#1]{#2}};
+\begin{scope}[shift={(I.south west)},x={($(I.south east)-(I.south west)$)},y={($(I.north west)-(I.south west)$)}]
+\foreach \n/\x/\y in {#3} \node[circle,fill=black!85,draw=white,line width=0.5pt,text=white,font=\sffamily\bfseries\scriptsize,inner sep=0pt,minimum size=3.9mm] at (\x,\y) {\n};
+\end{scope}\end{tikzpicture}\caption*{#4}\end{figure}}
+\colorlet{stepgrey}{black!55}
+\newenvironment{steps}[1][Read the picture step by step]{\par\Needspace{10\baselineskip}\begin{mybox}[breakable]{stepgrey}{#1}\begin{enumerate}[label=\protect\mk{\arabic*},leftmargin=*,itemsep=2pt,topsep=2pt]}{\end{enumerate}\end{mybox}}
+% memory bar with two deadlines: \deadlines{requests}{next chain}{memory end}{deadline 1}{deadline 2}{verdict colour}
+\newcommand{\deadlines}[6]{\begin{tikzpicture}[x=0.78cm,font=\sffamily\footnotesize]
+\draw[black!30] (0,0)--(13,0);\foreach \k in {0,...,13} {\draw[black!30] (\k,-0.07)--(\k,0.07);\node[font=\sffamily\scriptsize] at (\k,-0.95) {\k};}
+\draw[line width=6pt,figamber] (-0.08,0)--(#3+0.08,0);
+\foreach \k in {#1} \node[circle,fill=figpurple,inner sep=2pt] at (\k,-0.5) {};
+\foreach \k in {#2} \node[circle,draw=figpurple,thick,inner sep=1.8pt] at (\k,-0.5) {};
+\draw[very thick,#6] (#3+0.08,-0.2)--(#3+0.08,0.25);
+\draw[thick,densely dashed] (#4+0.2,-0.3)--(#4+0.2,0.75) node[above right,inner sep=1pt,xshift=-2pt] {deadline 1: tick #4};
+\draw[thick,densely dashed] (#5+0.2,-0.3)--(#5+0.2,1.2) node[above right,inner sep=1pt,xshift=-2pt] {deadline 2: tick #5};
+\node[anchor=east] at (-0.3,0) {memory};\node[anchor=east] at (-0.3,-0.5) {requests};
+\end{tikzpicture}}
 % tick strip: \strip{last}{accepted}{valid from/to}{requests}{unwanted requests}
 \newcommand{\strip}[5]{%
 \foreach \y/\n in {0/Accepted readings,-0.5/Reading trusted,-1/Requests} {\node[anchor=east,font=\sffamily\footnotesize] at (-0.3,\y) {\n}; \draw[black!20] (0,\y)--(#1*0.5,\y);}

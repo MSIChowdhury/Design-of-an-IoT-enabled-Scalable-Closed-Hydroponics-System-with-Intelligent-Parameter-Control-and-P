@@ -20,23 +20,24 @@
 \noindent The picture above is the whole story. A controller accepts \emph{one} reading (blue). Every later reading is refused (empty circles). The controller still trusts the first reading for a while (amber), so it asks for a dose again and again (white).
 
 \vfill
-{\sffamily\small\noindent Companion to manuscript revision \texttt{isa-hydroponic-r18} by M.~S.~I.~Chowdhury, M.-A.-M.~Ronoue, M.~Asaduzzaman and L.~Jamal. This companion was written with AI assistance. It adds no new result, and where the two differ, the paper is right. Every worked example was run through a small simulator and, where possible, the code of the paper (\texttt{check\_examples.py}).\par\medskip\noindent December 2026}
+{\sffamily\small\noindent Companion to manuscript revision \texttt{isa-hydroponic-r18} by M.~S.~I.~Chowdhury, M.-A.-M.~Ronoue, M.~Asaduzzaman and L.~Jamal. This companion was written with AI assistance. It adds no new result, and where the two differ, the paper is right. The main worked examples were run through a small simulator and, where possible, the code of the paper (\texttt{check\_examples.py}). The others are short hand calculations.\par\medskip\noindent December 2026}
 \end{titlepage}
 \tableofcontents
 \newpart
 
 \subsection*{How to read this document}
-You can read it from start to end. Nothing beyond school arithmetic is assumed, and each new word is explained where it first appears. If you are in a hurry, read Part~0 and then Part~8.
+You can read it from start to end. You need plus, minus and ``which number is larger?'', and nothing else. Each new word is explained where it first appears. Section~1.4 shows how to read plots, and Section~3.2 explains the few mathematical signs. If you are in a hurry, read Part~0 and then Part~8.
 
-Five kinds of coloured box return throughout:
+Six kinds of box return throughout:
 
-\begin{center}\begin{tabular}{@{}lll@{}}
+\begin{center}\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{3.3cm}X@{}}
 \textcolor{figamber}{\rule[-2pt]{12pt}{10pt}} & \textbf{In the kitchen} & The idea, told with a cook who is salting a soup. \\
 \textcolor{figblue}{\rule[-2pt]{12pt}{10pt}} & \textbf{Worked example} & Small numbers that you can follow with a pencil. \\
-\textcolor{figpurple}{\rule[-2pt]{12pt}{10pt}} & \textbf{The paper's formula} & The exact statement, for matching this text with the paper. \\
+\textcolor{figpurple}{\rule[-2pt]{12pt}{10pt}} & \textbf{In symbols} & The paper's exact formula. The text before it already says the same in words, so \textbf{you may skip every purple box}. \\
+\textcolor{black!55}{\rule[-2pt]{12pt}{10pt}} & \textbf{Read the picture} & Steps \mk{1}, \mk{2}, \mk{3} that match the black numbers in the picture above the box. \\
 \textcolor{figteal}{\rule[-2pt]{12pt}{10pt}} & \textbf{In one sentence} & The point to take away. \\
 \textcolor{figred}{\rule[-2pt]{12pt}{10pt}} & \textbf{What this does not show} & Where the evidence stops. \\
-\end{tabular}\end{center}
+\end{tabularx}\end{center}
 
 The figures use the same colours as the paper: \textcolor{figblue}{\textbf{blue}} for readings, \textcolor{figamber!80!black}{\textbf{amber}} for the time during which a reading is trusted, \textcolor{figpurple}{\textbf{purple}} for requests, and \textcolor{figred}{\textbf{red}} for things that should not have happened.
 

@@ -3,42 +3,34 @@
 \where{Section 5, Propositions 1 and 2, Corollaries 1 and 2, Figures 3 and 4}
 
 \subsection{First, what the timers themselves forbid}
-Some plans are impossible even with perfect readings. The first request cannot come before the persistence has passed, and two requests cannot be closer than the cooldown. A plan that respects both is called \term{timer-compatible}. For our cook, the first request is at minute 2 or later, and the gaps are at least four minutes.
+Some plans are impossible even with perfect readings. The first request cannot come before the cook is sure, and two requests cannot be closer than the cooldown. A plan that respects both is called \term{timer-compatible}. For our cook, the first request is at minute 2 or later, and the gaps are at least four minutes.
 
 The interesting question is whether a gate can produce \emph{every} timer-compatible plan. It cannot always.
 
 \subsection{Three plans to compare}
-\fig[0.92\linewidth]{fig/timing}{Figure 3 of the paper, with a persistence of 2, a cooldown of 4 and $T=20$. White diamonds are the wishes, blue squares the accepted readings, amber bars the time in which a reading is trusted, and purple dots the requests. The red cross is a request that nobody wished for.}
+\figm[0.92\linewidth]{fig/timing}{1/.975/.893,2/.245/.845,3/.505/.795,4/.545/.431,5/.395/.167}{Figure 3 of the paper: three plans for the cook, with 2 ticks to be sure and a cooldown of 4. In (a) and (b) a reading is trusted for 6 ticks, and in (c) for 4.}
 
-\begin{example}[Plan (a) works: requests at 2, 6, 12 and 16]
-Accept only the readings at the ticks 0 and 10, with a source age of 6.
-\begin{itemize}[leftmargin=*,nosep]
-\item The reading of tick 0 is trusted through tick 6. It causes requests at 2 and 6, and both are wished for.
-\item From tick 7 to 9 there is no memory, so the demand is gone.
-\item The reading of tick 10 is trusted through tick 16. It causes requests at 12 and 16. Done.
-\end{itemize}
-Two readings out of twenty-one are enough.
-\end{example}
+\begin{steps}
+\item Each panel is one plan, and each has four rows. The top row is the \textbf{wish list}: a white diamond stands at every tick where we want a request.
+\item The second row shows which readings the gate \textbf{lets in} (blue). In plan (a), these are only the readings of the ticks 0 and 10.
+\item The third row is the \textbf{memory} (amber). The bottom row shows the \textbf{requests} that follow (purple). In plan (a), there is a gap in the memory between 6 and 10. Every purple dot sits below a white diamond, so the plan works.
+\item In plan (b), the memory from tick 0 lasts until tick 6. The cooldown also ends at 6, so a request fires. No diamond stands above it, hence the \textbf{red cross}. Nobody wanted this request.
+\item In plan (c), the memory is shorter and ends at 4. Nothing fires at 6, and the plan works again.
+\end{steps}
 
-\begin{example}[Plan (b) fails: requests at 2, 8, 12 and 16]
-To get the request at tick 2, you \emph{must} accept the reading at tick 0, because the demand has to be two ticks old. But then that reading is trusted through tick 6. At tick 6 the cooldown is over, so the controller requests. Nobody wished for a request at 6, and no refusal can prevent it.
-\end{example}
+\textbf{Why not simply refuse the reading at tick 0 in plan (b)?} Because the first wish is at tick 2, and the cook needs two ticks to be sure. Without the reading at 0, there is no request at 2. So the reading is needed, and its long memory comes with it.
 
-\begin{example}[Plan (c) repairs it by trusting for a shorter time]
-With a source age of 4, the reading of tick 0 is forgotten after tick 4. No request occurs at 6. Accepting the readings from 6 to 12 then gives requests at 8, 12 and 16.
-\end{example}
+\textbf{The surprise.} Plans (a) and (b) contain the same gaps between requests: 4, 4 and 6 ticks. Only the order differs. One is possible and the other is not. So you cannot judge a plan by looking at its gaps one by one.
 
-\textbf{The surprise.} Plans (a) and (b) contain the same gaps: 4, 4 and 6 ticks. Only the order differs. One is possible and the other is not. So you cannot judge a plan by looking at its gaps one by one.
-
-\subsection{Blocks: the right way to look at a plan}
-The proof cuts a plan into \term{blocks}. A block is a chain of requests that follow each other at exactly the cooldown. With $q=4$:
+\subsection{Blocks: cut the plan into chains}
+The trick of the proof is to cut a plan into \term{blocks}. A block is a chain of requests that follow each other as fast as the cooldown allows. For our cook, that means exactly 4 ticks apart.
 
 \begin{center}
 \begin{tikzpicture}[font=\sffamily\small]
 \foreach \x/\n in {0/2,1.4/6,4.2/12,5.6/16}{\node[circle,fill=figpurple,text=white,minimum size=7mm,inner sep=0] at (\x,0) {\n};}
 \draw[thick,figamber] (-0.55,-0.55) rectangle (1.95,0.55);\draw[thick,figamber] (3.65,-0.55) rectangle (6.15,0.55);
 \node at (0.7,-0.85) {block 1};\node at (4.9,-0.85) {block 2};\node at (2.8,0) {gap 6};\node[anchor=west] at (6.7,0) {plan (a): blocks of 2 and 2};
-\begin{scope}[yshift=-2.3cm]
+\begin{scope}[yshift=-2.1cm]
 \foreach \x/\n in {0/2,2.8/8,4.2/12,5.6/16}{\node[circle,fill=figpurple,text=white,minimum size=7mm,inner sep=0] at (\x,0) {\n};}
 \draw[thick,figamber] (-0.55,-0.55) rectangle (0.55,0.55);\draw[thick,figamber] (2.25,-0.55) rectangle (6.15,0.55);
 \node at (0,-0.85) {block 1};\node at (4.2,-0.85) {block 2};\node at (1.4,0) {gap 6};\node[anchor=west] at (6.7,0) {plan (b): blocks of 1 and 3};
@@ -46,99 +38,155 @@ The proof cuts a plan into \term{blocks}. A block is a chain of requests that fo
 \end{tikzpicture}
 \end{center}
 
-Inside a block, the demand may simply stay on. \emph{Between} two blocks, it must be switched off, or the controller would request at the next cooldown.
+\emph{Inside} a block, the memory can simply stay on, and the requests come by themselves. \emph{Between} two blocks, the memory must go out for a moment. Otherwise the controller requests at the next cooldown, which nobody wants.
 
-\textbf{Switching off takes time.} The demand ends only when the last accepted reading has expired. Then at least one tick must pass without a demand, so that the persistence starts anew. Then the persistence must run again.
+So everything depends on one question: \textbf{does the memory go out in time?}
 
-For each block, only two numbers matter:
-\begin{itemize}[leftmargin=*]
-\item $s$, when the demand must start: the first request of the block minus the persistence.
-\item $E$, the earliest tick at which the demand can end. This is either the last request of the block, or the expiry of its first reading if that is later.
-\end{itemize}
+\subsection{The test: two deadlines}
+After each block, the memory has two deadlines, and it must meet both.
 
-\begin{formula}[The paper's formula: Proposition 1]
-Let a block have its first request at $b$ and its last at $v$. Then
-\[ s=b-p,\qquad E=\max\{v,\;b-p+a\}. \]
-A timer-compatible plan is realizable exactly when, for every block but the last, $E$ is
-\begin{itemize}[leftmargin=*,nosep]
-\item at most $v+q-1$, i.e., the demand ends before the next automatic request, and
-\item at most (first request of the next block) $-\,p-2$, i.e., there is time to switch off and to be sure again.
-\end{itemize}
-The last block needs only the first condition, because nothing follows it. If only the requests up to $T$ count, even that is waived when $v+q$ lies after $T$.
-\end{formula}
+\begin{description}[style=nextline,leftmargin=0.6cm]
+\item[Deadline 1: before the next automatic request] The next request would fire one cooldown after the last one. The memory must be gone one tick before that.
+\item[Deadline 2: in time to be sure again] The next block needs a new start. Count back from its first request: 2 ticks to be sure, and before that one empty tick, in which the cook has forgotten everything.
+\end{description}
 
-\begin{example}[Checking plans (a) and (b) with the formula]
-Here $p=2$, $q=4$ and $a=6$.
-
-\textbf{Plan (a), block 1:} $b=2$, $v=6$, so $E=\max\{6,\,2-2+6\}=6$. The limits are $6+4-1=9$ and $12-2-2=8$. Since $6\le 8$, it works.
-
-\textbf{Plan (b), block 1:} $b=2$, $v=2$, so $E=\max\{2,\,6\}=6$. The limits are $2+4-1=5$ and $8-2-2=4$. Since $6>4$, it fails.
-
-A block of two requests has something useful to do with the long memory. A block of one does not.
+\begin{example}[Plan (a), first block: requests at 2 and 6]
+\begin{enumerate}[leftmargin=*,nosep]
+\item \emph{When must the memory begin?} Two ticks before the first request: $2-2=0$.
+\item \emph{How long does it last at least?} The reading of tick 0 is trusted for 6 ticks, so until $0+6=6$.
+\item \emph{Deadline 1:} the next automatic request would be at $6+4=10$. So the memory must be over by \textbf{9}.
+\item \emph{Deadline 2:} the next block starts with the request at 12. Being sure takes the time from 10, and tick 9 must be empty. So the memory must be over by \textbf{8}.
+\end{enumerate}
+\begin{center}\deadlines{2,6}{12}{6}{9}{8}{figteal}\end{center}
+The memory ends at 6. That is before both deadlines. \textbf{It works.}
 \end{example}
 
-\subsubsection{Why the rule is true}
-\emph{If the plan works, the conditions hold.} The first request of a block fixes the tick at which the demand starts. A reading must be accepted at that tick, and it is trusted for $a$ ticks whether you like it or not. So the demand lasts at least until $E$. If $E$ is too late, an extra request happens or the next block starts too late.
+\begin{example}[Plan (b), first block: only the request at 2]
+\begin{enumerate}[leftmargin=*,nosep]
+\item The memory begins at $2-2=0$, as before.
+\item It lasts until $0+6=6$, as before.
+\item \emph{Deadline 1:} the next automatic request would be at $2+4=6$. So the memory must be over by \textbf{5}.
+\item \emph{Deadline 2:} the next block starts with the request at 8. Being sure starts at 6, and tick 5 must be empty. So the memory must be over by \textbf{4}.
+\end{enumerate}
+\begin{center}\deadlines{2}{8,12}{6}{5}{4}{figred}\end{center}
+The memory ends at 6, which is after both deadlines. \textbf{It fails.}
+\end{example}
 
-\emph{If the conditions hold, the plan works.} The proof gives the recipe. For each block, accept every reading from $s$ up to $E-a$, and refuse all others. The demand then lasts exactly from $s$ to $E$, and a tick-by-tick check shows that the requests come out right.
-
-This is what ``if and only if'' means in the paper: the condition is both necessary and sufficient, so it separates possible plans from impossible ones without a gap.
-
-\subsection{Forced bursts}
-One accepted reading may force several requests. The controller requests after $p$ ticks and then every $q$ ticks, as long as the reading is trusted.
-
-{\small\begin{center}\begin{tabular}{@{}lll@{}}\toprule
-Source age (with $p=2$, $q=4$) & Requests forced by one reading at tick 0 & Number \\ \midrule
-0 or 1 & none, because it is forgotten before the cook is sure & 0 \\
-2 to 5 & 2 & 1 \\
-6 to 9 & 2, 6 & 2 \\
-10 to 13 & 2, 6, 10 & 3 \\ \bottomrule
-\end{tabular}\end{center}}
-
-Each time the source age grows by one cooldown, one more request is locked in. Remember the first jump at $a=p+q=6$, because it returns in the results.
-
-\subsection{The simple rule}
-Checking every plan is tedious. When can you be sure that \emph{all} timer-compatible plans are possible?
-
-\begin{formula}[The paper's formula: Corollary 1]
-\[ q\;\geq\;\max\{p,a\}+1 \]
-\end{formula}
 \begin{plain}
-If the wait between doses is longer than both the time to be sure and the time a reading is trusted, a gate can produce every plan that the timers allow.
+A plan is possible exactly when, after every chain of requests, the memory goes out before the next automatic request and early enough for a fresh start.
 \end{plain}
 
-\textbf{Why?} If the memory is shorter than the cooldown, an accepted reading is always forgotten before the next request can fire. So no single reading can force two requests, and there is always time to switch off.
+\begin{formula}[In symbols: Proposition 1 (you may skip this)]
+Call the first request of a block $b$ and the last one $v$. The four steps above are then written like this:
 
-\textbf{And if the rule is broken?} Then at least one timer-compatible plan is impossible. The proof names it: a request at tick $p$ and a second one at tick $p+q+1$, which is just one tick later than the cooldown would allow.
+{\small\begin{tabularx}{\linewidth}{@{}llX@{}}
+Step 1 & $s=b-p$ & The memory begins $p$ ticks before the first request. \\
+Step 2 & $E=\max\{v,\;s+a\}$ & It ends when its first reading expires, but not before the last request of the block, which still needs it. The later of the two counts. \\
+Deadline 1 & $E\le v+q-1$ & One tick before the next automatic request. \\
+Deadline 2 & $E\le b_{\text{next}}-p-2$ & Early enough for one empty tick and $p$ ticks to be sure. \\
+\end{tabularx}}
 
-\begin{example}[Three controllers]
-{\small\begin{tabularx}{\linewidth}{@{}lcccX@{}}
-Controller & $p$ & $q$ & $a$ & Verdict \\ \midrule
-Our cook & 2 & 4 & 6 & $4\geq 7$ is false. Some plans are impossible. \\
-A more forgetful cook & 2 & 4 & 3 & $4\geq 4$ is true. Every plan works. \\
-The authors' system in the replay & 2 & 38 & 4 & $38\geq 5$ is true, with a lot of room. \\
-The chamber in the replay & 2 & 1 & 4 & $1\geq 5$ is false. There is no cooldown at all. \\
+The last block has no Deadline 2, because nothing follows it. If only the requests up to the end $T$ of the plan count, it does not need Deadline 1 either when the next automatic request would fall after $T$.
+\end{formula}
+
+\subsubsection{Why can we trust this test?}
+A proof must show two directions.
+
+\emph{A missed deadline really means ``impossible''.} The first request of a block needs a reading at the start of the memory. Nobody can take that reading back later. So the memory lasts at least as long as we computed, whatever the gate does. If that is too long, nothing can help.
+
+\emph{Met deadlines really mean ``possible''.} The proof gives a recipe. For each block, let the readings in from the start $s$ until the last one that is still needed, which is tick $E-a$. Refuse all others. Then the memory runs exactly from $s$ to $E$, and the right requests follow.
+
+For plan (a), the recipe says: let in the readings at 0 and at 10. This is just what Figure 3 shows.
+
+\subsection{How many requests does one reading force?}
+Let one reading in at tick 0 and refuse everything afterwards. The first request comes when the cook is sure, and another one follows after each cooldown, as long as the memory lasts.
+
+\begin{center}\begin{tikzpicture}[x=0.72cm,font=\sffamily\footnotesize]
+\foreach \y/\a/\r/\n in {0/1/{}/none,-0.75/5/{2}/one,-1.5/6/{2,6}/two,-2.25/10/{2,6,10}/three}{
+\draw[black!25] (0,\y)--(12,\y);\draw[line width=6pt,figamber] (-0.08,\y)--(\a+0.08,\y);
+\node[anchor=east] at (-0.4,\y) {trusted for \a};\node[anchor=west] at (12.3,\y) {\textbf{\n}};}
+\foreach \x/\y in {2/-0.75,2/-1.5,6/-1.5,2/-2.25,6/-2.25,10/-2.25} \node[circle,fill=figpurple,inner sep=2.2pt] at (\x,\y) {};
+\foreach \k in {0,2,...,12} \node[font=\sffamily\scriptsize] at (\k,-2.75) {\k};
+\node[anchor=west] at (12.3,0.55) {requests};
+\end{tikzpicture}\end{center}
+
+The step from 5 to 6 ticks looks harmless, but it doubles the number of requests. The reason is that $6=2+4$: the time to be sure plus one cooldown. Remember this number, because it returns in the results.
+
+\begin{formula}[In symbols (you may skip this)]
+If the trusted time $a$ is shorter than $p$, one reading forces no request. Otherwise it forces $1+\lfloor (a-p)/q\rfloor$. Read it as: one request when the cook is sure, plus one for every \emph{full} cooldown that still fits into the memory. For $a=10$: $1+\lfloor 8/4\rfloor=3$.
+\end{formula}
+
+\subsection{The simple rule}
+Testing every plan is tedious. When can you be sure that \emph{all} timer-compatible plans are possible?
+
+Think of the \textbf{hardest plan}. It is one with a gap that is only a single tick longer than the cooldown. There, the memory must go out and come back in the shortest time. For our cook, that is a request at 2 and the next at 7, which is a gap of 5.
+
+\begin{center}\begin{tikzpicture}[x=1.05cm,font=\sffamily\footnotesize]
+\foreach \y in {0,-1.5} {\draw[black!25] (0,\y)--(8,\y);\foreach \k in {0,...,8} \draw[black!25] (\k,\y-0.07)--(\k,\y+0.07);}
+\draw[line width=6pt,figamber] (-0.07,0)--(3.07,0);\draw[line width=6pt,figamber] (4.93,0)--(7.07,0);
+\node[anchor=south] at (4,0.1) {empty};\draw[->] (5,0.3)--(7,0.3) node[midway,above] {2 ticks to be sure};
+\node[circle,fill=figpurple,inner sep=2.2pt] at (2,-0.4) {};\node[circle,fill=figpurple,inner sep=2.2pt] at (7,-0.4) {};
+\node[anchor=east] at (-0.3,0) {trusted for 3};\node[anchor=west,figteal] at (8.2,0) {\textbf{works}};
+\draw[line width=6pt,figamber] (-0.07,-1.5)--(4.07,-1.5);\draw[line width=6pt,figamber] (5.93,-1.5)--(8.07,-1.5);
+\node[anchor=south] at (5,-1.4) {empty};\draw[->] (6,-1.2)--(8,-1.2) node[midway,above] {2 ticks to be sure};
+\node[circle,fill=figpurple,inner sep=2.2pt] at (2,-1.9) {};\node[circle,draw=figred,thick,inner sep=2pt] at (7,-1.9) {};\node[circle,fill=figpurple,inner sep=2.2pt] at (8,-1.9) {};
+\node[anchor=east] at (-0.3,-1.5) {trusted for 4};\node[anchor=west,figred] at (8.2,-1.5) {\textbf{one tick too late}};
+\foreach \k in {0,...,8} \node[font=\sffamily\scriptsize] at (\k,-2.3) {\k};
+\end{tikzpicture}\end{center}
+
+With a trusted time of 3, tick 4 is empty, the new memory starts at 5, and the request comes at 7 as wished. With a trusted time of 4, everything shifts by one tick, and the request at 7 is missed. If the gate leaves no empty tick, a request comes at 6 instead, which is wrong too.
+
+So a trusted time of 3 is fine and 4 is not, when the cooldown is 4. This is the whole rule: \textbf{the trusted time must be shorter than the cooldown.} For the same reason, the time to be sure must be shorter than the cooldown, or the fresh start takes too long.
+
+\begin{plain}
+If the wait between doses is longer than both the time to be sure and the time a reading is trusted, a gate can produce every plan that the timers allow. Otherwise, at least one plan is impossible.
+\end{plain}
+
+\begin{formula}[In symbols: Corollary 1 (you may skip this)]
+\[ q\;\geq\;\max\{p,a\}+1 \]
+Read it aloud: ``Take the longer one of \emph{be sure} ($p$) and \emph{trust for} ($a$). The \emph{wait between} ($q$) must be at least one tick more.''
+\end{formula}
+
+\begin{example}[Four controllers]
+{\small\begin{tabularx}{\linewidth}{@{}l@{\hspace{9pt}}c@{\hspace{9pt}}c@{\hspace{9pt}}c@{\hspace{9pt}}c@{\hspace{9pt}}>{\raggedright\arraybackslash}X@{}}
+Controller & sure & trust & longer $+1$ & wait & Verdict \\ \midrule
+Our cook & 2 & 6 & $6+1=7$ & 4 & 4 is less than 7: some plans fail. \\
+A more forgetful cook & 2 & 3 & $3+1=4$ & 4 & Just enough: every plan works. \\
+The authors' system & 2 & 4 & $4+1=5$ & 38 & Far more than enough. \\
+The chamber & 2 & 4 & $4+1=5$ & 1 & Broken: there is no real cooldown. \\
 \end{tabularx}}
 \end{example}
 
-\textbf{In seconds.} With a cooldown of ten minutes and a reading every 16 seconds, any source age up to $600-16=584$ seconds is fine for the \emph{timing}. A reading that is almost ten minutes old may still be a poor basis for a dose. The rule is about timing only.
+\textbf{In seconds.} With a cooldown of ten minutes and a reading every 16 seconds, any trusted time up to $600-16=584$ seconds is fine for the \emph{timing}. A reading that is almost ten minutes old may still be a poor basis for a dose. The rule is about timing only.
 
-\fig{fig/region}{Figure 4 of the paper, for a persistence of 2. Each cell is one controller. Left of the thick line, every plan is possible. Right of it, plans must be checked one by one. The number in a cell says how many requests a single reading forces, and darker means more. The amber circle marks the chamber's replay setting. The strips on the right show the source ages that work for plan (b) alone (``this $U$'') and for all plans (``every $U$'').}
+\figm{fig/region}{1/.036/.72,2/.2/.055,3/.243/.555,4/.558/.83,5/.565/.235,6/.585/.77}{Figure 4 of the paper: a map of controllers. All of them need 2 ticks to be sure.}
+
+\begin{steps}[Read the map step by step]
+\item Go \textbf{up} and the wait between doses grows.
+\item Go \textbf{right} and a reading is trusted for longer. Each cell is one controller. For example, our cook (cooldown 4, trusted for 6) is in row 4, column 6.
+\item The thick black \textbf{staircase} is the simple rule. On its upper left (pale blue), every plan is possible. On its lower right, some plans are impossible, and you must test your plan. Our cook is on that side.
+\item The \textbf{number} in a cell is the number of requests that one reading forces. It is 2 for our cook. Darker means more. In the lower right corner, a single reading forces 11 requests.
+\item The \textbf{amber ring} marks the settings used for the chamber in the replay. One reading forces 3 requests there.
+\item The two small strips concern plan (b) from above. A filled square means ``works with this trusted time''. Plan (b) alone works up to 4. If \emph{all} plans must work, only up to 3.
+\end{steps}
 
 \subsection{Repairing a single plan}
-\begin{formula}[The paper's formula: Corollary 2]
-Each plan has a largest source age $a_{\max}$ that it tolerates. The plan is realizable for every source age from 0 to $a_{\max}$ and for none above. For some plans, no age works at all.
-\end{formula}
+A shorter memory never hurts a plan. So for each plan there is one \textbf{largest trusted time} that it can stand. Everything up to it works, and everything above fails. The paper calls it $a_{\max}$ (Corollary 2).
 
-For plan (b), $a_{\max}=4$. The simple rule would demand $a\leq 3$, because it protects \emph{all} plans at once. One particular plan can be less fussy. Plan (a) even tolerates an age of 8.
+For plan (b), it is 4. For plan (a), it is 8. The simple rule would allow only 3, because it protects \emph{all} plans at once. For a few plans, not even a trusted time of zero helps.
 
 \subsection{When the memory is short}
-If the source age is not longer than the persistence, the order of the gaps no longer matters, and a rule on single gaps is enough (Proposition 2). A gap must be exactly $q$, or at least the larger of $q+1$ and $p+2$.
+Suppose that a reading is trusted no longer than the time to be sure. Then the order of the gaps does not matter, and you may look at each gap alone (Proposition 2). There are two kinds of good gaps: exactly the cooldown, or long enough for a fresh start.
 
-\begin{example}[Where does $p+2$ come from?]
-Let the last request be at tick $v$. The demand is still on at $v$. It must be off for one tick, $v+1$. It can restart at $v+2$. Then the persistence runs for $p$ ticks, so the next request is at $v+2+p$ at the earliest.
+\begin{example}[How long is ``long enough for a fresh start''?]
+Take 2 ticks to be sure and a cooldown of only 1. The last request is at tick 10.
 
-With $p=2$ and $q=1$, the possible gaps are 1, 4, 5, 6 and so on. Gaps of 2 and 3 are impossible, although the cooldown allows them.
+\begin{center}\begin{tikzpicture}[x=1.5cm,font=\sffamily\footnotesize]
+\foreach \x/\t/\n/\c in {0/10/request/figpurple,1/11/empty/black!45,2/12/start again/figamber,3/13/not sure yet/figamber,4/14/sure: request/figpurple} {\node[circle,fill=\c,text=white,minimum size=7mm,inner sep=0] at (\x*1.15,0) {\t};\node[below] at (\x*1.15,-0.4) {\n};}
+\foreach \x in {0,...,3} \draw[->] (\x*1.15+0.27,0)--(\x*1.15+0.88,0);
+\end{tikzpicture}\end{center}
+
+The earliest new request is at 14, a gap of $1+1+2=4$. So the good gaps are 1 (the cooldown) and then 4, 5, 6 and so on. Gaps of 2 and 3 are impossible, although the cooldown would allow them.
 \end{example}
 
 \newpart
@@ -151,9 +199,9 @@ In practice, a dose is allowed within a \term{window}, for example ``the second 
 The obvious approach is to take the earliest tick in every window. It can fail.
 
 \begin{example}[The trap of being greedy]
-Let $p=2$, $q=1$ and $a=0$. The first request may be at 2 or 3, and the second must be at 4.
+Use the settings of the last example, where gaps of 2 and 3 are impossible. A reading is trusted only at its own tick. The first request may be at 2 or 3, and the second must be at 4.
 
-\textbf{Greedy:} take 2, then 4. The gap is 2, and the last section showed that gaps of 2 are impossible.
+\textbf{Greedy:} take 2, then 4. The gap is 2, which is impossible. Stuck.
 
 \textbf{Smart:} take 3, then 4. The gap is 1, which is fine.
 
@@ -161,55 +209,69 @@ The better first choice is the later one. You see this only if you look ahead.
 \end{example}
 
 \subsection{The idea: work backwards}
-Think of catching a train with several changes. You start from the final arrival and ask, for each station, ``what is the latest time at which I may arrive here and still make every connection?'' With that list, the way forward is easy: at each station, take the first train that is early enough.
+Think of catching a train with several changes. You start from the final arrival and ask, for each station, ``what is the latest time at which I may be here and still make every connection?'' With that list, the way forward is easy: at each station, take the first train that is early enough.
 
-\WG{} does the same.
+\WG{} does the same with the deadlines of Part~4.
 \begin{enumerate}[leftmargin=*]
-\item \textbf{Backward.} For each allowed tick $t$ of each window, compute a limit $Z(t)$. It is the latest tick at which the demand may end after a request at $t$, so that everything after it can still work.
-\item \textbf{Forward.} In each window, take the first tick that respects its limit.
-\item \textbf{Translate.} Turn the chosen plan into ``accept from here to there'' instructions with the recipe of Part~4.
+\item \textbf{Backward: write a deadline on every allowed tick.} The deadline answers: ``if I request here, by when must the memory be gone, so that all the rest can still work?''
+\item \textbf{Forward: walk through the windows} and take the first tick whose deadline can be met.
+\item \textbf{Translate} the chosen plan into ``let in from here to there'' with the recipe of Part~4.
 \end{enumerate}
 
 \subsection{The paper's example, solved by hand}
-\fig[0.86\linewidth]{fig/windows}{Figure 5 of the paper. Amber bands are the windows, purple squares the choice of \WG, and the red box is a tick that no working plan can use.}
+\figm[0.92\linewidth]{fig/windows}{1/.135/.925,2/.272/.80,3/.412/.80,4/.462/.395}{Figure 5 of the paper: four windows and the plan that \WG{} chooses.}
 
-The settings are the cook's: $p=2$, $q=4$, $a=6$ and $T=20$, with no request allowed afterwards. The windows are $\{2\}$, $\{6,8\}$, $\{12\}$ and $\{16\}$.
+\begin{steps}
+\item Each of the upper rows is one wish. The \textbf{amber} band shows the ticks at which it may be fulfilled. Three wishes have only one possible tick.
+\item The second wish has a choice between 6 and 8. The \textbf{purple} square shows that \WG{} takes 6.
+\item The \textbf{red} box at 8 says that no working plan can use this tick. The calculation below shows why.
+\item The bottom row is the answer for the gate: let in the readings at \textbf{0 and 10}, and refuse all others.
+\end{steps}
 
-A useful shortcut: a \emph{new} block that opens at tick $u$ lasts at least until $u+(a-p)=u+4$, because its first reading is trusted that long.
+The settings are the cook's: 2 ticks to be sure, a cooldown of 4 and a trusted time of 6. After the last wish, there must be no further request.
 
-\begin{example}[Backward pass]
-\textbf{Window 4, tick 16.} The next automatic request would be at 20, so the demand must end by 19. $Z(16)=19$.
-
-\textbf{Window 3, tick 12.} The next wish, 16, is exactly one cooldown later. The block simply continues, so the limit is inherited: $Z(12)=19$.
-
-\textbf{Window 2, tick 6.} Continuing would mean a request at 10, but 10 is in no window. So a new block must open at 12. The demand must end before the automatic request at 10, i.e., by 9, and it must leave time to restart, i.e., by $12-2-2=8$. The stricter limit wins: $Z(6)=8$.
-
-\textbf{Window 2, tick 8.} 12 is one cooldown later, so the block continues: $Z(8)=19$.
-
-\textbf{Window 1, tick 2.} Continuing gives 6, with the limit 8. A new block at 8 would need the demand to end by $8-2-2=4$. The more generous option is kept: $Z(2)=8$.
+\begin{example}[Step 1: write the deadlines, from right to left]
+{\small\begin{tabularx}{\linewidth}{@{}cXc@{}}\toprule
+Request at & What can come next? & Memory gone by \\ \midrule
+16 & Nothing. The next automatic request would be at 20, so stop before that. & \textbf{19} \\ \addlinespace
+12 & 16 is exactly one cooldown later. The chain just goes on, so 12 has the same deadline as 16. & \textbf{19} \\ \addlinespace
+8 & 12 is one cooldown later. Again the chain goes on. & \textbf{19} \\ \addlinespace
+6 & The chain would continue at 10, but 10 is not wished for. So the memory must go out before 10 (by 9) and in time for a fresh start at 12 (by $12-2-2=8$). The earlier deadline counts. & \textbf{8} \\ \addlinespace
+2 & Go on to 6 as a chain: deadline 8, as for 6. Or start afresh at 8: deadline $8-2-2=4$. Keep the more generous one. & \textbf{8} \\ \bottomrule
+\end{tabularx}}
 \end{example}
 
-\begin{example}[Forward pass]
-\textbf{Request 1:} tick 2. Its reading at tick 0 is trusted through 6, and $6\le Z(2)=8$. Good.
+\begin{example}[Step 2: walk forward]
+\begin{center}\begin{tikzpicture}[font=\sffamily\small,>=Stealth]
+\foreach \x/\y/\t/\d/\c in {0/0/2/8/figpurple,3.4/0.8/6/8/figpurple,3.4/-0.8/8/19/figred,6.8/0/12/19/figpurple,10.2/0/16/19/figpurple} {\node[circle,fill=\c,text=white,minimum size=8mm,inner sep=0] (n\t) at (\x,\y) {\t};\node[font=\sffamily\scriptsize,anchor=north] at (\x,\y-0.42) {gone by \d};}
+\draw[->,very thick,figpurple] (n2)--(n6);\draw[->,very thick,figpurple] (n6)--(n12);\draw[->,very thick,figpurple] (n12)--(n16);
+\draw[->,dashed,thick,figred] (n2)--(n8);\draw[->,dashed,thick,black!40] (n8)--(n12);
+\end{tikzpicture}\end{center}
 
-\textbf{Request 2:} try the earliest, tick 6. It continues the block, and the demand ends at 6. Since $6\le Z(6)=8$, take it.
+\textbf{First wish, tick 2.} Its reading comes at 0 and is remembered until 6. The deadline is 8. Fine.
 
-(Tick 8 would have failed. It would need a new block, so the demand must end by 4. But the first reading is trusted through 6.)
+\textbf{Second wish, try 6.} It continues the chain, and the memory ends at 6. The deadline is 8. Fine, take it.
 
-\textbf{Requests 3 and 4:} ticks 12 and 16, a new block that ends at 16. Good.
+\textbf{Why not 8?} It would need a fresh start, so the first memory would have to be gone by 4. But it lasts until 6. This is the red path, and it is plan (b) again.
 
-\textbf{Translate:} accept the reading at 0 and the reading at 10, and refuse everything else. This is plan (a) from Part~4.
+\textbf{Third and fourth wish, 12 and 16.} A new chain with a memory from 10 to 16. The deadline is 19. Fine.
+
+\textbf{Step 3, translate:} let in the readings at 0 and 10. This is plan (a) from Part~4.
 \end{example}
+
+\begin{formula}[In symbols (you may skip this)]
+The paper writes the deadline of a request at tick $t$ as $Z(t)$. So $Z(16)=19$, $Z(12)=19$, $Z(8)=19$, $Z(6)=8$ and $Z(2)=8$.
+\end{formula}
 
 \subsection{What is guaranteed}
 Proposition 3 promises three things:
 \begin{itemize}[leftmargin=*]
-\item If \WG{} says that there is no solution, there is none.
-\item If there are solutions, it returns the earliest one. The first request is as early as possible, then the second, and so on.
-\item It is fast. The work grows in proportion to the number of targets $N$ plus the number of allowed ticks $K$. Doubling the problem roughly doubles the time. This is what ``expected linear time'' and ``$O(N+K)$'' mean.
+\item \textbf{``No'' means no.} If \WG{} finds no plan, there is none.
+\item \textbf{The earliest plan wins.} If there are several, it returns the one with the earliest first request, then the earliest second request, and so on.
+\item \textbf{It is fast.} It works like going down a list and ticking off each line about once. A list that is twice as long takes about twice as long. The paper writes this as ``expected $O(N+K)$ time'', where $N$ is the number of wishes and $K$ the number of allowed ticks. In the example, $N=4$ and $K=5$.
 \end{itemize}
 
-\textbf{Why is one limit per tick enough?} You might fear that the algorithm has to remember the whole past. It does not. For the future, the past matters only through the latest request and the tick at which the demand can end, and ending earlier never hurts. So a single number per tick summarizes everything. This insight makes the algorithm fast.
+\textbf{Why is one deadline per tick enough?} You might fear that the algorithm has to remember every way in which it could have reached a tick. It does not. For the rest of the trip, it only matters where you are and when the memory goes out, and an earlier end is never worse. Just as with trains: nobody asks how you got to the station, only whether you are there in time.
 
 \begin{notshown}
 \WG{} needs all windows in advance, and it counts in ticks. Part~7 shows what happens when the ticks are not evenly spaced.
@@ -220,7 +282,7 @@ Proposition 3 promises three things:
 \where{Section 7, Definition 5, Proposition 4, Figure 6}
 
 \subsection{The question}
-Imagine that the sensor may freeze at any moment, without warning, and repeat ``too low''. You fear overdosing, so you set a \term{freeze budget}: during any freeze of up to $D$ ticks, at most $B$ requests may happen.
+Imagine that the sensor may freeze at any moment, without warning, and repeat ``too low''. You fear overdosing, so you set a \term{freeze budget}: during any freeze up to a certain length, only a few requests may happen.
 
 The gate cannot tell a frozen ``too low'' from a true ``too low''. The numbers look the same. So the budget must hold \emph{all the time}, and the gate has to leave out some requests even when everything is fine. How many requests can it still guarantee?
 
@@ -229,16 +291,16 @@ You are told: ``In any 6 minutes, the cook may reach for the salt at most twice,
 \end{soup}
 
 \subsection{A plan as a string of beads}
-If every reading is accepted, the requests come at fixed ticks. The paper calls them \term{reference ticks}. The gate may keep some and drop others. Write 1 for keep and 0 for drop.
+If every reading is let in, the requests come at fixed ticks. The paper calls them \term{reference ticks}. The gate may keep some and drop others. Write 1 for keep and 0 for drop, like beads on a string.
 
 \begin{example}[The paper's setting]
-$p=q=2$, a freeze of up to $D=6$ ticks, and a budget of $B=2$. Requests would come every 2 ticks: at 2, 4, 6, and so on. A freeze of 6 ticks covers three of them. So \textbf{among any three neighbours, at most two may be 1.}
+Here the time to be sure is 2 and the cooldown is also 2. So the requests would come at the ticks 2, 4, 6, 8 and so on. A freeze lasts up to 6 ticks, which covers three of them. Two are allowed. So the rule is: \textbf{among any three neighbours, at most two may be 1.}
 
-With eight reference ticks (up to tick 16), the best patterns depend on how long a reading is trusted:
+With eight beads (up to tick 16), the best patterns depend on how long a reading is trusted:
 
 \begin{center}
 \begin{tikzpicture}[font=\sffamily\small]
-\foreach \y/\lab/\pat/\sum in {0/Source age 4/{1,1,0,1,1,0,1,1}/6,-0.85/Source age 5/{1,1,0,0,1,1,0,0}/4,-1.7/Source age 6/{0,0,0,0,0,0,1,1}/2}{
+\foreach \y/\lab/\pat/\sum in {0/Trusted for 4/{1,1,0,1,1,0,1,1}/6,-0.85/Trusted for 5/{1,1,0,0,1,1,0,0}/4,-1.7/Trusted for 6/{0,0,0,0,0,0,1,1}/2}{
 \node[anchor=east] at (-0.6,\y) {\lab};
 \foreach \v [count=\i] in \pat {\ifnum\v=1 \node[circle,fill=figpurple,text=white,minimum size=6mm,inner sep=0] at (\i*0.85-0.85,\y) {1};\else \node[circle,draw=black!40,text=black!50,minimum size=6mm,inner sep=0] at (\i*0.85-0.85,\y) {0};\fi}
 \node[anchor=west] at (6.6,\y) {\textbf{\sum} requests guaranteed};}
@@ -247,40 +309,65 @@ With eight reference ticks (up to tick 16), the best patterns depend on how long
 \end{example}
 
 \subsection{Why trusting longer costs doses}
-Three things limit the pattern of ones and zeros:
-\begin{enumerate}[leftmargin=*]
-\item \textbf{A run of ones has a minimum length,} because one reading may force several requests ($r_{\min}$ in the paper).
-\item \textbf{A run of zeros has a minimum length,} because the demand must be switched off and confirmed again ($\rho$).
-\item \textbf{Two runs of ones must start far enough apart,} because the reading that starts a run is trusted for $a$ ticks ($h$).
-\end{enumerate}
+Each time, let one reading in at tick 0, wait until the cook has forgotten it, and start again as soon as possible.
 
-\textbf{Source age 4:} one reading forces two requests, which fits the budget of two. The pattern 1-1-0 repeats and loses nothing compared with holding the cook's hand.
+\begin{center}\begin{tikzpicture}[x=0.92cm,font=\sffamily\footnotesize]
+\foreach \y in {0,-1.35,-2.7} {\draw[black!25] (0,\y)--(12,\y);\foreach \k in {2,4,...,12} \node[circle,draw=black!35,inner sep=2pt] at (\k,\y-0.42) {};}
+\draw[line width=6pt,figamber] (-0.07,0)--(4.07,0);\draw[line width=6pt,figamber] (5.93,0)--(10.07,0);
+\draw[line width=6pt,figamber] (-0.07,-1.35)--(5.07,-1.35);\draw[line width=6pt,figamber] (7.93,-1.35)--(12.07,-1.35);
+\draw[line width=6pt,figamber] (-0.07,-2.7)--(6.07,-2.7);
+\foreach \k/\y in {2/0,4/0,8/0,10/0,2/-1.35,4/-1.35,10/-1.35,12/-1.35,2/-2.7,4/-2.7} \node[circle,fill=figpurple,inner sep=2.2pt] at (\k,\y-0.42) {};
+\node[circle,fill=figred,inner sep=2.2pt] at (6,-3.12) {};
+\foreach \y/\n in {0/4,-1.35/5,-2.7/6} \node[anchor=east] at (-0.3,\y) {trusted for \n};
+\foreach \k in {0,2,...,12} \node[font=\sffamily\scriptsize] at (\k,-3.55) {\k};
+\end{tikzpicture}\end{center}
 
-\textbf{Source age 5:} the runs must now start four positions apart instead of three. The pattern becomes 1-1-0-0, and a third of the promised requests is gone.
+\textbf{Trusted for 4.} The reading causes requests at 2 and 4. At tick 5 the memory is empty, at 6 it can start again, and the next request comes at 8. Only the bead at 6 is lost. The pattern is \textbf{1-1-0}, which is as good as holding the cook's hand.
 
-\textbf{Source age 6:} one reading now forces \emph{three} requests, but only two are allowed. So the gate may never start a run, except at the very end, where the third request falls after the horizon. In the example, the reading at tick 12 causes requests at 14 and 16, and a third one at 18, after the plan is over.
+\textbf{Trusted for 5.} The memory now lasts through tick 5, so tick 6 is the empty one. That is one tick too late for the request at 8, which needed a start at 6. The next bead is 10. Two beads are lost, and the pattern is \textbf{1-1-0-0}.
+
+\textbf{Trusted for 6.} One reading now forces \emph{three} requests, at 2, 4 and 6 (red). Only two are allowed. So the gate may never let a reading in, except at the very end of the plan, when the third request falls after the last tick.
 
 \begin{plain}
 One extra tick of trust cost two of six promised requests, and a second extra tick destroyed the regular service.
 \end{plain}
 
-\fig{fig/staircase}{Figure 6 of the paper. (a) How many requests can be guaranteed as the time grows. Green: source age up to 4, which is as good as an output selector. Orange: age 5. Blue: age 6, which never rises above two. (b) How many requests are lost compared with an output selector.}
+\figm{fig/staircase}{1/.162/.475,2/.30/.36,3/.48/.30,4/.87/.43,5/.935/.275}{Figure 6 of the paper: how the promise grows with the length of the plan, and what is lost.}
 
-\begin{formula}[The paper's formula: Proposition 4]
-For $n$ reference ticks and a budget $B$ of at least $r_{\min}$, the guaranteed count is
-\[ B\,\lfloor n/m\rfloor+\min\{n \bmod m,\;B\}, \]
-where $m$ is the length of the repeating pattern: 3 for source age 4, and 4 for source age 5. In words: $B$ requests per full pattern, plus what fits in the remainder. If $B$ is smaller than $r_{\min}$, only $\min\{n,B\}$ requests are guaranteed.
-\end{formula}
-\begin{example}[Using it]
-Source age 4: $n=8$, $m=3$. Two full patterns give $2\cdot 2=4$. The remainder is 2, which adds 2. Total \textbf{6}.
+\begin{steps}
+\item In panel (a), go right and the plan gets longer. Go up and more requests are promised. The \textbf{green} stairs belong to a trusted time of up to 4. The green dot at 8 beads shows our count of 6. An output selector reaches the same line.
+\item The \textbf{orange} dashed stairs (trusted for 5) climb more slowly. Our count of 4 is on them.
+\item The \textbf{blue} dotted line (trusted for 6) is flat at 2. However long the plan is, never more than two requests can be promised.
+\item Panel (b) shows the \emph{loss}: how many beads fewer than the green line. The \textbf{blue} area keeps growing.
+\item The \textbf{orange} loss also grows, but slowly: about 4 of 16 requests after 24 beads.
+\end{steps}
 
-Source age 5: $n=8$, $m=4$. Two full patterns give 4, with no remainder. Total \textbf{4}.
+\subsection{Counting without drawing beads}
+The patterns repeat, so you can count them in packs.
+
+\begin{center}\begin{tikzpicture}[font=\sffamily\small]
+\foreach \y/\pat/\m in {0/{1,1,0,1,1,0,1,1}/3,-1.25/{1,1,0,0,1,1,0,0}/4}{
+\foreach \v [count=\i] in \pat {\ifnum\v=1 \node[circle,fill=figpurple,text=white,minimum size=5.5mm,inner sep=0] at (\i*0.8,\y) {1};\else \node[circle,draw=black!40,text=black!50,minimum size=5.5mm,inner sep=0] at (\i*0.8,\y) {0};\fi}}
+\draw[figamber,thick] (0.42,-0.4) rectangle (2.78,0.4) (2.82,-0.4) rectangle (5.18,0.4);\draw[figamber,thick,dashed] (5.22,-0.4) rectangle (6.78,0.4);
+\draw[figamber,thick] (0.42,-1.65) rectangle (3.58,-0.85) (3.62,-1.65) rectangle (6.78,-0.85);
+\node[anchor=west] at (7.1,0) {2 full packs of 3, and 2 beads left over};\node[anchor=west] at (7.1,-1.25) {2 full packs of 4, and nothing left over};
+\end{tikzpicture}\end{center}
+
+\begin{example}[Eight beads, two requests per pack]
+\textbf{Trusted for 4, packs of 3:} two full packs give $2\times 2=4$. The two beads left over give 2 more. Total \textbf{6}.
+
+\textbf{Trusted for 5, packs of 4:} two full packs give $2\times 2=4$. Nothing is left over. Total \textbf{4}.
 \end{example}
 
-\subsubsection{Why the formula is true}
-\emph{It cannot be more.} Slide a frame of $m$ neighbours along the string. The three limits imply that such a frame never holds more than $B$ ones. Cutting the string into frames gives the formula as a ceiling.
+\begin{formula}[In symbols: Proposition 4 (you may skip this)]
+\[ \underbrace{B\,\lfloor n/m\rfloor}_{\text{full packs}}\;+\;\underbrace{\min\{n \bmod m,\;B\}}_{\text{beads left over}} \]
+Here $n$ is the number of beads, $m$ the size of a pack and $B$ the budget, i.e., the requests allowed per freeze. The $\min$ says that a leftover piece can never hold more than $B$ requests. The formula needs a budget that is at least as large as the number of requests that one reading forces. Otherwise, only the smaller one of $n$ and $B$ can be promised. This is the case ``trusted for 6'': $\min\{8,2\}=2$.
+\end{formula}
 
-\emph{It can be reached.} Repeat ``$B$ ones, then $m-B$ zeros''. This pattern respects all limits and meets the ceiling exactly.
+\subsubsection{Why can we trust the count?}
+\emph{It cannot be more.} Lay a frame of one pack over any place on the string. The rules above never leave room for more than $B$ ones in it. So no string can beat the count.
+
+\emph{It can be reached.} The repeating pattern of the example breaks no rule and has exactly this many ones.
 
 \begin{notshown}[What ``guaranteed'' means here]
 The count is a worst case. A clever gate that reacts to changing readings can sometimes deliver more, but it cannot promise more. The result also assumes a regular clock and a sustained demand.
@@ -294,40 +381,69 @@ The count is a worst case. A clever gate that reacts to changing readings can so
 So far, every reading came exactly on time. In the authors' log, the usual interval is 16 seconds, but only 63\% of the intervals are exactly 16 seconds, and some pauses last for hours. A plan that is perfect on paper can then fail because a reading arrives a few seconds late.
 
 \begin{example}[Three seconds are enough]
-Use the authors' replay settings: persistence 32 s, cooldown 600 s, source age 64 s. We want requests at 32 s and at 640 s.
+Use the authors' replay settings: 32 s to be sure, 600 s between doses, and a reading is trusted for 64 s. We want requests at 32 s and at 640 s. Every reading arrives 3 s late. The picture shows the time shortly before the second wish.
 
-\textbf{The gate from Part~4} accepts from 0 s to 576 s and then stops. On a perfect clock, the last accepted reading, at 576 s, is trusted until $576+64=640$ s. That is just enough for the second request.
+\begin{center}\begin{tikzpicture}[x=0.083cm,font=\sffamily\footnotesize]
+\begin{scope}[shift={(-555,0)}]
+\foreach \y/\n in {0/earliest-ending gate,-1.9/fixed window gate} {\node[anchor=west,font=\sffamily\bfseries\footnotesize] at (555,\y+0.95) {\n};\draw[black!25] (555,\y)--(712,\y);\draw[black!25] (555,\y-0.45)--(712,\y-0.45);}
+\fill[figblue!15] (555,-0.17) rectangle (576,0.17);\fill[figblue!15] (608,-2.07) rectangle (704,-1.73);
+\foreach \t in {563} \node[fill=figblue,inner sep=2.1pt] at (\t,0) {};\foreach \t in {579,595,611,627,643,659,675,691,707} \node[draw=figblue,thick,inner sep=1.9pt] at (\t,0) {};
+\foreach \t in {611,627,643,659,675,691} \node[fill=figblue,inner sep=2.1pt] at (\t,-1.9) {};\foreach \t in {563,579,595,707} \node[draw=figblue,thick,inner sep=1.9pt] at (\t,-1.9) {};
+\draw[line width=5pt,figamber] (555,-0.45)--(627,-0.45);\draw[line width=5pt,figamber] (611,-2.35)--(712,-2.35);
+\draw[thick,densely dashed] (640,-2.75)--(640,0.6) node[above] {wish: 640};
+\node[circle,fill=figpurple,inner sep=2.3pt] at (643,-2.35) {};\node[anchor=west,figpurple] at (645,-2.72) {request at 643};
+\node[anchor=west,figred] at (644,-0.75) {memory gone, no request};
+\foreach \t in {560,580,...,700} \node[font=\sffamily\scriptsize] at (\t,-3.2) {\t};
+\end{scope}
+\end{tikzpicture}\end{center}
 
-Now let every reading arrive 3 s late: at 3, 19, 35 and so on. The last accepted reading is at 563 s, because the next one, at 579 s, is refused. It expires at 627 s. The controller looks again at 643 s and finds that the memory is gone. \textbf{The second request never happens.}
+\textbf{Upper half.} The gate from Part~4 lets readings in until 576 s (pale blue) and then stops. The last one comes at 563 s. The next, at 579 s, is three seconds too late. The memory lasts until $563+64=627$ s. The controller looks again at 643 s and has forgotten everything. \textbf{The second request never happens.}
+
+\textbf{Lower half.} This gate opens again shortly before the wish and stays open. The request comes at 643 s, \textbf{3 seconds late}, which is fine.
 \end{example}
 
-The recipe of Part~4 stops accepting as early as it can. That keeps it safe from extra requests, but it leaves no spare time at all.
+The recipe of Part~4 stops as early as it can. That keeps it safe from extra requests, but it leaves no spare time at all.
 
 \subsection{The remedy: stay open a little longer}
-Decide how late a request may be. The paper calls this the \term{allowed lateness}, $\lambda$ (``lambda'').
+Decide how late a request may be. The paper calls this the \term{allowed lateness}. Then open the gate around each wish:
 
-\begin{formula}[The fixed window gate]
-For a wish at time $x$, accept every reading from $x-P$ to $x+\lambda$, where $P$ is the persistence in seconds. Refuse everything else.
+\begin{center}\begin{tikzpicture}[font=\sffamily\small]
+\fill[figblue!20] (0,-0.25) rectangle (3,0.25);\fill[figblue!20] (3,-0.25) rectangle (9,0.25);
+\draw[thick,->] (-1.5,-0.25)--(11,-0.25) node[right] {time};\draw[very thick] (3,-0.45)--(3,0.6) node[above] {wish};
+\draw[<->] (0,-0.6)--(3,-0.6) node[midway,below] {time to be sure};\draw[<->] (3,-0.6)--(9,-0.6) node[midway,below] {allowed lateness};
+\node at (6,0) {gate open};
+\end{tikzpicture}\end{center}
+
+For the wish at 640 s with 64 s of allowed lateness, the gate is open from $640-32=608$ s to $640+64=704$ s. This is the \term{fixed window gate}.
+
+\begin{formula}[In symbols (you may skip this)]
+For a wish at time $x$, accept the readings from $x-P$ to $x+\lambda$. Here $P$ is the time to be sure in seconds, and $\lambda$ (``lambda'') is the allowed lateness.
 \end{formula}
-
-\begin{example}[The same late clock, with $\lambda=64$ s]
-For the wish at 640 s, the gate accepts from 608 s to 704 s. With the readings at 611, 627 and 643 s, the demand starts at 611 s. At 643 s it is 32 s old, and the cooldown is over. The request comes at \textbf{643 s, 3 seconds late}, which is well within the allowance.
-\end{example}
 
 \subsection{Two dangers of staying open}
 \begin{itemize}[leftmargin=*]
-\item \textbf{Two requests for one wish.} If the window and the memory together last longer than the cooldown, a second request can fire. This is excluded if $\lambda + A < L$, i.e., allowed lateness plus source age is less than the cooldown. Here $64+64=128$ s is far less than 600 s.
-\item \textbf{One wish runs into the next.} If no reading arrives between two windows, the controller never notices that the demand has ended. This is excluded if at least one reading falls in the quiet time between them.
+\item \textbf{Two requests for one wish.} The gate stays open for a while after the wish, and then the memory lasts on. If the two together reach the cooldown, a second request can slip in. So check: allowed lateness plus trusted time must be less than the cooldown. Here $64+64=128$ s is far less than 600 s.
+\item \textbf{One wish runs into the next.} The controller notices that its memory is empty only when a reading arrives. So at least one reading must arrive in the quiet time between two open windows.
 \end{itemize}
 
 \subsection{A smarter gate, and whether it is worth it}
-The \term{elapsed-time gate} simulates the controller. It knows for which wish the current demand was opened, and it stops accepting as soon as that wish has been served. It needs less to be safe: only that the source age is shorter than the cooldown.
+The \term{elapsed-time gate} keeps a copy of the controller's timers and follows along. As soon as a wish has been served, it closes. It needs less to be safe: only that the trusted time is shorter than the cooldown.
 
-Proposition 5 gives two promises for this gate:
-\begin{enumerate}[leftmargin=*]
-\item No wish gets two requests, and no request is later than the allowed lateness plus the source age. The extra delay is possible because a refusal cannot erase the memory.
-\item If the readings around a wish are close enough together, the wish \emph{will} be served in time. The paper gives the exact bound. Roughly, the allowed lateness must cover two sampling gaps.
+Proposition 5 gives two promises for this gate.
+
+\textbf{Promise 1: never two requests for one wish, and never very late.} A request can be later than allowed, but at most by the trusted time. The reason is the old one: closing the gate does not erase the memory.
+
+\textbf{Promise 2: if readings come often enough, the wish is served in time.} How late can it get? Suppose that the pause between two readings is never longer than 20 s, and that the last dose was long ago.
+
+\begin{example}[Where the delay comes from]
+\begin{enumerate}[leftmargin=*,nosep]
+\item The gate opens, but the first reading may come up to 20 s later.
+\item The cook must then be sure. When the time is up, the next look may again come up to 20 s later.
 \end{enumerate}
+Together, the request is at most $20+20=40$ s late. If the allowed lateness is at least 40 s, the wish is served.
+\end{example}
+
+The paper's formula adds the case in which the previous dose was not long ago, so that the cooldown is the slower part. Then that delay counts instead, if it is longer. The promise also needs enough room between two wishes for the memory to go out.
 
 \begin{plain}
 Both gates turned out equally good on the authors' clock, so the simple one is enough there.

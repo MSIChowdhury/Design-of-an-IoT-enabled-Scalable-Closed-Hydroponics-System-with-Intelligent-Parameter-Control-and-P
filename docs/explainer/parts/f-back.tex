@@ -28,7 +28,7 @@ $W_i$ & The window of allowed ticks for target $i$ & $\{6,8\}$ \\
 $b$, $v$ & First and last request of a block & 2 and 6 \\
 $s$, $E$ & Start of a block's demand and its earliest end & 0 and 6 \\
 $a_{\max}(U)$ & The longest source age that a plan tolerates & 8 \\
-$Z_i(t)$ & In \WG: the latest allowed end of the demand after a request at $t$ & 8 \\
+$Z_i(t)$ & In \WG: the deadline by which the memory must be gone after a request at $t$ & 8 \\
 $K$ & Number of allowed ticks in all windows together & 5 \\
 $D$, $B$ & Length of a freeze and the largest number of requests in it & -- \\
 $r_{\min}$ & Fewest requests in a run that is not the last & 2 \\
@@ -36,7 +36,7 @@ $x_i$, $\lambda$ & Time of target $i$ and the allowed lateness & -- \\
 $w$ & Width of a window in ticks & -- \\ \bottomrule
 \end{tabularx}}
 
-\textbf{Signs.} $\max\{2,6\}=6$ takes the largest and $\min\{2,6\}=2$ the smallest. $\lfloor 3.7\rfloor=3$ rounds down and $\lceil 3.2\rceil=4$ rounds up. $n \bmod m$ is the remainder of a division: $8\bmod 3=2$.
+The signs $\max$, $\min$, $\lfloor\;\rfloor$, $\lceil\;\rceil$ and $\bmod$ are explained with examples in Section~3.2, and axes in steps of ten in Section~1.4.
 
 \subsection{Glossary}
 \begin{description}[style=sameline,leftmargin=3.6cm,labelwidth=3.4cm,font=\bfseries\small,itemsep=1pt]
