@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "results/theory"
 FIG = ROOT / "Paper Files/figure/theory"
 TAB = ROOT / "Paper Files/tables_theory"
-BLUE, ORANGE, AQUA, GRAY, INK, MUTED, PURPLE = "#2a78d6", "#eb6834", "#1baf7a", "#b4b2a9", "#0b0b0b", "#52514e", "#7a5cc4"
+BLUE, ORANGE, AQUA, GRAY, INK, MUTED, PURPLE = "#1b76d2", "#dc8969", "#128070", "#b4b2a9", "#0b0b0b", "#52514e", "#483e8c"
 plt.rcParams.update({"font.size": 10, "axes.edgecolor": MUTED, "axes.labelcolor": INK,
                      "xtick.color": MUTED, "ytick.color": MUTED, "axes.titlesize": 10})
 S0_COLORS = {"S0 EC": BLUE, "S0 pH": ORANGE, "S0 CO2": AQUA, "S0 Air_Temp": PURPLE, "S0 Water_Temp": INK}
@@ -138,9 +138,9 @@ def context_figure(e6, mc):
 
 def budget_figure(e4):
     fig, ax = plt.subplots(figsize=(5.0, 3.3))
-    for trial, color in zip(("T1", "T2", "T3", "T4"), (BLUE, ORANGE, AQUA, PURPLE)):
+    for trial, color, marker in zip(("T1", "T2", "T3", "T4"), (BLUE, ORANGE, AQUA, PURPLE), "os^D"):
         g = e4[e4.trial == trial]
-        ax.plot(g.clean_retained, g.flagged_kept / g.flagged_requests, marker="o", ms=3, lw=1.3, color=color,
+        ax.plot(g.clean_retained, g.flagged_kept / g.flagged_requests, marker=marker, ms=3.5, lw=1.3, color=color,
                 label=f"Trial {trial[1]}")
     ax.plot([0, 1], [0, 1], color=MUTED, lw=.8, ls=":")
     ax.set_xlabel("Unflagged requests retained")
@@ -153,9 +153,9 @@ def budget_figure(e4):
 def prediction_figure(e3):
     g = e3[e3.cap.isin((2, 4, 8, 16, 32, 64))]
     fig, ax = plt.subplots(figsize=(3.8, 3.5))
-    for site, color, label in (("S0", ORANGE, "Our system"), ("S1", BLUE, "Chamber"), ("S2", AQUA, "Greenhouse")):
+    for site, color, marker, label in (("S0", ORANGE, "s", "Our system"), ("S1", BLUE, "o", "Chamber"), ("S2", AQUA, "^", "Greenhouse")):
         p = g[g.cell.str.startswith(site)]
-        ax.scatter(p.loss_predicted, p.loss_heldout, s=12, color=color, alpha=.8, lw=0, label=label)
+        ax.scatter(p.loss_predicted, p.loss_heldout, s=14, marker=marker, color=color, alpha=.8, lw=0, label=label)
     ax.plot([0, 1], [0, 1], color=MUTED, lw=.8)
     ax.fill_between([0, 1], [-.05, .95], [.05, 1.05], color=GRAY, alpha=.25, lw=0)
     ax.set_xlim(0, .9)

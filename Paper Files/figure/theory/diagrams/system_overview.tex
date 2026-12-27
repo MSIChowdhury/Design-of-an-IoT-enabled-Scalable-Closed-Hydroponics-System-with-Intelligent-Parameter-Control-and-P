@@ -3,10 +3,10 @@
 \begin{tikzpicture}[font=\normalsize,
   blk/.style={rectangle, rounded corners=2pt, draw=gmuted, line width=0.6pt, fill=white, text width=25mm, minimum height=12mm, align=center, inner sep=2pt},
   gate/.style={blk, text width=27mm, draw=gblue, fill=gblue!8, dashed},
-  sup/.style={blk, draw=gorange, fill=gorange!10},
+  sup/.style={blk, draw=gpurple, fill=gpurple!10},
   rep/.style={dashed},
   phys/.style={blk, text width=31mm, draw=gmuted, fill=black!6},
-  mcu/.style={blk, draw=gaqua!70!black, fill=gaqua!10},
+  mcu/.style={blk, draw=gteal!70!black, fill=gteal!10},
   note/.style={font=\small, text=gmuted, align=center, text width=36mm},
   lab/.style={font=\small, text=gmuted},
   flow/.style={-{Stealth[length=2.2mm,width=1.6mm]}, line width=0.7pt, draw=gink},
@@ -52,14 +52,14 @@
 \node[lab, fill=white, inner sep=1.5pt] at (10.5,-2.2) {refuse: the last accepted reading is kept};
 \begin{scope}[on background layer]
 \node[draw=gblue, dashed, rounded corners=3pt, inner xsep=4pt, inner ysep=6pt, fit=(range)(cap)(n1)(n3)] (gbox) {};
-\node[draw=gorange, dashed, rounded corners=3pt, inner xsep=4pt, inner ysep=6pt, fit=(rule)(bud)(m1)(m3)] (sbox) {};
-\node[draw=gaqua!70!black, rounded corners=4pt, line width=0.8pt, inner xsep=9pt, inner ysep=18pt, fit=(gbox)(sbox)(src)(rule)] (pi) {};
+\node[draw=gpurple, dashed, rounded corners=3pt, inner xsep=4pt, inner ysep=6pt, fit=(rule)(bud)(m1)(m3)] (sbox) {};
+\node[draw=gteal!70!black, rounded corners=4pt, line width=0.8pt, inner xsep=9pt, inner ysep=18pt, fit=(gbox)(sbox)(src)(rule)] (pi) {};
 \end{scope}
 \node[blk, text width=34mm] (log) at ($(pi.north)+(0,1.25)$) {ThingSpeak log\\about every 16 s};
 \draw[flow, dashed] (pi.north) -- node[right, lab] {upload} (log);
 \node[font=\normalsize\bfseries, text=gblue, anchor=south west] at (gbox.north west) {Gate: accepts a reading};
-\node[font=\normalsize\bfseries, text=gorange, anchor=north west] at (sbox.south west) {Supervisor: authorizes a dose};
-\node[font=\normalsize\bfseries, text=gaqua!60!black, anchor=north east] at (pi.south east) {Raspberry Pi 4 Model B: controller};
+\node[font=\normalsize\bfseries, text=gpurple, anchor=north west] at (sbox.south west) {Supervisor: authorizes a dose};
+\node[font=\normalsize\bfseries, text=gteal!60!black, anchor=north east] at (pi.south east) {Raspberry Pi 4 Model B: controller};
 \node[lab, anchor=north west, text=gink] at ($(act.south west)+(0,-1.15)$) {Solid border: installed in our system (the cooldown for pH and EC). Dashed border: evaluated by replay on its log.};
 \end{tikzpicture}
 \end{document}

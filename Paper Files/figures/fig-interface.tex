@@ -1,26 +1,31 @@
 \begin{figure}[!tbp]
 \centering
-\sffamily
+\sffamily\definecolor{figpurple}{HTML}{483E8C}\definecolor{figblue}{HTML}{1B76D2}\definecolor{figorange}{HTML}{DC8969}\definecolor{figteal}{HTML}{128070}\definecolor{figred}{HTML}{C8374A}\definecolor{figamber}{HTML}{F0B44C}%
 \resizebox{0.96\linewidth}{!}{%
 \begin{tikzpicture}[font=\normalsize, >=Stealth,
-box/.style={draw,rounded corners=2pt,align=center,minimum height=12mm,text width=31mm},
+box/.style={draw=#1,fill=#1!16,thick,rounded corners=3pt,align=center,minimum height=12mm,text width=31mm},
 flow/.style={->,thick}]
-\node[box] (input) at (0,0) {pH or EC\\readings};
-\node[box] (gate) at (4.1,0) {Acceptance gate\\accept or refuse};
-\node[box] (src) at (8.2,0) {Held source\\valid through age $a$};
-\node[box] (timers) at (12.3,0) {Persistence $p$\\cooldown $q$};
-\node[box] (out) at (16.4,0) {Dosing\\requests};
+\fill[black!6,rounded corners=4pt] (6.35,-0.95) rectangle (14.15,1.6);
+\node[box=figblue] (input) at (0,0) {\hspace*{6mm}pH or EC\\\hspace*{6mm}readings};
+\node[box=figblue] (gate) at (4.1,0) {Acceptance gate\\accept or refuse};
+\node[box=figamber,fill=figamber!35] (src) at (8.2,0) {Held source\\valid through age $a$};
+\node[box=black,draw=black!60,fill=white] (timers) at (12.3,0) {Persistence $p$\\cooldown $q$};
+\node[box=figpurple] (out) at (16.4,0) {\hspace*{6mm}Dosing\\\hspace*{6mm}requests};
 \draw[flow] (input)--(gate);
 \draw[flow] (gate)--(src);
 \draw[flow] (src)--(timers);
 \draw[flow] (timers)--(out);
-\node[box] (ref) at (8.2,-1.9) {Accept-all generator\\same timers};
-\node[box] (select) at (12.3,-1.9) {Output selector\\keep or suppress};
-\node[box] (out2) at (16.4,-1.9) {Dosing\\requests};
+\node[box=black,draw=black!60,fill=white] (ref) at (8.2,-1.9) {Accept-all generator\\same timers};
+\node[box=figteal] (select) at (12.3,-1.9) {Output selector\\keep or suppress};
+\node[box=figpurple] (out2) at (16.4,-1.9) {\hspace*{6mm}Dosing\\\hspace*{6mm}requests};
 \draw[flow] (input.south) |- (ref.west);
 \draw[flow] (ref)--(select);
 \draw[flow] (select)--(out2);
-\draw[densely dashed,rounded corners=3pt] (6.35,-0.95) rectangle (14.15,1.6);
+% sensor probe and dose drops
+\draw[thick,figblue,fill=white,rounded corners=0.8pt] (-1.24,-0.1) rectangle (-1.0,0.36);
+\draw[thick,figblue] (-1.12,0.36)--(-1.12,0.47);
+\fill[figblue] (-1.12,-0.21) circle (0.13);
+\foreach \y in {0,-1.9} \fill[figpurple] (15.26,\y+0.33) .. controls (15.3,\y+0.12) and (15.46,\y+0.04) .. (15.46,\y-0.1) arc[start angle=0,end angle=-180,radius=0.2] .. controls (15.06,\y+0.04) and (15.22,\y+0.12) .. cycle;
 \node[font=\normalsize] at (10.25,1.27) {controller with fixed timers};
 \node[anchor=west] at (-1.9,1.05) {(a)};
 \end{tikzpicture}}
@@ -34,11 +39,11 @@ flow/.style={->,thick}]
 \draw[gray!45] (0,-0.84)--(4.00,-0.84);
 \node[anchor=east,font=\footnotesize] at (-0.25,-1.26) {Requests};
 \draw[gray!45] (0,-1.26)--(4.00,-1.26);
-\node[fill,rectangle,inner sep=1.7pt] at (0.00,-0.42) {};
-\draw[line width=3pt,gray!70] (-0.06,-0.84)--(2.06,-0.84);
-\node[fill,circle,inner sep=1.5pt] at (1.00,-1.26) {};
-\node[fill,circle,inner sep=1.5pt] at (1.50,-1.26) {};
-\node[fill,circle,inner sep=1.5pt] at (2.00,-1.26) {};
+\node[fill=figblue,rectangle,inner sep=2pt] at (0.00,-0.42) {};
+\draw[line width=4pt,figamber] (-0.06,-0.84)--(2.06,-0.84);
+\node[fill=figpurple,circle,inner sep=1.8pt] at (1.00,-1.26) {};
+\node[fill=figpurple,circle,inner sep=1.8pt] at (1.50,-1.26) {};
+\node[fill=figpurple,circle,inner sep=1.8pt] at (2.00,-1.26) {};
 \node[font=\scriptsize] at (0.00,-1.62) {0};
 \node[font=\scriptsize] at (1.00,-1.62) {2};
 \node[font=\scriptsize] at (2.00,-1.62) {4};

@@ -2033,3 +2033,14 @@ The review is AI-simulated; its scores and check counts are not outside verifica
 | pH baseline, 83 extra requests | Stated in the text | Done |
 | AI use in the methods | Commented draft with blanks at the end of the supplement source | Open, authors |
 | Competing interests, AI declaration, proof checks, cover-letter overlap paragraph | Authors only | Open |
+
+## 34. Colour in the figures: revision `isa-hydroponic-r18` (2026-12-26)
+
+Requested by the authors; not a response to a review. No experiment was run and no plotted value changed.
+
+| Item | Action | Status |
+|---|---|---|
+| Colour system | Blue readings, amber valid held source and windows, purple requests and our gate, red unlisted requests and too old readings, teal output selector, orange other comparisons. Set in `scripts/89_isa_panel_figures.py`, `scripts/79_gate_theory_report.py` and `figure/theory/diagrams/preamble.tex` | Done |
+| Main figures | Figs. 1 and 3 to 9 recoloured, Fig. 2 labelled; heatmap of the forced requests in Fig. 4; areas in Figs. 6 and 8 | Done |
+| Supplement | All plots and four diagrams recoloured | Done |
+| Checks | Drawing commands of the nine older plots identical apart from colour; afterwards two of them got a marker per series. Positions of the analytical figures unchanged. Simulated colour-blind separation and grey rendering checked | Done |

@@ -1,7 +1,7 @@
 \begin{figure}[!tbp]
 \centering
 \resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
-\sffamily\definecolor{figpurple}{HTML}{483E8C}\definecolor{figblue}{HTML}{1B76D2}\definecolor{figorange}{HTML}{DC8969}%
+\sffamily\definecolor{figpurple}{HTML}{483E8C}\definecolor{figblue}{HTML}{1B76D2}\definecolor{figorange}{HTML}{DC8969}\definecolor{figteal}{HTML}{128070}\definecolor{figred}{HTML}{C8374A}\definecolor{figamber}{HTML}{F0B44C}%
 \begin{tikzpicture}[>=Stealth]
 % results/mycodo_study/controller/{cases,requests,publications,recorded_clock}
 \node[font=\footnotesize,anchor=south west] at (-0.1,0.3) {(a) Requests after the first reading};
@@ -77,8 +77,8 @@
 \draw[figblue,thick] (2.743,-1.13)--(2.743,-0.95);
 \node[circle,draw=figpurple,fill=figpurple,inner sep=1.9pt] at (0.091,-1.04) {};
 \node[circle,draw=figpurple,fill=white,thick,inner sep=1.9pt] at (2.834,-1.04) {};
-\node[cross out,draw=figorange,very thick,inner sep=2.1pt] at (5.577,-1.04) {};
-\fill[figorange] (7.60,-1.18) rectangle (10.698,-0.90);
+\node[cross out,draw=figred,very thick,inner sep=2.1pt] at (5.577,-1.04) {};
+\fill[figred] (7.60,-1.18) rectangle (10.698,-0.90);
 \node[font=\scriptsize,anchor=west] at (10.748,-1.04) {121 of 6{,}835};
 \node[font=\footnotesize,anchor=east] at (-0.2,-1.56) {Verification, 299~s};
 \draw[gray!45] (0,-1.56)--(6.40,-1.56);
@@ -90,7 +90,7 @@
 \draw[figblue,thick] (2.743,-1.65)--(2.743,-1.47);
 \node[circle,draw=figpurple,fill=figpurple,inner sep=1.9pt] at (0.091,-1.56) {};
 \node[circle,draw=figpurple,fill=white,thick,inner sep=1.9pt] at (2.834,-1.56) {};
-\fill[figorange] (7.60,-1.70) rectangle (10.134,-1.42);
+\fill[figred] (7.60,-1.70) rectangle (10.134,-1.42);
 \node[font=\scriptsize,anchor=west] at (10.184,-1.56) {99 of 6{,}813};
 \node[font=\footnotesize,anchor=east] at (-0.2,-2.08) {Original time, 360~s};
 \draw[gray!45] (0,-2.08)--(6.40,-2.08);
@@ -114,7 +114,7 @@
 \draw[figblue,thick] (-2.9,-4.14)--(-2.9,-3.96) node[midway,anchor=west,font=\footnotesize,black] {Stored time};
 \node[circle,draw=figpurple,fill=figpurple,inner sep=1.9pt] at (-0.55,-4.05) {};\node[font=\footnotesize,anchor=west] at (-0.45,-4.05) {Request, new reading};
 \node[circle,draw=figpurple,fill=white,thick,inner sep=1.9pt] at (3.25,-4.05) {};\node[font=\footnotesize,anchor=west] at (3.35,-4.05) {Request, reused reading};
-\node[cross out,draw=figorange,very thick,inner sep=2.1pt] at (7.45,-4.05) {};\node[font=\footnotesize,anchor=west] at (7.55,-4.05) {Request, reading older than 360~s};
+\node[cross out,draw=figred,very thick,inner sep=2.1pt] at (7.45,-4.05) {};\node[font=\footnotesize,anchor=west] at (7.55,-4.05) {Request, reading older than 360~s};
 \end{tikzpicture}}
 \caption{The dosing function of Mycodo in simulated time with an imposed demand. (a) Requests in the first 700~s. The healthy sensor is read every 15~s, and the other rows use only the reading at time zero. The labels give the age limit, which is 360~s in the first two rows. (b) Requests that use a reading older than 360~s when the same policies run on our 121,244 recorded timestamps. The first row then uses every reading directly.}
 \label{fig:mycodo}

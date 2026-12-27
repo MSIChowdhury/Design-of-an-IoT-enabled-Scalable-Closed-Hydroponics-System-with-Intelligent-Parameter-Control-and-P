@@ -1,6 +1,12 @@
 \begin{figure}[!tbp]
 \centering
-\figorbox[height=3.6cm]{figure/fullsystemactual.JPG}
+\sffamily\definecolor{figpurple}{HTML}{483E8C}\definecolor{figorange}{HTML}{DC8969}\definecolor{figteal}{HTML}{128070}%
+\begin{tikzpicture}[font=\footnotesize,line width=0.8pt]
+\node[inner sep=0] at (0,0) {\figorbox[height=3.6cm]{figure/fullsystemactual.JPG}};
+\draw[figpurple] (0.62,1.25)--(1.65,1.25) node[anchor=west,black] {Growing chamber};
+\draw[figorange] (0.85,-0.98)--(1.65,-0.98) node[anchor=west,black] {Dosing pumps};
+\draw[figteal] (-1.08,-1.12)--(-1.65,-1.12) node[anchor=east,black] {Controller electronics};
+\end{tikzpicture}\normalfont
 \caption{The closed NFT system that we built and operated. The lit growing chamber is at the top, and the dosing pumps and the controller electronics are at the bottom.}
 \label{fig:photo}
 \end{figure}

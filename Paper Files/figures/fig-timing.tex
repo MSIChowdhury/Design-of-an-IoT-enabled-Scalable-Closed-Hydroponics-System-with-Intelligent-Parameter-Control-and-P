@@ -1,7 +1,7 @@
 \begin{figure}[!tbp]
 \centering
 \resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
-\sffamily\definecolor{figpurple}{HTML}{483E8C}\definecolor{figblue}{HTML}{1B76D2}\definecolor{figorange}{HTML}{DC8969}%
+\sffamily\definecolor{figpurple}{HTML}{483E8C}\definecolor{figblue}{HTML}{1B76D2}\definecolor{figorange}{HTML}{DC8969}\definecolor{figteal}{HTML}{128070}\definecolor{figred}{HTML}{C8374A}\definecolor{figamber}{HTML}{F0B44C}%
 \begin{tikzpicture}[>=Stealth]
 % same_gaps_feasible: values from worked_timing_values.csv
 \node[anchor=west,font=\footnotesize] at (-2.6,0.62) {(a) $U=\langle2,6,12,16\rangle$, $a=6$};
@@ -13,18 +13,18 @@
 \draw[gray!45] (0,-0.84)--(10.00,-0.84);
 \node[anchor=east,font=\footnotesize] at (-0.25,-1.26) {Requests};
 \draw[gray!45] (0,-1.26)--(10.00,-1.26);
-\node[draw,diamond,inner sep=1.3pt] at (1.00,0.00) {};
-\node[draw,diamond,inner sep=1.3pt] at (3.00,0.00) {};
-\node[draw,diamond,inner sep=1.3pt] at (6.00,0.00) {};
-\node[draw,diamond,inner sep=1.3pt] at (8.00,0.00) {};
-\node[fill,rectangle,inner sep=1.7pt] at (0.00,-0.42) {};
-\node[fill,rectangle,inner sep=1.7pt] at (5.00,-0.42) {};
-\draw[line width=3pt,gray!70] (-0.06,-0.84)--(3.06,-0.84);
-\draw[line width=3pt,gray!70] (4.94,-0.84)--(8.06,-0.84);
-\node[fill,circle,inner sep=1.5pt] at (1.00,-1.26) {};
-\node[fill,circle,inner sep=1.5pt] at (3.00,-1.26) {};
-\node[fill,circle,inner sep=1.5pt] at (6.00,-1.26) {};
-\node[fill,circle,inner sep=1.5pt] at (8.00,-1.26) {};
+\node[draw,fill=white,diamond,inner sep=1.3pt] at (1.00,0.00) {};
+\node[draw,fill=white,diamond,inner sep=1.3pt] at (3.00,0.00) {};
+\node[draw,fill=white,diamond,inner sep=1.3pt] at (6.00,0.00) {};
+\node[draw,fill=white,diamond,inner sep=1.3pt] at (8.00,0.00) {};
+\node[fill=figblue,rectangle,inner sep=2pt] at (0.00,-0.42) {};
+\node[fill=figblue,rectangle,inner sep=2pt] at (5.00,-0.42) {};
+\draw[line width=4pt,figamber] (-0.06,-0.84)--(3.06,-0.84);
+\draw[line width=4pt,figamber] (4.94,-0.84)--(8.06,-0.84);
+\node[fill=figpurple,circle,inner sep=1.8pt] at (1.00,-1.26) {};
+\node[fill=figpurple,circle,inner sep=1.8pt] at (3.00,-1.26) {};
+\node[fill=figpurple,circle,inner sep=1.8pt] at (6.00,-1.26) {};
+\node[fill=figpurple,circle,inner sep=1.8pt] at (8.00,-1.26) {};
 \node[font=\scriptsize] at (0.00,-1.62) {0};
 \node[font=\scriptsize] at (1.00,-1.62) {2};
 \node[font=\scriptsize] at (2.00,-1.62) {4};
@@ -47,15 +47,15 @@
 \draw[gray!45] (0,-3.54)--(10.00,-3.54);
 \node[anchor=east,font=\footnotesize] at (-0.25,-3.96) {Requests};
 \draw[gray!45] (0,-3.96)--(10.00,-3.96);
-\node[draw,diamond,inner sep=1.3pt] at (1.00,-2.70) {};
-\node[draw,diamond,inner sep=1.3pt] at (4.00,-2.70) {};
-\node[draw,diamond,inner sep=1.3pt] at (6.00,-2.70) {};
-\node[draw,diamond,inner sep=1.3pt] at (8.00,-2.70) {};
-\node[fill,rectangle,inner sep=1.7pt] at (0.00,-3.12) {};
-\draw[line width=3pt,gray!70] (-0.06,-3.54)--(3.06,-3.54);
-\node[fill,circle,inner sep=1.5pt] at (1.00,-3.96) {};
-\node[cross out,draw,thick,inner sep=2.2pt] at (3.00,-3.96) {};
-\node[font=\footnotesize,anchor=west] at (3.12,-3.98) {unlisted};
+\node[draw,fill=white,diamond,inner sep=1.3pt] at (1.00,-2.70) {};
+\node[draw,fill=white,diamond,inner sep=1.3pt] at (4.00,-2.70) {};
+\node[draw,fill=white,diamond,inner sep=1.3pt] at (6.00,-2.70) {};
+\node[draw,fill=white,diamond,inner sep=1.3pt] at (8.00,-2.70) {};
+\node[fill=figblue,rectangle,inner sep=2pt] at (0.00,-3.12) {};
+\draw[line width=4pt,figamber] (-0.06,-3.54)--(3.06,-3.54);
+\node[fill=figpurple,circle,inner sep=1.8pt] at (1.00,-3.96) {};
+\node[cross out,draw=figred,very thick,inner sep=2.2pt] at (3.00,-3.96) {};
+\node[font=\footnotesize,anchor=west,figred] at (3.12,-3.98) {unlisted};
 \node[font=\scriptsize] at (0.00,-4.32) {0};
 \node[font=\scriptsize] at (1.00,-4.32) {2};
 \node[font=\scriptsize] at (2.00,-4.32) {4};
@@ -78,24 +78,24 @@
 \draw[gray!45] (0,-6.24)--(10.00,-6.24);
 \node[anchor=east,font=\footnotesize] at (-0.25,-6.66) {Requests};
 \draw[gray!45] (0,-6.66)--(10.00,-6.66);
-\node[draw,diamond,inner sep=1.3pt] at (1.00,-5.40) {};
-\node[draw,diamond,inner sep=1.3pt] at (4.00,-5.40) {};
-\node[draw,diamond,inner sep=1.3pt] at (6.00,-5.40) {};
-\node[draw,diamond,inner sep=1.3pt] at (8.00,-5.40) {};
-\node[fill,rectangle,inner sep=1.7pt] at (0.00,-5.82) {};
-\node[fill,rectangle,inner sep=1.7pt] at (3.00,-5.82) {};
-\node[fill,rectangle,inner sep=1.7pt] at (3.50,-5.82) {};
-\node[fill,rectangle,inner sep=1.7pt] at (4.00,-5.82) {};
-\node[fill,rectangle,inner sep=1.7pt] at (4.50,-5.82) {};
-\node[fill,rectangle,inner sep=1.7pt] at (5.00,-5.82) {};
-\node[fill,rectangle,inner sep=1.7pt] at (5.50,-5.82) {};
-\node[fill,rectangle,inner sep=1.7pt] at (6.00,-5.82) {};
-\draw[line width=3pt,gray!70] (-0.06,-6.24)--(2.06,-6.24);
-\draw[line width=3pt,gray!70] (2.94,-6.24)--(8.06,-6.24);
-\node[fill,circle,inner sep=1.5pt] at (1.00,-6.66) {};
-\node[fill,circle,inner sep=1.5pt] at (4.00,-6.66) {};
-\node[fill,circle,inner sep=1.5pt] at (6.00,-6.66) {};
-\node[fill,circle,inner sep=1.5pt] at (8.00,-6.66) {};
+\node[draw,fill=white,diamond,inner sep=1.3pt] at (1.00,-5.40) {};
+\node[draw,fill=white,diamond,inner sep=1.3pt] at (4.00,-5.40) {};
+\node[draw,fill=white,diamond,inner sep=1.3pt] at (6.00,-5.40) {};
+\node[draw,fill=white,diamond,inner sep=1.3pt] at (8.00,-5.40) {};
+\node[fill=figblue,rectangle,inner sep=2pt] at (0.00,-5.82) {};
+\node[fill=figblue,rectangle,inner sep=2pt] at (3.00,-5.82) {};
+\node[fill=figblue,rectangle,inner sep=2pt] at (3.50,-5.82) {};
+\node[fill=figblue,rectangle,inner sep=2pt] at (4.00,-5.82) {};
+\node[fill=figblue,rectangle,inner sep=2pt] at (4.50,-5.82) {};
+\node[fill=figblue,rectangle,inner sep=2pt] at (5.00,-5.82) {};
+\node[fill=figblue,rectangle,inner sep=2pt] at (5.50,-5.82) {};
+\node[fill=figblue,rectangle,inner sep=2pt] at (6.00,-5.82) {};
+\draw[line width=4pt,figamber] (-0.06,-6.24)--(2.06,-6.24);
+\draw[line width=4pt,figamber] (2.94,-6.24)--(8.06,-6.24);
+\node[fill=figpurple,circle,inner sep=1.8pt] at (1.00,-6.66) {};
+\node[fill=figpurple,circle,inner sep=1.8pt] at (4.00,-6.66) {};
+\node[fill=figpurple,circle,inner sep=1.8pt] at (6.00,-6.66) {};
+\node[fill=figpurple,circle,inner sep=1.8pt] at (8.00,-6.66) {};
 \node[font=\scriptsize] at (0.00,-7.02) {0};
 \node[font=\scriptsize] at (1.00,-7.02) {2};
 \node[font=\scriptsize] at (2.00,-7.02) {4};
