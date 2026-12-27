@@ -2018,3 +2018,18 @@ table repeats our own check counts and is not independent evidence. No experimen
 | Propositions 4 and 5 in the design steps, freeze budget, 584 s, requests versus doses, Mycodo 299 s | Qualified as suggested | Done |
 | Competing interests, AI statement, proof and code sign-off | Authors only | Open |
 | Companion audit manuscript | Its abstract states that up to 4.5% of requests occurred at exactly zero, which had the same error | Done on 2026-12-26 at the authors' request; both audit PDFs rebuilt |
+
+## 33. Final wording pass after the supplied R16 review: revision `isa-hydroponic-r17` (2026-12-26)
+
+The review is AI-simulated; its scores and check counts are not outside verification. No experiment was run.
+
+| Item | Action | Status |
+|---|---|---|
+| Proposition 5 "need" | Now stated as sufficient (Sec. 10, step 6) | Done |
+| Compiled baseline (38.5%) | Named as the earliest-ending gate; compiled gates with a longer acceptance are possible and were not tested | Done; optional future comparison |
+| Terminal burst | Limited to `n>0`, `0<B<d` | Done |
+| Timer change | Check that the planned schedule stays timer-compatible | Done |
+| Table 1, Sec. 3.2 | "Associated with" in place of "caused by"; sampling intervals | Done |
+| pH baseline, 83 extra requests | Stated in the text | Done |
+| AI use in the methods | Commented draft with blanks at the end of the supplement source | Open, authors |
+| Competing interests, AI declaration, proof checks, cover-letter overlap paragraph | Authors only | Open |

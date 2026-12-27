@@ -53,7 +53,7 @@
 \fi
 
 \begin{abstract}
-Refusing a sensor reading may not stop the dosing requests of a hydroponic controller, which can hold earlier readings. In simulated execution of Mycodo, one pH reading causes two requests. We characterize the request schedules that a gate can realize by refusing readings. For regular sampling, sustained demand and an empty initial state, every timer-compatible schedule is realizable at every horizon if and only if the cooldown exceeds the persistence and the source age, in ticks. \textsc{WindowGate} finds the earliest schedule within request windows in expected linear time. Under sustained demand on recorded timestamps, a fixed gate serves 76.6\% of 2,790 targets within 64~s, against 38.5\% for a gate compiled for regular sampling, with 13 instead of 83 extra requests. Physical dosing is untested.
+Refusing a sensor reading may not stop the dosing requests of a hydroponic controller, which can hold earlier readings. In simulated execution of Mycodo, one pH reading causes two requests. We characterize the request schedules that a gate can realize by refusing readings. For regular sampling, sustained demand and an empty initial state, every timer-compatible schedule is realizable at every horizon if and only if the cooldown exceeds the persistence and the source age, in ticks. \textsc{WindowGate} finds the earliest schedule within request windows in expected linear time. Under sustained demand on recorded timestamps, a fixed gate serves 76.6\% of 2,790 targets within 64~s, against 38.5\% for the earliest-ending gate for regular sampling, with 13 instead of 83 extra requests. Physical dosing is untested.
 \end{abstract}
 
 \begin{keyword}
@@ -72,7 +72,7 @@ Refusing an unreliable reading is a natural remedy, but a refusal need not stop 
 
 This behavior occurs in hydroponic dosing code. Mycodo is an open-source controller whose pH dosing function runs every 300~s and uses a stored reading for up to 360~s by default.\footnote{\label{fn:mycodo}\url{https://github.com/kizniche/Mycodo/tree/f243e649c0a846fe83fe94907c7f2c23bdc2c473}, version 8.20.3, accessed 22 December 2026.} We executed this function in simulated time and withheld every reading after the first, and it still issued a second request.
 
-The difficulty cannot be avoided when a designer can act only on the readings, e.g., with a gateway between the probes and a dosing controller whose firmware and outputs are closed. The gateway can withhold a reading, but it can neither cancel a held reading nor command a pump. We propose this application and did not find it installed. Mycodo is open and doses at fixed times, so it is only an example.
+The difficulty cannot be avoided when a designer can act only on the readings, e.g., with a gateway between the probes and a dosing controller whose firmware and outputs are closed. The gateway can withhold a reading, but it can neither cancel a held reading nor command a pump. We propose this application and did not find it installed. Mycodo is open and doses at fixed times, so it is an example.
 
 Given the time windows in which doses may be requested, can such a gate realize every request through fixed timers, without extra requests? We answer the question exactly for one sustained demand on a regular clock, and we then examine the irregular clock of a hydroponic system that we built and operated.
 
@@ -109,15 +109,15 @@ Two timers separate a demand from a request. The \emph{persistence} is the time 
 
 \subsection{From an Unreliable Reading to a Request}
 \label{sec:evidence}
-Table~\ref{tab:systems} shows how unreliable readings cause requests in three hydroponic systems. We flag a reading if it is out of range, at a bound of its range or an isolated spike. The firmware of the chamber requests nutrient whenever the EC is low and has no cooldown. In one of its four trials (T3), 4.5\% of the logged nutrient requests coincided with a flagged EC reading, mostly zero, and the longest flagged episode lasted 3.4~h. The episodes fell on a few days, and the share in the other trials was at most 1.2\%.
+Table~\ref{tab:systems} lists requests that are associated with flagged, frozen or held readings. We flag a reading if it is out of range, at a bound of its range or an isolated spike. The firmware of the chamber requests nutrient whenever the EC is low and has no cooldown. In one of its four trials (T3), 4.5\% of the logged nutrient requests coincided with a flagged EC reading, mostly zero, and the longest flagged episode lasted 3.4~h. The episodes fell on a few days. In the other trials, the share was at most 1.2\%.
 
-In our system, 96\% of the flagged pH episodes were shorter than 32~s. In a replay of our log, a range check with a persistence of 32~s reduced the pH requests from flagged readings from 125 to zero. The result also depends on the earlier demand, the cooldown and the source age, since a reading can be held.
+In our system, 96\% of the flagged pH episodes were shorter than 32~s. In a replay of our log, accepting every reading without a persistence caused 125 pH requests from flagged readings, and a range check with a persistence of 32~s left none. The result also depends on the earlier demand, the cooldown and the source age, since a reading can be held.
 
 \input{tables/tab-systems}
 
 The cooldown decides how many requests such a fault causes. We froze the EC reading at a demanding value for 30~min in replays of both logs. With a cooldown of ten minutes, our system issued three requests per freeze on average, whereas the chamber issued 179. The two systems also differ in other settings, so we replayed trial T3 with a range check and a persistence, without and with a cooldown of ten minutes. The cooldown reduced the EC requests from flagged readings from 4,953 to 96, but also all EC requests from 107,937 to 1,895. The flagged share did not fall (4.6\% and 5.1\%). The cooldown thus limits the requests of a faulty sensor but neither prevents them nor singles them out.
 
-Two methods keep an unreliable reading from becoming a request (Fig.~\ref{fig:interface}(a)). In measurement gating, a gate refuses a reading before the threshold rule sees it, and the controller uses the last accepted reading, which we call the \emph{source}, while its age is at most a maximum age. A refusal thus clears the demand only when the source expires. In output selection, the controller generates its requests as usual, and a selector suppresses some of them. Our system had no gate, persistence or age limit.
+Two methods keep an unreliable reading from becoming a request (Fig.~\ref{fig:interface}(a)). In measurement gating, a gate refuses a reading before the threshold rule sees it, and the controller uses the last accepted reading, which we call the \emph{source}, while its age is at most a maximum age. A refusal thus clears the demand only when the source expires. In output selection, the controller generates its requests as usual, and a selector suppresses some. Our system had no gate, persistence or age limit.
 
 The held source matters in our replays of the two logs with gates. In 60\% of the 116,901 cases in which the timing allowed a request during an injected freeze, a held reading authorized one: 18\% in our system and 64\% for the EC of the chamber. The share is also 60\% without the simulated pH rule of the chamber. A case is one freeze under one gate setting, so the same freezes recur (Sec.~S8).
 
@@ -356,7 +356,7 @@ The feasibility of the windows does not itself enforce a freeze budget. For a ch
 u_{i+B}-u_i\geq D\qquad\text{for}\ 1\leq i\leq N-B.
 \label{eq:windowbudget}
 \end{equation}
-Indeed, $B+1$ consecutive requests fit in $D$ ticks precisely when their span is at most $D-1$. Since the constructed gate has the same outputs on every history in $\mathcal H$, this test also bounds the exposure during any freeze of at most $D$ ticks. If the schedule of \textsc{WindowGate} fails this test, another one within the windows may pass.
+Indeed, $B+1$ consecutive requests fit in $D$ ticks precisely when their span is at most $D-1$. Since the constructed gate has the same outputs on every history in $\mathcal H$, this test also bounds the exposure during any freeze of at most $D$ ticks. If the schedule of \textsc{WindowGate} fails this test, another one in the windows may pass.
 
 \section{Guaranteed Retention under Freeze Exposure}
 \label{sec:exact}
@@ -425,7 +425,7 @@ For the attainment with $B\geq r_{\min}$, we retain the prefix of length $n$ of 
 For $B<r_{\min}$, we retain the last $\min\{n,B\}$ reference requests, which form one run that ends at the last reference tick. In both cases, Proposition~\ref{prop:held} gives a gate that accepts $[b-p,\max\{v-a,b-p\}]$ for each run from $b$ to $v$. Its decisions depend on neither the readings nor the onset. It therefore attains the count on every history in $\mathcal H$, including the frozen versions, which matches the upper bound. The cases $B=0$ and $B\geq d$ follow by refusing everything and accepting everything, respectively. For $a\leq p$, $r_{\min}=1$ and $h\leq\rho+1\leq B+\rho$.
 \end{proof}
 
-For $B\geq r_{\min}$, the periodic gate needs neither the onset nor the horizon. For $B<r_{\min}$, one source forces a burst that is longer than the budget, and the only guaranteed requests are a single run at the end of a horizon that must be known in advance. This run meets the budget only because the horizon cuts it off. The held source causes further requests after $T$, even if every later reading is refused, so this case guarantees no recurring service.
+For $B\geq r_{\min}$, the periodic gate needs neither the onset nor the horizon. For $n>0$, $0<B<d$ and $B<r_{\min}$, one source forces a burst that is longer than the budget, and the only guaranteed requests are a single run at the end of a horizon that must be known in advance. This run meets the budget only because the horizon cuts it off. The held source causes further requests after $T$, even if every later reading is refused, so this case guarantees no recurring service.
 
 Fig.~\ref{fig:staircase} evaluates the count for $p=q=2$, $D=6$ and $B=2$, for which $d=3$ and $\rho=1$. If a tick is five minutes, the cooldown is ten minutes, and an EC probe that freezes for 30~min may cause at most two nutrient requests. For $a\leq4$, $m=3$, and the gate guarantees as many requests as an output selector. At $a=5$, the separation $h=4$ of the run starts gives $m=4$, and the count at $n=8$ falls from six to four. At $a=6$, $r_{\min}=3$ exceeds the budget, and only two requests at the end of the horizon are guaranteed. For $T=16$, the reading accepted at tick 12 causes them at the ticks 14 and 16, and a third one at tick 18.
 
@@ -437,7 +437,7 @@ For $0<B<d$, an unrestricted selector of the reference requests that are already
 \rho\leq d-B\qquad\text{and}\qquad h\leq d.
 \label{eq:placement}
 \end{equation}
-In this problem, the selector can also issue every schedule of the gate. Without the restriction to the reference ticks, neither interface contains the other in general (Sec.~S11).
+In this problem, the selector can also issue every schedule of the gate. Without the restriction to the reference ticks, neither interface contains the other (Sec.~S11).
 
 \section{Irregular Sampling}
 \label{sec:irregular}
@@ -448,7 +448,7 @@ Let $x_1<x_2<\cdots$ be the target times and $\lambda\geq0$ be an \emph{allowed 
 \lambda+A<L,\qquad\text{and a sample lies in}\ (x_i+\lambda+A,\,x_{i+1}-P)\ \text{for every}\ i.
 \label{eq:fixedsafe}
 \end{equation}
-Under the first condition, every source of a window expires before the cooldown that follows its first request ends. Under the second, the demand is cleared between the windows. There is then at most one request for each target, but it can be late or missing.
+Under the first condition, every source of a window expires before the cooldown that follows its first request ends. Under the second, the demand is cleared between the windows. Each target then has at most one request, but it can be late or missing.
 
 The \emph{elapsed-time gate} needs only $A<L$ to avoid both cases. It computes the state of the supervisor, which depends only on the sampling times, the timers and its own decisions, and it opens a separate demand for each target. A request is \emph{assigned} to the target for which its demand was opened, and the target is \emph{served} if its assigned request occurs in $[x_i,x_i+\lambda]$. At a sample at time $t$, let $i$ be the first target that is not served and has $x_i+\lambda\geq t$. The gate accepts the reading if and only if $t\geq x_i-P$ and either there was no demand at the previous sample or the current demand was opened for target $i$. A target whose allowed lateness has passed is dropped, and the gate refuses every reading when no target is left.
 
@@ -469,11 +469,11 @@ then target $i$ is served with a lateness of at most $\mu$.
 2) The last acceptance for target $i-1$ is at $x_{i-1}+e$ or earlier. The open interval from $x_{i-1}+e+A$ to $x_i-P$ is longer than $\gamma$, so it contains a sample, which has no demand. The first sample at or after $x_i-P$ is thus accepted and starts the demand, at $x_i-P+\gamma$ or earlier. The persistence then matures at a sample no later than $x_i+2\gamma$, and the cooldown ends at a sample no later than $x_{i-1}+e+L+\gamma$. Every sample before the later of the two is accepted, since $\mu\leq\lambda$, and the request occurs there.
 \end{proof}
 
-A request can still be late by up to $A$ beyond the allowed lateness, because a refusal cannot revoke a held source. The second part is sufficient only. When (\ref{eq:fixedsafe}) holds, the fixed window gate issues the same requests as the elapsed-time gate (Sec.~S11), so the second part then also applies to it, and the simpler gate suffices. Both gates suit sparse dosing plans, and they do not solve the window problem for targets inside one block.
+A request can still be late by up to $A$ beyond the allowed lateness, because a refusal cannot revoke a held source. The second part is sufficient only. When (\ref{eq:fixedsafe}) holds, the fixed window gate issues the same requests as the elapsed-time gate (Sec.~S11), so the second part then also applies to it, and the simpler gate suffices. Both gates suit sparse dosing plans, and they do not solve the window problem inside one block.
 
 \section{Experimental Evaluation}
 \label{sec:experiments}
-We first ask whether one reading can cause several requests in existing dosing code, and whether the gates issue the planned requests on the clock of a real hydroponic system. We then evaluate the restriction of dosing plans, the running time and the implementation. All experiments run in software, and none measures a delivered dose.
+We first ask whether one reading can cause several requests in existing dosing code, and whether the gates issue the planned requests on the clock of a real hydroponic system. We then evaluate the restriction of dosing plans, the running time and the implementation. All experiments run in software, without a delivered dose.
 
 \medskip\noindent\textbf{Experimental Setup:} For the reuse of a reading, we executed two functions of Mycodo without changing their code, and we replaced the clock, the stored readings and the outputs by software substitutes. The dosing function runs every 300~s and uses the latest stored reading if it is recent enough. The Verification function runs every 60~s and compares two sensors. If they agree, it stores the reading of the first sensor again, with the current time. We imposed a pH that always demands a dose, and we compared age limits of 360~s and 299~s and a variant that keeps the original time (Sec.~S12).
 
@@ -491,11 +491,11 @@ Mycodo doses at fixed times, so this experiment does not test Proposition~\ref{p
 
 \input{figures/fig-mycodo}
 
-\medskip\noindent\textbf{Results on the clock of our hydroponic system:} With a cooldown of ten minutes and a source age of 64~s, Corollary~\ref{cor:timerboundary} predicts no restriction on a regular clock, and all interfaces serve every target on such a clock. The recorded clock is not regular: 63.1\% of the intervals are exactly 16~s, and 338 intervals above 32~s cover 23.4\% of the elapsed time. We set 2,790 targets in elapsed time, at two of every three reference ticks of a regular 16-s clock. The primary allowed lateness is 64~s. Since the log has gaps, 635 targets have no sample within this time, and no method can serve them.
+\medskip\noindent\textbf{Results on the clock of our hydroponic system:} With a cooldown of ten minutes and a source age of 64~s, Corollary~\ref{cor:timerboundary} predicts no restriction on a regular clock, and all interfaces serve every target on such a clock. The recorded clock is not regular: 63.1\% of the intervals are exactly 16~s, and 338 intervals above 32~s cover 23.4\% of the elapsed time. We set 2,790 targets in elapsed time, at two of every three reference ticks of a regular 16-s clock. The primary allowed lateness is 64~s. Since the log has gaps, 635 targets have no sample within this time and cannot be served.
 
-Fig.~\ref{fig:clock} compares five interfaces. The first two apply the acceptance intervals of Proposition~\ref{prop:held} without a change. Applied by sample number, they drift away from the elapsed time and serve only 128 targets. Applied by time, they serve 1,074 targets but never the second target of a pair. The last source of a pair is accepted at least 64~s before the second target and thus expires at this target at the latest. The compiled gate therefore has no margin for a late sample.
+Fig.~\ref{fig:clock} compares five interfaces. The first two apply the acceptance intervals of Proposition~\ref{prop:held} without a change. Applied by sample number, they drift away from the elapsed time and serve only 128 targets. Applied by time, they serve 1,074 targets with 83 extra requests but never the second target of a pair. The last source of a pair is accepted at least 64~s before the second target and thus expires at this target at the latest. This gate, which ends each demand as early as possible, therefore has no margin for a late sample. A longer acceptance can realize the same schedule on a regular clock, but we did not test such compiled gates.
 
-Accepting readings through the allowed lateness serves about twice as many targets. The fixed window gate and the elapsed-time gate serve the same 2,136 targets with 13 extra requests each. This is 76.6\% of all targets and 99.1\% of the targets with a sample in time. Tracking the state of the supervisor thus shows no benefit here, and the fixed window gate is slightly better at the other five values of the allowed lateness. Here $\lambda+A=128$~s is below the cooldown, but only 2,259 of the 2,789 intervals in (\ref{eq:fixedsafe}) contain a sample. The second part of Proposition~\ref{prop:elapsed} covers 1,918 of the 2,789 pairs of consecutive targets, and all of these targets were served (Sec.~S11).
+Accepting readings through the allowed lateness serves about twice as many targets. The fixed window gate and the elapsed-time gate serve the same 2,136 targets with 13 extra requests each. This is 76.6\% of all targets and 99.1\% of the targets with a sample in time. Tracking the state of the supervisor thus shows no benefit here, and the fixed window gate is slightly better at the other five values of the allowed lateness. Here $\lambda+A=128$~s is below the cooldown, but only 2,259 of the 2,789 intervals in (\ref{eq:fixedsafe}) contain a sample. The second part of Proposition~\ref{prop:elapsed} covers 1,918 of the 2,789 pairs of consecutive targets, and all of these were served (Sec.~S11).
 
 Both gates perform poorly when the allowed lateness is one sampling interval: at 16~s, each serves about 940 targets and issues 1,201 extra requests. At 32~s, both serve more than 2,000 targets with fewer than 80 extra requests. Therefore, a hydroponic controller whose timers satisfy the rule on a regular clock can still miss its planned requests when its sampling is irregular.
 
@@ -520,16 +520,16 @@ The depth-first search took at most 0.11~ms on random plans, but it did not fini
 \medskip\noindent\textbf{Settings for a hydroponic controller.} A designer who can act only on the pH or EC readings can proceed as follows:
 \begin{enumerate}
 \item Confirm that the age limit refers to the time of measurement and not of storage. Then compute $p$, $q$ and $a$.
-\item If the age limit or the timers can be configured, choose them so that $q\geq\max\{p,a\}+1$. The gate then realizes every timer-compatible schedule. For a cooldown of ten minutes and a reading every 16~s, any source age up to 584~s suffices for the timing if the persistence is not longer, but the process may require a shorter age.
+\item If the age limit or the timers can be configured, choose them so that $q\geq\max\{p,a\}+1$. The gate then realizes every timer-compatible schedule, but check that the planned one still satisfies (\ref{eq:startupcooldown}). For a cooldown of ten minutes and a reading every 16~s, any source age up to 584~s suffices for the timing if the persistence is not longer.
 \item Otherwise, check a schedule with Proposition~\ref{prop:held}, or select a schedule within the request windows with \textsc{WindowGate}.
 \item If no schedule is realizable, reduce the source age to $a_{\max}(U)$ when Corollary~\ref{cor:repair} gives one, or change the windows. If the outputs are accessible, an output selector is an alternative when every window contains a different reference tick, in order.
 \item If a frozen probe may cause only a limited number of requests, check (\ref{eq:windowbudget}) for a schedule within windows. For $p\geq1$ and requests at the reference ticks of a known horizon, Proposition~\ref{prop:service} gives the guaranteed count.
-\item If the sampling is irregular, as in our system, accept the readings from $P$ before each target through the allowed lateness, provided that (\ref{eq:fixedsafe}) holds. If the sampling can pause between two targets but $A<L$, use the elapsed-time gate. Timely requests also need the spacing and sampling conditions of Proposition~\ref{prop:elapsed}. If $A\geq L$, reduce the source age or check for extra requests.
+\item If the sampling is irregular, as in our system, accept the readings from $P$ before each target through the allowed lateness, provided that (\ref{eq:fixedsafe}) holds. If the sampling can pause between two targets but $A<L$, use the elapsed-time gate. The spacing and sampling conditions of Proposition~\ref{prop:elapsed} are sufficient for timely requests. If $A\geq L$, reduce the source age or check for extra requests.
 \end{enumerate}
 
 \medskip\noindent\textbf{Significance for hydroponic systems.} Our own system is not a failing case, since its cooldown of ten minutes satisfies the rule at the source ages of our replay. The zero EC readings of the chamber were new and not held. Mycodo shows a held reading that causes requests, but a user can correct its open code instead of adding a gate. In a bounded search of the documentation of commercial controllers, we found none that restricts a designer to the readings, so the significance for installed systems remains open. The logs contain no delivered volume, so we make no claim about the nutrient solution or the crop.
 
-\medskip\noindent\textbf{Limitations.} The results assume one sustained demand, an empty initial state and no other inhibitor, and they do not carry over to a changing demand (Sec.~S9). The recorded-clock results hold for one log and one sparse plan. The gates also refuse healthy readings and are not fault detectors. Two predefined criteria of our earlier replays failed (Secs.~S7--S8). The predicted loss of accepted readings was within 0.05 in 67 of 84 cases, where 68 were required. None of eight units reached the required reduction of 20\% in the prediction error of the EC, so we have no validated dosing simulator.
+\medskip\noindent\textbf{Limitations.} The results assume one sustained demand, an empty initial state and no other inhibitor, and they do not carry over to a changing demand (Sec.~S9). The recorded-clock results hold for one log and one sparse plan. The gates also refuse healthy readings and are not fault detectors. Two predefined criteria of our earlier replays failed (Secs.~S7--S8). The predicted loss of accepted readings was within 0.05 in 67 of 84 cases, where 68 were required. None of eight units reached the required reduction of 20\% in the prediction error of the EC, so no dosing simulator is validated.
 
 \section{Conclusions and Future Work}
 \label{sec:summary}
@@ -541,7 +541,7 @@ The age limit of a reading is thus a design parameter of the same rank as the co
 \ifdefined\THEORYBLINDED
 The code, the protocols, the source of our controller, our 30-day sensor log and the results are publicly available in the repository disclosed in the submission metadata, at a tagged revision. The source of Mycodo is not redistributed, and a script fetches the version that we used.
 \else
-The code, the protocols, our controller source, our 30-day sensor log and the results are available at \url{https://github.com/MSIChowdhury/Design-of-an-IoT-enabled-Scalable-Closed-Hydroponics-System-with-Intelligent-Parameter-Control-and-P}, revision \texttt{isa-hydroponic-r16}. The source of Mycodo is not redistributed, and a script fetches the version that we used.
+The code, the protocols, our controller source, our 30-day sensor log and the results are available at \url{https://github.com/MSIChowdhury/Design-of-an-IoT-enabled-Scalable-Closed-Hydroponics-System-with-Intelligent-Parameter-Control-and-P}, revision \texttt{isa-hydroponic-r17}. The source of Mycodo is not redistributed, and a script fetches the version that we used.
 \fi
 
 \section*{Declaration of Competing Interest}

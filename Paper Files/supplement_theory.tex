@@ -923,6 +923,16 @@ All subsets of the runs are thus realizable if and only if each run $j$ has a re
 
 We compared Proposition~\ref{prop:fixed} with a simulation of every acceptance decision for 326,592 schedules on small domains, once for a finite horizon and once with no later request, and we found no mismatch. We then executed 72 schedules with the code of Mycodo. The criterion declared 48 of them feasible, and the code realized all 48 without a missed or an extra request. A policy that accepts only the latest reading before each wanted run realized 36 of these 48 schedules and issued 26 extra requests in the other 12. Both policies know the schedule in advance.
 
+% DRAFT FOR THE AUTHORS, NOT PRINTED. Fill in every [blank], delete what is not true, then remove the "% " marks.
+% The tool names come from the project records (docs/theory/R8_DISCLOSURE_AND_VERSION.md and the commit log).
+%
+% \section*{Use of AI-assisted tools in the research}
+% We used two AI-assisted tools: OpenAI Codex (OpenAI; model recorded as the GPT-6 family, exact version [blank]) and Claude Code (Anthropic; recorded models Claude Fable 5.2, Opus 5.5 and Opus 5.6, further versions [blank]), between [start date] and [end date]. They assisted with the derivation of the propositions and their proofs, the design and the code of the simulations and replays, the figures and the drafting of the text.
+%
+% The outputs were checked in software. The propositions were compared with a separately written simulator on bounded domains, and \textsc{WindowGate} was compared with an integer program (Secs.~S9--S12). The protocols were committed before the full runs, and the code and the logs are in the repository. These checks were also written with AI assistance, so they are not an independent human verification.
+%
+% [Name(s)] checked the proofs of [propositions] by hand. [Name(s)] reviewed the code of [scripts] and compared the reported numbers with the saved results. The authors take full responsibility for the content.
+
 \bibliographystyle{elsarticle-num}
 {\small\bibliography{audit_references}}
 \end{document}

@@ -1,6 +1,6 @@
 # ISA Transactions cover letter — author-review draft
 
-This draft matches the R16 revision (`isa-hydroponic-r16`) of `main_theory.tex`. It has not been sent.
+This draft matches the R17 revision (`isa-hydroponic-r17`) of `main_theory.tex`. It has not been sent.
 Author-only contributions, funding, acknowledgement and submission declarations
 are intentionally left blank for later author completion. All-author approval,
 originality/exclusive-submission declarations and complete contact details must

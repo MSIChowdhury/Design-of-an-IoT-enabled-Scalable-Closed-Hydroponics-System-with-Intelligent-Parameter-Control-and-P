@@ -1,11 +1,11 @@
 \begin{table}[!tbp]
 \centering
-\caption{Dosing requests caused by unreliable readings in three hydroponic systems. The frozen readings were injected into replays of the logs, with a persistence of two samples and a source age of four samples. The firmware of the chamber logged the requests of trial T3. Mycodo was executed in simulated time. A flagged reading is not proven to be faulty, and no delivered dose was measured.}
+\caption{Logged, replayed and simulated dosing requests associated with flagged, frozen or held readings in three hydroponic systems. The frozen readings were injected into replays of the logs, with a persistence of two and a source age of four sampling intervals. The firmware of the chamber logged the requests of trial T3. Mycodo was executed in simulated time. Flagged readings are not proven to be faulty, and no dose was measured.}
 \label{tab:systems}
 \small\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{@{}lllr@{}}
 \toprule
-System & Limit on requests & Unreliable reading & Requests \\
+System & Limit on requests & Reading & Requests \\
 \midrule
 Our NFT system, 16~s & Cooldown of 600~s & EC frozen for 30~min & 3.0 per freeze \\
 Chamber~\cite{pompeo2025stability}, 10~s & None & EC frozen for 30~min & 179.4 per freeze \\
