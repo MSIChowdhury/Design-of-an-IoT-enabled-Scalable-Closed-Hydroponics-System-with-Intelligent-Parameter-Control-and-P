@@ -1,0 +1,93 @@
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+\fill[figpurple] (current page.north west) rectangle ([yshift=-14.2cm]current page.north east);
+\begin{scope}[shift={([xshift=3.1cm,yshift=-11.9cm]current page.north west)},xscale=0.92]
+\foreach \y/\n in {1.5/one reading accepted,0.75/the controller trusts it,0/requests to dose} {\draw[white!45!figpurple] (0,\y)--(9.6,\y); \node[anchor=west,white,font=\sffamily\small] at (9.8,\y) {\n};}
+\node[fill=figblue!70!white,inner sep=4.5pt] at (0,1.5) {};
+\draw[line width=8pt,figamber] (-0.12,0.75)--(6.12,0.75);
+\foreach \x in {2,6} \node[circle,fill=white,inner sep=4pt] at (\x,0) {};
+\foreach \x in {1,...,9} \draw[white!55!figpurple,thick] (\x,1.5) circle (3pt);
+\end{scope}
+\node[anchor=north west,text width=16cm,white,font=\sffamily\bfseries\fontsize{31}{37}\selectfont] at ([xshift=2.5cm,yshift=-2.6cm]current page.north west) {Why ignoring a bad sensor does not stop the pump};
+\node[anchor=north west,text width=15.5cm,white,font=\sffamily\large] at ([xshift=2.5cm,yshift=-6.9cm]current page.north west) {A from-scratch explanation of the paper \textit{When Refusing a Sensor Reading Does Not Stop Dosing Requests: Timer Design for Hydroponic Controllers} and of its supplement};
+\end{tikzpicture}
+\vspace*{13.2cm}
+
+{\sffamily\large For readers who know nothing yet about hydroponics, control or proofs.}
+
+\bigskip
+\noindent The picture above is the whole story. A controller accepts \emph{one} reading (blue). Every later reading is refused (empty circles). The controller still trusts the first reading for a while (amber), so it asks for a dose again and again (white).
+
+\vfill
+{\sffamily\small\noindent Companion to manuscript revision \texttt{isa-hydroponic-r18} by M.~S.~I.~Chowdhury, M.-A.-M.~Ronoue, M.~Asaduzzaman and L.~Jamal. This companion was written with AI assistance. It adds no new result, and where the two differ, the paper is right. Every worked example was run through a small simulator and, where possible, the code of the paper (\texttt{check\_examples.py}).\par\medskip\noindent December 2026}
+\end{titlepage}
+\tableofcontents
+\newpart
+
+\subsection*{How to read this document}
+You can read it from start to end. Nothing beyond school arithmetic is assumed, and each new word is explained where it first appears. If you are in a hurry, read Part~0 and then Part~8.
+
+Five kinds of coloured box return throughout:
+
+\begin{center}\begin{tabular}{@{}lll@{}}
+\textcolor{figamber}{\rule[-2pt]{12pt}{10pt}} & \textbf{In the kitchen} & The idea, told with a cook who is salting a soup. \\
+\textcolor{figblue}{\rule[-2pt]{12pt}{10pt}} & \textbf{Worked example} & Small numbers that you can follow with a pencil. \\
+\textcolor{figpurple}{\rule[-2pt]{12pt}{10pt}} & \textbf{The paper's formula} & The exact statement, for matching this text with the paper. \\
+\textcolor{figteal}{\rule[-2pt]{12pt}{10pt}} & \textbf{In one sentence} & The point to take away. \\
+\textcolor{figred}{\rule[-2pt]{12pt}{10pt}} & \textbf{What this does not show} & Where the evidence stops. \\
+\end{tabular}\end{center}
+
+The figures use the same colours as the paper: \textcolor{figblue}{\textbf{blue}} for readings, \textcolor{figamber!80!black}{\textbf{amber}} for the time during which a reading is trusted, \textcolor{figpurple}{\textbf{purple}} for requests, and \textcolor{figred}{\textbf{red}} for things that should not have happened.
+
+\clearpage
+\section{The paper on two pages}
+
+\textbf{The setting.} In a hydroponic farm, plants grow in water with dissolved nutrients instead of soil. A small computer reads sensors in the water. When a reading is too low or too high, the computer asks a pump to add something, such as nutrient or acid.
+
+\textbf{The worry.} Sensors fail. If a broken sensor says ``too low'' all day, the computer may ask for doses all day.
+
+\textbf{The obvious fix, and why it is not enough.} You might put a filter in front of the computer that throws away suspicious readings. The paper calls this filter a \term{gate}. The surprise is that throwing readings away does not immediately stop the doses. The computer remembers the last reading that it was allowed to see, and it keeps acting on that memory for a while.
+
+\begin{soup}[The same thing in a kitchen]
+A cook tastes a soup and decides that it needs salt. You suspect that something is wrong with the spoon, so you take it away. The cook cannot taste any more, but still remembers ``it needs salt'' and reaches for the salt again four minutes later.
+\end{soup}
+
+\textbf{The question.} Suppose you may only accept or refuse readings. You cannot touch the pump, and you cannot erase the computer's memory. Which patterns of doses can you still bring about \emph{exactly}, with no dose missing and none extra?
+
+\textbf{The answers.}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{A simple rule.} The controller has three waiting times: how long it waits to be sure (\emph{persistence}), how long it waits between doses (\emph{cooldown}), and how long it trusts an old reading (\emph{source age}). You can bring about every dosing pattern that the timers allow exactly when the cooldown is longer than both of the others.
+\item \textbf{An algorithm.} When the rule is not met, some patterns work and others do not. The algorithm \WG{} finds the earliest pattern that works, or proves that there is none, in about a thousandth of a second.
+\item \textbf{A guarantee.} If a frozen sensor may cause only a few doses, a formula gives the largest number of doses that can still be promised.
+\item \textbf{A lesson about real clocks.} Real sensors do not report exactly on time. A gate that stops accepting as early as possible then misses many doses. A simple gate that stays open a little longer does far better.
+\end{enumerate}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\sffamily\small,x=0.0041cm]
+\foreach \y/\n/\s/\c in {0/Schedule by sample number/128/figorange,-0.8/Output selector/251/figteal,-1.6/Earliest-ending gate/1074/figblue,-2.4/Fixed window gate/2136/figpurple,-3.2/Elapsed-time gate/2136/figpurple}{
+\fill[black!8] (0,\y-0.24) rectangle (2790,\y+0.24);\fill[pattern=north east lines,pattern color=black!35] (2155,\y-0.24) rectangle (2790,\y+0.24);
+\fill[\c] (0,\y-0.24) rectangle (\s,\y+0.24);\node[anchor=east] at (-40,\y) {\n};}
+\node[anchor=west] at (150,0) {128};\node[anchor=west] at (275,-0.8) {251};\node[anchor=west,white] at (760,-1.6) {1,074};
+\node[anchor=west,white] at (1800,-2.4) {2,136};\node[anchor=west,white] at (1800,-3.2) {2,136};
+\draw[thick] (2155,0.4)--(2155,-3.6);\node[anchor=north,align=center,font=\sffamily\footnotesize] at (2440,-3.6) {no reading arrived\\in time (635)};
+\node[anchor=north west,font=\sffamily\footnotesize] at (0,-3.6) {Planned doses requested in time, out of 2,790};
+\end{tikzpicture}
+\caption*{The main experiment on real clock times, with 64 seconds of allowed delay. The hatched part could not be reached by any method, because the sensor log has gaps there. The two purple gates reached nearly everything else.}
+\end{figure}
+
+\Needspace{12\baselineskip}\textbf{The numbers to remember.}
+
+{\small\begin{tabularx}{\linewidth}{@{}>{\bfseries\raggedright\arraybackslash}p{3.3cm}X@{}}
+\toprule
+5,003 of 110,276 & nutrient requests in one public trial happened while the sensor reading was suspicious, mostly stuck at zero. That is 4.5\%. \\
+2 requests & came from a single pH reading in Mycodo, a real open-source controller, even though every later reading was withheld. \\
+76.6\% against 38.5\% & of the planned doses were requested in time by the simple gate and by the earliest-ending gate. \\
+13 against 83 & unplanned requests were made by the same two gates. \\
+0 errors & in millions of computer checks that compared the formulas with a separate simulator. \\
+\bottomrule
+\end{tabularx}}
+
+\begin{notshown}
+No pump ran and no plant was treated in these experiments. The paper counts \emph{requests made by software}. It shows neither that a dose was delivered nor that plants grew better. The authors also searched for a commercial controller that forces a designer to work through the readings alone, and they did not find one.
+\end{notshown}

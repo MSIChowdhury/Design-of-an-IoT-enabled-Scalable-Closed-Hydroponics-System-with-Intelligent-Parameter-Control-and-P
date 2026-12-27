@@ -1,0 +1,183 @@
+\newpart
+\section{Background: water, plants, sensors and pumps}
+\subsection{Growing plants without soil}
+Plants do not need soil itself. They need water, light, air, and minerals such as nitrogen, potassium and calcium. \term{Hydroponics} supplies the minerals dissolved in water.
+
+The authors built one such system for lettuce. It is a \term{nutrient film technique} (NFT) system: a thin film of nutrient water flows past the roots, returns to a tank and is pumped round again. Because the same water is reused, the system is called \term{closed}.
+
+Reusing water saves water and nutrients, but it has a consequence. A mistake is not washed away. If too much acid goes into the tank, it stays in the loop.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\sffamily\small,>=Stealth,b/.style={draw=#1,fill=#1!14,thick,rounded corners=3pt,align=center,minimum height=11mm,minimum width=29mm}]
+\node[b=figteal] (p) at (0,0) {Plants and\\nutrient water};\node[b=figblue] (s) at (4.3,1.5) {Sensors\\measure the water};
+\node[b=black] (c) at (8.6,0) {Controller\\compares with target};\node[b=figpurple] (d) at (4.3,-1.5) {Pumps add nutrient,\\acid or base};
+\draw[->,thick] (p) |- (s);\draw[->,thick,figblue] (s) -| node[pos=0.25,above,black] {reading} (c);
+\draw[->,thick,figpurple] (c) |- node[pos=0.75,below,black] {request} (d);\draw[->,thick] (d) -| (p);
+\end{tikzpicture}
+\caption*{The loop that the paper studies. A reading travels from the water to the controller, and a request travels from the controller to the pump. The paper asks what happens when the ``reading'' arrow cannot be trusted.}
+\end{figure}
+
+\subsection{What is measured}
+{\small\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{2.2cm}XX@{}}
+\toprule
+Quantity & What it tells you & Target in the authors' system \\ \midrule
+pH & How acidic the water is. 7 is neutral and lower is more acidic. The scale is not even: pH 5 is ten times as acidic as pH 6. & 5.8 to 6.5. Acid or base is added. \\
+EC & \emph{Electrical conductivity}: how well the water carries electricity. Dissolved nutrients carry it, so a low EC means weak nutrient water. & 1000 to 1500 \textmu S/cm (microsiemens per centimetre). \\
+\COtwo & Carbon dioxide in the air, which plants use to grow. & 1900 to 2100 ppm. A valve can add it but cannot remove it. \\
+Temperature & Of the air and of the water. & Air 20 to 26\,\textdegree C, water 18 to 22\,\textdegree C. The devices can only cool. \\
+\bottomrule
+\end{tabularx}}
+
+A pair such as ``5.8 to 6.5'' is a \term{setpoint band}. Inside the band, nothing needs to be done.
+
+\subsection{How sensors go wrong}
+The paper distinguishes a few simple patterns:
+\begin{itemize}[leftmargin=*]
+\item \textbf{Out of range:} the value is impossible or implausible, such as a pH of 40.
+\item \textbf{At a bound:} the value sits exactly at the lowest or highest number that is possible, such as an EC of exactly 0. Software that turns a failed measurement into a zero can cause this.
+\item \textbf{Spike:} one value jumps away and the next one is normal again.
+\item \textbf{Stuck or frozen:} the sensor repeats the same number while the water changes.
+\end{itemize}
+Readings that match one of the first three patterns are called \term{flagged}.
+
+\begin{notshown}[A careful word: ``flagged'' is not ``faulty'']
+Nobody had a second, perfect sensor beside the first one. So the authors cannot prove that a flagged reading was wrong, or that an unflagged one was right. The paper therefore says ``flagged'' and ``suspect'', and this document does too.
+\end{notshown}
+
+\newpart
+\section{The problem: why a refusal does not stop a request}
+\where{Introduction and Section 3, Figures 1 and 2, Table 1}
+
+\subsection{From a reading to a request}
+Four words describe the chain, and the paper keeps them strictly apart:
+
+{\small\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{2.1cm}Xp{5.4cm}@{}}
+\toprule
+Word & Meaning & In the kitchen \\ \midrule
+Reading & One number from the sensor & One taste of the soup \\
+Demand & The reading is outside the band, so something should be added & ``It needs salt'' \\
+Request & The software asks for a pump to be switched on & The cook reaches for the salt \\
+Dose & Liquid actually arrives & Salt lands in the soup \\
+\bottomrule
+\end{tabularx}}
+
+The paper stops at the \emph{request}. It never measures the dose.
+
+\subsection{The three timers}
+A sensible controller does not react to every twitch. It uses waiting times.
+
+\term{Persistence} is how long a demand must last before the controller acts. It protects against short glitches.
+
+\term{Cooldown} is the shortest time between two requests. It gives the last dose time to mix. The authors' real system waited ten minutes.
+
+\term{Source age} is how long the controller keeps trusting the last reading that it accepted. The paper calls that reading the \term{source}. If the source gets too old, the controller forgets it and has no demand any more.
+
+\begin{soup}[Meet the cook]
+Our cook tastes once per minute and follows three rules:
+\begin{itemize}[leftmargin=*,nosep]
+\item \textbf{Persistence, 2 minutes:} ``I add salt only if I have believed for two minutes that it needs salt.''
+\item \textbf{Cooldown, 4 minutes:} ``After reaching for the salt, I wait at least four minutes.''
+\item \textbf{Source age, 6 minutes:} ``If I cannot taste, I trust my last taste for six minutes. Then I forget it.''
+\end{itemize}
+Let us assume that every taste says ``needs salt''. This may be true, or the spoon may be broken. We cannot know.
+\end{soup}
+
+\begin{example}[Follow one reading, minute by minute]
+You allow the taste at minute 0 and refuse all later tastes. What does the cook do?
+
+\begin{center}\begin{tikzpicture}\strip{14}{0}{0/6}{2,6}{}\end{tikzpicture}\end{center}
+
+{\small\begin{tabularx}{\linewidth}{@{}lX@{}}
+Minute 0 & The cook tastes: ``needs salt''. The belief starts. \\
+Minute 1 & No taste, but the last one is only one minute old. The belief continues. \\
+Minute 2 & The belief is two minutes old: \textbf{first request}. The cooldown runs until minute 6. \\
+Minutes 3--5 & The belief continues, but the cooldown blocks. \\
+Minute 6 & The last taste is exactly six minutes old and still counts. The cooldown is over: \textbf{second request}. \\
+Minute 7 & The last taste is too old. The belief is gone, and nothing more happens. \\
+\end{tabularx}}
+
+One accepted reading caused \textbf{two} requests. All the refusals after minute 0 changed nothing.
+\end{example}
+
+\begin{plain}
+Refusing a reading stops \emph{new} information from getting in, but it does not erase what the controller already remembers.
+\end{plain}
+
+\subsection{Two ways to fail}
+A gate that only refuses can fail in two opposite ways:
+\begin{enumerate}[leftmargin=*]
+\item \textbf{An unwanted request still happens,} because the old reading is still trusted. This is the second request above.
+\item \textbf{A wanted request comes too late.} Once the memory is gone, the controller must first believe a new demand for the whole persistence. If you want a request at minute 10, you must accept a reading by minute 8. Accepting at minute 10 is too late.
+\end{enumerate}
+
+\subsection{Two places to put a filter}
+\fig{fig/interface}{Figure 1 of the paper. (a) In the upper path, a gate filters the \emph{readings} before the controller. In the lower path, a selector filters the \emph{requests} after the controller. (b) With a persistence of 2, a cooldown of 1 and a source age of 4, one accepted reading forces three requests, at the ticks 2, 3 and 4.}
+
+\begin{soup}[Spoon or hand?]
+An \term{acceptance gate} may cover the cook's spoon. An \term{output selector} may hold the cook's hand. Holding the hand is more direct, but sometimes you cannot reach it. For example, the pump may be wired to a closed box whose software you cannot change, while the sensor cable is still accessible.
+\end{soup}
+
+The paper studies the gate, because it is the case where the designer has the least power. The selector serves as a comparison.
+
+\subsection{Does this happen in real systems?}
+Table 1 of the paper collects evidence from three systems.
+
+{\small\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.4cm}X@{}}
+\toprule
+System & What was done & What happened \\ \midrule
+The authors' NFT system, one reading about every 16 s, cooldown 10 min & The recorded EC was frozen for 30 min in a software replay & 3 requests per freeze \\
+A public indoor chamber, one reading every 10 s, no cooldown & The same & 179.4 requests per freeze \\
+The same chamber, trial T3 & Nothing: these are real logged requests & 5,003 of 110,276 requests fell on a flagged EC reading, mostly zero \\
+Mycodo, open-source controller & Its pH code was run with one reading only & 2 requests from that one reading \\
+\bottomrule
+\end{tabularx}}
+
+A \term{replay} means feeding a recorded log to software and noting what it would have requested. A \term{freeze} means that the reading was artificially held constant in that replay.
+
+\textbf{How to read 3 against 179.} The numbers follow from the timers. Thirty minutes contain three periods of ten minutes, so a ten-minute cooldown allows three requests. With no cooldown and a reading every 10 seconds, 30 minutes contain 180 readings, and nearly every one causes a request.
+
+\textbf{Is the cooldown the solution, then?} Not quite. In trial T3, the authors added a ten-minute cooldown in a replay. The requests from flagged readings fell from 4,953 to 96, which sounds excellent. But \emph{all} requests fell too, from 107,937 to 1,895. The flagged share went from 4.6\% to 5.1\%, so it did not improve. A cooldown turns the tap down for good and bad requests alike.
+
+\textbf{Is the persistence the solution?} It helps with short glitches. In the authors' system, 96\% of the flagged pH episodes were shorter than 32 seconds. In a replay that accepted every reading and had no persistence, flagged readings caused 125 pH requests. With a range check and a persistence of 32 seconds, none was left. In the chamber's trial T3, however, the longest flagged episode lasted 3.4 hours, and no short wait can outlast that.
+
+\textbf{How often is the memory to blame?} The authors injected thousands of artificial freezes into replays with many gate settings. They looked at the 116,901 cases in which the timers allowed a request during the freeze. In 60\% of them, a \emph{remembered} reading authorized a request after the gate had already begun to refuse.
+
+\newpart
+\section{The question, stated precisely}
+\where{Section 4, Definitions 1 to 4}
+
+\subsection{Counting in ticks}
+Mathematics is easier with whole numbers, so the paper counts sensor readings instead of seconds. One \term{tick} is one reading. If a sensor reports every 16 seconds, tick 3 is at 48 seconds.
+
+Seconds become ticks by division. The rounding goes in the safe direction: the two waiting times are rounded up, and the trusted age is rounded down.
+
+\begin{example}[The authors' settings in ticks]
+One reading every 16 s, persistence 32 s, cooldown 600 s, source age 64 s:
+\begin{align*}
+p &= 32/16 = 2 && \text{persistence}\\
+q &= 600/16 = 37.5 \rightarrow 38 && \text{cooldown, rounded up}\\
+a &= 64/16 = 4 && \text{source age}
+\end{align*}
+\end{example}
+
+From now on, remember three letters: \textbf{$p$ = be sure, $q$ = wait between, $a$ = trust for.} Our cook has $p=2$, $q=4$ and $a=6$, with one tick per minute.
+
+\subsection{The five definitions in plain words}
+\begin{description}[style=nextline,leftmargin=0.6cm]
+\item[Definition 1: acceptance gate] A rule that looks at the readings so far and says ``accept'' or ``refuse'' for the current one. It cannot look into the future, start a pump, skip a timer or know when a fault began.
+\item[Definition 2: supervisor] The controller with its three timers. At each tick it does five things in a fixed order: store the reading if it was accepted, check whether the stored reading is still young enough, note when the demand started, issue a request if both waiting times allow it, and restart the cooldown if it did. This is exactly what we did by hand for the cook.
+\item[Definition 3: request realization problem] You are given $p$, $q$, $a$, a last tick $T$ and a wish list of request times $U$. Find a gate that makes the controller issue \emph{exactly} those requests. If one exists, the wish list is called \term{realizable}.
+\item[Definition 4: request-window problem] The same, but each wish is a set of allowed times, such as ``the second request at tick 6, 7 or 8''. This is how people usually plan.
+\item[Definition 5: exact-time retention problem] A different question for later: how many requests can be guaranteed if a frozen sensor may cause only a few? See Part~6.
+\end{description}
+
+A wish list is written with angle brackets. $U=\langle 2,6,12,16\rangle$ means ``requests at the ticks 2, 6, 12 and 16, and at no other time''. The paper calls it a \term{schedule}.
+
+\subsection{Two fine points}
+\textbf{What happens after the end?} A plan ends at tick $T$, but the controller's memory may last longer. The paper therefore separates two promises. Under the \term{finite-horizon contract}, only the requests up to $T$ count. Under the \term{permanent-quiescence contract}, there must also be no request afterwards, even though the memory of the last reading runs on. The second promise is stricter.
+
+\textbf{What is assumed about the readings?} The analysis assumes that every reading asks for the same thing, for example ``add nutrient''. The paper calls this a \term{sustained demand}. It also assumes that the controller starts with an empty memory.
+
+\begin{notshown}[Why this assumption matters]
+Real demand comes and goes. The results are exact for the sustained case only, and the paper says so. A counterexample in Section~S9 of its supplement shows that they do not simply carry over to a changing demand.
+\end{notshown}

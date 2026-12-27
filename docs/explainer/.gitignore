@@ -1,0 +1,6 @@
+fig/
+*.bbl
+*.fls
+*.fdb_latexmk
+*.log
+*.out

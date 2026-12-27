@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage[bitstream-charter]{mathdesign}
+\usepackage[scaled=0.9]{helvet}
+\usepackage[margin=2.5cm,top=2.3cm,bottom=2.4cm]{geometry}
+\usepackage{microtype,booktabs,graphicx,tabularx,enumitem,parskip,needspace,float,xurl}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,shapes.misc,decorations.pathreplacing,patterns}
+\usepackage[most]{tcolorbox}
+\usepackage[font={small,sf},labelfont=bf]{caption}
+\usepackage{titlesec,fancyhdr}
+\usepackage[hidelinks,pdftitle={The paper explained from scratch}]{hyperref}
+\definecolor{figpurple}{HTML}{483E8C}\definecolor{figblue}{HTML}{1B76D2}\definecolor{figorange}{HTML}{DC8969}
+\definecolor{figteal}{HTML}{128070}\definecolor{figred}{HTML}{C8374A}\definecolor{figamber}{HTML}{F0B44C}
+\titleformat{\section}{\sffamily\bfseries\LARGE\color{figpurple}}{Part \thesection}{0.7em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\normalsize\color{figpurple}}{}{0em}{}
+\setcounter{section}{-1}\setcounter{tocdepth}{2}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[C]{\sffamily\small\thepage}
+\fancyhead[R]{\sffamily\footnotesize\color{black!60}\nouppercase{\rightmark}}
+\setlength{\headheight}{14pt}\renewcommand{\arraystretch}{1.15}
+\renewcommand{\sectionmark}[1]{\markright{Part \thesection. #1}}\renewcommand{\subsectionmark}[1]{}
+\newtcolorbox{mybox}[3][]{enhanced,colback=#2!9,colframe=#2,boxrule=0pt,leftrule=3pt,arc=1pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,before skip=10pt,after skip=10pt,
+  title={#3},fonttitle=\sffamily\bfseries\small,coltitle=black,attach title to upper=\par\smallskip,parbox=false,#1}
+\newenvironment{soup}[1][In the kitchen]{\begin{mybox}{figamber}{#1}\setlength{\parskip}{5pt plus 1pt}}{\end{mybox}}
+\newenvironment{example}[1][Worked example]{\begin{mybox}{figblue}{#1}\setlength{\parskip}{5pt plus 1pt}}{\end{mybox}}
+\newenvironment{formula}[1][The paper's formula]{\begin{mybox}{figpurple}{#1}\setlength{\parskip}{5pt plus 1pt}}{\end{mybox}}
+\newenvironment{notshown}[1][What this does not show]{\begin{mybox}{figred}{#1}\setlength{\parskip}{5pt plus 1pt}}{\end{mybox}}
+\newenvironment{plain}[1][In one sentence]{\begin{mybox}{figteal}{#1}\setlength{\parskip}{5pt plus 1pt}}{\end{mybox}}
+\newcommand{\term}[1]{\textbf{\textcolor{figpurple}{#1}}}
+\newcommand{\where}[1]{{\sffamily\small\color{black!65}\noindent In the paper: #1\par}}
+\newcommand{\WG}{\textsc{WindowGate}}
+\newcommand{\COtwo}{CO\textsubscript{2}}
+\newcommand{\fig}[3][\linewidth]{\begin{figure}[H]\centering\includegraphics[width=#1]{#2}\caption*{#3}\end{figure}}
+% tick strip: \strip{last}{accepted}{valid from/to}{requests}{unwanted requests}
+\newcommand{\strip}[5]{%
+\foreach \y/\n in {0/Accepted readings,-0.5/Reading trusted,-1/Requests} {\node[anchor=east,font=\sffamily\footnotesize] at (-0.3,\y) {\n}; \draw[black!20] (0,\y)--(#1*0.5,\y);}
+\foreach \u/\v in {#3} \draw[line width=4.5pt,figamber] (\u*0.5-0.06,-0.5)--(\v*0.5+0.06,-0.5);
+\foreach \k in {#2} \node[fill=figblue,inner sep=2.2pt] at (\k*0.5,0) {};
+\foreach \k in {#4} \node[fill=figpurple,circle,inner sep=1.9pt] at (\k*0.5,-1) {};
+\foreach \k in {#5} \node[cross out,draw=figred,very thick,inner sep=2.3pt] at (\k*0.5,-1) {};
+\foreach \k in {0,2,...,#1} \node[font=\sffamily\scriptsize] at (\k*0.5,-1.4) {\k};}
+\makeatletter\renewcommand*\l@subsection{\@dottedtocline{2}{1.5em}{3.1em}}\makeatother
+\newcommand{\newpart}{\par\Needspace{16\baselineskip}\vspace{14pt}}
+\begin{document}
+\input{parts/a-front}
+\input{parts/b-problem}
+\input{parts/c-theory}
+\input{parts/d-results}
+\input{parts/e-supplement}
+\input{parts/f-back}
+\end{document}

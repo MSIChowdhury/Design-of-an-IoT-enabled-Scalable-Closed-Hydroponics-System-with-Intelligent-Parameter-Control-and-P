@@ -1,0 +1,88 @@
+\clearpage
+\section{Reference pages}
+\subsection{Questions that readers may ask}
+\newcommand{\qa}[2]{\needspace{3\baselineskip}\textbf{#1}\\ #2\par\medskip}
+
+\qa{Why not simply switch the pump off?}{If you can, do. The paper is about the case in which you cannot reach the pump or its software, but you can reach the readings.}
+\qa{Why not make the controller forget at once?}{A source age of zero makes the gate stronger, and the simple rule is then easy to satisfy. But the controller would also lose its demand whenever a reading is refused or missing. Whether you may change the setting depends on the device.}
+\qa{Is a longer cooldown always better?}{It satisfies the simple rule more easily, but it also reduces all requests, wanted ones included.}
+\qa{Does the gate find broken sensors?}{No. It carries out a plan. Something else must judge whether readings are trustworthy.}
+\qa{If the gate follows a fixed plan, why does it need the sensor?}{In the analysis, the controller requests a dose only if an accepted reading demands one. The gate decides \emph{when} the controller may listen. The controller still checks whether the reading is outside the band.}
+\qa{Why does 76.6\% not mean ``24\% failure''?}{635 of the 2,790 wishes, or 23\%, had no reading in time because the log has gaps. Of the remaining 2,155, the gate missed 19.}
+\qa{Is the 38.5\% gate a straw man?}{It is the direct construction from the theorem, which ends as early as possible. The paper says openly that other gates of this kind could do better and were not tested.}
+\qa{What is a proof good for if a computer checked millions of cases?}{The computer checked small cases only. The proof covers all sizes. The two support each other.}
+\qa{Did the authors show that plants grow better?}{No, and they do not claim it.}
+\qa{What would be the next step?}{Tests with a changing demand and with measured doses of nutrient, acid and base. The paper names both as future work.}
+
+\subsection{The letters used in the paper}
+{\small\begin{tabularx}{\linewidth}{@{}lXl@{}}\toprule
+Symbol & Meaning & Our cook \\ \midrule
+$\Delta$ & Time between two readings & 1 minute \\
+$P$, $p$ & Persistence in seconds and in ticks: be sure & 2 \\
+$L$, $q$ & Cooldown in seconds and in ticks: wait between & 4 \\
+$A$, $a$ & Source age in seconds and in ticks: trust for & 6 \\
+$T$ & Last tick of the plan & 20 \\
+$U=\langle u_1,\ldots,u_N\rangle$ & A schedule: the wished request ticks & $\langle 2,6,12,16\rangle$ \\
+$N$ & Number of requests or targets & 4 \\
+$W_i$ & The window of allowed ticks for target $i$ & $\{6,8\}$ \\
+$b$, $v$ & First and last request of a block & 2 and 6 \\
+$s$, $E$ & Start of a block's demand and its earliest end & 0 and 6 \\
+$a_{\max}(U)$ & The longest source age that a plan tolerates & 8 \\
+$Z_i(t)$ & In \WG: the latest allowed end of the demand after a request at $t$ & 8 \\
+$K$ & Number of allowed ticks in all windows together & 5 \\
+$D$, $B$ & Length of a freeze and the largest number of requests in it & -- \\
+$r_{\min}$ & Fewest requests in a run that is not the last & 2 \\
+$x_i$, $\lambda$ & Time of target $i$ and the allowed lateness & -- \\
+$w$ & Width of a window in ticks & -- \\ \bottomrule
+\end{tabularx}}
+
+\textbf{Signs.} $\max\{2,6\}=6$ takes the largest and $\min\{2,6\}=2$ the smallest. $\lfloor 3.7\rfloor=3$ rounds down and $\lceil 3.2\rceil=4$ rounds up. $n \bmod m$ is the remainder of a division: $8\bmod 3=2$.
+
+\subsection{Glossary}
+\begin{description}[style=sameline,leftmargin=3.6cm,labelwidth=3.4cm,font=\bfseries\small,itemsep=1pt]
+\item[Acceptance gate] A filter that accepts or refuses readings before the controller sees them.
+\item[Block] Requests that follow each other at exactly the cooldown.
+\item[Cooldown] Shortest wait between two requests.
+\item[Demand] The controller's view that something should be added now.
+\item[Dose] Liquid or gas that really arrives. Never measured in the paper.
+\item[EC] Electrical conductivity, a measure of the dissolved nutrients.
+\item[Exploratory] An analysis that was added after seeing results. It suggests, but it does not confirm.
+\item[Extra request] A request that matches no wish.
+\item[Flagged reading] A reading that is out of range, at the end of the scale, or a spike. Suspicious, but not proven wrong.
+\item[Freeze] The sensor repeats its last value.
+\item[Integer program] A problem written as yes/no variables and solved by general software.
+\item[Lateness] How long after the wished time a request comes.
+\item[NFT] Nutrient film technique: a thin film of nutrient water flows past the roots.
+\item[Output selector] A filter that keeps or drops requests after the controller has made them.
+\item[Persistence] How long a demand must last before the controller requests.
+\item[Realizable] Possible for some gate, with no missing and no extra request.
+\item[Reference tick] A tick at which the controller requests if every reading is accepted.
+\item[Replay] Feeding recorded data to software to see what it would have requested.
+\item[Request] A software signal that asks for a pump to be switched on.
+\item[Schedule] The list of wished request times.
+\item[Source] The last accepted reading, which the controller still trusts.
+\item[Source age] How long a source is trusted.
+\item[Sustained demand] Every reading asks for the same action.
+\item[Tick] One reading, used as a unit of time.
+\item[Timer-compatible] A plan that respects the persistence and the cooldown.
+\end{description}
+
+\subsection{Where to find it in the paper}
+{\small\begin{tabularx}{\linewidth}{@{}Xl@{\hspace{1.5em}}Xl@{}}\toprule
+Paper & Here & Paper & Here \\ \midrule
+Abstract, Section 1, Fig.~1 & Parts 0, 2 & Section 7, Prop.~4, Fig.~6 & Part 6 \\
+Section 2 & Part 11 & Section 8, Prop.~5 & Part 7 \\
+Section 3, Fig.~2, Table~1 & Parts 1, 2 & Section 9, Figs.~7 to 9, Table~2 & Part 8 \\
+Section 4, Defs.~1 to 4 & Part 3 & Section 10 & Parts 9, 10 \\
+Section 5, Props.~1 and 2, Figs.~3 and 4 & Part 4 & Section 11 & Part 0 \\
+Section 6, Alg.~1, Prop.~3, Fig.~5 & Part 5 & Supplement S1 to S12 & Part 12 \\ \bottomrule
+\end{tabularx}}
+
+\bigskip
+\begin{plain}[If you remember only three things]
+\begin{enumerate}[leftmargin=*,nosep]
+\item Refusing a reading does not erase the one that the controller still remembers.
+\item If the wait between doses is longer than the time to be sure and the time a reading is trusted, every plan that the timers allow is possible.
+\item On a real clock, do not stop accepting too early, and count the age of a reading from the moment it was measured.
+\end{enumerate}
+\end{plain}

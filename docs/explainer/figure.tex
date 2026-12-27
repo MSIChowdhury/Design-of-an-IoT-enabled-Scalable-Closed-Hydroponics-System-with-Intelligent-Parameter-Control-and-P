@@ -1,0 +1,11 @@
+% One figure of the paper without its caption, so that the explainer can give its own.
+\documentclass[border=2pt,varwidth=13.2cm]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,newtxtext,newtxmath,graphicx,tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,shapes.misc}
+\renewenvironment{figure}[1][]{\begin{minipage}{\linewidth}}{\end{minipage}}
+\renewcommand{\caption}[1]{}
+\renewcommand{\label}[1]{}
+\begin{document}
+\input{"../../Paper Files/figures/fig-\F"}
+\end{document}

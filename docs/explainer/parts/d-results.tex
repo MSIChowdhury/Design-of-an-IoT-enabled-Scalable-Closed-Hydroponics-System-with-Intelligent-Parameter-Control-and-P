@@ -1,0 +1,212 @@
+\clearpage
+\section{The results, one experiment at a time}
+\where{Section 9, Figures 7 to 9, Table 2}
+
+All experiments run in software. For each one, this part explains what was asked, what was done, how to read the picture, what came out, and what it does not prove.
+
+\subsection{Does one reading really cause several requests?}
+\textbf{The question.} Is the kitchen story true for software that people use?
+
+\textbf{What was done.} \term{Mycodo} is a free controller for growing systems. The authors took two of its functions, without changing their code, and gave them a simulated clock and simulated readings.
+\begin{itemize}[leftmargin=*]
+\item The \textbf{dosing function} wakes up every 300 seconds. By default, it uses the latest stored reading if that is at most 360 seconds old.
+\item The \textbf{Verification function} wakes up every 60 seconds and compares two sensors. If they agree, it stores the first reading \emph{again, stamped with the current time}.
+\end{itemize}
+The pH was always too low, so every run of the dosing function wanted a dose.
+
+\fig{fig/mycodo}{Figure 7 of the paper. (a) Each row is one policy. Small blue ticks show when a reading was stored. A filled dot is a request that uses a new reading, an empty circle one that reuses a reading, and a red cross one whose reading is older than 360 s. (b) How many requests used such an old reading when the authors' real timestamps were used.}
+
+\begin{example}[Reading panel (a)]
+\textbf{Second row, ``later readings withheld''.} One reading arrives at time 0. The function runs at 10 s and requests. It runs again at 310 s. The reading is 310 s old, which is below 360, so it requests again. At 610 s the reading is too old. Total: \textbf{two requests from one reading}, although everything later was withheld.
+
+\textbf{Third row, ``Verification, 360 s''.} Verification keeps re-saving the same old reading, the last time at 300 s. At 610 s, the software believes that the reading is 310 s old. In truth it is 610 s old. A third request follows, marked by the red cross.
+\end{example}
+
+\begin{soup}[The leftovers problem]
+You put a box of leftovers into the fridge on Monday and write ``Monday'' on it. On Friday, somebody moves the food to a new box and writes ``Friday'' on it. The rule ``throw away after three days'' now protects nobody. A date label must say when the food was cooked, not when it was last moved.
+\end{soup}
+
+\textbf{What came out on the real timestamps.} With Verification and the limit of 360 s, 121 of 6,835 requests (1.8\%) used a reading older than 360 s. A stricter limit of 299 s still left 99 of 6,813. Keeping the \emph{original} time of the reading brought both to zero.
+
+\begin{plain}
+An age limit protects only if it counts from the moment of measurement, not from the moment of storage.
+\end{plain}
+
+\textbf{An extra check.} Mycodo doses at fixed times, so the block rule of Part~4 does not apply to it. The supplement gives a separate rule for such controllers. The rule said that 48 of 72 test plans were possible, and the real code carried out all 48. A simpler habit, accepting only the newest reading before each wanted run, managed 36 of them. In the other 12, it caused 26 extra requests.
+
+\begin{notshown}
+This shows what the code does with an imposed pH. It does not show how often this happens in a real greenhouse. Mycodo is also open, so its users could correct the code instead of adding a gate.
+\end{notshown}
+
+\subsection{Do the gates work on a real clock?}
+\textbf{The question.} The simple rule promises that the authors' settings allow every plan. Does that survive real, irregular timing?
+
+\textbf{What was done.} The authors took the 121,244 real timestamps of their 29-day log. They used \emph{only the times}, and declared that every reading asks for a dose. They placed 2,790 wishes on this clock and let five methods try to serve them. A wish counts as served if a request comes within 64 seconds after it.
+
+\textbf{An unavoidable loss.} The log has gaps. For 635 wishes, no reading at all arrived within 64 seconds. No method can serve those, which leaves 2,155 reachable wishes.
+
+\fig{fig/clock}{Figure 8 of the paper. The horizontal axis is the allowed lateness. (a) Share of all wishes that were served; higher is better. The grey area cannot be reached by any method. (b) Requests that match no wish; lower is better.}
+
+{\small\begin{center}\begin{tabular}{@{}lrrrl@{}}\toprule
+Method (64 s allowed) & Served & Of 2,790 & Extra & In a few words \\ \midrule
+Schedule by sample number & 128 & 4.6\% & 1,524 & counts readings and drifts away \\
+Output selector & 251 & 9.0\% & 0 & its fixed ticks rarely fit the wishes \\
+Schedule by time & 1,074 & 38.5\% & 83 & stops accepting too early \\
+Fixed window gate & 2,136 & 76.6\% & 13 & stays open a little longer \\
+Elapsed-time gate & 2,136 & 76.6\% & 13 & simulates the controller \\ \bottomrule
+\end{tabular}\end{center}}
+
+\textbf{Making sense of each line.}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Schedule by sample number} says ``accept readings number 0 to 36'' for the first pair, and so on. After every gap in the log, the count lags behind the real time. It is like finding a page by counting pages in a book with pages torn out.
+\item \textbf{Schedule by time} uses the right times but ends as early as possible. The wishes come in pairs, and it \emph{never} serves the second wish of a pair. This is the three-seconds example of Part~7: the memory expires at the second wish at the latest.
+\item \textbf{The two open gates} serve 2,136 of the 2,155 reachable wishes, which is \textbf{99.1\%}.
+\item \textbf{The output selector} is not a bad method in general. It can only keep requests that the controller makes anyway, and on this clock those rarely fall near the wishes.
+\end{itemize}
+
+\textbf{Both percentages are true.} 76.6\% counts all wishes, and 99.1\% counts those that could be reached. The first tells you what the system achieves with this log. The second tells you how good the gate is.
+
+\textbf{Too little patience hurts.} If only 16 seconds of lateness are allowed, which is one reading, both open gates serve only about 940 wishes and make 1,201 extra requests. From 32 seconds on, they serve more than 2,000 with fewer than 80 extra.
+
+\begin{plain}
+On a real clock, a simple gate that stays open through the allowed delay doubled the served wishes and cut the extra requests from 83 to 13.
+\end{plain}
+
+\begin{notshown}
+This is one log and one kind of plan. The demand was declared and not measured. ``Schedule by time'' is also just one possible gate of its kind, the one that ends earliest. The authors did not test versions that stay open longer, so 38.5\% is not the best that such a schedule could do.
+\end{notshown}
+
+\subsection{How often does the restriction bite?}
+\textbf{The question.} When the simple rule is broken, are most plans still possible, or almost none?
+
+\textbf{What was done.} The computer considered plans with 12 requests, $p=2$ and $q=4$. Each gap is the cooldown plus a random 0 to 8 extra ticks. Because every such plan can be counted, the shares are exact and not estimates: there are $9^{11}$, or about 31 billion, equally likely gap sequences.
+
+\fig{fig/share}{Figure 9 of the paper. (a) The share of plans that a gate can produce, against the source age. Each curve is a window width $w$, i.e., how many ticks are allowed for each request. (b) The same share against the window width, for three source ages and for the output selector.}
+
+\textbf{Reading panel (a).} Start with the amber curve, $w=1$, where every request must come at an exact tick.
+\begin{itemize}[leftmargin=*]
+\item Up to a source age of 3, every plan works. This is the simple rule: $4\geq\max\{2,3\}+1$.
+\item At 4, only 31.9\% work.
+\item At 6, below 0.001\% work, which is practically none.
+\end{itemize}
+With $w=4$, there is slack. Every plan works up to a source age of 5. Then the share falls off a cliff to 1.5\% at age 6.
+
+\textbf{Why a cliff at 6?} Because $6=p+q$. From there on, one reading forces \emph{two} requests (Part~4). A bit of freedom in time cannot repair that.
+
+\textbf{Reading panel (b).} The gate and the output selector have opposite strengths.
+\begin{itemize}[leftmargin=*]
+\item For exact times ($w=1$), the selector produces only one plan in 531,441. It can keep only requests that already exist, and all twelve would have to match by luck: $1/3$ for each, so $1/3^{12}$. The gate produces all of them if the source age is at most 3.
+\item For wide windows ($w\geq 4$), the selector produces every one of these plans, because every window contains one of its ticks.
+\end{itemize}
+
+\begin{plain}
+A small tolerance in time rescues a slightly too long memory, but nothing rescues a memory that is long enough to force a second request.
+\end{plain}
+
+\begin{notshown}
+These plans are random inventions, not plans that growers use. The percentages describe this way of drawing plans and no real farm.
+\end{notshown}
+
+\subsection{Is the algorithm fast enough?}
+\textbf{What was compared.} \WG{} was compared with three alternatives:
+\begin{itemize}[leftmargin=*]
+\item a \textbf{forward-only rule} that never looks ahead,
+\item a \textbf{depth-first search}, which tries choices one after another and goes back when it gets stuck,
+\item an \textbf{integer program}, which describes the whole problem as yes/no variables and gives it to a general solver.
+\end{itemize}
+
+{\small\begin{center}\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}X@{}}\toprule
+Method & Result \\ \midrule
+Forward-only rule & Wrong too often. It missed \emph{all} 4,804 solvable problems with a source age of 6 or more. \\
+Depth-first search & Very fast on easy plans, at most 0.11 ms on the random ones. But it gave up after 30 seconds on 6 of 48 plans with a hidden obstacle in the middle. \\
+Integer program & Always right, but it took up to 25 seconds. \\
+\WG & Below 0.3 ms on every designed plan with up to 48 targets, and under 2 ms with 192 targets. \\ \bottomrule
+\end{tabularx}\end{center}}
+
+One millisecond (ms) is a thousandth of a second.
+
+\textbf{Why does the search get stuck?} It tries every combination of early choices before it notices that the obstacle lies further ahead. \WG{} starts from the end, so it meets the obstacle only once.
+
+\textbf{A fair detail.} The authors also compare with an earlier version of their own algorithm. The new one was faster on 264 of 288 problems. The old one was up to 11\% faster on the other 24, which were small and unsolvable. The paper reports these cases too.
+
+\subsection{Can we trust the formulas?}
+A proof can contain a mistake, and so can a program. So the authors wrote a second, separate simulator that plays out Definition~2 tick by tick. They compared it with the formulas on \emph{every} possible case of small size.
+
+{\small\begin{center}\begin{tabular}{@{}lrr@{}}\toprule
+What was compared (Table 2 of the paper) & Cases & Disagreements \\ \midrule
+Which plans are possible, and up to which source age & 1,638,000 & 0 \\
+The same with longer source ages & 3,480,750 & 0 \\
+The simple rule & 200 & 0 \\
+\WG{} on all small window problems & 181,944 & 0 \\
+\WG{} on random and on larger problems & 20,000 and 4,000 & 0 \\
+\WG{} against the integer program & 585 & 0 \\
+Guaranteed counts & 682,500 & 0 \\
+Slightly uneven clocks & 1,767,840 & 0 \\ \bottomrule
+\end{tabular}\end{center}}
+
+\begin{notshown}
+Checking all small cases makes a mistake unlikely, but it does not replace the proof for large cases. The paper says so itself.
+\end{notshown}
+
+\newpart
+\section{Putting it to use}
+\where{Section 10}
+
+The paper ends with a recipe of six steps for somebody who can act only on the readings. Here it is with one controller carried through.
+
+\begin{example}[Our controller]
+One reading every 60 seconds. Persistence 2 minutes, cooldown 10 minutes. The software trusts a reading for 15 minutes.
+\end{example}
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Check the date label, then count in ticks.} Does the age limit count from the \emph{measurement}? If it counts from the last storage, repair that first. Then $p=2$, $q=10$ and $a=15$.
+\item \textbf{Try the simple rule.} $q\geq\max\{p,a\}+1$ means $10\geq 16$, which is false. If you may change the settings, reduce the trusted age to 9 minutes: $10\geq 10$ holds, and every plan that the timers allow becomes possible. A longer cooldown would also work, but then you must check that your plan still respects it.
+\item \textbf{If you cannot change the settings, check the plan.} Test one fixed plan with Proposition~1, or give the windows to \WG.
+\item \textbf{If nothing works,} shorten the trusted age to the plan's own limit $a_{\max}$ if there is one, or widen or move the windows. If you can reach the pump signal after all, an output selector may be the better tool.
+\item \textbf{If you fear a frozen sensor,} count how many requests fall within any period as long as the feared freeze. Proposition~4 tells you how many requests you can still promise.
+\item \textbf{If the clock is irregular,} do not stop accepting too early. Accept from the persistence before each wish until the end of the allowed lateness. Check first that lateness plus source age is less than the cooldown, and that at least one reading falls between two windows.
+\end{enumerate}
+
+\begin{plain}
+How long a reading is trusted deserves as much attention as the wait between doses.
+\end{plain}
+
+\section{What the paper does not show}
+\where{Section 10, ``Significance'' and ``Limitations''}
+
+A good paper says where it stops. This one names the following limits.
+\begin{itemize}[leftmargin=*]
+\item \textbf{No dose was measured.} Everything ends at the software request. There is no claim about the water or the lettuce.
+\item \textbf{The demand is sustained.} The exact results hold when every reading asks for the same action.
+\item \textbf{No installed system was found} in which a designer can act only on the readings. The gateway between sensor and closed controller is a proposal.
+\item \textbf{The authors' own system was not failing.} Its cooldown of ten minutes satisfies the simple rule at the source ages of the replay. It also had no gate, persistence or age limit when it was running.
+\item \textbf{The chamber's zeros were new readings, not remembered ones.} So that example shows how a faulty sensor causes requests, but not the memory effect.
+\item \textbf{A gate does not detect faults.} It follows a plan and also refuses healthy readings.
+\item \textbf{One log, one plan.} The clock experiment used the timestamps of a single system.
+\end{itemize}
+
+\subsection{Two predictions that failed}
+Before some earlier tests, the authors wrote down what they expected and what would count as success. Two of these tests failed, and the paper reports them.
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Predicting how many healthy readings a filter will reject.} Success meant being close in at least 68 of 84 cases. It worked in 67. That is one short, so it counts as failed.
+\item \textbf{Predicting how the EC responds to nutrient requests.} The model had to reduce the error by 20\% compared with simply assuming that nothing changes. None of eight test units managed it. This is why the authors do not offer a simulator of the nutrient water.
+\end{enumerate}
+
+\begin{plain}[Why failed tests are reported]
+Fixing the goal before looking at the result prevents you from moving the goalposts. Sixty-seven of 84 looks almost like a success, and that is exactly why it matters to call it a failure.
+\end{plain}
+
+\section{How it fits with earlier research}
+\where{Section 2, which gives the references}
+
+{\small\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash\bfseries}p{3.2cm}XX@{}}\toprule
+Earlier work & What it does & What is different here \\ \midrule
+Fault detection in hydroponics & Decides whether a sensor or a part is broken, for example with neural networks. & This paper asks what the controller does \emph{after} a reading was refused. \\ \addlinespace
+Safety rules in commercial controllers & Limit or block doses, for example when the EC is suspiciously low. & Those rules act on the output, i.e., on the hand and not on the spoon. \\ \addlinespace
+Runtime enforcement and supervisory control & Software guards that correct, delay or block the actions of a system. & The gate here is weaker. It can neither change a value nor send a command. \\ \addlinespace
+Guarantees within time windows & Bounds such as ``at most two misses in any ten''. & The same kind of limit is applied at the sensor side, with a memory in between. \\ \addlinespace
+Holding or zeroing lost signals & Compares keeping the last value with using zero when data are lost. & Here, the held value leads to requests at particular times, and the question is which times are possible. \\ \addlinespace
+Alarm delay timers & Choose waiting times to balance false and missed alarms. & The persistence is the same kind of timer, but the goal is an exact plan and not a rate. \\ \bottomrule
+\end{tabularx}}
+
+The authors do not claim a new general method. They claim an exact answer for one particular and rather weak kind of filter.
